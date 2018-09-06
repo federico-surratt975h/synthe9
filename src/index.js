@@ -5,7 +5,10 @@ import Mintr from './contracts/Mintr';
 import Converter from './converter';
 import StablePayments from './contracts/StablePayments';
 import util from './util/index';
-import signers from '../lib/signers/index';
+import Trezor from '../lib/signers/trezorSigner';
+import Metamask from '../lib/signers/metamaskSigner';
+import Ledger from '../lib/signers/ledgerSigner';
+import PrivateKey from '../lib/signers/privateKeySigner';
 import ContractSettings from './contractSettings';
 
 export class HavvenJs {
@@ -35,7 +38,9 @@ export class HavvenJs {
  * Available transaction signers
  * @type {{Trezor, Ledger, Metamask, PrivateKey}|*}
  */
-HavvenJs.signers = signers;
+HavvenJs.signers = {
+  Trezor, Ledger, Metamask, PrivateKey
+};
 
 /**
  *
