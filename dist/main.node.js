@@ -91,14 +91,14 @@ return /******/ (function(modules) { // webpackBootstrap
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 105);
+/******/ 	return __webpack_require__(__webpack_require__.s = 122);
 /******/ })
 /************************************************************************/
 /******/ ([
 /* 0 */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(43);
+module.exports = __webpack_require__(116);
 
 
 /***/ }),
@@ -149,262 +149,190 @@ module.exports = _asyncToGenerator;
 
 "use strict";
 
-
-var version = __webpack_require__(45).version;
-
-var contracts = __webpack_require__(46);
-var providers = __webpack_require__(51);
-var errors = __webpack_require__(6);
-var utils = __webpack_require__(24);
-var wallet = __webpack_require__(77);
-
-module.exports = {
-    Wallet: wallet.Wallet,
-
-    HDNode: wallet.HDNode,
-    SigningKey: wallet.SigningKey,
-
-    Contract: contracts.Contract,
-    Interface: contracts.Interface,
-
-    networks: providers.networks,
-    providers: providers,
-
-    errors: errors,
-    utils: utils,
-
-    version: version,
+function __export(m) {
+    for (var p in m) if (!exports.hasOwnProperty(p)) exports[p] = m[p];
+}
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
 };
+Object.defineProperty(exports, "__esModule", { value: true });
+var ethers = __importStar(__webpack_require__(38));
+exports.ethers = ethers;
+__export(__webpack_require__(38));
 
 
 /***/ }),
 /* 3 */
 /***/ (function(module, exports, __webpack_require__) {
 
-/**
- *  Conversion Utilities
- *
- */
+"use strict";
 
-var defineProperty = __webpack_require__(4).defineProperty;
-
-var errors = __webpack_require__(6);
-
-function addSlice(array) {
-    if (array.slice) { return array; }
-
-    array.slice = function() {
-        var args = Array.prototype.slice.call(arguments);
-        return new Uint8Array(Array.prototype.slice.apply(array, args));
+Object.defineProperty(exports, "__esModule", { value: true });
+var _version_1 = __webpack_require__(39);
+// Unknown Error
+exports.UNKNOWN_ERROR = 'UNKNOWN_ERROR';
+// Not implemented
+exports.NOT_IMPLEMENTED = 'NOT_IMPLEMENTED';
+// Missing new operator to an object
+//  - name: The name of the class
+exports.MISSING_NEW = 'MISSING_NEW';
+// Call exception
+//  - transaction: the transaction
+//  - address?: the contract address
+//  - args?: The arguments passed into the function
+//  - method?: The Solidity method signature
+//  - errorSignature?: The EIP848 error signature
+//  - errorArgs?: The EIP848 error parameters
+//  - reason: The reason (only for EIP848 "Error(string)")
+exports.CALL_EXCEPTION = 'CALL_EXCEPTION';
+// Invalid argument (e.g. value is incompatible with type) to a function:
+//   - argument: The argument name that was invalid
+//   - value: The value of the argument
+exports.INVALID_ARGUMENT = 'INVALID_ARGUMENT';
+// Missing argument to a function:
+//   - count: The number of arguments received
+//   - expectedCount: The number of arguments expected
+exports.MISSING_ARGUMENT = 'MISSING_ARGUMENT';
+// Too many arguments
+//   - count: The number of arguments received
+//   - expectedCount: The number of arguments expected
+exports.UNEXPECTED_ARGUMENT = 'UNEXPECTED_ARGUMENT';
+// Numeric Fault
+//   - operation: the operation being executed
+//   - fault: the reason this faulted
+exports.NUMERIC_FAULT = 'NUMERIC_FAULT';
+// Insufficien funds (< value + gasLimit * gasPrice)
+//   - transaction: the transaction attempted
+exports.INSUFFICIENT_FUNDS = 'INSUFFICIENT_FUNDS';
+// Nonce has already been used
+//   - transaction: the transaction attempted
+exports.NONCE_EXPIRED = 'NONCE_EXPIRED';
+// The replacement fee for the transaction is too low
+//   - transaction: the transaction attempted
+exports.REPLACEMENT_UNDERPRICED = 'REPLACEMENT_UNDERPRICED';
+// Unsupported operation
+//   - operation
+exports.UNSUPPORTED_OPERATION = 'UNSUPPORTED_OPERATION';
+var _permanentCensorErrors = false;
+var _censorErrors = false;
+// @TODO: Enum
+function throwError(message, code, params) {
+    if (_censorErrors) {
+        throw new Error('unknown error');
     }
-
-    return array;
+    if (!code) {
+        code = exports.UNKNOWN_ERROR;
+    }
+    if (!params) {
+        params = {};
+    }
+    var messageDetails = [];
+    Object.keys(params).forEach(function (key) {
+        try {
+            messageDetails.push(key + '=' + JSON.stringify(params[key]));
+        }
+        catch (error) {
+            messageDetails.push(key + '=' + JSON.stringify(params[key].toString()));
+        }
+    });
+    messageDetails.push("version=" + _version_1.version);
+    var reason = message;
+    if (messageDetails.length) {
+        message += ' (' + messageDetails.join(', ') + ')';
+    }
+    // @TODO: Any??
+    var error = new Error(message);
+    error.reason = reason;
+    error.code = code;
+    Object.keys(params).forEach(function (key) {
+        error[key] = params[key];
+    });
+    throw error;
 }
-
-function isArrayish(value) {
-    if (!value || parseInt(value.length) != value.length || typeof(value) === 'string') {
-        return false;
+exports.throwError = throwError;
+function checkNew(self, kind) {
+    if (!(self instanceof kind)) {
+        throwError('missing new', exports.MISSING_NEW, { name: kind.name });
     }
-
-    for (var i = 0; i < value.length; i++) {
-        var v = value[i];
-        if (v < 0 || v >= 256 || parseInt(v) != v) {
-            return false;
+}
+exports.checkNew = checkNew;
+function checkArgumentCount(count, expectedCount, suffix) {
+    if (!suffix) {
+        suffix = '';
+    }
+    if (count < expectedCount) {
+        throwError('missing argument' + suffix, exports.MISSING_ARGUMENT, { count: count, expectedCount: expectedCount });
+    }
+    if (count > expectedCount) {
+        throwError('too many arguments' + suffix, exports.UNEXPECTED_ARGUMENT, { count: count, expectedCount: expectedCount });
+    }
+}
+exports.checkArgumentCount = checkArgumentCount;
+function setCensorship(censorship, permanent) {
+    if (_permanentCensorErrors) {
+        throwError('error censorship permanent', exports.UNSUPPORTED_OPERATION, { operation: 'setCensorship' });
+    }
+    _censorErrors = !!censorship;
+    _permanentCensorErrors = !!permanent;
+}
+exports.setCensorship = setCensorship;
+function checkNormalize() {
+    try {
+        // Make sure all forms of normalization are supported
+        ["NFD", "NFC", "NFKD", "NFKC"].forEach(function (form) {
+            try {
+                "test".normalize(form);
+            }
+            catch (error) {
+                throw new Error('missing ' + form);
+            }
+        });
+        if (String.fromCharCode(0xe9).normalize('NFD') !== String.fromCharCode(0x65, 0x0301)) {
+            throw new Error('broken implementation');
         }
     }
-
-    return true;
-}
-
-function arrayify(value) {
-    if (value == null) {
-        errors.throwError('cannot convert null value to array', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
-    }
-
-    if (value && value.toHexString) {
-        value = value.toHexString();
-    }
-
-    if (isHexString(value)) {
-        value = value.substring(2);
-        if (value.length % 2) { value = '0' + value; }
-
-        var result = [];
-        for (var i = 0; i < value.length; i += 2) {
-            result.push(parseInt(value.substr(i, 2), 16));
-        }
-
-        return addSlice(new Uint8Array(result));
-
-    } else if (typeof(value) === 'string') {
-        if (value.match(/^[0-9a-fA-F]*$/)) {
-             errors.throwError('hex string must have 0x prefix', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
-        }
-        errors.throwError('invalid hexidecimal string', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
-    }
-
-    if (isArrayish(value)) {
-        return addSlice(new Uint8Array(value));
-    }
-
-    errors.throwError('invalid arrayify value', { arg: 'value', value: value, type: typeof(value) });
-}
-
-function concat(objects) {
-    var arrays = [];
-    var length = 0;
-    for (var i = 0; i < objects.length; i++) {
-        var object = arrayify(objects[i])
-        arrays.push(object);
-        length += object.length;
-    }
-
-    var result = new Uint8Array(length);
-    var offset = 0;
-    for (var i = 0; i < arrays.length; i++) {
-        result.set(arrays[i], offset);
-        offset += arrays[i].length;
-    }
-
-    return addSlice(result);
-}
-function stripZeros(value) {
-    value = arrayify(value);
-
-    if (value.length === 0) { return value; }
-
-    // Find the first non-zero entry
-    var start = 0;
-    while (value[start] === 0) { start++ }
-
-    // If we started with zeros, strip them
-    if (start) {
-        value = value.slice(start);
-    }
-
-    return value;
-}
-
-function padZeros(value, length) {
-    value = arrayify(value);
-
-    if (length < value.length) { throw new Error('cannot pad'); }
-
-    var result = new Uint8Array(length);
-    result.set(value, length - value.length);
-    return addSlice(result);
-}
-
-
-function isHexString(value, length) {
-    if (typeof(value) !== 'string' || !value.match(/^0x[0-9A-Fa-f]*$/)) {
-        return false
-    }
-    if (length && value.length !== 2 + 2 * length) { return false; }
-    return true;
-}
-
-var HexCharacters = '0123456789abcdef';
-
-function hexlify(value) {
-
-    if (value && value.toHexString) {
-        return value.toHexString();
-    }
-
-    if (typeof(value) === 'number') {
-        if (value < 0) {
-            errors.throwError('cannot hexlify negative value', errors.INVALID_ARG, { arg: 'value', value: value });
-        }
-
-        var hex = '';
-        while (value) {
-            hex = HexCharacters[value & 0x0f] + hex;
-            value = parseInt(value / 16);
-        }
-
-        if (hex.length) {
-            if (hex.length % 2) { hex = '0' + hex; }
-            return '0x' + hex;
-        }
-
-        return '0x00';
-    }
-
-    if (isHexString(value)) {
-        if (value.length % 2) {
-            value = '0x0' + value.substring(2);
-        }
-        return value;
-    }
-
-    if (isArrayish(value)) {
-        var result = [];
-        for (var i = 0; i < value.length; i++) {
-             var v = value[i];
-             result.push(HexCharacters[(v & 0xf0) >> 4] + HexCharacters[v & 0x0f]);
-        }
-        return '0x' + result.join('');
-    }
-
-    errors.throwError('invalid hexlify value', { arg: 'value', value: value });
-}
-
-function hexStripZeros(value) {
-    while (value.length > 3 && value.substring(0, 3) === '0x0') {
-        value = '0x' + value.substring(3);
-    }
-    return value;
-}
-
-function hexZeroPad(value, length) {
-    while (value.length < 2 * length + 2) {
-        value = '0x0' + value.substring(2);
-    }
-    return value;
-}
-
-/* @TODO: Add something like this to make slicing code easier to understand
-function hexSlice(hex, start, end) {
-    hex = hexlify(hex);
-    return '0x' + hex.substring(2 + start * 2, 2 + end * 2);
-}
-*/
-
-function splitSignature(signature) {
-    signature = arrayify(signature);
-    if (signature.length !== 65) {
-        throw new Error('invalid signature');
-    }
-
-    var v = signature[64];
-    if (v !== 27 && v !== 28) {
-        v = 27 + (v % 2);
-    }
-
-    return {
-        r: hexlify(signature.slice(0, 32)),
-        s: hexlify(signature.slice(32, 64)),
-        v: v
+    catch (error) {
+        throwError('platform missing String.prototype.normalize', exports.UNSUPPORTED_OPERATION, { operation: 'String.prototype.normalize', form: error.message });
     }
 }
-
-module.exports = {
-    arrayify: arrayify,
-    isArrayish: isArrayish,
-
-    concat: concat,
-
-    padZeros: padZeros,
-    stripZeros: stripZeros,
-
-    splitSignature: splitSignature,
-
-    hexlify: hexlify,
-    isHexString: isHexString,
-    hexStripZeros: hexStripZeros,
-    hexZeroPad: hexZeroPad,
-};
+exports.checkNormalize = checkNormalize;
+var LogLevels = { debug: 1, "default": 2, info: 2, warn: 3, error: 4, off: 5 };
+var LogLevel = LogLevels["default"];
+function setLogLevel(logLevel) {
+    var level = LogLevels[logLevel];
+    if (level == null) {
+        warn("invliad log level - " + logLevel);
+        return;
+    }
+    LogLevel = level;
+}
+exports.setLogLevel = setLogLevel;
+function log(logLevel, args) {
+    if (LogLevel > LogLevels[logLevel]) {
+        return;
+    }
+    console.log.apply(console, args);
+}
+function warn() {
+    var args = [];
+    for (var _i = 0; _i < arguments.length; _i++) {
+        args[_i] = arguments[_i];
+    }
+    log("warn", args);
+}
+exports.warn = warn;
+function info() {
+    var args = [];
+    for (var _i = 0; _i < arguments.length; _i++) {
+        args[_i] = arguments[_i];
+    }
+    log("info", args);
+}
+exports.info = info;
 
 
 /***/ }),
@@ -413,27 +341,280 @@ module.exports = {
 
 "use strict";
 
-
-function defineProperty(object, name, value) {
-    Object.defineProperty(object, name, {
-        enumerable: true,
-        value: value,
-        writable: false,
-    });
-}
-
-function defineFrozen(object, name, value) {
-    var frozen = JSON.stringify(value);
-    Object.defineProperty(object, name, {
-        enumerable: true,
-        get: function() { return JSON.parse(frozen); }
-    });
-}
-
-module.exports = {
-    defineFrozen: defineFrozen,
-    defineProperty: defineProperty,
+/**
+ *  Conversion Utilities
+ *
+ */
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
 };
+Object.defineProperty(exports, "__esModule", { value: true });
+var errors = __importStar(__webpack_require__(3));
+///////////////////////////////
+function isHexable(value) {
+    return !!(value.toHexString);
+}
+exports.isHexable = isHexable;
+function addSlice(array) {
+    if (array.slice) {
+        return array;
+    }
+    array.slice = function () {
+        var args = Array.prototype.slice.call(arguments);
+        return addSlice(new Uint8Array(Array.prototype.slice.apply(array, args)));
+    };
+    return array;
+}
+function isArrayish(value) {
+    if (!value || parseInt(String(value.length)) != value.length || typeof (value) === 'string') {
+        return false;
+    }
+    for (var i = 0; i < value.length; i++) {
+        var v = value[i];
+        if (v < 0 || v >= 256 || parseInt(String(v)) != v) {
+            return false;
+        }
+    }
+    return true;
+}
+exports.isArrayish = isArrayish;
+function arrayify(value) {
+    if (value == null) {
+        errors.throwError('cannot convert null value to array', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+    }
+    if (isHexable(value)) {
+        value = value.toHexString();
+    }
+    if (typeof (value) === 'string') {
+        var match = value.match(/^(0x)?[0-9a-fA-F]*$/);
+        if (!match) {
+            errors.throwError('invalid hexidecimal string', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+        }
+        if (match[1] !== '0x') {
+            errors.throwError('hex string must have 0x prefix', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+        }
+        value = value.substring(2);
+        if (value.length % 2) {
+            value = '0' + value;
+        }
+        var result = [];
+        for (var i = 0; i < value.length; i += 2) {
+            result.push(parseInt(value.substr(i, 2), 16));
+        }
+        return addSlice(new Uint8Array(result));
+    }
+    if (isArrayish(value)) {
+        return addSlice(new Uint8Array(value));
+    }
+    errors.throwError('invalid arrayify value', null, { arg: 'value', value: value, type: typeof (value) });
+    return null;
+}
+exports.arrayify = arrayify;
+function concat(objects) {
+    var arrays = [];
+    var length = 0;
+    for (var i = 0; i < objects.length; i++) {
+        var object = arrayify(objects[i]);
+        arrays.push(object);
+        length += object.length;
+    }
+    var result = new Uint8Array(length);
+    var offset = 0;
+    for (var i = 0; i < arrays.length; i++) {
+        result.set(arrays[i], offset);
+        offset += arrays[i].length;
+    }
+    return addSlice(result);
+}
+exports.concat = concat;
+function stripZeros(value) {
+    var result = arrayify(value);
+    if (result.length === 0) {
+        return result;
+    }
+    // Find the first non-zero entry
+    var start = 0;
+    while (result[start] === 0) {
+        start++;
+    }
+    // If we started with zeros, strip them
+    if (start) {
+        result = result.slice(start);
+    }
+    return result;
+}
+exports.stripZeros = stripZeros;
+function padZeros(value, length) {
+    value = arrayify(value);
+    if (length < value.length) {
+        throw new Error('cannot pad');
+    }
+    var result = new Uint8Array(length);
+    result.set(value, length - value.length);
+    return addSlice(result);
+}
+exports.padZeros = padZeros;
+function isHexString(value, length) {
+    if (typeof (value) !== 'string' || !value.match(/^0x[0-9A-Fa-f]*$/)) {
+        return false;
+    }
+    if (length && value.length !== 2 + 2 * length) {
+        return false;
+    }
+    return true;
+}
+exports.isHexString = isHexString;
+var HexCharacters = '0123456789abcdef';
+function hexlify(value) {
+    if (isHexable(value)) {
+        return value.toHexString();
+    }
+    if (typeof (value) === 'number') {
+        if (value < 0) {
+            errors.throwError('cannot hexlify negative value', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+        }
+        // @TODO: Roll this into the above error as a numeric fault (overflow); next version, not backward compatible
+        // We can about (value == MAX_INT) to as well, since that may indicate we underflowed already
+        if (value >= 9007199254740991) {
+            errors.throwError("out-of-range", errors.NUMERIC_FAULT, {
+                operartion: "hexlify",
+                fault: "out-of-safe-range"
+            });
+        }
+        var hex = '';
+        while (value) {
+            hex = HexCharacters[value & 0x0f] + hex;
+            value = Math.floor(value / 16);
+        }
+        if (hex.length) {
+            if (hex.length % 2) {
+                hex = '0' + hex;
+            }
+            return '0x' + hex;
+        }
+        return '0x00';
+    }
+    if (typeof (value) === 'string') {
+        var match = value.match(/^(0x)?[0-9a-fA-F]*$/);
+        if (!match) {
+            errors.throwError('invalid hexidecimal string', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+        }
+        if (match[1] !== '0x') {
+            errors.throwError('hex string must have 0x prefix', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+        }
+        if (value.length % 2) {
+            value = '0x0' + value.substring(2);
+        }
+        return value;
+    }
+    if (isArrayish(value)) {
+        var result = [];
+        for (var i = 0; i < value.length; i++) {
+            var v = value[i];
+            result.push(HexCharacters[(v & 0xf0) >> 4] + HexCharacters[v & 0x0f]);
+        }
+        return '0x' + result.join('');
+    }
+    errors.throwError('invalid hexlify value', null, { arg: 'value', value: value });
+    return 'never';
+}
+exports.hexlify = hexlify;
+function hexDataLength(data) {
+    if (!isHexString(data) || (data.length % 2) !== 0) {
+        return null;
+    }
+    return (data.length - 2) / 2;
+}
+exports.hexDataLength = hexDataLength;
+function hexDataSlice(data, offset, endOffset) {
+    if (!isHexString(data)) {
+        errors.throwError('invalid hex data', errors.INVALID_ARGUMENT, { arg: 'value', value: data });
+    }
+    if ((data.length % 2) !== 0) {
+        errors.throwError('hex data length must be even', errors.INVALID_ARGUMENT, { arg: 'value', value: data });
+    }
+    offset = 2 + 2 * offset;
+    if (endOffset != null) {
+        return '0x' + data.substring(offset, 2 + 2 * endOffset);
+    }
+    return '0x' + data.substring(offset);
+}
+exports.hexDataSlice = hexDataSlice;
+function hexStripZeros(value) {
+    if (!isHexString(value)) {
+        errors.throwError('invalid hex string', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+    }
+    while (value.length > 3 && value.substring(0, 3) === '0x0') {
+        value = '0x' + value.substring(3);
+    }
+    return value;
+}
+exports.hexStripZeros = hexStripZeros;
+function hexZeroPad(value, length) {
+    if (!isHexString(value)) {
+        errors.throwError('invalid hex string', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+    }
+    while (value.length < 2 * length + 2) {
+        value = '0x0' + value.substring(2);
+    }
+    return value;
+}
+exports.hexZeroPad = hexZeroPad;
+function isSignature(value) {
+    return (value && value.r != null && value.s != null);
+}
+function splitSignature(signature) {
+    var v = 0;
+    var r = '0x', s = '0x';
+    if (isSignature(signature)) {
+        if (signature.v == null && signature.recoveryParam == null) {
+            errors.throwError('at least on of recoveryParam or v must be specified', errors.INVALID_ARGUMENT, { argument: 'signature', value: signature });
+        }
+        r = hexZeroPad(signature.r, 32);
+        s = hexZeroPad(signature.s, 32);
+        v = signature.v;
+        if (typeof (v) === 'string') {
+            v = parseInt(v, 16);
+        }
+        var recoveryParam = signature.recoveryParam;
+        if (recoveryParam == null && signature.v != null) {
+            recoveryParam = 1 - (v % 2);
+        }
+        v = 27 + recoveryParam;
+    }
+    else {
+        var bytes = arrayify(signature);
+        if (bytes.length !== 65) {
+            throw new Error('invalid signature');
+        }
+        r = hexlify(bytes.slice(0, 32));
+        s = hexlify(bytes.slice(32, 64));
+        v = bytes[64];
+        if (v !== 27 && v !== 28) {
+            v = 27 + (v % 2);
+        }
+    }
+    return {
+        r: r,
+        s: s,
+        recoveryParam: (v - 27),
+        v: v
+    };
+}
+exports.splitSignature = splitSignature;
+function joinSignature(signature) {
+    signature = splitSignature(signature);
+    return hexlify(concat([
+        signature.r,
+        signature.s,
+        (signature.recoveryParam ? '0x1c' : '0x1b')
+    ]));
+}
+exports.joinSignature = joinSignature;
 
 
 /***/ }),
@@ -442,19 +623,143 @@ module.exports = {
 
 "use strict";
 
-
-var elliptic = exports;
-
-elliptic.version = __webpack_require__(79).version;
-elliptic.utils = __webpack_require__(80);
-elliptic.rand = __webpack_require__(81);
-elliptic.hmacDRBG = __webpack_require__(82);
-elliptic.curve = __webpack_require__(22);
-elliptic.curves = __webpack_require__(87);
-
-// Protocols
-elliptic.ec = __webpack_require__(89);
-elliptic.eddsa = __webpack_require__(92);
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var errors = __importStar(__webpack_require__(3));
+function defineReadOnly(object, name, value) {
+    Object.defineProperty(object, name, {
+        enumerable: true,
+        value: value,
+        writable: false,
+    });
+}
+exports.defineReadOnly = defineReadOnly;
+// There are some issues with instanceof with npm link, so we use this
+// to ensure types are what we expect.
+function setType(object, type) {
+    Object.defineProperty(object, '_ethersType', { configurable: false, value: type, writable: false });
+}
+exports.setType = setType;
+function isType(object, type) {
+    return (object && object._ethersType === type);
+}
+exports.isType = isType;
+function resolveProperties(object) {
+    var result = {};
+    var promises = [];
+    Object.keys(object).forEach(function (key) {
+        var value = object[key];
+        if (value instanceof Promise) {
+            promises.push(value.then(function (value) {
+                result[key] = value;
+                return null;
+            }));
+        }
+        else {
+            result[key] = value;
+        }
+    });
+    return Promise.all(promises).then(function () {
+        return result;
+    });
+}
+exports.resolveProperties = resolveProperties;
+function checkProperties(object, properties) {
+    if (!object || typeof (object) !== 'object') {
+        errors.throwError('invalid object', errors.INVALID_ARGUMENT, {
+            argument: 'object',
+            value: object
+        });
+    }
+    Object.keys(object).forEach(function (key) {
+        if (!properties[key]) {
+            errors.throwError('invalid object key - ' + key, errors.INVALID_ARGUMENT, {
+                argument: 'transaction',
+                value: object,
+                key: key
+            });
+        }
+    });
+}
+exports.checkProperties = checkProperties;
+function shallowCopy(object) {
+    var result = {};
+    for (var key in object) {
+        result[key] = object[key];
+    }
+    return result;
+}
+exports.shallowCopy = shallowCopy;
+var opaque = { boolean: true, number: true, string: true };
+function deepCopy(object, frozen) {
+    // Opaque objects are not mutable, so safe to copy by assignment
+    if (object === undefined || object === null || opaque[typeof (object)]) {
+        return object;
+    }
+    // Arrays are mutable, so we need to create a copy
+    if (Array.isArray(object)) {
+        var result = object.map(function (item) { return deepCopy(item, frozen); });
+        if (frozen) {
+            Object.freeze(result);
+        }
+        return result;
+    }
+    if (typeof (object) === 'object') {
+        // Some internal objects, which are already immutable
+        if (isType(object, 'BigNumber')) {
+            return object;
+        }
+        if (isType(object, 'Description')) {
+            return object;
+        }
+        if (isType(object, 'Indexed')) {
+            return object;
+        }
+        var result = {};
+        for (var key in object) {
+            var value = object[key];
+            if (value === undefined) {
+                continue;
+            }
+            defineReadOnly(result, key, deepCopy(value, frozen));
+        }
+        if (frozen) {
+            Object.freeze(result);
+        }
+        return result;
+    }
+    // The function type is also immutable, so safe to copy by assignment
+    if (typeof (object) === 'function') {
+        return object;
+    }
+    throw new Error('Cannot deepCopy ' + typeof (object));
+}
+exports.deepCopy = deepCopy;
+// See: https://github.com/isaacs/inherits/blob/master/inherits_browser.js
+function inherits(ctor, superCtor) {
+    ctor.super_ = superCtor;
+    ctor.prototype = Object.create(superCtor.prototype, {
+        constructor: {
+            value: ctor,
+            enumerable: false,
+            writable: true,
+            configurable: true
+        }
+    });
+}
+function inheritable(parent) {
+    return function (child) {
+        inherits(child, parent);
+        defineReadOnly(child, 'inherits', inheritable(child));
+    };
+}
+exports.inheritable = inheritable;
 
 
 /***/ }),
@@ -463,100 +768,217 @@ elliptic.eddsa = __webpack_require__(92);
 
 "use strict";
 
-
-var defineProperty = __webpack_require__(4).defineProperty;
-
-var codes = { };
-
-[
-    // Unknown Error
-    'UNKNOWN_ERROR',
-
-    // Not implemented
-    'NOT_IMPLEMENTED',
-
-    // Missing new operator to an object
-    //  - name: The name of the class
-    'MISSING_NEW',
-
-
-    // Call exception
-    'CALL_EXCEPTION',
-
-
-    // Response from a server was invalid
-    //   - response: The body of the response
-    //'BAD_RESPONSE',
-
-
-    // Invalid argument (e.g. type) to a function:
-    //   - arg: The argument name that was invalid
-    //   - value: The value of the argument
-    //   - type: The type of the argument
-    //   - expected: What was expected
-    'INVALID_ARGUMENT',
-
-    // Missing argument to a function:
-    //   - arg: The argument name that is required
-    //   - count: The number of arguments received
-    //   - expectedCount: The number of arguments expected
-    'MISSING_ARGUMENT',
-
-    // Too many arguments
-    //   - count: The number of arguments received
-    //   - expectedCount: The number of arguments expected
-    'UNEXPECTED_ARGUMENT',
-
-
-    // Unsupported operation
-    //   - operation
-    'UNSUPPORTED_OPERATION',
-
-
-].forEach(function(code) {
-    defineProperty(codes, code, code);
-});
-
-
-defineProperty(codes, 'throwError', function(message, code, params) {
-    if (!code) { code = codes.UNKNOWN_ERROR; }
-    if (!params) { params = {}; }
-
-    var messageDetails = [];
-    Object.keys(params).forEach(function(key) {
-        try {
-            messageDetails.push(key + '=' + JSON.stringify(params[key]));
-        } catch (error) {
-            messageDetails.push(key + '=' + JSON.stringify(params[key].toString()));
+Object.defineProperty(exports, "__esModule", { value: true });
+var constants_1 = __webpack_require__(15);
+var errors_1 = __webpack_require__(3);
+var bytes_1 = __webpack_require__(4);
+///////////////////////////////
+var UnicodeNormalizationForm;
+(function (UnicodeNormalizationForm) {
+    UnicodeNormalizationForm["current"] = "";
+    UnicodeNormalizationForm["NFC"] = "NFC";
+    UnicodeNormalizationForm["NFD"] = "NFD";
+    UnicodeNormalizationForm["NFKC"] = "NFKC";
+    UnicodeNormalizationForm["NFKD"] = "NFKD";
+})(UnicodeNormalizationForm = exports.UnicodeNormalizationForm || (exports.UnicodeNormalizationForm = {}));
+;
+// http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+function toUtf8Bytes(str, form) {
+    if (form === void 0) { form = UnicodeNormalizationForm.current; }
+    if (form != UnicodeNormalizationForm.current) {
+        errors_1.checkNormalize();
+        str = str.normalize(form);
+    }
+    var result = [];
+    for (var i = 0; i < str.length; i++) {
+        var c = str.charCodeAt(i);
+        if (c < 0x80) {
+            result.push(c);
         }
-    });
-    var reason = message;
-    if (messageDetails.length) {
-        message += ' (' + messageDetails.join(', ') + ')';
+        else if (c < 0x800) {
+            result.push((c >> 6) | 0xc0);
+            result.push((c & 0x3f) | 0x80);
+        }
+        else if ((c & 0xfc00) == 0xd800) {
+            i++;
+            var c2 = str.charCodeAt(i);
+            if (i >= str.length || (c2 & 0xfc00) !== 0xdc00) {
+                throw new Error('invalid utf-8 string');
+            }
+            // Surrogate Pair
+            c = 0x10000 + ((c & 0x03ff) << 10) + (c2 & 0x03ff);
+            result.push((c >> 18) | 0xf0);
+            result.push(((c >> 12) & 0x3f) | 0x80);
+            result.push(((c >> 6) & 0x3f) | 0x80);
+            result.push((c & 0x3f) | 0x80);
+        }
+        else {
+            result.push((c >> 12) | 0xe0);
+            result.push(((c >> 6) & 0x3f) | 0x80);
+            result.push((c & 0x3f) | 0x80);
+        }
     }
-
-    var error = new Error(message);
-    error.reason = reason;
-    error.code = code
-
-    Object.keys(params).forEach(function(key) {
-        error[key] = params[key];
-    });
-
-    throw error;
-});
-
-defineProperty(codes, 'checkNew', function(self, kind) {
-    if (!(self instanceof kind)) {
-        codes.throwError('missing new', codes.MISSING_NEW, { name: kind.name });
+    return bytes_1.arrayify(result);
+}
+exports.toUtf8Bytes = toUtf8Bytes;
+;
+// http://stackoverflow.com/questions/13356493/decode-utf-8-with-javascript#13691499
+function toUtf8String(bytes, ignoreErrors) {
+    bytes = bytes_1.arrayify(bytes);
+    var result = '';
+    var i = 0;
+    // Invalid bytes are ignored
+    while (i < bytes.length) {
+        var c = bytes[i++];
+        // 0xxx xxxx
+        if (c >> 7 === 0) {
+            result += String.fromCharCode(c);
+            continue;
+        }
+        // Multibyte; how many bytes left for this character?
+        var extraLength = null;
+        var overlongMask = null;
+        // 110x xxxx 10xx xxxx
+        if ((c & 0xe0) === 0xc0) {
+            extraLength = 1;
+            overlongMask = 0x7f;
+            // 1110 xxxx 10xx xxxx 10xx xxxx
+        }
+        else if ((c & 0xf0) === 0xe0) {
+            extraLength = 2;
+            overlongMask = 0x7ff;
+            // 1111 0xxx 10xx xxxx 10xx xxxx 10xx xxxx
+        }
+        else if ((c & 0xf8) === 0xf0) {
+            extraLength = 3;
+            overlongMask = 0xffff;
+        }
+        else {
+            if (!ignoreErrors) {
+                if ((c & 0xc0) === 0x80) {
+                    throw new Error('invalid utf8 byte sequence; unexpected continuation byte');
+                }
+                throw new Error('invalid utf8 byte sequence; invalid prefix');
+            }
+            continue;
+        }
+        // Do we have enough bytes in our data?
+        if (i + extraLength > bytes.length) {
+            if (!ignoreErrors) {
+                throw new Error('invalid utf8 byte sequence; too short');
+            }
+            // If there is an invalid unprocessed byte, skip continuation bytes
+            for (; i < bytes.length; i++) {
+                if (bytes[i] >> 6 !== 0x02) {
+                    break;
+                }
+            }
+            continue;
+        }
+        // Remove the length prefix from the char
+        var res = c & ((1 << (8 - extraLength - 1)) - 1);
+        for (var j = 0; j < extraLength; j++) {
+            var nextChar = bytes[i];
+            // Invalid continuation byte
+            if ((nextChar & 0xc0) != 0x80) {
+                res = null;
+                break;
+            }
+            ;
+            res = (res << 6) | (nextChar & 0x3f);
+            i++;
+        }
+        if (res === null) {
+            if (!ignoreErrors) {
+                throw new Error('invalid utf8 byte sequence; invalid continuation byte');
+            }
+            continue;
+        }
+        // Check for overlong seuences (more bytes than needed)
+        if (res <= overlongMask) {
+            if (!ignoreErrors) {
+                throw new Error('invalid utf8 byte sequence; overlong');
+            }
+            continue;
+        }
+        // Maximum code point
+        if (res > 0x10ffff) {
+            if (!ignoreErrors) {
+                throw new Error('invalid utf8 byte sequence; out-of-range');
+            }
+            continue;
+        }
+        // Reserved for UTF-16 surrogate halves
+        if (res >= 0xd800 && res <= 0xdfff) {
+            if (!ignoreErrors) {
+                throw new Error('invalid utf8 byte sequence; utf-16 surrogate');
+            }
+            continue;
+        }
+        if (res <= 0xffff) {
+            result += String.fromCharCode(res);
+            continue;
+        }
+        res -= 0x10000;
+        result += String.fromCharCode(((res >> 10) & 0x3ff) + 0xd800, (res & 0x3ff) + 0xdc00);
     }
-});
-
-module.exports = codes;
+    return result;
+}
+exports.toUtf8String = toUtf8String;
+function formatBytes32String(text) {
+    // Get the bytes
+    var bytes = toUtf8Bytes(text);
+    // Check we have room for null-termination
+    if (bytes.length > 31) {
+        throw new Error('bytes32 string must be less than 32 bytes');
+    }
+    // Zero-pad (implicitly null-terminates)
+    return bytes_1.hexlify(bytes_1.concat([bytes, constants_1.HashZero]).slice(0, 32));
+}
+exports.formatBytes32String = formatBytes32String;
+function parseBytes32String(bytes) {
+    var data = bytes_1.arrayify(bytes);
+    // Must be 32 bytes with a null-termination
+    if (data.length !== 32) {
+        throw new Error('invalid bytes32 - not 32 bytes long');
+    }
+    if (data[31] !== 0) {
+        throw new Error('invalid bytes32 sdtring - no null terminator');
+    }
+    // Find the null termination
+    var length = 31;
+    while (data[length - 1] === 0) {
+        length--;
+    }
+    // Determine the string value
+    return toUtf8String(data.slice(0, length));
+}
+exports.parseBytes32String = parseBytes32String;
 
 
 /***/ }),
 /* 7 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var elliptic = exports;
+
+elliptic.version = __webpack_require__(63).version;
+elliptic.utils = __webpack_require__(64);
+elliptic.rand = __webpack_require__(65);
+elliptic.hmacDRBG = __webpack_require__(66);
+elliptic.curve = __webpack_require__(27);
+elliptic.curves = __webpack_require__(79);
+
+// Protocols
+elliptic.ec = __webpack_require__(81);
+elliptic.eddsa = __webpack_require__(84);
+
+
+/***/ }),
+/* 8 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(module) {(function (module, exports) {
@@ -611,7 +1033,7 @@ module.exports = codes;
 
   var Buffer;
   try {
-    Buffer = __webpack_require__(49).Buffer;
+    Buffer = __webpack_require__(59).Buffer;
   } catch (e) {
   }
 
@@ -3987,126 +4409,7 @@ module.exports = codes;
   };
 })(typeof module === 'undefined' || module, this);
 
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(48)(module)))
-
-/***/ }),
-/* 8 */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var convert = __webpack_require__(3);
-
-// http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
-function utf8ToBytes(str) {
-    var result = [];
-    var offset = 0;
-    for (var i = 0; i < str.length; i++) {
-        var c = str.charCodeAt(i);
-        if (c < 128) {
-            result[offset++] = c;
-        } else if (c < 2048) {
-            result[offset++] = (c >> 6) | 192;
-            result[offset++] = (c & 63) | 128;
-        } else if (((c & 0xFC00) == 0xD800) && (i + 1) < str.length && ((str.charCodeAt(i + 1) & 0xFC00) == 0xDC00)) {
-            // Surrogate Pair
-            c = 0x10000 + ((c & 0x03FF) << 10) + (str.charCodeAt(++i) & 0x03FF);
-            result[offset++] = (c >> 18) | 240;
-            result[offset++] = ((c >> 12) & 63) | 128;
-            result[offset++] = ((c >> 6) & 63) | 128;
-            result[offset++] = (c & 63) | 128;
-        } else {
-            result[offset++] = (c >> 12) | 224;
-            result[offset++] = ((c >> 6) & 63) | 128;
-            result[offset++] = (c & 63) | 128;
-        }
-    }
-
-    return convert.arrayify(result);
-};
-
-
-// http://stackoverflow.com/questions/13356493/decode-utf-8-with-javascript#13691499
-function bytesToUtf8(bytes) {
-    bytes = convert.arrayify(bytes);
-
-    var result = '';
-    var i = 0;
-
-    // Invalid bytes are ignored
-    while(i < bytes.length) {
-        var c = bytes[i++];
-        if (c >> 7 == 0) {
-            // 0xxx xxxx
-            result += String.fromCharCode(c);
-            continue;
-        }
-
-        // Invalid starting byte
-        if (c >> 6 == 0x02) { continue; }
-
-        // Multibyte; how many bytes left for thus character?
-        var extraLength = null;
-        if (c >> 5 == 0x06) {
-            extraLength = 1;
-        } else if (c >> 4 == 0x0e) {
-            extraLength = 2;
-        } else if (c >> 3 == 0x1e) {
-            extraLength = 3;
-        } else if (c >> 2 == 0x3e) {
-            extraLength = 4;
-        } else if (c >> 1 == 0x7e) {
-            extraLength = 5;
-        } else {
-            continue;
-        }
-
-        // Do we have enough bytes in our data?
-        if (i + extraLength > bytes.length) {
-
-            // If there is an invalid unprocessed byte, try to continue
-            for (; i < bytes.length; i++) {
-                if (bytes[i] >> 6 != 0x02) { break; }
-            }
-            if (i != bytes.length) continue;
-
-            // All leftover bytes are valid.
-            return result;
-        }
-
-        // Remove the UTF-8 prefix from the char (res)
-        var res = c & ((1 << (8 - extraLength - 1)) - 1);
-
-        var count;
-        for (count = 0; count < extraLength; count++) {
-            var nextChar = bytes[i++];
-
-            // Is the char valid multibyte part?
-            if (nextChar >> 6 != 0x02) {break;};
-            res = (res << 6) | (nextChar & 0x3f);
-        }
-
-        if (count != extraLength) {
-            i--;
-            continue;
-        }
-
-        if (res <= 0xffff) {
-            result += String.fromCharCode(res);
-            continue;
-        }
-
-        res -= 0x10000;
-        result += String.fromCharCode(((res >> 10) & 0x3ff) + 0xd800, (res & 0x3ff) + 0xdc00);
-    }
-
-    return result;
-}
-
-module.exports = {
-    toUtf8Bytes: utf8ToBytes,
-    toUtf8String: bytesToUtf8,
-};
-
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(58)(module)))
 
 /***/ }),
 /* 9 */
@@ -4114,21 +4417,334 @@ module.exports = {
 
 "use strict";
 
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+/**
+ *  BigNumber
+ *
+ *  A wrapper around the BN.js object. We use the BN.js library
+ *  because it is used by elliptic, so it is required regardles.
+ *
+ */
+var bn_js_1 = __importDefault(__webpack_require__(8));
+var bytes_1 = __webpack_require__(4);
+var properties_1 = __webpack_require__(5);
+var errors = __importStar(__webpack_require__(3));
+var BN_1 = new bn_js_1.default.BN(-1);
+function toHex(bn) {
+    var value = bn.toString(16);
+    if (value[0] === '-') {
+        if ((value.length % 2) === 0) {
+            return '-0x0' + value.substring(1);
+        }
+        return "-0x" + value.substring(1);
+    }
+    if ((value.length % 2) === 1) {
+        return '0x0' + value;
+    }
+    return '0x' + value;
+}
+function toBN(value) {
+    return _bnify(bigNumberify(value));
+}
+function toBigNumber(bn) {
+    return new BigNumber(toHex(bn));
+}
+function _bnify(value) {
+    var hex = value._hex;
+    if (hex[0] === '-') {
+        return (new bn_js_1.default.BN(hex.substring(3), 16)).mul(BN_1);
+    }
+    return new bn_js_1.default.BN(hex.substring(2), 16);
+}
+var BigNumber = /** @class */ (function () {
+    function BigNumber(value) {
+        errors.checkNew(this, BigNumber);
+        properties_1.setType(this, 'BigNumber');
+        if (typeof (value) === 'string') {
+            if (bytes_1.isHexString(value)) {
+                if (value == '0x') {
+                    value = '0x0';
+                }
+                properties_1.defineReadOnly(this, '_hex', value);
+            }
+            else if (value[0] === '-' && bytes_1.isHexString(value.substring(1))) {
+                properties_1.defineReadOnly(this, '_hex', value);
+            }
+            else if (value.match(/^-?[0-9]*$/)) {
+                if (value == '') {
+                    value = '0';
+                }
+                properties_1.defineReadOnly(this, '_hex', toHex(new bn_js_1.default.BN(value)));
+            }
+            else {
+                errors.throwError('invalid BigNumber string value', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+            }
+        }
+        else if (typeof (value) === 'number') {
+            if (parseInt(String(value)) !== value) {
+                errors.throwError('underflow', errors.NUMERIC_FAULT, { operation: 'setValue', fault: 'underflow', value: value, outputValue: parseInt(String(value)) });
+            }
+            try {
+                properties_1.defineReadOnly(this, '_hex', toHex(new bn_js_1.default.BN(value)));
+            }
+            catch (error) {
+                errors.throwError('overflow', errors.NUMERIC_FAULT, { operation: 'setValue', fault: 'overflow', details: error.message });
+            }
+        }
+        else if (value instanceof BigNumber) {
+            properties_1.defineReadOnly(this, '_hex', value._hex);
+        }
+        else if (value.toHexString) {
+            properties_1.defineReadOnly(this, '_hex', toHex(toBN(value.toHexString())));
+        }
+        else if (value._hex && bytes_1.isHexString(value._hex)) {
+            properties_1.defineReadOnly(this, '_hex', value._hex);
+        }
+        else if (bytes_1.isArrayish(value)) {
+            properties_1.defineReadOnly(this, '_hex', toHex(new bn_js_1.default.BN(bytes_1.hexlify(value).substring(2), 16)));
+        }
+        else {
+            errors.throwError('invalid BigNumber value', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+        }
+    }
+    BigNumber.prototype.fromTwos = function (value) {
+        return toBigNumber(_bnify(this).fromTwos(value));
+    };
+    BigNumber.prototype.toTwos = function (value) {
+        return toBigNumber(_bnify(this).toTwos(value));
+    };
+    BigNumber.prototype.abs = function () {
+        if (this._hex[0] === '-') {
+            return toBigNumber(_bnify(this).mul(BN_1));
+        }
+        return this;
+    };
+    BigNumber.prototype.add = function (other) {
+        return toBigNumber(_bnify(this).add(toBN(other)));
+    };
+    BigNumber.prototype.sub = function (other) {
+        return toBigNumber(_bnify(this).sub(toBN(other)));
+    };
+    BigNumber.prototype.div = function (other) {
+        var o = bigNumberify(other);
+        if (o.isZero()) {
+            errors.throwError('division by zero', errors.NUMERIC_FAULT, { operation: 'divide', fault: 'division by zero' });
+        }
+        return toBigNumber(_bnify(this).div(toBN(other)));
+    };
+    BigNumber.prototype.mul = function (other) {
+        return toBigNumber(_bnify(this).mul(toBN(other)));
+    };
+    BigNumber.prototype.mod = function (other) {
+        return toBigNumber(_bnify(this).mod(toBN(other)));
+    };
+    BigNumber.prototype.pow = function (other) {
+        return toBigNumber(_bnify(this).pow(toBN(other)));
+    };
+    BigNumber.prototype.maskn = function (value) {
+        return toBigNumber(_bnify(this).maskn(value));
+    };
+    BigNumber.prototype.eq = function (other) {
+        return _bnify(this).eq(toBN(other));
+    };
+    BigNumber.prototype.lt = function (other) {
+        return _bnify(this).lt(toBN(other));
+    };
+    BigNumber.prototype.lte = function (other) {
+        return _bnify(this).lte(toBN(other));
+    };
+    BigNumber.prototype.gt = function (other) {
+        return _bnify(this).gt(toBN(other));
+    };
+    BigNumber.prototype.gte = function (other) {
+        return _bnify(this).gte(toBN(other));
+    };
+    BigNumber.prototype.isZero = function () {
+        return _bnify(this).isZero();
+    };
+    BigNumber.prototype.toNumber = function () {
+        try {
+            return _bnify(this).toNumber();
+        }
+        catch (error) {
+            errors.throwError('overflow', errors.NUMERIC_FAULT, { operation: 'setValue', fault: 'overflow', details: error.message });
+        }
+        return null;
+    };
+    BigNumber.prototype.toString = function () {
+        return _bnify(this).toString(10);
+    };
+    BigNumber.prototype.toHexString = function () {
+        return this._hex;
+    };
+    BigNumber.isBigNumber = function (value) {
+        return properties_1.isType(value, 'BigNumber');
+    };
+    return BigNumber;
+}());
+exports.BigNumber = BigNumber;
+function bigNumberify(value) {
+    if (BigNumber.isBigNumber(value)) {
+        return value;
+    }
+    return new BigNumber(value);
+}
+exports.bigNumberify = bigNumberify;
 
-var assert = __webpack_require__(17);
-var inherits = __webpack_require__(66);
+
+/***/ }),
+/* 10 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+// We use this for base 36 maths
+var bn_js_1 = __importDefault(__webpack_require__(8));
+var bytes_1 = __webpack_require__(4);
+var keccak256_1 = __webpack_require__(12);
+var rlp_1 = __webpack_require__(21);
+var errors = __webpack_require__(3);
+///////////////////////////////
+function getChecksumAddress(address) {
+    if (typeof (address) !== 'string' || !address.match(/^0x[0-9A-Fa-f]{40}$/)) {
+        errors.throwError('invalid address', errors.INVALID_ARGUMENT, { arg: 'address', value: address });
+    }
+    address = address.toLowerCase();
+    var chars = address.substring(2).split('');
+    var hashed = new Uint8Array(40);
+    for (var i_1 = 0; i_1 < 40; i_1++) {
+        hashed[i_1] = chars[i_1].charCodeAt(0);
+    }
+    hashed = bytes_1.arrayify(keccak256_1.keccak256(hashed));
+    for (var i = 0; i < 40; i += 2) {
+        if ((hashed[i >> 1] >> 4) >= 8) {
+            chars[i] = chars[i].toUpperCase();
+        }
+        if ((hashed[i >> 1] & 0x0f) >= 8) {
+            chars[i + 1] = chars[i + 1].toUpperCase();
+        }
+    }
+    return '0x' + chars.join('');
+}
+// Shims for environments that are missing some required constants and functions
+var MAX_SAFE_INTEGER = 0x1fffffffffffff;
+function log10(x) {
+    if (Math.log10) {
+        return Math.log10(x);
+    }
+    return Math.log(x) / Math.LN10;
+}
+// See: https://en.wikipedia.org/wiki/International_Bank_Account_Number
+// Create lookup table
+var ibanLookup = {};
+for (var i = 0; i < 10; i++) {
+    ibanLookup[String(i)] = String(i);
+}
+for (var i = 0; i < 26; i++) {
+    ibanLookup[String.fromCharCode(65 + i)] = String(10 + i);
+}
+// How many decimal digits can we process? (for 64-bit float, this is 15)
+var safeDigits = Math.floor(log10(MAX_SAFE_INTEGER));
+function ibanChecksum(address) {
+    address = address.toUpperCase();
+    address = address.substring(4) + address.substring(0, 2) + '00';
+    var expanded = '';
+    address.split('').forEach(function (c) {
+        expanded += ibanLookup[c];
+    });
+    // Javascript can handle integers safely up to 15 (decimal) digits
+    while (expanded.length >= safeDigits) {
+        var block = expanded.substring(0, safeDigits);
+        expanded = parseInt(block, 10) % 97 + expanded.substring(block.length);
+    }
+    var checksum = String(98 - (parseInt(expanded, 10) % 97));
+    while (checksum.length < 2) {
+        checksum = '0' + checksum;
+    }
+    return checksum;
+}
+;
+function getAddress(address) {
+    var result = null;
+    if (typeof (address) !== 'string') {
+        errors.throwError('invalid address', errors.INVALID_ARGUMENT, { arg: 'address', value: address });
+    }
+    if (address.match(/^(0x)?[0-9a-fA-F]{40}$/)) {
+        // Missing the 0x prefix
+        if (address.substring(0, 2) !== '0x') {
+            address = '0x' + address;
+        }
+        result = getChecksumAddress(address);
+        // It is a checksummed address with a bad checksum
+        if (address.match(/([A-F].*[a-f])|([a-f].*[A-F])/) && result !== address) {
+            errors.throwError('bad address checksum', errors.INVALID_ARGUMENT, { arg: 'address', value: address });
+        }
+        // Maybe ICAP? (we only support direct mode)
+    }
+    else if (address.match(/^XE[0-9]{2}[0-9A-Za-z]{30,31}$/)) {
+        // It is an ICAP address with a bad checksum
+        if (address.substring(2, 4) !== ibanChecksum(address)) {
+            errors.throwError('bad icap checksum', errors.INVALID_ARGUMENT, { arg: 'address', value: address });
+        }
+        result = (new bn_js_1.default.BN(address.substring(4), 36)).toString(16);
+        while (result.length < 40) {
+            result = '0' + result;
+        }
+        result = getChecksumAddress('0x' + result);
+    }
+    else {
+        errors.throwError('invalid address', errors.INVALID_ARGUMENT, { arg: 'address', value: address });
+    }
+    return result;
+}
+exports.getAddress = getAddress;
+function getIcapAddress(address) {
+    var base36 = (new bn_js_1.default.BN(getAddress(address).substring(2), 16)).toString(36).toUpperCase();
+    while (base36.length < 30) {
+        base36 = '0' + base36;
+    }
+    return 'XE' + ibanChecksum('XE00' + base36) + base36;
+}
+exports.getIcapAddress = getIcapAddress;
+// http://ethereum.stackexchange.com/questions/760/how-is-the-address-of-an-ethereum-contract-computed
+function getContractAddress(transaction) {
+    if (!transaction.from) {
+        throw new Error('missing from address');
+    }
+    var nonce = transaction.nonce;
+    return getAddress('0x' + keccak256_1.keccak256(rlp_1.encode([
+        getAddress(transaction.from),
+        bytes_1.stripZeros(bytes_1.hexlify(nonce))
+    ])).substring(26));
+}
+exports.getContractAddress = getContractAddress;
+
+
+/***/ }),
+/* 11 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var assert = __webpack_require__(19);
+var inherits = __webpack_require__(26);
 
 exports.inherits = inherits;
-
-function isSurrogatePair(msg, i) {
-  if ((msg.charCodeAt(i) & 0xFC00) !== 0xD800) {
-    return false;
-  }
-  if (i < 0 || i + 1 >= msg.length) {
-    return false;
-  }
-  return (msg.charCodeAt(i + 1) & 0xFC00) === 0xDC00;
-}
 
 function toArray(msg, enc) {
   if (Array.isArray(msg))
@@ -4138,29 +4754,14 @@ function toArray(msg, enc) {
   var res = [];
   if (typeof msg === 'string') {
     if (!enc) {
-      // Inspired by stringToUtf8ByteArray() in closure-library by Google
-      // https://github.com/google/closure-library/blob/8598d87242af59aac233270742c8984e2b2bdbe0/closure/goog/crypt/crypt.js#L117-L143
-      // Apache License 2.0
-      // https://github.com/google/closure-library/blob/master/LICENSE
-      var p = 0;
       for (var i = 0; i < msg.length; i++) {
         var c = msg.charCodeAt(i);
-        if (c < 128) {
-          res[p++] = c;
-        } else if (c < 2048) {
-          res[p++] = (c >> 6) | 192;
-          res[p++] = (c & 63) | 128;
-        } else if (isSurrogatePair(msg, i)) {
-          c = 0x10000 + ((c & 0x03FF) << 10) + (msg.charCodeAt(++i) & 0x03FF);
-          res[p++] = (c >> 18) | 240;
-          res[p++] = ((c >> 12) & 63) | 128;
-          res[p++] = ((c >> 6) & 63) | 128;
-          res[p++] = (c & 63) | 128;
-        } else {
-          res[p++] = (c >> 12) | 224;
-          res[p++] = ((c >> 6) & 63) | 128;
-          res[p++] = (c & 63) | 128;
-        }
+        var hi = c >> 8;
+        var lo = c & 0xff;
+        if (hi)
+          res.push(hi, lo);
+        else
+          res.push(lo);
       }
     } else if (enc === 'hex') {
       msg = msg.replace(/[^a-z0-9]+/ig, '');
@@ -4394,307 +4995,18 @@ exports.shr64_lo = shr64_lo;
 
 
 /***/ }),
-/* 10 */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var BN = __webpack_require__(7);
-
-var convert = __webpack_require__(3);
-var throwError = __webpack_require__(23);
-var keccak256 = __webpack_require__(11);
-
-function getChecksumAddress(address) {
-    if (typeof(address) !== 'string' || !address.match(/^0x[0-9A-Fa-f]{40}$/)) {
-        throwError('invalid address', {input: address});
-    }
-
-    address = address.toLowerCase();
-
-    var hashed = address.substring(2).split('');
-    for (var i = 0; i < hashed.length; i++) {
-        hashed[i] = hashed[i].charCodeAt(0);
-    }
-    hashed = convert.arrayify(keccak256(hashed));
-
-    address = address.substring(2).split('');
-    for (var i = 0; i < 40; i += 2) {
-        if ((hashed[i >> 1] >> 4) >= 8) {
-            address[i] = address[i].toUpperCase();
-        }
-        if ((hashed[i >> 1] & 0x0f) >= 8) {
-            address[i + 1] = address[i + 1].toUpperCase();
-        }
-    }
-
-    return '0x' + address.join('');
-}
-
-// Shims for environments that are missing some required constants and functions
-var MAX_SAFE_INTEGER = 0x1fffffffffffff;
-
-function log10(x) {
-    if (Math.log10) { return Math.log10(x); }
-    return Math.log(x) / Math.LN10;
-}
-
-
-// See: https://en.wikipedia.org/wiki/International_Bank_Account_Number
-var ibanChecksum = (function() {
-
-    // Create lookup table
-    var ibanLookup = {};
-    for (var i = 0; i < 10; i++) { ibanLookup[String(i)] = String(i); }
-    for (var i = 0; i < 26; i++) { ibanLookup[String.fromCharCode(65 + i)] = String(10 + i); }
-
-    // How many decimal digits can we process? (for 64-bit float, this is 15)
-    var safeDigits = Math.floor(log10(MAX_SAFE_INTEGER));
-
-    return function(address) {
-        address = address.toUpperCase();
-        address = address.substring(4) + address.substring(0, 2) + '00';
-
-        var expanded = address.split('');
-        for (var i = 0; i < expanded.length; i++) {
-            expanded[i] = ibanLookup[expanded[i]];
-        }
-        expanded = expanded.join('');
-
-        // Javascript can handle integers safely up to 15 (decimal) digits
-        while (expanded.length >= safeDigits){
-            var block = expanded.substring(0, safeDigits);
-            expanded = parseInt(block, 10) % 97 + expanded.substring(block.length);
-        }
-
-        var checksum = String(98 - (parseInt(expanded, 10) % 97));
-        while (checksum.length < 2) { checksum = '0' + checksum; }
-
-        return checksum;
-    };
-})();
-
-function getAddress(address, icapFormat) {
-    var result = null;
-
-    if (typeof(address) !== 'string') {
-        throwError('invalid address', {input: address});
-    }
-
-    if (address.match(/^(0x)?[0-9a-fA-F]{40}$/)) {
-
-        // Missing the 0x prefix
-        if (address.substring(0, 2) !== '0x') { address = '0x' + address; }
-
-        result = getChecksumAddress(address);
-
-        // It is a checksummed address with a bad checksum
-        if (address.match(/([A-F].*[a-f])|([a-f].*[A-F])/) && result !== address) {
-            throwError('invalid address checksum', { input: address, expected: result });
-        }
-
-    // Maybe ICAP? (we only support direct mode)
-    } else if (address.match(/^XE[0-9]{2}[0-9A-Za-z]{30,31}$/)) {
-
-        // It is an ICAP address with a bad checksum
-        if (address.substring(2, 4) !== ibanChecksum(address)) {
-            throwError('invalid address icap checksum', { input: address });
-        }
-
-        result = (new BN(address.substring(4), 36)).toString(16);
-        while (result.length < 40) { result = '0' + result; }
-        result = getChecksumAddress('0x' + result);
-
-    } else {
-        throwError('invalid address', { input: address });
-    }
-
-    if (icapFormat) {
-        var base36 = (new BN(result.substring(2), 16)).toString(36).toUpperCase();
-        while (base36.length < 30) { base36 = '0' + base36; }
-        return 'XE' + ibanChecksum('XE00' + base36) + base36;
-    }
-
-    return result;
-}
-
-
-module.exports = {
-    getAddress: getAddress,
-}
-
-
-/***/ }),
-/* 11 */
+/* 12 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
-
-var sha3 = __webpack_require__(50);
-
-var convert = __webpack_require__(3);
-
+Object.defineProperty(exports, "__esModule", { value: true });
+var sha3 = __webpack_require__(60);
+var bytes_1 = __webpack_require__(4);
 function keccak256(data) {
-    data = convert.arrayify(data);
-    return '0x' + sha3.keccak_256(data);
+    return '0x' + sha3.keccak_256(bytes_1.arrayify(data));
 }
-
-module.exports = keccak256;
-
-
-/***/ }),
-/* 12 */
-/***/ (function(module, exports, __webpack_require__) {
-
-/**
- *  BigNumber
- *
- *  A wrapper around the BN.js object. In the future we can swap out
- *  the underlying BN.js library for something smaller.
- */
-
-var BN = __webpack_require__(7);
-
-var defineProperty = __webpack_require__(4).defineProperty;
-var convert = __webpack_require__(3);
-var throwError = __webpack_require__(23);
-
-function BigNumber(value) {
-    if (!(this instanceof BigNumber)) { throw new Error('missing new'); }
-
-    if (convert.isHexString(value)) {
-        if (value == '0x') { value = '0x0'; }
-        value = new BN(value.substring(2), 16);
-    } else if (typeof(value) === 'string' && value[0] === '-' && convert.isHexString(value.substring(1))) {
-        value = (new BN(value.substring(3), 16)).mul(BigNumber.constantNegativeOne._bn);
-
-    } else if (typeof(value) === 'string' && value.match(/^-?[0-9]*$/)) {
-        if (value == '') { value = '0'; }
-        value = new BN(value);
-
-    } else if (typeof(value) === 'number' && parseInt(value) == value) {
-        value = new BN(value);
-
-    } else if (BN.isBN(value)) {
-        //value = value
-
-    } else if (isBigNumber(value)) {
-        value = value._bn;
-
-    } else if (convert.isArrayish(value)) {
-        value = new BN(convert.hexlify(value).substring(2), 16);
-
-    } else {
-        throwError('invalid BigNumber value', { input: value });
-    }
-
-    defineProperty(this, '_bn', value);
-}
-
-defineProperty(BigNumber, 'constantNegativeOne', bigNumberify(-1));
-defineProperty(BigNumber, 'constantZero', bigNumberify(0));
-defineProperty(BigNumber, 'constantOne', bigNumberify(1));
-defineProperty(BigNumber, 'constantTwo', bigNumberify(2));
-defineProperty(BigNumber, 'constantWeiPerEther', bigNumberify(new BN('1000000000000000000')));
-
-
-defineProperty(BigNumber.prototype, 'fromTwos', function(value) {
-    return new BigNumber(this._bn.fromTwos(value));
-});
-
-defineProperty(BigNumber.prototype, 'toTwos', function(value) {
-    return new BigNumber(this._bn.toTwos(value));
-});
-
-
-defineProperty(BigNumber.prototype, 'add', function(other) {
-    return new BigNumber(this._bn.add(bigNumberify(other)._bn));
-});
-
-defineProperty(BigNumber.prototype, 'sub', function(other) {
-    return new BigNumber(this._bn.sub(bigNumberify(other)._bn));
-});
-
-
-defineProperty(BigNumber.prototype, 'div', function(other) {
-    return new BigNumber(this._bn.div(bigNumberify(other)._bn));
-});
-
-defineProperty(BigNumber.prototype, 'mul', function(other) {
-    return new BigNumber(this._bn.mul(bigNumberify(other)._bn));
-});
-
-defineProperty(BigNumber.prototype, 'mod', function(other) {
-    return new BigNumber(this._bn.mod(bigNumberify(other)._bn));
-});
-
-defineProperty(BigNumber.prototype, 'pow', function(other) {
-    return new BigNumber(this._bn.pow(bigNumberify(other)._bn));
-});
-
-
-defineProperty(BigNumber.prototype, 'maskn', function(value) {
-    return new BigNumber(this._bn.maskn(value));
-});
-
-
-
-defineProperty(BigNumber.prototype, 'eq', function(other) {
-    return this._bn.eq(bigNumberify(other)._bn);
-});
-
-defineProperty(BigNumber.prototype, 'lt', function(other) {
-    return this._bn.lt(bigNumberify(other)._bn);
-});
-
-defineProperty(BigNumber.prototype, 'lte', function(other) {
-    return this._bn.lte(bigNumberify(other)._bn);
-});
-
-defineProperty(BigNumber.prototype, 'gt', function(other) {
-    return this._bn.gt(bigNumberify(other)._bn);
-});
-
-defineProperty(BigNumber.prototype, 'gte', function(other) {
-    return this._bn.gte(bigNumberify(other)._bn);
-});
-
-
-defineProperty(BigNumber.prototype, 'isZero', function() {
-    return this._bn.isZero();
-});
-
-
-defineProperty(BigNumber.prototype, 'toNumber', function(base) {
-    return this._bn.toNumber();
-});
-
-defineProperty(BigNumber.prototype, 'toString', function() {
-    //return this._bn.toString(base || 10);
-    return this._bn.toString(10);
-});
-
-defineProperty(BigNumber.prototype, 'toHexString', function() {
-    var hex = this._bn.toString(16);
-    if (hex.length % 2) { hex = '0' + hex; }
-    return '0x' + hex;
-});
-
-
-function isBigNumber(value) {
-    return (value._bn && value._bn.mod);
-}
-
-function bigNumberify(value) {
-    if (isBigNumber(value)) { return value; }
-    return new BigNumber(value);
-}
-
-module.exports = {
-    isBigNumber: isBigNumber,
-    bigNumberify: bigNumberify,
-    BigNumber: BigNumber
-};
+exports.keccak256 = keccak256;
 
 
 /***/ }),
@@ -4703,1192 +5015,58 @@ module.exports = {
 
 "use strict";
 
-
-var inherits = __webpack_require__(15);
-
-var XMLHttpRequest = __webpack_require__(52).XMLHttpRequest;
-
-var networks = __webpack_require__(58);
-
-var utils = (function() {
-    var convert = __webpack_require__(3);
-    var utf8 = __webpack_require__(8);
-    return {
-        defineProperty: __webpack_require__(4).defineProperty,
-
-        getAddress: __webpack_require__(10).getAddress,
-        getContractAddress: __webpack_require__(32).getContractAddress,
-
-        bigNumberify: __webpack_require__(12).bigNumberify,
-        arrayify: convert.arrayify,
-
-        hexlify: convert.hexlify,
-        isHexString: convert.isHexString,
-
-        concat: convert.concat,
-        hexStripZeros: convert.hexStripZeros,
-        stripZeros: convert.stripZeros,
-
-        base64: __webpack_require__(33),
-
-        namehash: __webpack_require__(34),
-
-        toUtf8String: utf8.toUtf8String,
-        toUtf8Bytes: utf8.toUtf8Bytes,
-
-        RLP: __webpack_require__(19),
-    }
-})();
-
-var errors = __webpack_require__(6);
-
-function copyObject(obj) {
-    var result = {};
-    for (var key in obj) { result[key] = obj[key]; }
-    return result;
-}
-
-function check(format, object) {
-    var result = {};
-    for (var key in format) {
-        try {
-            var value = format[key](object[key]);
-            if (value !== undefined) { result[key] = value; }
-        } catch (error) {
-            error.checkKey = key;
-            error.checkValue = object[key];
-            throw error;
+Object.defineProperty(exports, "__esModule", { value: true });
+// This gets overriddenby gulp during bip39-XX
+var exportWordlist = false;
+var hash_1 = __webpack_require__(16);
+var properties_1 = __webpack_require__(5);
+function check(wordlist) {
+    var words = [];
+    for (var i = 0; i < 2048; i++) {
+        var word = wordlist.getWord(i);
+        if (i !== wordlist.getWordIndex(word)) {
+            return '0x';
         }
+        words.push(word);
     }
-    return result;
+    return hash_1.id(words.join('\n') + '\n');
 }
-
-function allowNull(check, nullValue) {
-    return (function(value) {
-        if (value == null) { return nullValue; }
-        return check(value);
-    });
-}
-
-function allowFalsish(check, replaceValue) {
-    return (function(value) {
-        if (!value) { return replaceValue; }
-        return check(value);
-    });
-}
-
-function arrayOf(check) {
-    return (function(array) {
-        if (!Array.isArray(array)) { throw new Error('not an array'); }
-
-        var result = [];
-
-        array.forEach(function(value) {
-            result.push(check(value));
-        });
-
-        return result;
-    });
-}
-
-function checkHash(hash) {
-    if (!utils.isHexString(hash) || hash.length !== 66) {
-        throw new Error('invalid hash - ' + hash);
+exports.check = check;
+var Wordlist = /** @class */ (function () {
+    function Wordlist(locale) {
+        properties_1.defineReadOnly(this, 'locale', locale);
     }
-    return hash;
-}
-
-function checkNumber(number) {
-    return utils.bigNumberify(number).toNumber();
-}
-
-function checkDifficulty(number) {
-    var value = utils.bigNumberify(number);
-
-    try {
-        value = value.toNumber();
-    } catch (error) {
-        value = null;
+    // Subclasses may override this
+    Wordlist.prototype.split = function (mnemonic) {
+        return mnemonic.toLowerCase().split(/ +/g);
+    };
+    // Subclasses may override this
+    Wordlist.prototype.join = function (words) {
+        return words.join(' ');
+    };
+    return Wordlist;
+}());
+exports.Wordlist = Wordlist;
+function register(lang, name) {
+    if (!name) {
+        name = lang.locale;
     }
-
-    return value;
-}
-
-function checkBoolean(value) {
-    if (typeof(value) === 'boolean') { return value; }
-    if (typeof(value) === 'string') {
-        if (value === 'true') { return true; }
-        if (value === 'false') { return false; }
-    }
-    throw new Error('invaid boolean - ' + value);
-}
-
-function checkUint256(uint256) {
-    if (!utils.isHexString(uint256)) {
-        throw new Error('invalid uint256');
-    }
-    while (uint256.length < 66) {
-        uint256 = '0x0' + uint256.substring(2);
-    }
-    return uint256;
-}
-
-function checkString(string) {
-    if (typeof(string) !== 'string') { throw new Error('invalid string'); }
-    return string;
-}
-
-function checkBlockTag(blockTag) {
-    if (blockTag == null) { return 'latest'; }
-
-    if (blockTag === 'earliest') { return '0x0'; }
-
-    if (blockTag === 'latest' || blockTag === 'pending') {
-        return blockTag;
-    }
-
-    if (typeof(blockTag) === 'number') {
-        return utils.hexStripZeros(utils.hexlify(blockTag));
-    }
-
-    if (utils.isHexString(blockTag)) { return utils.hexStripZeros(blockTag); }
-
-    throw new Error('invalid blockTag');
-}
-
-var formatBlock = {
-    hash: checkHash,
-    parentHash: checkHash,
-    number: checkNumber,
-
-    timestamp: checkNumber,
-    nonce: allowNull(utils.hexlify),
-    difficulty: checkDifficulty,
-
-    gasLimit: utils.bigNumberify,
-    gasUsed: utils.bigNumberify,
-
-    miner: utils.getAddress,
-    extraData: utils.hexlify,
-
-    //transactions: allowNull(arrayOf(checkTransaction)),
-    transactions: allowNull(arrayOf(checkHash)),
-
-    //transactionRoot: checkHash,
-    //stateRoot: checkHash,
-    //sha3Uncles: checkHash,
-
-    //logsBloom: utils.hexlify,
-};
-
-function checkBlock(block) {
-    if (block.author != null && block.miner == null) {
-        block.miner = block.author;
-    }
-    return check(formatBlock, block);
-}
-
-
-var formatTransaction = {
-   hash: checkHash,
-
-   blockHash: allowNull(checkHash, null),
-   blockNumber: allowNull(checkNumber, null),
-   transactionIndex: allowNull(checkNumber, null),
-
-   from: utils.getAddress,
-
-   gasPrice: utils.bigNumberify,
-   gasLimit: utils.bigNumberify,
-   to: allowNull(utils.getAddress, null),
-   value: utils.bigNumberify,
-   nonce: checkNumber,
-   data: utils.hexlify,
-
-   r: allowNull(checkUint256),
-   s: allowNull(checkUint256),
-   v: allowNull(checkNumber),
-
-   creates: allowNull(utils.getAddress, null),
-
-   raw: allowNull(utils.hexlify),
-};
-
-function checkTransaction(transaction) {
-
-    // Rename gas to gasLimit
-    if (transaction.gas != null && transaction.gasLimit == null) {
-        transaction.gasLimit = transaction.gas;
-    }
-
-    // Some clients (TestRPC) do strange things like return 0x0 for the
-    // 0 address; correct this to be a real address
-    if (transaction.to && utils.bigNumberify(transaction.to).isZero()) {
-        transaction.to = '0x0000000000000000000000000000000000000000';
-    }
-
-    // Rename input to data
-    if (transaction.input != null && transaction.data == null) {
-        transaction.data = transaction.input;
-    }
-
-    // If to and creates are empty, populate the creates from the transaction
-    if (transaction.to == null && transaction.creates == null) {
-        transaction.creates = utils.getContractAddress(transaction);
-    }
-
-    if (!transaction.raw) {
-        // Very loose providers (e.g. TestRPC) don't provide a signature or raw
-        if (transaction.v && transaction.r && transaction.s) {
-            var raw = [
-                utils.stripZeros(utils.hexlify(transaction.nonce)),
-                utils.stripZeros(utils.hexlify(transaction.gasPrice)),
-                utils.stripZeros(utils.hexlify(transaction.gasLimit)),
-                (transaction.to || "0x"),
-                utils.stripZeros(utils.hexlify(transaction.value || '0x')),
-                utils.hexlify(transaction.data || '0x'),
-                utils.stripZeros(utils.hexlify(transaction.v || '0x')),
-                utils.stripZeros(utils.hexlify(transaction.r)),
-                utils.stripZeros(utils.hexlify(transaction.s)),
-            ];
-
-            transaction.raw = utils.RLP.encode(raw);
+    if (exportWordlist) {
+        var g = global;
+        if (!(g.wordlists)) {
+            properties_1.defineReadOnly(g, 'wordlists', {});
         }
-    }
-
-
-    var result = check(formatTransaction, transaction);
-
-    var networkId = transaction.networkId;
-
-    if (utils.isHexString(networkId)) {
-        networkId = utils.bigNumberify(networkId).toNumber();
-    }
-
-    if (typeof(networkId) !== 'number' && result.v != null) {
-        networkId = (result.v - 35) / 2;
-        if (networkId < 0) { networkId = 0; }
-        networkId = parseInt(networkId);
-    }
-
-    if (typeof(networkId) !== 'number') { networkId = 0; }
-
-    result.networkId = networkId;
-
-    // 0x0000... should actually be null
-    if (result.blockHash && result.blockHash.replace(/0/g, '') === 'x') {
-        result.blockHash = null;
-    }
-
-    return result;
-}
-
-var formatTransactionRequest = {
-    from: allowNull(utils.getAddress),
-    nonce: allowNull(checkNumber),
-    gasLimit: allowNull(utils.bigNumberify),
-    gasPrice: allowNull(utils.bigNumberify),
-    to: allowNull(utils.getAddress),
-    value: allowNull(utils.bigNumberify),
-    data: allowNull(utils.hexlify),
-};
-
-function checkTransactionRequest(transaction) {
-    return check(formatTransactionRequest, transaction);
-}
-
-var formatTransactionReceiptLog = {
-    transactionLogIndex: allowNull(checkNumber),
-    transactionIndex: checkNumber,
-    blockNumber: checkNumber,
-    transactionHash: checkHash,
-    address: utils.getAddress,
-    topics: arrayOf(checkHash),
-    data: utils.hexlify,
-    logIndex: checkNumber,
-    blockHash: checkHash,
-};
-
-function checkTransactionReceiptLog(log) {
-    return check(formatTransactionReceiptLog, log);
-}
-
-var formatTransactionReceipt = {
-    contractAddress: allowNull(utils.getAddress, null),
-    transactionIndex: checkNumber,
-    root: allowNull(checkHash),
-    gasUsed: utils.bigNumberify,
-    logsBloom: allowNull(utils.hexlify),
-    blockHash: checkHash,
-    transactionHash: checkHash,
-    logs: arrayOf(checkTransactionReceiptLog),
-    blockNumber: checkNumber,
-    cumulativeGasUsed: utils.bigNumberify,
-    status: allowNull(checkNumber)
-};
-
-function checkTransactionReceipt(transactionReceipt) {
-    var status = transactionReceipt.status;
-    var root = transactionReceipt.root;
-
-    var result = check(formatTransactionReceipt, transactionReceipt);
-    result.logs.forEach(function(entry, index) {
-        if (entry.transactionLogIndex == null) {
-            entry.transactionLogIndex = index;
+        if (!g.wordlists[name]) {
+            properties_1.defineReadOnly(g.wordlists, name, lang);
         }
-    });
-    if (transactionReceipt.status != null) {
-        result.byzantium = true;
-    }
-    return result;
-}
-
-function checkTopics(topics) {
-    if (Array.isArray(topics)) {
-        topics.forEach(function(topic) {
-            checkTopics(topic);
-        });
-
-    } else if (topics != null) {
-        checkHash(topics);
-    }
-
-    return topics;
-}
-
-var formatFilter = {
-    fromBlock: allowNull(checkBlockTag, undefined),
-    toBlock: allowNull(checkBlockTag, undefined),
-    address: allowNull(utils.getAddress, undefined),
-    topics: allowNull(checkTopics, undefined),
-};
-
-function checkFilter(filter) {
-    return check(formatFilter, filter);
-}
-
-var formatLog = {
-    blockNumber: allowNull(checkNumber),
-    blockHash: allowNull(checkHash),
-    transactionIndex: checkNumber,
-
-    removed: allowNull(checkBoolean),
-
-    address: utils.getAddress,
-    data: allowFalsish(utils.hexlify, '0x'),
-
-    topics: arrayOf(checkHash),
-
-    transactionHash: checkHash,
-    logIndex: checkNumber,
-}
-
-function checkLog(log) {
-    return check(formatLog, log);
-}
-
-function Provider(network) {
-    if (!(this instanceof Provider)) { throw new Error('missing new'); }
-
-    network = Provider.getNetwork(network);
-
-    // Check the ensAddress (if any)
-    var ensAddress = null;
-    if (network.ensAddress) {
-        ensAddress = utils.getAddress(network.ensAddress);
-    }
-
-    // Setup our network properties
-    utils.defineProperty(this, 'chainId', network.chainId);
-    utils.defineProperty(this, 'ensAddress', ensAddress);
-    utils.defineProperty(this, 'name', network.name);
-
-    var events = {};
-    utils.defineProperty(this, '_events', events);
-
-    // We use this to track recent emitted events; for example, if we emit a "block" of 100
-    // and we get a `getBlock(100)` request which would result in null, we should retry
-    // until we get a response. This provides devs with a consistent view. Similarly for
-    // transaction hashes.
-    utils.defineProperty(this, '_emitted', { block: -1 });
-
-    var self = this;
-
-    var lastBlockNumber = null;
-
-    var balances = {};
-
-    function doPoll() {
-        self.getBlockNumber().then(function(blockNumber) {
-
-            // If the block hasn't changed, meh.
-            if (blockNumber === lastBlockNumber) { return; }
-
-            if (lastBlockNumber === null) { lastBlockNumber = blockNumber - 1; }
-
-            // Notify all listener for each block that has passed
-            for (var i = lastBlockNumber + 1; i <= blockNumber; i++) {
-                if (self._emitted.block < i) {
-                    self._emitted.block = i;
-
-                    // Evict any transaction hashes or block hashes over 12 blocks
-                    // old, since they should not return null anyways
-                    Object.keys(self._emitted).forEach(function(key) {
-                        if (key === 'block') { return; }
-
-                        if (self._emitted[key] > i + 12) {
-                            delete self._emitted[key];
-                        }
-                    });
-                }
-                self.emit('block', i);
-            }
-
-            // Sweep balances and remove addresses we no longer have events for
-            var newBalances = {};
-
-            // Find all transaction hashes we are waiting on
-            Object.keys(events).forEach(function(eventName) {
-                var event = parseEventString(eventName);
-
-                if (event.type === 'transaction') {
-                    self.getTransaction(event.hash).then(function(transaction) {
-                        if (!transaction || transaction.blockNumber == null) { return null; }
-                        self._emitted['t:' + transaction.hash.toLowerCase()] = transaction.blockNumber;
-                        self.emit(event.hash, transaction);
-                        return null;
-                    }).catch(function(error) { });
-
-                } else if (event.type === 'address') {
-                    if (balances[event.address]) {
-                        newBalances[event.address] = balances[event.address];
-                    }
-                    self.getBalance(event.address, 'latest').then(function(balance) {
-                        var lastBalance = balances[event.address];
-                        if (lastBalance && balance.eq(lastBalance)) { return null; }
-                        balances[event.address] = balance;
-                        self.emit(event.address, balance);
-                        return null;
-                    }).catch(function(error) { });
-
-                } else if (event.type === 'topic') {
-                    self.getLogs({
-                        fromBlock: lastBlockNumber + 1,
-                        toBlock: blockNumber,
-                        topics: event.topic
-                    }).then(function(logs) {
-                        if (logs.length === 0) { return null; }
-                        logs.forEach(function(log) {
-                            self._emitted['b:' + log.blockHash.toLowerCase()] = log.blockNumber;
-                            self._emitted['t:' + log.transactionHash.toLowerCase()] = log.blockNumber;
-                            self.emit(event.topic, log);
-                        });
-                        return null;
-                    }).catch(function(error) { });
-                }
-            });
-
-            lastBlockNumber = blockNumber;
-
-            balances = newBalances;
-
-            return null;
-        }).catch(function() { });
-
-        self.doPoll();
-    }
-
-    utils.defineProperty(this, 'resetEventsBlock', function(blockNumber) {
-        lastBlockNumber = blockNumber;
-        self.doPoll();
-    });
-
-    var pollingInterval = 4000;
-
-    var poller = null;
-    Object.defineProperty(this, 'polling', {
-        get: function() { return (poller != null); },
-        set: function(value) {
-            setTimeout(function() {
-                if (value && !poller) {
-                    poller = setInterval(doPoll, pollingInterval);
-
-                } else if (!value && poller) {
-                    clearInterval(poller);
-                    poller = null;
-                }
-            }, 0);
-        }
-    });
-
-    Object.defineProperty(this, 'pollingInterval', {
-        get: function() { return pollingInterval; },
-        set: function(value) {
-            if (typeof(value) !== 'number' || value <= 0 || parseInt(value) != value) {
-                throw new Error('invalid polling interval');
-            }
-
-            pollingInterval = value;
-
-            if (poller) {
-                clearInterval(poller);
-                poller = setInterval(doPoll, pollingInterval);
+        if (g.ethers && g.ethers.wordlists) {
+            if (!g.ethers.wordlists[name]) {
+                properties_1.defineReadOnly(g.ethers.wordlists, name, lang);
             }
         }
-    });
-
-    // @TODO: Add .poller which must be an event emitter with a 'start', 'stop' and 'block' event;
-    //        this will be used once we move to the WebSocket or other alternatives to polling
-}
-
-function inheritable(parent) {
-    return function(child) {
-        inherits(child, parent);
-        utils.defineProperty(child, 'inherits', inheritable(child));
     }
 }
-
-utils.defineProperty(Provider, 'inherits', inheritable(Provider));
-/*
-function(child) {
-    inherits(child, Provider);
-    child.inherits = function(grandchild) {
-        inherits(grandchild, child)
-    }
-});
-*/
-
-utils.defineProperty(Provider, 'getNetwork', function(network) {
-
-    if (typeof(network) === 'string') {
-        network = networks[network];
-        if (!network) { throw new Error('unknown network'); }
-
-    } else if (network == null) {
-        network = networks['homestead'];
-    }
-
-    if (typeof(network.chainId) !== 'number') { throw new Error('invalid chainId'); }
-
-    return network;
-});
-
-utils.defineProperty(Provider, 'networks', networks);
-
-utils.defineProperty(Provider, 'fetchJSON', function(url, json, processFunc) {
-    var headers = [ ];
-
-    if (typeof(url) === 'object' && url.url != null && url.user != null && url.password != null) {
-        if (url.url.substring(0, 6) !== 'https:' && url.forceInsecure !== true) {
-            errors.throwError('basic authentication requires a secure https url', errors.INVALID_ARGUMENT, { arg: 'url', url: url.url, user: url.user, password: '[REDACTED]' });
-        }
-
-        var authorization = url.user + ':' + url.password;
-        headers.push({
-            key: 'Authorization',
-            value: 'Basic ' + utils.base64.encode(utils.toUtf8Bytes(authorization))
-        });
-
-        url = url.url;
-    }
-
-    return new Promise(function(resolve, reject) {
-        var request = new XMLHttpRequest();
-
-        if (json) {
-            request.open('POST', url, true);
-            headers.push({ key: 'Content-Type', value: 'application/json' });
-        } else {
-            request.open('GET', url, true);
-        }
-
-        headers.forEach(function(header) {
-            request.setRequestHeader(header.key, header.value);
-        });
-
-        request.onreadystatechange = function() {
-            if (request.readyState !== 4) { return; }
-
-            try {
-                var result = JSON.parse(request.responseText);
-            } catch (error) {
-                var jsonError = new Error('invalid json response');
-                jsonError.orginialError = error;
-                jsonError.responseText = request.responseText;
-                jsonError.url = url;
-                reject(jsonError);
-                return;
-            }
-
-            if (processFunc) {
-                try {
-                    result = processFunc(result);
-                } catch (error) {
-                    error.url = url;
-                    error.body = json;
-                    error.responseText = request.responseText;
-                    reject(error);
-                    return;
-                }
-            }
-
-            if (request.status != 200) {
-                var error = new Error('invalid response - ' + request.status);
-                error.statusCode = request.statusCode;
-                reject(error);
-                return;
-            }
-
-            resolve(result);
-        };
-
-        request.onerror = function(error) {
-            reject(error);
-        }
-
-        try {
-            if (json) {
-                request.send(json);
-            } else {
-                request.send();
-            }
-
-        } catch (error) {
-            var connectionError = new Error('connection error');
-            connectionError.error = error;
-            reject(connectionError);
-        }
-    });
-});
-
-
-utils.defineProperty(Provider.prototype, 'waitForTransaction', function(transactionHash, timeout) {
-    var self = this;
-    return new Promise(function(resolve, reject) {
-        var timer = null;
-
-        function complete(transaction) {
-            if (timer) { clearTimeout(timer); }
-            resolve(transaction);
-        }
-
-        self.once(transactionHash, complete);
-
-        if (typeof(timeout) === 'number' && timeout > 0) {
-            timer = setTimeout(function() {
-                self.removeListener(transactionHash, complete);
-                reject(new Error('timeout'));
-            }, timeout);
-        }
-
-    });
-});
-
-
-utils.defineProperty(Provider.prototype, 'getBlockNumber', function() {
-    try {
-        return this.perform('getBlockNumber').then(function(result) {
-            var value = parseInt(result);
-            if (value != result) { throw new Error('invalid response - getBlockNumber'); }
-            return value;
-        });
-    } catch (error) {
-        return Promise.reject(error);
-    }
-});
-
-utils.defineProperty(Provider.prototype, 'getGasPrice', function() {
-    try {
-        return this.perform('getGasPrice').then(function(result) {
-            return utils.bigNumberify(result);
-        });
-    } catch (error) {
-        return Promise.reject(error);
-    }
-});
-
-
-utils.defineProperty(Provider.prototype, 'getBalance', function(addressOrName, blockTag) {
-    var self = this;
-    return this.resolveName(addressOrName).then(function(address) {
-        var params = { address: address, blockTag: checkBlockTag(blockTag) };
-        return self.perform('getBalance', params).then(function(result) {
-            return utils.bigNumberify(result);
-        });
-    });
-});
-
-utils.defineProperty(Provider.prototype, 'getTransactionCount', function(addressOrName, blockTag) {
-    var self = this;
-    return this.resolveName(addressOrName).then(function(address) {
-        var params = { address: address, blockTag: checkBlockTag(blockTag) };
-        return self.perform('getTransactionCount', params).then(function(result) {
-            var value = parseInt(result);
-            if (value != result) { throw new Error('invalid response - getTransactionCount'); }
-            return value;
-        });
-    });
-});
-
-utils.defineProperty(Provider.prototype, 'getCode', function(addressOrName, blockTag) {
-    var self = this;
-    return this.resolveName(addressOrName).then(function(address) {
-        var params = {address: address, blockTag: checkBlockTag(blockTag)};
-        return self.perform('getCode', params).then(function(result) {
-            return utils.hexlify(result);
-        });
-    });
-});
-
-utils.defineProperty(Provider.prototype, 'getStorageAt', function(addressOrName, position, blockTag) {
-    var self = this;
-    return this.resolveName(addressOrName).then(function(address) {
-        var params = {
-            address: address,
-            blockTag: checkBlockTag(blockTag),
-            position: utils.hexStripZeros(utils.hexlify(position)),
-        };
-        return self.perform('getStorageAt', params).then(function(result) {
-            return utils.hexlify(result);
-        });
-    });
-});
-
-utils.defineProperty(Provider.prototype, 'sendTransaction', function(signedTransaction) {
-    try {
-        var params = {signedTransaction: utils.hexlify(signedTransaction)};
-        return this.perform('sendTransaction', params).then(function(result) {
-            result = utils.hexlify(result);
-            if (result.length !== 66) { throw new Error('invalid response - sendTransaction'); }
-            return result;
-        });
-    } catch (error) {
-        return Promise.reject(error);
-    }
-});
-
-
-utils.defineProperty(Provider.prototype, 'call', function(transaction) {
-    var self = this;
-    return this._resolveNames(transaction, [ 'to', 'from' ]).then(function(transaction) {
-        var params = { transaction: checkTransactionRequest(transaction) };
-        return self.perform('call', params).then(function(result) {
-            return utils.hexlify(result);
-        });
-    });
-});
-
-utils.defineProperty(Provider.prototype, 'estimateGas', function(transaction) {
-    var self = this;
-    return this._resolveNames(transaction, [ 'to', 'from' ]).then(function(transaction) {
-        var params = {transaction: checkTransactionRequest(transaction)};
-        return self.perform('estimateGas', params).then(function(result) {
-             return utils.bigNumberify(result);
-        });
-    });
-});
-
-function stallPromise(allowNullFunc, executeFunc) {
-    return new Promise(function(resolve, reject) {
-        var attempt = 0;
-        function check() {
-            executeFunc().then(function(result) {
-                // If we have a result, or are allowed null then we're done
-                if (result || allowNullFunc()) {
-                    resolve(result);
-
-                // Otherwise, exponential back-off (up to 10s) our next request
-                } else {
-                    attempt++;
-                    var timeout = 500 + 250 * parseInt(Math.random() * (1 << attempt));
-                    if (timeout > 10000) { timeout = 10000; }
-                    setTimeout(check, timeout);
-                }
-                return null;
-            }, function(error) {
-                reject(error);
-            }).catch(function(error) { reject(error); });
-        }
-        check();
-    });
-}
-
-utils.defineProperty(Provider.prototype, 'getBlock', function(blockHashOrBlockTag) {
-    var self = this;
-    try {
-        var blockHash = utils.hexlify(blockHashOrBlockTag);
-        if (blockHash.length === 66) {
-            return stallPromise(function() {
-                return (self._emitted['b:' + blockHash.toLowerCase()] == null);
-            }, function() {
-                return self.perform('getBlock', {blockHash: blockHash}).then(function(block) {
-                    if (block == null) { return null; }
-                    return checkBlock(block);
-                });
-            });
-        }
-    } catch (error) { }
-
-    try {
-        var blockTag = checkBlockTag(blockHashOrBlockTag);
-        return stallPromise(function() {
-            if (utils.isHexString(blockTag)) {
-                var blockNumber = parseInt(blockTag.substring(2), 16);
-                return blockNumber > self._emitted.block;
-            }
-            return true;
-        }, function() {
-            return self.perform('getBlock', { blockTag: blockTag }).then(function(block) {
-                if (block == null) { return null; }
-                return checkBlock(block);
-            });
-        });
-    } catch (error) { }
-
-    return Promise.reject(new Error('invalid block hash or block tag'));
-});
-
-utils.defineProperty(Provider.prototype, 'getTransaction', function(transactionHash) {
-    var self = this;
-    try {
-        var params = { transactionHash: checkHash(transactionHash) };
-        return stallPromise(function() {
-            return (self._emitted['t:' + transactionHash.toLowerCase()] == null);
-        }, function() {
-            return self.perform('getTransaction', params).then(function(result) {
-                if (result != null) { result = checkTransaction(result); }
-                return result;
-            });
-        });
-    } catch (error) {
-        return Promise.reject(error);
-    }
-});
-
-utils.defineProperty(Provider.prototype, 'getTransactionReceipt', function(transactionHash) {
-    var self = this;
-
-    try {
-        var params = { transactionHash: checkHash(transactionHash) };
-        return stallPromise(function() {
-            return (self._emitted['t:' + transactionHash.toLowerCase()] == null);
-        }, function() {
-            return self.perform('getTransactionReceipt', params).then(function(result) {
-                if (result != null) { result = checkTransactionReceipt(result); }
-                return result;
-            });
-        });
-    } catch (error) {
-        return Promise.reject(error);
-    }
-});
-
-utils.defineProperty(Provider.prototype, 'getLogs', function(filter) {
-    var self = this;
-    return this._resolveNames(filter, ['address']).then(function(filter) {
-        var params = { filter: checkFilter(filter) };
-        return self.perform('getLogs', params).then(function(result) {
-            return arrayOf(checkLog)(result);
-        });
-    });
-});
-
-utils.defineProperty(Provider.prototype, 'getEtherPrice', function() {
-    try {
-        return this.perform('getEtherPrice', {}).then(function(result) {
-            // @TODO: Check valid float
-            return result;
-        });
-    } catch (error) {
-        return Promise.reject(error);
-    }
-});
-
-
-utils.defineProperty(Provider.prototype, '_resolveNames', function(object, keys) {
-    var promises = [];
-
-    var result = copyObject(object);
-
-    keys.forEach(function(key) {
-        if (result[key] === undefined) { return; }
-        promises.push(this.resolveName(result[key]).then(function(address) {
-            result[key] = address;
-            return null;
-        }));
-    }, this);
-
-    return Promise.all(promises).then(function() { return result; });
-});
-
-utils.defineProperty(Provider.prototype, '_getResolver', function(name) {
-    var nodeHash = utils.namehash(name);
-
-    // keccak256('resolver(bytes32)')
-    var data = '0x0178b8bf' + nodeHash.substring(2);
-    var transaction = { to: this.ensAddress, data: data };
-
-    // Get the resolver from the blockchain
-    return this.call(transaction).then(function(data) {
-
-        // extract the address from the data
-        if (data.length != 66) { return null; }
-        return utils.getAddress('0x' + data.substring(26));
-    });
-});
-
-utils.defineProperty(Provider.prototype, 'resolveName', function(name) {
-    // If it is already an address, nothing to resolve
-    try {
-        return Promise.resolve(utils.getAddress(name));
-    } catch (error) { }
-
-    if (!this.ensAddress) { throw new Error('network does not have ENS deployed'); }
-
-    var self = this;
-
-    var nodeHash = utils.namehash(name);
-
-    // Get the addr from the resovler
-    return this._getResolver(name).then(function(resolverAddress) {
-
-        // keccak256('addr(bytes32)')
-        var data = '0x3b3b57de' + nodeHash.substring(2);
-        var transaction = { to: resolverAddress, data: data };
-        return self.call(transaction);
-
-    // extract the address from the data
-    }).then(function(data) {
-        if (data.length != 66) { return null; }
-        var address = utils.getAddress('0x' + data.substring(26));
-        if (address === '0x0000000000000000000000000000000000000000') { return null; }
-        return address;
-    });
-});
-
-utils.defineProperty(Provider.prototype, 'lookupAddress', function(address) {
-    if (!this.ensAddress) { throw new Error('network does not have ENS deployed'); }
-
-    address = utils.getAddress(address);
-
-    var name = address.substring(2) + '.addr.reverse'
-    var nodehash = utils.namehash(name);
-
-    var self = this;
-
-    return this._getResolver(name).then(function(resolverAddress) {
-        if (!resolverAddress) { return null; }
-
-        // keccak('name(bytes32)')
-        var data = '0x691f3431' + nodehash.substring(2);
-        var transaction = { to: resolverAddress, data: data };
-        return self.call(transaction);
-
-    }).then(function(data) {
-        // Strip off the "0x"
-        data = data.substring(2);
-
-        // Strip off the dynamic string pointer (0x20)
-        if (data.length < 64) { return null; }
-        data = data.substring(64);
-
-        if (data.length < 64) { return null; }
-        var length = utils.bigNumberify('0x' + data.substring(0, 64)).toNumber();
-        data = data.substring(64);
-
-        if (2 * length > data.length) { return null; }
-
-        var name = utils.toUtf8String('0x' + data.substring(0, 2 * length));
-
-        // Make sure the reverse record matches the foward record
-        return self.resolveName(name).then(function(addr) {
-            if (addr != address) { return null; }
-            return name;
-        });
-
-    });
-});
-
-utils.defineProperty(Provider.prototype, 'doPoll', function() {
-});
-
-utils.defineProperty(Provider.prototype, 'perform', function(method, params) {
-    return Promise.reject(new Error('not implemented - ' + method));
-});
-
-function recurse(object, convertFunc) {
-    if (Array.isArray(object)) {
-        var result = [];
-        object.forEach(function(object) {
-            result.push(recurse(object, convertFunc));
-        });
-        return result;
-    }
-    return convertFunc(object);
-}
-
-function getEventString(object) {
-    try {
-        return 'address:' + utils.getAddress(object);
-    } catch (error) { }
-
-    if (object === 'block') {
-        return 'block';
-
-    } else if (object === 'pending') {
-        return 'pending';
-
-    } else if (utils.isHexString(object)) {
-        if (object.length === 66) {
-            return 'tx:' + object;
-        }
-    } else if (Array.isArray(object)) {
-        object = recurse(object, function(object) {
-            if (object == null) { object = '0x'; }
-            return object;
-        });
-
-        try {
-            return 'topic:' + utils.RLP.encode(object);
-        } catch (error) {
-            console.log(error);
-        }
-    }
-
-    throw new Error('invalid event - ' + object);
-}
-
-function parseEventString(string) {
-    if (string.substring(0, 3) === 'tx:') {
-        return {type: 'transaction', hash: string.substring(3)};
-
-    } else if (string === 'block') {
-        return {type: 'block'};
-
-    } else if (string === 'pending') {
-        return {type: 'pending'};
-
-    } else if (string.substring(0, 8) === 'address:') {
-        return {type: 'address', address: string.substring(8)};
-
-    } else if (string.substring(0, 6) === 'topic:') {
-        try {
-            var object = utils.RLP.decode(string.substring(6));
-            object = recurse(object, function(object) {
-                if (object === '0x') { object = null; }
-                return object;
-            });
-            return {type: 'topic', topic: object};
-        } catch (error) {
-            console.log(error);
-        }
-    }
-
-    throw new Error('invalid event string');
-}
-
-utils.defineProperty(Provider.prototype, '_startPending', function() {
-    console.log('WARNING: this provider does not support pending events');
-});
-
-utils.defineProperty(Provider.prototype, '_stopPending', function() {
-});
-
-utils.defineProperty(Provider.prototype, 'on', function(eventName, listener) {
-    var key = getEventString(eventName);
-    if (!this._events[key]) { this._events[key] = []; }
-    this._events[key].push({eventName: eventName, listener: listener, type: 'on'});
-    if (key === 'pending') { this._startPending(); }
-    this.polling = true;
-});
-
-utils.defineProperty(Provider.prototype, 'once', function(eventName, listener) {
-    var key = getEventString(eventName);
-    if (!this._events[key]) { this._events[key] = []; }
-    this._events[key].push({eventName: eventName, listener: listener, type: 'once'});
-    if (key === 'pending') { this._startPending(); }
-    this.polling = true;
-});
-
-utils.defineProperty(Provider.prototype, 'emit', function(eventName) {
-    var key = getEventString(eventName);
-
-    var args = Array.prototype.slice.call(arguments, 1);
-    var listeners = this._events[key];
-    if (!listeners) { return; }
-
-    for (var i = 0; i < listeners.length; i++) {
-        var listener = listeners[i];
-        if (listener.type === 'once') {
-            listeners.splice(i, 1);
-            i--;
-        }
-
-        try {
-            listener.listener.apply(this, args);
-        } catch (error) {
-            console.log('Event Listener Error: ' + error.message);
-        }
-    }
-
-    if (listeners.length === 0) {
-        delete this._events[key];
-        if (key === 'pending') { this._stopPending(); }
-    }
-
-    if (this.listenerCount() === 0) { this.polling = false; }
-});
-
-utils.defineProperty(Provider.prototype, 'listenerCount', function(eventName) {
-    if (!eventName) {
-        var result = 0;
-        for (var key in this._events) {
-            result += this._events[key].length;
-        }
-        return result;
-    }
-
-    var listeners = this._events[getEventString(eventName)];
-    if (!listeners) { return 0; }
-    return listeners.length;
-});
-
-utils.defineProperty(Provider.prototype, 'listeners', function(eventName) {
-    var listeners = this._events[getEventString(eventName)];
-    if (!listeners) { return 0; }
-    var result = [];
-    for (var i = 0; i < listeners.length; i++) {
-        result.push(listeners[i].listener);
-    }
-    return result;
-});
-
-utils.defineProperty(Provider.prototype, 'removeAllListeners', function(eventName) {
-    delete this._events[getEventString(eventName)];
-    if (this.listenerCount() === 0) { this.polling = false; }
-});
-
-utils.defineProperty(Provider.prototype, 'removeListener', function(eventName, listener) {
-    var eventNameString = getEventString(eventName);
-    var listeners = this._events[eventNameString];
-    if (!listeners) { return 0; }
-    for (var i = 0; i < listeners.length; i++) {
-        if (listeners[i].listener === listener) {
-            listeners.splice(i, 1);
-            break;
-        }
-    }
-
-    if (listeners.length === 0) {
-        this.removeAllListeners(eventName);
-    }
-});
-
-utils.defineProperty(Provider, '_formatters', {
-    checkTransactionResponse: checkTransaction
-});
-
-module.exports = Provider;
+exports.register = register;
 
 
 /***/ }),
@@ -5907,32 +5085,130 @@ module.exports = _classCallCheck;
 /* 15 */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(31).inherits
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var bignumber_1 = __webpack_require__(9);
+var AddressZero = '0x0000000000000000000000000000000000000000';
+exports.AddressZero = AddressZero;
+var HashZero = '0x0000000000000000000000000000000000000000000000000000000000000000';
+exports.HashZero = HashZero;
+// NFKD (decomposed)
+//const EtherSymbol = '\uD835\uDF63';
+// NFKC (composed)
+var EtherSymbol = '\u039e';
+exports.EtherSymbol = EtherSymbol;
+var NegativeOne = bignumber_1.bigNumberify(-1);
+exports.NegativeOne = NegativeOne;
+var Zero = bignumber_1.bigNumberify(0);
+exports.Zero = Zero;
+var One = bignumber_1.bigNumberify(1);
+exports.One = One;
+var Two = bignumber_1.bigNumberify(2);
+exports.Two = Two;
+var WeiPerEther = bignumber_1.bigNumberify('1000000000000000000');
+exports.WeiPerEther = WeiPerEther;
+var MaxUint256 = bignumber_1.bigNumberify('0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff');
+exports.MaxUint256 = MaxUint256;
 
 
 /***/ }),
 /* 16 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var hash = exports;
+"use strict";
 
-hash.utils = __webpack_require__(9);
-hash.common = __webpack_require__(18);
-hash.sha = __webpack_require__(68);
-hash.ripemd = __webpack_require__(72);
-hash.hmac = __webpack_require__(73);
-
-// Proxy hash functions to the main object
-hash.sha1 = hash.sha.sha1;
-hash.sha256 = hash.sha.sha256;
-hash.sha224 = hash.sha.sha224;
-hash.sha384 = hash.sha.sha384;
-hash.sha512 = hash.sha.sha512;
-hash.ripemd160 = hash.ripemd.ripemd160;
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var errors = __importStar(__webpack_require__(3));
+var bytes_1 = __webpack_require__(4);
+var utf8_1 = __webpack_require__(6);
+var keccak256_1 = __webpack_require__(12);
+///////////////////////////////
+var Zeros = new Uint8Array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+var Partition = new RegExp("^((.*)\\.)?([^.]+)$");
+var UseSTD3ASCIIRules = new RegExp("^[a-z0-9.-]*$");
+function namehash(name) {
+    if (typeof (name) !== 'string') {
+        errors.throwError('invalid address - ' + String(name), errors.INVALID_ARGUMENT, {
+            argument: 'name',
+            value: name
+        });
+    }
+    name = name.toLowerCase();
+    // Supporting the full UTF-8 space requires additional (and large)
+    // libraries, so for now we simply do not support them.
+    // It should be fairly easy in the future to support systems with
+    // String.normalize, but that is future work.
+    if (!name.match(UseSTD3ASCIIRules)) {
+        errors.throwError('contains invalid UseSTD3ASCIIRules characters', errors.INVALID_ARGUMENT, {
+            argument: 'name',
+            value: name
+        });
+    }
+    var result = Zeros;
+    while (name.length) {
+        var partition = name.match(Partition);
+        var label = utf8_1.toUtf8Bytes(partition[3]);
+        result = keccak256_1.keccak256(bytes_1.concat([result, keccak256_1.keccak256(label)]));
+        name = partition[2] || '';
+    }
+    return bytes_1.hexlify(result);
+}
+exports.namehash = namehash;
+function id(text) {
+    return keccak256_1.keccak256(utf8_1.toUtf8Bytes(text));
+}
+exports.id = id;
+function hashMessage(message) {
+    return keccak256_1.keccak256(bytes_1.concat([
+        utf8_1.toUtf8Bytes('\x19Ethereum Signed Message:\n'),
+        utf8_1.toUtf8Bytes(String(message.length)),
+        ((typeof (message) === 'string') ? utf8_1.toUtf8Bytes(message) : message)
+    ]));
+}
+exports.hashMessage = hashMessage;
 
 
 /***/ }),
 /* 17 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var properties_1 = __webpack_require__(5);
+;
+;
+///////////////////////////////
+// Exported Abstracts
+var Provider = /** @class */ (function () {
+    function Provider() {
+        properties_1.setType(this, 'Provider');
+    }
+    Provider.isProvider = function (value) {
+        return properties_1.isType(value, 'Provider');
+    };
+    return Provider;
+}());
+exports.Provider = Provider;
+//defineReadOnly(Signer, 'inherits', inheritable(Abstract));
+
+
+/***/ }),
+/* 18 */
+/***/ (function(module, exports) {
+
+module.exports = require("crypto");
+
+/***/ }),
+/* 19 */
 /***/ (function(module, exports) {
 
 module.exports = assert;
@@ -5949,14 +5225,14 @@ assert.equal = function assertEqual(l, r, msg) {
 
 
 /***/ }),
-/* 18 */
+/* 20 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var utils = __webpack_require__(9);
-var assert = __webpack_require__(17);
+var utils = __webpack_require__(11);
+var assert = __webpack_require__(19);
 
 function BlockHash() {
   this.pending = null;
@@ -6048,13 +5324,14 @@ BlockHash.prototype._pad = function pad() {
 
 
 /***/ }),
-/* 19 */
+/* 21 */
 /***/ (function(module, exports, __webpack_require__) {
 
+"use strict";
+
 //See: https://github.com/ethereum/wiki/wiki/RLP
-
-var convert = __webpack_require__(3);
-
+Object.defineProperty(exports, "__esModule", { value: true });
+var bytes_1 = __webpack_require__(4);
 function arrayifyInteger(value) {
     var result = [];
     while (value) {
@@ -6063,7 +5340,6 @@ function arrayifyInteger(value) {
     }
     return result;
 }
-
 function unarrayifyInteger(data, offset, length) {
     var result = 0;
     for (var i = 0; i < length; i++) {
@@ -6071,484 +5347,103 @@ function unarrayifyInteger(data, offset, length) {
     }
     return result;
 }
-
 function _encode(object) {
     if (Array.isArray(object)) {
         var payload = [];
-        object.forEach(function(child) {
+        object.forEach(function (child) {
             payload = payload.concat(_encode(child));
         });
-
         if (payload.length <= 55) {
-            payload.unshift(0xc0 + payload.length)
+            payload.unshift(0xc0 + payload.length);
             return payload;
         }
-
         var length = arrayifyInteger(payload.length);
         length.unshift(0xf7 + length.length);
-
         return length.concat(payload);
-
-    } else {
-        object = [].slice.call(convert.arrayify(object));
-
-        if (object.length === 1 && object[0] <= 0x7f) {
-            return object;
-
-        } else if (object.length <= 55) {
-            object.unshift(0x80 + object.length);
-            return object
-        }
-
-        var length = arrayifyInteger(object.length);
-        length.unshift(0xb7 + length.length);
-
-        return length.concat(object);
     }
+    var data = Array.prototype.slice.call(bytes_1.arrayify(object));
+    if (data.length === 1 && data[0] <= 0x7f) {
+        return data;
+    }
+    else if (data.length <= 55) {
+        data.unshift(0x80 + data.length);
+        return data;
+    }
+    var length = arrayifyInteger(data.length);
+    length.unshift(0xb7 + length.length);
+    return length.concat(data);
 }
-
 function encode(object) {
-    return convert.hexlify(_encode(object));
+    return bytes_1.hexlify(_encode(object));
 }
-
+exports.encode = encode;
 function _decodeChildren(data, offset, childOffset, length) {
     var result = [];
-
     while (childOffset < offset + 1 + length) {
         var decoded = _decode(data, childOffset);
-
         result.push(decoded.result);
-
         childOffset += decoded.consumed;
         if (childOffset > offset + 1 + length) {
             throw new Error('invalid rlp');
         }
     }
-
-    return {consumed: (1 + length), result: result};
+    return { consumed: (1 + length), result: result };
 }
-
 // returns { consumed: number, result: Object }
 function _decode(data, offset) {
-    if (data.length === 0) { throw new Error('invalid rlp data'); }
-
+    if (data.length === 0) {
+        throw new Error('invalid rlp data');
+    }
     // Array with extra length prefix
     if (data[offset] >= 0xf8) {
         var lengthLength = data[offset] - 0xf7;
         if (offset + 1 + lengthLength > data.length) {
             throw new Error('too short');
         }
-
         var length = unarrayifyInteger(data, offset + 1, lengthLength);
         if (offset + 1 + lengthLength + length > data.length) {
             throw new Error('to short');
         }
-
         return _decodeChildren(data, offset, offset + 1 + lengthLength, lengthLength + length);
-
-    } else if (data[offset] >= 0xc0) {
+    }
+    else if (data[offset] >= 0xc0) {
         var length = data[offset] - 0xc0;
         if (offset + 1 + length > data.length) {
             throw new Error('invalid rlp data');
         }
-
         return _decodeChildren(data, offset, offset + 1, length);
-
-    } else if (data[offset] >= 0xb8) {
+    }
+    else if (data[offset] >= 0xb8) {
         var lengthLength = data[offset] - 0xb7;
         if (offset + 1 + lengthLength > data.length) {
             throw new Error('invalid rlp data');
         }
-
         var length = unarrayifyInteger(data, offset + 1, lengthLength);
         if (offset + 1 + lengthLength + length > data.length) {
             throw new Error('invalid rlp data');
         }
-
-        var result = convert.hexlify(data.slice(offset + 1 + lengthLength, offset + 1 + lengthLength + length));
-        return { consumed: (1 + lengthLength + length), result: result }
-
-    } else if (data[offset] >= 0x80) {
+        var result = bytes_1.hexlify(data.slice(offset + 1 + lengthLength, offset + 1 + lengthLength + length));
+        return { consumed: (1 + lengthLength + length), result: result };
+    }
+    else if (data[offset] >= 0x80) {
         var length = data[offset] - 0x80;
-        if (offset + 1 + length > data.offset) {
+        if (offset + 1 + length > data.length) {
             throw new Error('invlaid rlp data');
         }
-
-        var result = convert.hexlify(data.slice(offset + 1, offset + 1 + length));
-        return { consumed: (1 + length), result: result }
+        var result = bytes_1.hexlify(data.slice(offset + 1, offset + 1 + length));
+        return { consumed: (1 + length), result: result };
     }
-    return { consumed: 1, result: convert.hexlify(data[offset]) };
+    return { consumed: 1, result: bytes_1.hexlify(data[offset]) };
 }
-
 function decode(data) {
-    data = convert.arrayify(data);
-    var decoded = _decode(data, 0);
-    if (decoded.consumed !== data.length) {
+    var bytes = bytes_1.arrayify(data);
+    var decoded = _decode(bytes, 0);
+    if (decoded.consumed !== bytes.length) {
         throw new Error('invalid rlp data');
     }
     return decoded.result;
 }
-
-module.exports = {
-    encode: encode,
-    decode: decode,
-}
-
-
-/***/ }),
-/* 20 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-// See: https://github.com/ethereum/wiki/wiki/JSON-RPC
-
-var Provider = __webpack_require__(13);
-
-var utils = (function() {
-    var convert = __webpack_require__(3);
-    return {
-        defineProperty: __webpack_require__(4).defineProperty,
-
-        hexlify: convert.hexlify,
-        isHexString: convert.isHexString,
-        hexStripZeros: convert.hexStripZeros,
-
-        toUtf8Bytes: __webpack_require__(8).toUtf8Bytes,
-
-        getAddress: __webpack_require__(10).getAddress,
-    }
-})();
-
-var errors = __webpack_require__(6);
-
-function timer(timeout) {
-    return new Promise(function(resolve) {
-        setTimeout(function() {
-            resolve();
-        }, timeout);
-    });
-}
-
-function getResult(payload) {
-    if (payload.error) {
-        var error = new Error(payload.error.message);
-        error.code = payload.error.code;
-        error.data = payload.error.data;
-        throw error;
-    }
-
-    return payload.result;
-}
-
-function getTransaction(transaction) {
-    var result = {};
-
-    for (var key in transaction) {
-        result[key] = utils.hexlify(transaction[key]);
-    }
-
-    // Some nodes (INFURA ropsten; INFURA mainnet is fine) don't like extra zeros.
-    ['gasLimit', 'gasPrice', 'nonce', 'value'].forEach(function(key) {
-        if (!result[key]) { return; }
-        result[key] = utils.hexStripZeros(result[key]);
-    });
-
-    // Transform "gasLimit" to "gas"
-    if (result.gasLimit != null && result.gas == null) {
-        result.gas = result.gasLimit;
-        delete result.gasLimit;
-    }
-
-    return result;
-}
-
-function getLowerCase(value) {
-    if (value) { return value.toLowerCase(); }
-    return value;
-}
-
-function JsonRpcSigner(provider, address) {
-    errors.checkNew(this, JsonRpcSigner);
-
-    utils.defineProperty(this, 'provider', provider);
-
-    // Statically attach to a given address
-    if (address) {
-        utils.defineProperty(this, 'address', address);
-        utils.defineProperty(this, '_syncAddress', true);
-
-    } else {
-        Object.defineProperty(this, 'address', {
-            enumerable: true,
-            get: function() {
-                errors.throwError('no sync sync address available; use getAddress', errors.UNSUPPORTED_OPERATION, { operation: 'address' });
-            }
-        });
-        utils.defineProperty(this, '_syncAddress', false);
-    }
-}
-
-utils.defineProperty(JsonRpcSigner.prototype, 'getAddress', function() {
-    if (this._syncAddress) { return Promise.resolve(this.address); }
-
-    return this.provider.send('eth_accounts', []).then(function(accounts) {
-        if (accounts.length === 0) {
-            errors.throwError('no accounts', errors.UNSUPPORTED_OPERATION, { operation: 'getAddress' });
-        }
-        return utils.getAddress(accounts[0]);
-    });
-});
-
-utils.defineProperty(JsonRpcSigner.prototype, 'getBalance', function(blockTag) {
-    var provider = this.provider;
-    return this.getAddress().then(function(address) {
-        return provider.getBalance(address, blockTag);
-    });
-});
-
-utils.defineProperty(JsonRpcSigner.prototype, 'getTransactionCount', function(blockTag) {
-    var provider = this.provider;
-    return this.getAddress().then(function(address) {
-        return provider.getTransactionCount(address, blockTag);
-    });
-});
-
-utils.defineProperty(JsonRpcSigner.prototype, 'sendTransaction', function(transaction) {
-    var provider = this.provider;
-    transaction = getTransaction(transaction);
-    return this.getAddress().then(function(address) {
-        transaction.from = address.toLowerCase();
-        return provider.send('eth_sendTransaction', [ transaction ]).then(function(hash) {
-            return new Promise(function(resolve, reject) {
-                function check() {
-                    provider.getTransaction(hash).then(function(transaction) {
-                        if (!transaction) {
-                            setTimeout(check, 1000);
-                            return null;
-                        }
-                        transaction.wait = function() {
-                            return provider.waitForTransaction(hash);
-                        };
-                        resolve(transaction);
-                        return null;
-                    }).catch(function(error) {
-                        setTimeout(check, 1000);
-                        return null;
-                    });
-                }
-                check();
-            });
-        });
-    });
-});
-
-utils.defineProperty(JsonRpcSigner.prototype, 'signMessage', function(message) {
-    var provider = this.provider;
-
-    var data = ((typeof(message) === 'string') ? utils.toUtf8Bytes(message): message);
-    return this.getAddress().then(function(address) {
-
-        // https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_sign
-        return provider.send('eth_sign', [ address.toLowerCase(), utils.hexlify(data) ]);
-    });
-});
-
-utils.defineProperty(JsonRpcSigner.prototype, 'unlock', function(password) {
-    var provider = this.provider;
-
-    return this.getAddress().then(function(address) {
-        return provider.send('personal_unlockAccount', [ address.toLowerCase(), password, null ]);
-    });
-});
-
-
-function JsonRpcProvider(url, network) {
-    errors.checkNew(this, JsonRpcProvider);
-
-    if (arguments.length == 1) {
-        if (typeof(url) === 'string') {
-            try {
-                network = Provider.getNetwork(url);
-                url = null;
-            } catch (error) { }
-        } else if (url && url.url == null) {
-            network = url;
-            url = null;
-        }
-    }
-
-    Provider.call(this, network);
-
-    if (!url) { url = 'http://localhost:8545'; }
-
-    utils.defineProperty(this, 'url', url);
-}
-Provider.inherits(JsonRpcProvider);
-
-utils.defineProperty(JsonRpcProvider.prototype, 'getSigner', function(address) {
-    return new JsonRpcSigner(this, address);
-});
-
-utils.defineProperty(JsonRpcProvider.prototype, 'listAccounts', function() {
-    return this.send('eth_accounts', []).then(function(accounts) {
-        accounts.forEach(function(address, index) {
-            accounts[index] = utils.getAddress(address);
-        });
-        return accounts;
-    });
-});
-
-utils.defineProperty(JsonRpcProvider.prototype, 'send', function(method, params) {
-    var request = {
-        method: method,
-        params: params,
-        id: 42,
-        jsonrpc: "2.0"
-    };
-    return Provider.fetchJSON(this.url, JSON.stringify(request), getResult);
-});
-
-utils.defineProperty(JsonRpcProvider.prototype, 'perform', function(method, params) {
-    switch (method) {
-        case 'getBlockNumber':
-            return this.send('eth_blockNumber', []);
-
-        case 'getGasPrice':
-            return this.send('eth_gasPrice', []);
-
-        case 'getBalance':
-            return this.send('eth_getBalance', [getLowerCase(params.address), params.blockTag]);
-
-        case 'getTransactionCount':
-            return this.send('eth_getTransactionCount', [getLowerCase(params.address), params.blockTag]);
-
-        case 'getCode':
-            return this.send('eth_getCode', [getLowerCase(params.address), params.blockTag]);
-
-        case 'getStorageAt':
-            return this.send('eth_getStorageAt', [getLowerCase(params.address), params.position, params.blockTag]);
-
-        case 'sendTransaction':
-            return this.send('eth_sendRawTransaction', [params.signedTransaction]);
-
-        case 'getBlock':
-            if (params.blockTag) {
-                return this.send('eth_getBlockByNumber', [params.blockTag, false]);
-            } else if (params.blockHash) {
-                return this.send('eth_getBlockByHash', [params.blockHash, false]);
-            }
-            return Promise.reject(new Error('invalid block tag or block hash'));
-
-        case 'getTransaction':
-            return this.send('eth_getTransactionByHash', [params.transactionHash]);
-
-        case 'getTransactionReceipt':
-            return this.send('eth_getTransactionReceipt', [params.transactionHash]);
-
-        case 'call':
-            return this.send('eth_call', [getTransaction(params.transaction), 'latest']);
-
-        case 'estimateGas':
-            return this.send('eth_estimateGas', [getTransaction(params.transaction)]);
-
-        case 'getLogs':
-            if (params.filter && params.filter.address != null) {
-                params.filter.address = getLowerCase(params.filter.address);
-            }
-            return this.send('eth_getLogs', [params.filter]);
-
-        default:
-            break;
-    }
-
-    return Promise.reject(new Error('not implemented - ' + method));
-});
-
-utils.defineProperty(JsonRpcProvider.prototype, '_startPending', function() {
-    if (this._pendingFilter != null) { return; }
-    var self = this;
-
-    var pendingFilter = this.send('eth_newPendingTransactionFilter', []);
-    this._pendingFilter = pendingFilter;
-
-    pendingFilter.then(function(filterId) {
-        function poll() {
-            self.send('eth_getFilterChanges', [ filterId ]).then(function(hashes) {
-                if (self._pendingFilter != pendingFilter) { return; }
-
-                var seq = Promise.resolve();
-                hashes.forEach(function(hash) {
-                    self._emitted['t:' + hash.toLowerCase()] = 'pending';
-                    seq = seq.then(function() {
-                        return self.getTransaction(hash).then(function(tx) {
-                            self.emit('pending', tx);
-                            return null;
-                        });
-                    });
-                });
-
-                return seq.then(function() {
-                    return timer(1000);
-                });
-            }).then(function() {
-                if (self._pendingFilter != pendingFilter) {
-                    self.send('eth_uninstallFilter', [ filterIf ]);
-                    return null;
-                }
-                setTimeout(function() { poll(); }, 0);
-                return null;
-            }).catch(function(error) {
-                
-            });
-        }
-        poll();
-
-        return filterId;
-    }).catch(function(error) {
-    });
-});
-
-utils.defineProperty(JsonRpcProvider.prototype, '_stopPending', function() {
-    this._pendingFilter = null;
-});
-
-utils.defineProperty(JsonRpcProvider, '_hexlifyTransaction', function(transaction) {
-    return getTransaction(transaction);
-});
-
-module.exports = JsonRpcProvider;
-
-
-/***/ }),
-/* 21 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var hash = __webpack_require__(16);
-
-var convert = __webpack_require__(3);
-
-function sha256(data) {
-    data = convert.arrayify(data);
-    return '0x' + (hash.sha256().update(data).digest('hex'));
-}
-
-function sha512(data) {
-    data = convert.arrayify(data);
-    return '0x' + (hash.sha512().update(data).digest('hex'));
-}
-
-module.exports = {
-    sha256: sha256,
-    sha512: sha512,
-
-    createSha256: hash.sha256,
-    createSha512: hash.sha512,
-}
+exports.decode = decode;
 
 
 /***/ }),
@@ -6557,13 +5452,19 @@ module.exports = {
 
 "use strict";
 
-
-var curve = exports;
-
-curve.base = __webpack_require__(83);
-curve.short = __webpack_require__(84);
-curve.mont = __webpack_require__(85);
-curve.edwards = __webpack_require__(86);
+Object.defineProperty(exports, "__esModule", { value: true });
+var properties_1 = __webpack_require__(5);
+var Signer = /** @class */ (function () {
+    function Signer() {
+        properties_1.setType(this, 'Signer');
+    }
+    Signer.isSigner = function (value) {
+        return properties_1.isType(value, 'Signer');
+    };
+    return Signer;
+}());
+exports.Signer = Signer;
+//defineReadOnly(Signer, 'inherits', inheritable(Signer));
 
 
 /***/ }),
@@ -6572,16 +5473,329 @@ curve.edwards = __webpack_require__(86);
 
 "use strict";
 
-
-function throwError(message, params) {
-    var error = new Error(message);
-    for (var key in params) {
-        error[key] = params[key];
-    }
-    throw error;
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+// See: https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki
+// See: https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
+var errors = __importStar(__webpack_require__(3));
+// The English language word list.
+// For additional word lists, please see /src.tc/wordlists/
+var lang_en_1 = __webpack_require__(41);
+// Automatically register English?
+//import { register } from '../wordlists/wordlist';
+//register(langEn);
+var basex_1 = __webpack_require__(62);
+var bytes_1 = __webpack_require__(4);
+var bignumber_1 = __webpack_require__(9);
+var utf8_1 = __webpack_require__(6);
+var pbkdf2_1 = __webpack_require__(42);
+var hmac_1 = __webpack_require__(43);
+var properties_1 = __webpack_require__(5);
+var secp256k1_1 = __webpack_require__(24);
+var sha2_1 = __webpack_require__(34);
+var N = bignumber_1.bigNumberify("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141");
+// "Bitcoin seed"
+var MasterSecret = utf8_1.toUtf8Bytes('Bitcoin seed');
+var HardenedBit = 0x80000000;
+// Returns a byte with the MSB bits set
+function getUpperMask(bits) {
+    return ((1 << bits) - 1) << (8 - bits);
 }
-
-module.exports = throwError;
+// Returns a byte with the LSB bits set
+function getLowerMask(bits) {
+    return (1 << bits) - 1;
+}
+function bytes32(value) {
+    return bytes_1.hexZeroPad(bytes_1.hexlify(value), 32);
+}
+function base58check(data) {
+    var checksum = bytes_1.hexDataSlice(sha2_1.sha256(sha2_1.sha256(data)), 0, 4);
+    return basex_1.Base58.encode(bytes_1.concat([data, checksum]));
+}
+var _constructorGuard = {};
+exports.defaultPath = "m/44'/60'/0'/0/0";
+var HDNode = /** @class */ (function () {
+    /**
+     *  This constructor should not be called directly.
+     *
+     *  Please use:
+     *   - fromMnemonic
+     *   - fromSeed
+     */
+    function HDNode(constructorGuard, privateKey, publicKey, parentFingerprint, chainCode, index, depth, mnemonic, path) {
+        errors.checkNew(this, HDNode);
+        if (constructorGuard !== _constructorGuard) {
+            throw new Error('HDNode constructor cannot be called directly');
+        }
+        if (privateKey) {
+            var keyPair = new secp256k1_1.KeyPair(privateKey);
+            properties_1.defineReadOnly(this, 'privateKey', keyPair.privateKey);
+            properties_1.defineReadOnly(this, 'publicKey', keyPair.compressedPublicKey);
+        }
+        else {
+            properties_1.defineReadOnly(this, 'privateKey', null);
+            properties_1.defineReadOnly(this, 'publicKey', bytes_1.hexlify(publicKey));
+        }
+        properties_1.defineReadOnly(this, 'parentFingerprint', parentFingerprint);
+        properties_1.defineReadOnly(this, 'fingerprint', bytes_1.hexDataSlice(sha2_1.ripemd160(sha2_1.sha256(this.publicKey)), 0, 4));
+        properties_1.defineReadOnly(this, 'address', secp256k1_1.computeAddress(this.publicKey));
+        properties_1.defineReadOnly(this, 'chainCode', chainCode);
+        properties_1.defineReadOnly(this, 'index', index);
+        properties_1.defineReadOnly(this, 'depth', depth);
+        properties_1.defineReadOnly(this, 'mnemonic', mnemonic);
+        properties_1.defineReadOnly(this, 'path', path);
+        properties_1.setType(this, 'HDNode');
+    }
+    Object.defineProperty(HDNode.prototype, "extendedKey", {
+        get: function () {
+            // We only support the mainnet values for now, but if anyone needs
+            // testnet values, let me know. I believe current senitment is that
+            // we should always use mainnet, and use BIP-44 to derive the network
+            //   - Mainnet: public=0x0488B21E, private=0x0488ADE4
+            //   - Testnet: public=0x043587CF, private=0x04358394
+            if (this.depth >= 256) {
+                throw new Error("Depth too large!");
+            }
+            return base58check(bytes_1.concat([
+                ((this.privateKey != null) ? "0x0488ADE4" : "0x0488B21E"),
+                bytes_1.hexlify(this.depth),
+                this.parentFingerprint,
+                bytes_1.hexZeroPad(bytes_1.hexlify(this.index), 4),
+                this.chainCode,
+                ((this.privateKey != null) ? bytes_1.concat(["0x00", this.privateKey]) : this.publicKey),
+            ]));
+        },
+        enumerable: true,
+        configurable: true
+    });
+    HDNode.prototype.neuter = function () {
+        return new HDNode(_constructorGuard, null, this.publicKey, this.parentFingerprint, this.chainCode, this.index, this.depth, null, this.path);
+    };
+    HDNode.prototype._derive = function (index) {
+        if (index > 0xffffffff) {
+            throw new Error("invalid index - " + String(index));
+        }
+        // Base path
+        var path = this.path;
+        if (path) {
+            path += '/' + (index & ~HardenedBit);
+        }
+        var data = new Uint8Array(37);
+        if (index & HardenedBit) {
+            if (!this.privateKey) {
+                throw new Error('cannot derive child of neutered node');
+            }
+            // Data = 0x00 || ser_256(k_par)
+            data.set(bytes_1.arrayify(this.privateKey), 1);
+            // Hardened path
+            if (path) {
+                path += "'";
+            }
+        }
+        else {
+            // Data = ser_p(point(k_par))
+            data.set(bytes_1.arrayify(this.publicKey));
+        }
+        // Data += ser_32(i)
+        for (var i = 24; i >= 0; i -= 8) {
+            data[33 + (i >> 3)] = ((index >> (24 - i)) & 0xff);
+        }
+        var I = hmac_1.computeHmac(hmac_1.SupportedAlgorithms.sha512, this.chainCode, data);
+        var IL = I.slice(0, 32);
+        var IR = I.slice(32);
+        // The private key
+        var ki = null;
+        // The public key
+        var Ki = null;
+        if (this.privateKey) {
+            ki = bytes32(bignumber_1.bigNumberify(IL).add(this.privateKey).mod(N));
+        }
+        else {
+            var ek = new secp256k1_1.KeyPair(bytes_1.hexlify(IL));
+            Ki = ek._addPoint(this.publicKey);
+        }
+        return new HDNode(_constructorGuard, ki, Ki, this.fingerprint, bytes32(IR), index, this.depth + 1, this.mnemonic, path);
+    };
+    HDNode.prototype.derivePath = function (path) {
+        var components = path.split('/');
+        if (components.length === 0 || (components[0] === 'm' && this.depth !== 0)) {
+            throw new Error('invalid path - ' + path);
+        }
+        if (components[0] === 'm') {
+            components.shift();
+        }
+        var result = this;
+        for (var i = 0; i < components.length; i++) {
+            var component = components[i];
+            if (component.match(/^[0-9]+'$/)) {
+                var index = parseInt(component.substring(0, component.length - 1));
+                if (index >= HardenedBit) {
+                    throw new Error('invalid path index - ' + component);
+                }
+                result = result._derive(HardenedBit + index);
+            }
+            else if (component.match(/^[0-9]+$/)) {
+                var index = parseInt(component);
+                if (index >= HardenedBit) {
+                    throw new Error('invalid path index - ' + component);
+                }
+                result = result._derive(index);
+            }
+            else {
+                throw new Error('invlaid path component - ' + component);
+            }
+        }
+        return result;
+    };
+    HDNode.isHDNode = function (value) {
+        return properties_1.isType(value, 'HDNode');
+    };
+    return HDNode;
+}());
+exports.HDNode = HDNode;
+function fromExtendedKey(extendedKey) {
+    var bytes = basex_1.Base58.decode(extendedKey);
+    if (bytes.length !== 82 || base58check(bytes.slice(0, 78)) !== extendedKey) {
+        errors.throwError("invalid extended key", errors.INVALID_ARGUMENT, {
+            argument: "extendedKey",
+            value: "[REDACTED]"
+        });
+    }
+    var depth = bytes[4];
+    var parentFingerprint = bytes_1.hexlify(bytes.slice(5, 9));
+    var index = parseInt(bytes_1.hexlify(bytes.slice(9, 13)).substring(2), 16);
+    var chainCode = bytes_1.hexlify(bytes.slice(13, 45));
+    var key = bytes.slice(45, 78);
+    switch (bytes_1.hexlify(bytes.slice(0, 4))) {
+        // Public Key
+        case "0x0488b21e":
+        case "0x043587cf":
+            return new HDNode(_constructorGuard, null, bytes_1.hexlify(key), parentFingerprint, chainCode, index, depth, null, null);
+        // Private Key
+        case "0x0488ade4":
+        case "0x04358394 ":
+            if (key[0] !== 0) {
+                break;
+            }
+            return new HDNode(_constructorGuard, bytes_1.hexlify(key.slice(1)), null, parentFingerprint, chainCode, index, depth, null, null);
+    }
+    return errors.throwError("invalid extended key", errors.INVALID_ARGUMENT, {
+        argument: "extendedKey",
+        value: "[REDACTED]"
+    });
+}
+exports.fromExtendedKey = fromExtendedKey;
+function _fromSeed(seed, mnemonic) {
+    var seedArray = bytes_1.arrayify(seed);
+    if (seedArray.length < 16 || seedArray.length > 64) {
+        throw new Error('invalid seed');
+    }
+    var I = bytes_1.arrayify(hmac_1.computeHmac(hmac_1.SupportedAlgorithms.sha512, MasterSecret, seedArray));
+    return new HDNode(_constructorGuard, bytes32(I.slice(0, 32)), null, "0x00000000", bytes32(I.slice(32)), 0, 0, mnemonic, 'm');
+}
+function fromMnemonic(mnemonic, wordlist, password) {
+    // Check that the checksum s valid (will throw an error)
+    mnemonicToEntropy(mnemonic, wordlist);
+    return _fromSeed(mnemonicToSeed(mnemonic, password), mnemonic);
+}
+exports.fromMnemonic = fromMnemonic;
+function fromSeed(seed) {
+    return _fromSeed(seed, null);
+}
+exports.fromSeed = fromSeed;
+function mnemonicToSeed(mnemonic, password) {
+    if (!password) {
+        password = '';
+    }
+    var salt = utf8_1.toUtf8Bytes('mnemonic' + password, utf8_1.UnicodeNormalizationForm.NFKD);
+    return bytes_1.hexlify(pbkdf2_1.pbkdf2(utf8_1.toUtf8Bytes(mnemonic, utf8_1.UnicodeNormalizationForm.NFKD), salt, 2048, 64, 'sha512'));
+}
+exports.mnemonicToSeed = mnemonicToSeed;
+function mnemonicToEntropy(mnemonic, wordlist) {
+    if (!wordlist) {
+        wordlist = lang_en_1.langEn;
+    }
+    errors.checkNormalize();
+    var words = wordlist.split(mnemonic);
+    if ((words.length % 3) !== 0) {
+        throw new Error('invalid mnemonic');
+    }
+    var entropy = bytes_1.arrayify(new Uint8Array(Math.ceil(11 * words.length / 8)));
+    var offset = 0;
+    for (var i = 0; i < words.length; i++) {
+        var index = wordlist.getWordIndex(words[i].normalize('NFKD'));
+        if (index === -1) {
+            throw new Error('invalid mnemonic');
+        }
+        for (var bit = 0; bit < 11; bit++) {
+            if (index & (1 << (10 - bit))) {
+                entropy[offset >> 3] |= (1 << (7 - (offset % 8)));
+            }
+            offset++;
+        }
+    }
+    var entropyBits = 32 * words.length / 3;
+    var checksumBits = words.length / 3;
+    var checksumMask = getUpperMask(checksumBits);
+    var checksum = bytes_1.arrayify(sha2_1.sha256(entropy.slice(0, entropyBits / 8)))[0];
+    checksum &= checksumMask;
+    if (checksum !== (entropy[entropy.length - 1] & checksumMask)) {
+        throw new Error('invalid checksum');
+    }
+    return bytes_1.hexlify(entropy.slice(0, entropyBits / 8));
+}
+exports.mnemonicToEntropy = mnemonicToEntropy;
+function entropyToMnemonic(entropy, wordlist) {
+    entropy = bytes_1.arrayify(entropy);
+    if ((entropy.length % 4) !== 0 || entropy.length < 16 || entropy.length > 32) {
+        throw new Error('invalid entropy');
+    }
+    var indices = [0];
+    var remainingBits = 11;
+    for (var i = 0; i < entropy.length; i++) {
+        // Consume the whole byte (with still more to go)
+        if (remainingBits > 8) {
+            indices[indices.length - 1] <<= 8;
+            indices[indices.length - 1] |= entropy[i];
+            remainingBits -= 8;
+            // This byte will complete an 11-bit index
+        }
+        else {
+            indices[indices.length - 1] <<= remainingBits;
+            indices[indices.length - 1] |= entropy[i] >> (8 - remainingBits);
+            // Start the next word
+            indices.push(entropy[i] & getLowerMask(8 - remainingBits));
+            remainingBits += 3;
+        }
+    }
+    // Compute the checksum bits
+    var checksum = bytes_1.arrayify(sha2_1.sha256(entropy))[0];
+    var checksumBits = entropy.length / 4;
+    checksum &= getUpperMask(checksumBits);
+    // Shift the checksum into the word indices
+    indices[indices.length - 1] <<= checksumBits;
+    indices[indices.length - 1] |= (checksum >> (8 - checksumBits));
+    if (!wordlist) {
+        wordlist = lang_en_1.langEn;
+    }
+    return wordlist.join(indices.map(function (index) { return wordlist.getWord(index); }));
+}
+exports.entropyToMnemonic = entropyToMnemonic;
+function isValidMnemonic(mnemonic, wordlist) {
+    try {
+        mnemonicToEntropy(mnemonic, wordlist);
+        return true;
+    }
+    catch (error) { }
+    return false;
+}
+exports.isValidMnemonic = isValidMnemonic;
 
 
 /***/ }),
@@ -6590,351 +5804,139 @@ module.exports = throwError;
 
 "use strict";
 
-
-// This is SUPER useful, but adds 140kb (even zipped, adds 40kb)
-//var unorm = require('unorm');
-
-var address = __webpack_require__(10);
-var AbiCoder = __webpack_require__(30);
-var base64 = __webpack_require__(33);
-var bigNumber = __webpack_require__(12);
-var contractAddress = __webpack_require__(32);
-var convert = __webpack_require__(3);
-var id = __webpack_require__(65);
-var keccak256 = __webpack_require__(11);
-var namehash = __webpack_require__(34);
-var sha256 = __webpack_require__(21).sha256;
-var solidity = __webpack_require__(74);
-var randomBytes = __webpack_require__(75);
-var properties = __webpack_require__(4);
-var RLP = __webpack_require__(19);
-var utf8 = __webpack_require__(8);
-var units = __webpack_require__(76);
-
-
-module.exports = {
-    AbiCoder: AbiCoder,
-
-    RLP: RLP,
-
-    defineProperty: properties.defineProperty,
-
-    // NFKD (decomposed)
-    //etherSymbol: '\uD835\uDF63',
-
-    // NFKC (composed)
-    etherSymbol: '\u039e',
-
-    arrayify: convert.arrayify,
-
-    concat: convert.concat,
-    padZeros: convert.padZeros,
-    stripZeros: convert.stripZeros,
-
-    base64: base64,
-
-    bigNumberify: bigNumber.bigNumberify,
-    BigNumber: bigNumber.BigNumber,
-
-    hexlify: convert.hexlify,
-
-    toUtf8Bytes: utf8.toUtf8Bytes,
-    toUtf8String: utf8.toUtf8String,
-
-    namehash: namehash,
-    id: id,
-
-    getAddress: address.getAddress,
-    getContractAddress: contractAddress.getContractAddress,
-
-    formatEther: units.formatEther,
-    parseEther: units.parseEther,
-
-    formatUnits: units.formatUnits,
-    parseUnits: units.parseUnits,
-
-    keccak256: keccak256,
-    sha256: sha256,
-
-    randomBytes: randomBytes,
-
-    solidityPack: solidity.pack,
-    solidityKeccak256: solidity.keccak256,
-    soliditySha256: solidity.sha256,
-
-    splitSignature: convert.splitSignature,
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var elliptic_1 = __webpack_require__(7);
+var address_1 = __webpack_require__(10);
+var bytes_1 = __webpack_require__(4);
+var hash_1 = __webpack_require__(16);
+var keccak256_1 = __webpack_require__(12);
+var properties_1 = __webpack_require__(5);
+var errors = __importStar(__webpack_require__(3));
+///////////////////////////////
+var _curve = null;
+function getCurve() {
+    if (!_curve) {
+        _curve = new elliptic_1.ec('secp256k1');
+    }
+    return _curve;
 }
+var KeyPair = /** @class */ (function () {
+    function KeyPair(privateKey) {
+        var keyPair = getCurve().keyFromPrivate(bytes_1.arrayify(privateKey));
+        properties_1.defineReadOnly(this, 'privateKey', bytes_1.hexlify(keyPair.priv.toArray('be', 32)));
+        properties_1.defineReadOnly(this, 'publicKey', '0x' + keyPair.getPublic(false, 'hex'));
+        properties_1.defineReadOnly(this, 'compressedPublicKey', '0x' + keyPair.getPublic(true, 'hex'));
+        properties_1.defineReadOnly(this, 'publicKeyBytes', keyPair.getPublic().encode(null, true));
+    }
+    KeyPair.prototype.sign = function (digest) {
+        var keyPair = getCurve().keyFromPrivate(bytes_1.arrayify(this.privateKey));
+        var signature = keyPair.sign(bytes_1.arrayify(digest), { canonical: true });
+        return {
+            recoveryParam: signature.recoveryParam,
+            r: bytes_1.hexZeroPad('0x' + signature.r.toString(16), 32),
+            s: bytes_1.hexZeroPad('0x' + signature.s.toString(16), 32),
+            v: 27 + signature.recoveryParam
+        };
+    };
+    KeyPair.prototype.computeSharedSecret = function (otherKey) {
+        var keyPair = getCurve().keyFromPrivate(bytes_1.arrayify(this.privateKey));
+        var otherKeyPair = getCurve().keyFromPublic(bytes_1.arrayify(computePublicKey(otherKey)));
+        return bytes_1.hexZeroPad('0x' + keyPair.derive(otherKeyPair.getPublic()).toString(16), 32);
+    };
+    KeyPair.prototype._addPoint = function (other) {
+        var p0 = getCurve().keyFromPublic(bytes_1.arrayify(this.publicKey));
+        var p1 = getCurve().keyFromPublic(bytes_1.arrayify(other));
+        return "0x" + p0.pub.add(p1.pub).encodeCompressed("hex");
+    };
+    return KeyPair;
+}());
+exports.KeyPair = KeyPair;
+function computePublicKey(key, compressed) {
+    var bytes = bytes_1.arrayify(key);
+    if (bytes.length === 32) {
+        var keyPair = new KeyPair(bytes);
+        if (compressed) {
+            return keyPair.compressedPublicKey;
+        }
+        return keyPair.publicKey;
+    }
+    else if (bytes.length === 33) {
+        if (compressed) {
+            return bytes_1.hexlify(bytes);
+        }
+        return '0x' + getCurve().keyFromPublic(bytes).getPublic(false, 'hex');
+    }
+    else if (bytes.length === 65) {
+        if (!compressed) {
+            return bytes_1.hexlify(bytes);
+        }
+        return '0x' + getCurve().keyFromPublic(bytes).getPublic(true, 'hex');
+    }
+    errors.throwError('invalid public or private key', errors.INVALID_ARGUMENT, { arg: 'key', value: '[REDACTED]' });
+    return null;
+}
+exports.computePublicKey = computePublicKey;
+function computeAddress(key) {
+    // Strip off the leading "0x04"
+    var publicKey = '0x' + computePublicKey(key).slice(4);
+    return address_1.getAddress('0x' + keccak256_1.keccak256(publicKey).substring(26));
+}
+exports.computeAddress = computeAddress;
+function recoverPublicKey(digest, signature) {
+    var sig = bytes_1.splitSignature(signature);
+    var rs = { r: bytes_1.arrayify(sig.r), s: bytes_1.arrayify(sig.s) };
+    return '0x' + getCurve().recoverPubKey(bytes_1.arrayify(digest), rs, sig.recoveryParam).encode('hex', false);
+}
+exports.recoverPublicKey = recoverPublicKey;
+function recoverAddress(digest, signature) {
+    return computeAddress(recoverPublicKey(bytes_1.arrayify(digest), signature));
+}
+exports.recoverAddress = recoverAddress;
+function verifyMessage(message, signature) {
+    return recoverAddress(hash_1.hashMessage(message), signature);
+}
+exports.verifyMessage = verifyMessage;
 
 
 /***/ }),
 /* 25 */
-/***/ (function(module, exports) {
+/***/ (function(module, exports, __webpack_require__) {
 
-module.exports = require("crypto");
+var hash = exports;
+
+hash.utils = __webpack_require__(11);
+hash.common = __webpack_require__(20);
+hash.sha = __webpack_require__(69);
+hash.ripemd = __webpack_require__(73);
+hash.hmac = __webpack_require__(74);
+
+// Proxy hash functions to the main object
+hash.sha1 = hash.sha.sha1;
+hash.sha256 = hash.sha.sha256;
+hash.sha224 = hash.sha.sha224;
+hash.sha384 = hash.sha.sha384;
+hash.sha512 = hash.sha.sha512;
+hash.ripemd160 = hash.ripemd.ripemd160;
+
 
 /***/ }),
 /* 26 */
 /***/ (function(module, exports, __webpack_require__) {
 
-// See: https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki
-// See: https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
-
-var secp256k1 = new (__webpack_require__(5)).ec('secp256k1');
-
-var wordlist = (function() {
-    var words = __webpack_require__(95);
-    return words.replace(/([A-Z])/g, ' $1').toLowerCase().substring(1).split(' ');
-})();
-
-var utils = (function() {
-    var convert = __webpack_require__(3);
-
-    var sha2 = __webpack_require__(21);
-
-    var hmac = __webpack_require__(39);
-
-    return {
-        defineProperty: __webpack_require__(4).defineProperty,
-
-        arrayify: convert.arrayify,
-        bigNumberify: __webpack_require__(12).bigNumberify,
-        hexlify: convert.hexlify,
-
-        toUtf8Bytes: __webpack_require__(8).toUtf8Bytes,
-
-        sha256: sha2.sha256,
-        createSha512Hmac: hmac.createSha512Hmac,
-
-        pbkdf2: __webpack_require__(40),
-    }
-})();
-
-// "Bitcoin seed"
-var MasterSecret = utils.toUtf8Bytes('Bitcoin seed');
-
-var HardenedBit = 0x80000000;
-
-// Returns a byte with the MSB bits set
-function getUpperMask(bits) {
-   return ((1 << bits) - 1) << (8 - bits);
+try {
+  var util = __webpack_require__(67);
+  if (typeof util.inherits !== 'function') throw '';
+  module.exports = util.inherits;
+} catch (e) {
+  module.exports = __webpack_require__(68);
 }
-
-// Returns a byte with the LSB bits set
-function getLowerMask(bits) {
-   return (1 << bits) - 1;
-}
-
-function HDNode(keyPair, chainCode, index, depth) {
-    if (!(this instanceof HDNode)) { throw new Error('missing new'); }
-
-    utils.defineProperty(this, '_keyPair', keyPair);
-
-    utils.defineProperty(this, 'privateKey', utils.hexlify(keyPair.priv.toArray('be', 32)));
-    utils.defineProperty(this, 'publicKey', '0x' + keyPair.getPublic(true, 'hex'));
-
-    utils.defineProperty(this, 'chainCode', utils.hexlify(chainCode));
-
-    utils.defineProperty(this, 'index', index);
-    utils.defineProperty(this, 'depth', depth);
-}
-
-utils.defineProperty(HDNode.prototype, '_derive', function(index) {
-
-    // Public parent key -> public child key
-    if (!this.privateKey) {
-        if (index >= HardenedBit) { throw new Error('cannot derive child of neutered node'); }
-        throw new Error('not implemented');
-    }
-
-    var data = new Uint8Array(37);
-
-    if (index & HardenedBit) {
-        // Data = 0x00 || ser_256(k_par)
-        data.set(utils.arrayify(this.privateKey), 1);
-
-    } else {
-        // Data = ser_p(point(k_par))
-        data.set(this._keyPair.getPublic().encode(null, true));
-    }
-
-    // Data += ser_32(i)
-    for (var i = 24; i >= 0; i -= 8) { data[33 + (i >> 3)] = ((index >> (24 - i)) & 0xff); }
-
-    var I = utils.arrayify(utils.createSha512Hmac(this.chainCode).update(data).digest());
-    var IL = utils.bigNumberify(I.slice(0, 32));
-    var IR = I.slice(32);
-
-    var ki = IL.add('0x' + this._keyPair.getPrivate('hex')).mod('0x' + secp256k1.curve.n.toString(16));
-
-    return new HDNode(secp256k1.keyFromPrivate(utils.arrayify(ki)), I.slice(32), index, this.depth + 1);
-});
-
-utils.defineProperty(HDNode.prototype, 'derivePath', function(path) {
-    var components = path.split('/');
-
-    if (components.length === 0 || (components[0] === 'm' && this.depth !== 0)) {
-        throw new Error('invalid path');
-    }
-
-    if (components[0] === 'm') { components.shift(); }
-
-    var result = this;
-    for (var i = 0; i < components.length; i++) {
-        var component = components[i];
-        if (component.match(/^[0-9]+'$/)) {
-            var index = parseInt(component.substring(0, component.length - 1));
-            if (index >= HardenedBit) { throw new Error('invalid path index - ' + component); }
-            result = result._derive(HardenedBit + index);
-        } else if (component.match(/^[0-9]+$/)) {
-            var index = parseInt(component);
-            if (index >= HardenedBit) { throw new Error('invalid path index - ' + component); }
-            result = result._derive(index);
-        } else {
-            throw new Error('invalid path component - ' + component);
-        }
-    }
-
-    return result;
-});
-
-utils.defineProperty(HDNode, 'fromMnemonic', function(mnemonic) {
-    // Check that the checksum s valid (will throw an error)
-    mnemonicToEntropy(mnemonic);
-
-    return HDNode.fromSeed(mnemonicToSeed(mnemonic));
-});
-
-utils.defineProperty(HDNode, 'fromSeed', function(seed) {
-    seed = utils.arrayify(seed);
-    if (seed.length < 16 || seed.length > 64) { throw new Error('invalid seed'); }
-
-    var I = utils.arrayify(utils.createSha512Hmac(MasterSecret).update(seed).digest());
-
-    return new HDNode(secp256k1.keyFromPrivate(I.slice(0, 32)), I.slice(32), 0, 0, 0);
-});
-
-function mnemonicToSeed(mnemonic, password) {
-
-    if (!password) {
-        password = '';
-
-    } else if (password.normalize) {
-        password = password.normalize('NFKD');
-
-    } else {
-        for (var i = 0; i < password.length; i++) {
-            var c = password.charCodeAt(i);
-            if (c < 32 || c > 127) { throw new Error('passwords with non-ASCII characters not supported in this environment'); }
-        }
-    }
-
-    mnemonic = utils.toUtf8Bytes(mnemonic, 'NFKD');
-    var salt = utils.toUtf8Bytes('mnemonic' + password, 'NFKD');
-
-    return utils.hexlify(utils.pbkdf2(mnemonic, salt, 2048, 64, utils.createSha512Hmac));
-}
-
-function mnemonicToEntropy(mnemonic) {
-   var words = mnemonic.toLowerCase().split(' ');
-   if ((words.length % 3) !== 0) { throw new Error('invalid mnemonic'); }
-
-   var entropy = utils.arrayify(new Uint8Array(Math.ceil(11 * words.length / 8)));
-
-   var offset = 0;
-   for (var i = 0; i < words.length; i++) {
-       var index = wordlist.indexOf(words[i]);
-       if (index === -1) { throw new Error('invalid mnemonic'); }
-
-       for (var bit = 0; bit < 11; bit++) {
-           if (index & (1 << (10 - bit))) {
-               entropy[offset >> 3] |= (1 << (7 - (offset % 8)));
-           }
-           offset++;
-       }
-   }
-
-   var entropyBits = 32 * words.length / 3;
-
-   var checksumBits = words.length / 3;
-   var checksumMask = getUpperMask(checksumBits);
-
-   var checksum = utils.arrayify(utils.sha256(entropy.slice(0, entropyBits / 8)))[0];
-   checksum &= checksumMask;
-
-   if (checksum !== (entropy[entropy.length - 1] & checksumMask)) {
-       throw new Error('invalid checksum');
-   }
-
-   return utils.hexlify(entropy.slice(0, entropyBits / 8));
-}
-
-function entropyToMnemonic(entropy) {
-    entropy = utils.arrayify(entropy);
-
-    if ((entropy.length % 4) !== 0 || entropy.length < 16 || entropy.length > 32) {
-        throw new Error('invalid entropy');
-    }
-
-    var words = [0];
-
-    var remainingBits = 11;
-    for (var i = 0; i < entropy.length; i++) {
-
-        // Consume the whole byte (with still more to go)
-        if (remainingBits > 8) {
-            words[words.length - 1] <<= 8;
-            words[words.length - 1] |= entropy[i];
-
-            remainingBits -= 8;
-
-        // This byte will complete an 11-bit index
-        } else {
-            words[words.length - 1] <<= remainingBits;
-            words[words.length - 1] |= entropy[i] >> (8 - remainingBits);
-
-            // Start the next word
-            words.push(entropy[i] & getLowerMask(8 - remainingBits));
-
-            remainingBits += 3;
-        }
-    }
-
-    // Compute the checksum bits
-    var checksum = utils.arrayify(utils.sha256(entropy))[0];
-    var checksumBits = entropy.length / 4;
-    checksum &= getUpperMask(checksumBits);
-
-    // Shift the checksum into the word indices
-    words[words.length - 1] <<= checksumBits;
-    words[words.length - 1] |= (checksum >> (8 - checksumBits));
-
-    // Convert indices into words
-    for (var i = 0; i < words.length; i++) {
-        words[i] = wordlist[words[i]];
-    }
-
-    return words.join(' ');
-}
-
-function isValidMnemonic(mnemonic) {
-    try {
-        mnemonicToEntropy(mnemonic);
-        return true;
-    } catch (error) { }
-
-    return false;
-}
-
-module.exports = {
-    fromMnemonic: HDNode.fromMnemonic,
-    fromSeed: HDNode.fromSeed,
-
-    mnemonicToEntropy: mnemonicToEntropy,
-    entropyToMnemonic: entropyToMnemonic,
-    mnemonicToSeed: mnemonicToSeed,
-
-    isValidMnemonic: isValidMnemonic,
-};
 
 
 /***/ }),
@@ -6944,125 +5946,196 @@ module.exports = {
 "use strict";
 
 
-/**
- *  SigningKey
- *
- *
- */
+var curve = exports;
 
-var secp256k1 = new (__webpack_require__(5)).ec('secp256k1');
-var utils = (function() {
-    var convert = __webpack_require__(3);
-    return {
-        defineProperty: __webpack_require__(4).defineProperty,
-
-        arrayify: convert.arrayify,
-        hexlify: convert.hexlify,
-        padZeros: convert.padZeros,
-
-        getAddress: __webpack_require__(10).getAddress,
-
-        keccak256: __webpack_require__(11)
-    };
-})();
-
-var errors = __webpack_require__(6);
-
-
-function SigningKey(privateKey) {
-    errors.checkNew(this, SigningKey);
-
-    try {
-        privateKey = utils.arrayify(privateKey);
-        if (privateKey.length !== 32) {
-            errors.throwError('exactly 32 bytes required', errors.INVALID_ARGUMENT, { value: privateKey });
-        }
-    } catch(error) {
-        var params = { arg: 'privateKey', reason: error.reason, value: '[REDACTED]' }
-        if (error.value) {
-            if(typeof(error.value.length) === 'number') {
-                params.length = error.value.length;
-            }
-            params.type = typeof(error.value);
-        }
-        errors.throwError('invalid private key', error.code, params);
-    }
-
-    utils.defineProperty(this, 'privateKey', utils.hexlify(privateKey))
-
-    var keyPair = secp256k1.keyFromPrivate(privateKey);
-
-    utils.defineProperty(this, 'publicKey', '0x' + keyPair.getPublic(true, 'hex'))
-
-    var address = SigningKey.publicKeyToAddress('0x' + keyPair.getPublic(false, 'hex'));
-    utils.defineProperty(this, 'address', address)
-
-    utils.defineProperty(this, 'signDigest', function(digest) {
-        var signature = keyPair.sign(utils.arrayify(digest), {canonical: true});
-        var r = '0x' + signature.r.toString(16);
-        var s = '0x' + signature.s.toString(16);
-
-        return {
-            recoveryParam: signature.recoveryParam,
-            r: utils.hexlify(utils.padZeros(r, 32)),
-            s: utils.hexlify(utils.padZeros(s, 32))
-        }
-    });
-}
-
-utils.defineProperty(SigningKey, 'recover', function(digest, r, s, recoveryParam) {
-    var signature = {
-        r: utils.arrayify(r),
-        s: utils.arrayify(s)
-    };
-    var publicKey = secp256k1.recoverPubKey(utils.arrayify(digest), signature, recoveryParam);
-    return SigningKey.publicKeyToAddress('0x' + publicKey.encode('hex', false));
-});
-
-
-utils.defineProperty(SigningKey, 'getPublicKey', function(value, compressed) {
-    value = utils.arrayify(value);
-    compressed = !!compressed;
-
-    if (value.length === 32) {
-        var keyPair = secp256k1.keyFromPrivate(value);
-        return '0x' + keyPair.getPublic(compressed, 'hex');
-
-    } else if (value.length === 33) {
-        var keyPair = secp256k1.keyFromPublic(value);
-        return '0x' + keyPair.getPublic(compressed, 'hex');
-
-    } else if (value.length === 65) {
-        var keyPair = secp256k1.keyFromPublic(value);
-        return '0x' + keyPair.getPublic(compressed, 'hex');
-    }
-
-    throw new Error('invalid value');
-});
-
-utils.defineProperty(SigningKey, 'publicKeyToAddress', function(publicKey) {
-    publicKey = '0x' + SigningKey.getPublicKey(publicKey, false).slice(4);
-    return utils.getAddress('0x' + utils.keccak256(publicKey).substring(26));
-});
-
-module.exports = SigningKey;
+curve.base = __webpack_require__(75);
+curve.short = __webpack_require__(76);
+curve.mont = __webpack_require__(77);
+curve.edwards = __webpack_require__(78);
 
 
 /***/ }),
 /* 28 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayWithHoles = __webpack_require__(101);
+"use strict";
 
-var iterableToArrayLimit = __webpack_require__(102);
-
-var nonIterableRest = __webpack_require__(103);
-
-function _slicedToArray(arr, i) {
-  return arrayWithHoles(arr) || iterableToArrayLimit(arr, i) || nonIterableRest();
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var constants_1 = __webpack_require__(15);
+var errors = __importStar(__webpack_require__(3));
+var secp256k1_1 = __webpack_require__(24);
+var address_1 = __webpack_require__(10);
+var bignumber_1 = __webpack_require__(9);
+var bytes_1 = __webpack_require__(4);
+var keccak256_1 = __webpack_require__(12);
+var properties_1 = __webpack_require__(5);
+var RLP = __importStar(__webpack_require__(21));
+var abstract_provider_1 = __webpack_require__(17);
+///////////////////////////////
+function handleAddress(value) {
+    if (value === '0x') {
+        return null;
+    }
+    return address_1.getAddress(value);
 }
+function handleNumber(value) {
+    if (value === '0x') {
+        return constants_1.Zero;
+    }
+    return bignumber_1.bigNumberify(value);
+}
+var transactionFields = [
+    { name: 'nonce', maxLength: 32 },
+    { name: 'gasPrice', maxLength: 32 },
+    { name: 'gasLimit', maxLength: 32 },
+    { name: 'to', length: 20 },
+    { name: 'value', maxLength: 32 },
+    { name: 'data' },
+];
+var allowedTransactionKeys = {
+    chainId: true, data: true, gasLimit: true, gasPrice: true, nonce: true, to: true, value: true
+};
+function serialize(transaction, signature) {
+    properties_1.checkProperties(transaction, allowedTransactionKeys);
+    var raw = [];
+    transactionFields.forEach(function (fieldInfo) {
+        var value = transaction[fieldInfo.name] || ([]);
+        value = bytes_1.arrayify(bytes_1.hexlify(value));
+        // Fixed-width field
+        if (fieldInfo.length && value.length !== fieldInfo.length && value.length > 0) {
+            errors.throwError('invalid length for ' + fieldInfo.name, errors.INVALID_ARGUMENT, { arg: ('transaction' + fieldInfo.name), value: value });
+        }
+        // Variable-width (with a maximum)
+        if (fieldInfo.maxLength) {
+            value = bytes_1.stripZeros(value);
+            if (value.length > fieldInfo.maxLength) {
+                errors.throwError('invalid length for ' + fieldInfo.name, errors.INVALID_ARGUMENT, { arg: ('transaction' + fieldInfo.name), value: value });
+            }
+        }
+        raw.push(bytes_1.hexlify(value));
+    });
+    if (transaction.chainId != null && transaction.chainId !== 0) {
+        raw.push(bytes_1.hexlify(transaction.chainId));
+        raw.push('0x');
+        raw.push('0x');
+    }
+    var unsignedTransaction = RLP.encode(raw);
+    // Requesting an unsigned transation
+    if (!signature) {
+        return unsignedTransaction;
+    }
+    // The splitSignature will ensure the transaction has a recoveryParam in the
+    // case that the signTransaction function only adds a v.
+    var sig = bytes_1.splitSignature(signature);
+    // We pushed a chainId and null r, s on for hashing only; remove those
+    var v = 27 + sig.recoveryParam;
+    if (raw.length === 9) {
+        raw.pop();
+        raw.pop();
+        raw.pop();
+        v += transaction.chainId * 2 + 8;
+    }
+    raw.push(bytes_1.hexlify(v));
+    raw.push(bytes_1.stripZeros(bytes_1.arrayify(sig.r)));
+    raw.push(bytes_1.stripZeros(bytes_1.arrayify(sig.s)));
+    return RLP.encode(raw);
+}
+exports.serialize = serialize;
+function parse(rawTransaction) {
+    var transaction = RLP.decode(rawTransaction);
+    if (transaction.length !== 9 && transaction.length !== 6) {
+        errors.throwError('invalid raw transaction', errors.INVALID_ARGUMENT, { arg: 'rawTransactin', value: rawTransaction });
+    }
+    var tx = {
+        nonce: handleNumber(transaction[0]).toNumber(),
+        gasPrice: handleNumber(transaction[1]),
+        gasLimit: handleNumber(transaction[2]),
+        to: handleAddress(transaction[3]),
+        value: handleNumber(transaction[4]),
+        data: transaction[5],
+        chainId: 0
+    };
+    // Legacy unsigned transaction
+    if (transaction.length === 6) {
+        return tx;
+    }
+    try {
+        tx.v = bignumber_1.bigNumberify(transaction[6]).toNumber();
+    }
+    catch (error) {
+        errors.info(error);
+        return tx;
+    }
+    tx.r = bytes_1.hexZeroPad(transaction[7], 32);
+    tx.s = bytes_1.hexZeroPad(transaction[8], 32);
+    if (bignumber_1.bigNumberify(tx.r).isZero() && bignumber_1.bigNumberify(tx.s).isZero()) {
+        // EIP-155 unsigned transaction
+        tx.chainId = tx.v;
+        tx.v = 0;
+    }
+    else {
+        // Signed Tranasaction
+        tx.chainId = Math.floor((tx.v - 35) / 2);
+        if (tx.chainId < 0) {
+            tx.chainId = 0;
+        }
+        var recoveryParam = tx.v - 27;
+        var raw = transaction.slice(0, 6);
+        if (tx.chainId !== 0) {
+            raw.push(bytes_1.hexlify(tx.chainId));
+            raw.push('0x');
+            raw.push('0x');
+            recoveryParam -= tx.chainId * 2 + 8;
+        }
+        var digest = keccak256_1.keccak256(RLP.encode(raw));
+        try {
+            tx.from = secp256k1_1.recoverAddress(digest, { r: bytes_1.hexlify(tx.r), s: bytes_1.hexlify(tx.s), recoveryParam: recoveryParam });
+        }
+        catch (error) {
+            errors.info(error);
+        }
+        tx.hash = keccak256_1.keccak256(rawTransaction);
+    }
+    return tx;
+}
+exports.parse = parse;
+function populateTransaction(transaction, provider, from) {
+    if (!abstract_provider_1.Provider.isProvider(provider)) {
+        errors.throwError('missing provider', errors.INVALID_ARGUMENT, {
+            argument: 'provider',
+            value: provider
+        });
+    }
+    properties_1.checkProperties(transaction, allowedTransactionKeys);
+    var tx = properties_1.shallowCopy(transaction);
+    if (tx.to != null) {
+        tx.to = provider.resolveName(tx.to);
+    }
+    if (tx.gasPrice == null) {
+        tx.gasPrice = provider.getGasPrice();
+    }
+    if (tx.nonce == null) {
+        tx.nonce = provider.getTransactionCount(from);
+    }
+    if (tx.gasLimit == null) {
+        var estimate = properties_1.shallowCopy(tx);
+        estimate.from = from;
+        tx.gasLimit = provider.estimateGas(estimate);
+    }
+    if (tx.chainId == null) {
+        tx.chainId = provider.getNetwork().then(function (network) { return network.chainId; });
+    }
+    return properties_1.resolveProperties(tx);
+}
+exports.populateTransaction = populateTransaction;
 
-module.exports = _slicedToArray;
 
 /***/ }),
 /* 29 */
@@ -7070,416 +6143,1223 @@ module.exports = _slicedToArray;
 
 "use strict";
 
-
-// See: https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI
-
-var utils = (function() {
-    var AbiCoder = __webpack_require__(30);
-    var convert = __webpack_require__(3);
-    var properties = __webpack_require__(4);
-    var utf8 = __webpack_require__(8);
-
-    return {
-        defineFrozen: properties.defineFrozen,
-        defineProperty: properties.defineProperty,
-
-        coder: AbiCoder.defaultCoder,
-        parseSignature: AbiCoder.parseSignature,
-
-        arrayify: convert.arrayify,
-        concat: convert.concat,
-        isHexString: convert.isHexString,
-
-        toUtf8Bytes: utf8.toUtf8Bytes,
-
-        keccak256: __webpack_require__(11),
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
     };
 })();
-
-var errors = __webpack_require__(6);
-
-function parseParams(params) {
-    var names = [];
-    var types = [];
-
-    params.forEach(function(param) {
-        if (param.components != null) {
-            if (param.type.substring(0, 5) !== 'tuple') {
-                throw new Error('internal error; report on GitHub');
-            }
-            var suffix = '';
-            var arrayBracket = param.type.indexOf('[');
-            if (arrayBracket >= 0) { suffix = param.type.substring(arrayBracket); }
-
-            var result = parseParams(param.components);
-            names.push({ name: (param.name || null), names: result.names });
-            types.push('tuple(' + result.types.join(',') + ')' + suffix)
-        } else {
-            names.push(param.name || null);
-            types.push(param.type);
-        }
-    });
-
-    return {
-        names: names,
-        types: types
-    }
-}
-
-function populateDescription(object, items) {
-    for (var key in items) {
-        utils.defineProperty(object, key, items[key]);
-    }
-    return object;
-}
-
-/**
- *  - bytecode (optional; only for deploy)
- *  - type ("deploy")
- */
-function DeployDescription() { }
-
-/**
- *  - name
- *  - signature
- *  - sighash
- *  - 
- *  - 
- *  - 
- *  - 
- *  - type: ("call" | "transaction")
- */
-function FunctionDescription() { }
-
-/**
- *  - anonymous
- *  - name
- *  - signature
- *  - parse
- *  - topics
- *  - inputs
- *  - type ("event")
- */
-function EventDescription() { }
-
-function Indexed(value) {
-    utils.defineProperty(this, 'indexed', true);
-    utils.defineProperty(this, 'hash', value);
-}
-
-function Result() {}
-
-function Interface(abi) {
-    if (!(this instanceof Interface)) { throw new Error('missing new'); }
-
-    if (typeof(abi) === 'string') {
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var address_1 = __webpack_require__(10);
+var bignumber_1 = __webpack_require__(9);
+var bytes_1 = __webpack_require__(4);
+var hash_1 = __webpack_require__(16);
+var networks_1 = __webpack_require__(30);
+var properties_1 = __webpack_require__(5);
+var rlp_1 = __webpack_require__(21);
+var transaction_1 = __webpack_require__(28);
+var utf8_1 = __webpack_require__(6);
+var web_1 = __webpack_require__(31);
+var errors = __importStar(__webpack_require__(3));
+///////////////////////////////
+// Imported Abstracts
+var abstract_provider_1 = __webpack_require__(17);
+//////////////////////////////
+// Request and Response Checking
+// @TODO: not any?
+function check(format, object) {
+    var result = {};
+    for (var key in format) {
         try {
-            abi = JSON.parse(abi);
-        } catch (error) {
-            errors.throwError('could not parse ABI JSON', errors.INVALID_ARGUMENT, {
-                arg: 'abi',
-                errorMessage: error.message,
-                value: abi
-            });
+            var value = format[key](object[key]);
+            if (value !== undefined) {
+                result[key] = value;
+            }
+        }
+        catch (error) {
+            error.checkKey = key;
+            error.checkValue = object[key];
+            throw error;
         }
     }
-
-    var _abi = [];
-    abi.forEach(function(fragment) {
-        if (typeof(fragment) === 'string') {
-            fragment = utils.parseSignature(fragment);
+    return result;
+}
+function allowNull(check, nullValue) {
+    return (function (value) {
+        if (value == null) {
+            return nullValue;
         }
-        _abi.push(fragment);
+        return check(value);
     });
-
-    utils.defineFrozen(this, 'abi', _abi);
-
-    var methods = {}, events = {}, deploy = null;
-
-    utils.defineProperty(this, 'functions', methods);
-    utils.defineProperty(this, 'events', events);
-
-    function addMethod(method) {
-        switch (method.type) {
-            case 'constructor':
-                var func = (function() {
-                    var inputParams = parseParams(method.inputs);
-
-                    var func = function(bytecode) {
-                        if (!utils.isHexString(bytecode)) {
-                            errors.throwError('invalid contract bytecode', errors.INVALID_ARGUMENT, {
-                                arg: 'bytecode',
-                                type: typeof(bytecode),
-                                value: bytecode
-                            });
-                        }
-
-                        var params = Array.prototype.slice.call(arguments, 1);
-                        if (params.length < inputParams.types.length) {
-                            errors.throwError('missing constructor argument', errors.MISSING_ARGUMENT, {
-                                arg: (inputParams.names[params.length] || 'unknown'),
-                                count: params.length,
-                                expectedCount: inputParams.types.length
-                            });
-                        } else if (params.length > inputParams.types.length) {
-                            errors.throwError('too many constructor arguments', errors.UNEXPECTED_ARGUMENT, {
-                                count: params.length,
-                                expectedCount: inputParams.types.length
-                            });
-                        }
-
-                        try {
-                            var encodedParams = utils.coder.encode(method.inputs, params)
-                        } catch (error) {
-                            errors.throwError('invalid constructor argument', errors.INVALID_ARGUMENT, {
-                                arg: error.arg,
-                                reason: error.reason,
-                                value: error.value
-                            });
-                        }
-
-                        var result = {
-                            bytecode: bytecode + encodedParams.substring(2),
-                            type: 'deploy'
-                        }
-
-                        return populateDescription(new DeployDescription(), result);
+}
+function allowFalsish(check, replaceValue) {
+    return (function (value) {
+        if (!value) {
+            return replaceValue;
+        }
+        return check(value);
+    });
+}
+function arrayOf(check) {
+    return (function (array) {
+        if (!Array.isArray(array)) {
+            throw new Error('not an array');
+        }
+        var result = [];
+        array.forEach(function (value) {
+            result.push(check(value));
+        });
+        return result;
+    });
+}
+function checkHash(hash, requirePrefix) {
+    if (typeof (hash) === 'string') {
+        // geth-etc does add a "0x" prefix on receipt.root
+        if (!requirePrefix && hash.substring(0, 2) !== '0x') {
+            hash = '0x' + hash;
+        }
+        if (bytes_1.hexDataLength(hash) === 32) {
+            return hash.toLowerCase();
+        }
+    }
+    errors.throwError('invalid hash', errors.INVALID_ARGUMENT, { arg: 'hash', value: hash });
+    return null;
+}
+function checkNumber(number) {
+    return bignumber_1.bigNumberify(number).toNumber();
+}
+// Returns the difficulty as a number, or if too large (i.e. PoA network) null
+function checkDifficulty(value) {
+    var v = bignumber_1.bigNumberify(value);
+    try {
+        return v.toNumber();
+    }
+    catch (error) { }
+    return null;
+}
+function checkBoolean(value) {
+    if (typeof (value) === 'boolean') {
+        return value;
+    }
+    if (typeof (value) === 'string') {
+        if (value === 'true') {
+            return true;
+        }
+        if (value === 'false') {
+            return false;
+        }
+    }
+    throw new Error('invaid boolean - ' + value);
+}
+function checkUint256(uint256) {
+    if (!bytes_1.isHexString(uint256)) {
+        throw new Error('invalid uint256');
+    }
+    while (uint256.length < 66) {
+        uint256 = '0x0' + uint256.substring(2);
+    }
+    return uint256;
+}
+/*
+function checkString(string) {
+    if (typeof(string) !== 'string') { throw new Error('invalid string'); }
+    return string;
+}
+*/
+function checkBlockTag(blockTag) {
+    if (blockTag == null) {
+        return 'latest';
+    }
+    if (blockTag === 'earliest') {
+        return '0x0';
+    }
+    if (blockTag === 'latest' || blockTag === 'pending') {
+        return blockTag;
+    }
+    if (typeof (blockTag) === 'number') {
+        return bytes_1.hexStripZeros(bytes_1.hexlify(blockTag));
+    }
+    if (bytes_1.isHexString(blockTag)) {
+        return bytes_1.hexStripZeros(blockTag);
+    }
+    throw new Error('invalid blockTag');
+}
+var formatTransaction = {
+    hash: checkHash,
+    blockHash: allowNull(checkHash, null),
+    blockNumber: allowNull(checkNumber, null),
+    transactionIndex: allowNull(checkNumber, null),
+    confirmations: allowNull(checkNumber, null),
+    from: address_1.getAddress,
+    gasPrice: bignumber_1.bigNumberify,
+    gasLimit: bignumber_1.bigNumberify,
+    to: allowNull(address_1.getAddress, null),
+    value: bignumber_1.bigNumberify,
+    nonce: checkNumber,
+    data: bytes_1.hexlify,
+    r: allowNull(checkUint256),
+    s: allowNull(checkUint256),
+    v: allowNull(checkNumber),
+    creates: allowNull(address_1.getAddress, null),
+    raw: allowNull(bytes_1.hexlify),
+};
+function checkTransactionResponse(transaction) {
+    // Rename gas to gasLimit
+    if (transaction.gas != null && transaction.gasLimit == null) {
+        transaction.gasLimit = transaction.gas;
+    }
+    // Some clients (TestRPC) do strange things like return 0x0 for the
+    // 0 address; correct this to be a real address
+    if (transaction.to && bignumber_1.bigNumberify(transaction.to).isZero()) {
+        transaction.to = '0x0000000000000000000000000000000000000000';
+    }
+    // Rename input to data
+    if (transaction.input != null && transaction.data == null) {
+        transaction.data = transaction.input;
+    }
+    // If to and creates are empty, populate the creates from the transaction
+    if (transaction.to == null && transaction.creates == null) {
+        transaction.creates = address_1.getContractAddress(transaction);
+    }
+    // @TODO: use transaction.serialize? Have to add support for including v, r, and s...
+    if (!transaction.raw) {
+        // Very loose providers (e.g. TestRPC) don't provide a signature or raw
+        if (transaction.v && transaction.r && transaction.s) {
+            var raw = [
+                bytes_1.stripZeros(bytes_1.hexlify(transaction.nonce)),
+                bytes_1.stripZeros(bytes_1.hexlify(transaction.gasPrice)),
+                bytes_1.stripZeros(bytes_1.hexlify(transaction.gasLimit)),
+                (transaction.to || "0x"),
+                bytes_1.stripZeros(bytes_1.hexlify(transaction.value || '0x')),
+                bytes_1.hexlify(transaction.data || '0x'),
+                bytes_1.stripZeros(bytes_1.hexlify(transaction.v || '0x')),
+                bytes_1.stripZeros(bytes_1.hexlify(transaction.r)),
+                bytes_1.stripZeros(bytes_1.hexlify(transaction.s)),
+            ];
+            transaction.raw = rlp_1.encode(raw);
+        }
+    }
+    var result = check(formatTransaction, transaction);
+    var networkId = transaction.networkId;
+    // geth-etc returns chainId
+    if (transaction.chainId != null && networkId == null && result.v == null) {
+        networkId = transaction.chainId;
+    }
+    if (bytes_1.isHexString(networkId)) {
+        networkId = bignumber_1.bigNumberify(networkId).toNumber();
+    }
+    if (typeof (networkId) !== 'number' && result.v != null) {
+        networkId = (result.v - 35) / 2;
+        if (networkId < 0) {
+            networkId = 0;
+        }
+        networkId = parseInt(networkId);
+    }
+    if (typeof (networkId) !== 'number') {
+        networkId = 0;
+    }
+    result.networkId = networkId;
+    // 0x0000... should actually be null
+    if (result.blockHash && result.blockHash.replace(/0/g, '') === 'x') {
+        result.blockHash = null;
+    }
+    return result;
+}
+var formatBlock = {
+    hash: checkHash,
+    parentHash: checkHash,
+    number: checkNumber,
+    timestamp: checkNumber,
+    nonce: allowNull(bytes_1.hexlify),
+    difficulty: checkDifficulty,
+    gasLimit: bignumber_1.bigNumberify,
+    gasUsed: bignumber_1.bigNumberify,
+    miner: address_1.getAddress,
+    extraData: bytes_1.hexlify,
+    transactions: allowNull(arrayOf(checkHash)),
+};
+var formatBlockWithTransactions = properties_1.shallowCopy(formatBlock);
+formatBlockWithTransactions.transactions = allowNull(arrayOf(checkTransactionResponse));
+function checkBlock(block, includeTransactions) {
+    if (block.author != null && block.miner == null) {
+        block.miner = block.author;
+    }
+    return check(includeTransactions ? formatBlockWithTransactions : formatBlock, block);
+}
+var formatTransactionRequest = {
+    from: allowNull(address_1.getAddress),
+    nonce: allowNull(checkNumber),
+    gasLimit: allowNull(bignumber_1.bigNumberify),
+    gasPrice: allowNull(bignumber_1.bigNumberify),
+    to: allowNull(address_1.getAddress),
+    value: allowNull(bignumber_1.bigNumberify),
+    data: allowNull(bytes_1.hexlify),
+};
+function checkTransactionRequest(transaction) {
+    return check(formatTransactionRequest, transaction);
+}
+var formatTransactionReceiptLog = {
+    transactionLogIndex: allowNull(checkNumber),
+    transactionIndex: checkNumber,
+    blockNumber: checkNumber,
+    transactionHash: checkHash,
+    address: address_1.getAddress,
+    topics: arrayOf(checkHash),
+    data: bytes_1.hexlify,
+    logIndex: checkNumber,
+    blockHash: checkHash,
+};
+function checkTransactionReceiptLog(log) {
+    return check(formatTransactionReceiptLog, log);
+}
+var formatTransactionReceipt = {
+    to: allowNull(address_1.getAddress, null),
+    from: allowNull(address_1.getAddress, null),
+    contractAddress: allowNull(address_1.getAddress, null),
+    transactionIndex: checkNumber,
+    root: allowNull(checkHash),
+    gasUsed: bignumber_1.bigNumberify,
+    logsBloom: allowNull(bytes_1.hexlify),
+    blockHash: checkHash,
+    transactionHash: checkHash,
+    logs: arrayOf(checkTransactionReceiptLog),
+    blockNumber: checkNumber,
+    confirmations: allowNull(checkNumber, null),
+    cumulativeGasUsed: bignumber_1.bigNumberify,
+    status: allowNull(checkNumber)
+};
+function checkTransactionReceipt(transactionReceipt) {
+    //var status = transactionReceipt.status;
+    //var root = transactionReceipt.root;
+    var result = check(formatTransactionReceipt, transactionReceipt);
+    result.logs.forEach(function (entry, index) {
+        if (entry.transactionLogIndex == null) {
+            entry.transactionLogIndex = index;
+        }
+    });
+    if (transactionReceipt.status != null) {
+        result.byzantium = true;
+    }
+    return result;
+}
+function checkTopics(topics) {
+    if (Array.isArray(topics)) {
+        topics.forEach(function (topic) {
+            checkTopics(topic);
+        });
+    }
+    else if (topics != null) {
+        checkHash(topics);
+    }
+    return topics;
+}
+var formatFilter = {
+    fromBlock: allowNull(checkBlockTag, undefined),
+    toBlock: allowNull(checkBlockTag, undefined),
+    address: allowNull(address_1.getAddress, undefined),
+    topics: allowNull(checkTopics, undefined),
+};
+var formatFilterByBlock = {
+    blockHash: allowNull(checkHash, undefined),
+    address: allowNull(address_1.getAddress, undefined),
+    topics: allowNull(checkTopics, undefined),
+};
+function checkFilter(filter) {
+    if (filter && filter.blockHash) {
+        return check(formatFilterByBlock, filter);
+    }
+    return check(formatFilter, filter);
+}
+var formatLog = {
+    blockNumber: allowNull(checkNumber),
+    blockHash: allowNull(checkHash),
+    transactionIndex: checkNumber,
+    removed: allowNull(checkBoolean),
+    address: address_1.getAddress,
+    data: allowFalsish(bytes_1.hexlify, '0x'),
+    topics: arrayOf(checkHash),
+    transactionHash: checkHash,
+    logIndex: checkNumber,
+};
+function checkLog(log) {
+    return check(formatLog, log);
+}
+//////////////////////////////
+// Event Serializeing
+function serializeTopics(topics) {
+    return topics.map(function (topic) {
+        if (typeof (topic) === 'string') {
+            return topic;
+        }
+        else if (Array.isArray(topic)) {
+            topic.forEach(function (topic) {
+                if (topic !== null && bytes_1.hexDataLength(topic) !== 32) {
+                    errors.throwError('invalid topic', errors.INVALID_ARGUMENT, { argument: 'topic', value: topic });
+                }
+            });
+            return topic.join(',');
+        }
+        else if (topic === null) {
+            return '';
+        }
+        return errors.throwError('invalid topic value', errors.INVALID_ARGUMENT, { argument: 'topic', value: topic });
+    }).join('&');
+}
+function deserializeTopics(data) {
+    return data.split(/&/g).map(function (topic) {
+        var comps = topic.split(',');
+        if (comps.length === 1) {
+            if (comps[0] === '') {
+                return null;
+            }
+            return topic;
+        }
+        return comps.map(function (topic) {
+            if (topic === '') {
+                return null;
+            }
+            return topic;
+        });
+    });
+}
+function getEventTag(eventName) {
+    if (typeof (eventName) === 'string') {
+        if (bytes_1.hexDataLength(eventName) === 20) {
+            return 'address:' + address_1.getAddress(eventName);
+        }
+        eventName = eventName.toLowerCase();
+        if (bytes_1.hexDataLength(eventName) === 32) {
+            return 'tx:' + eventName;
+        }
+        if (eventName.indexOf(':') === -1) {
+            return eventName;
+        }
+    }
+    else if (Array.isArray(eventName)) {
+        return 'filter::' + serializeTopics(eventName);
+    }
+    else if (eventName && typeof (eventName) === 'object') {
+        return 'filter:' + (eventName.address || '') + ':' + serializeTopics(eventName.topics || []);
+    }
+    throw new Error('invalid event - ' + eventName);
+}
+//////////////////////////////
+// Helper Object
+function getTime() {
+    return (new Date()).getTime();
+}
+var BaseProvider = /** @class */ (function (_super) {
+    __extends(BaseProvider, _super);
+    function BaseProvider(network) {
+        var _this = _super.call(this) || this;
+        errors.checkNew(_this, abstract_provider_1.Provider);
+        if (network instanceof Promise) {
+            properties_1.defineReadOnly(_this, 'ready', network.then(function (network) {
+                properties_1.defineReadOnly(_this, '_network', network);
+                return network;
+            }));
+            // Squash any "unhandled promise" errors; the don't need to be handled
+            _this.ready.catch(function (error) { });
+        }
+        else {
+            var knownNetwork = networks_1.getNetwork((network == null) ? 'homestead' : network);
+            if (knownNetwork) {
+                properties_1.defineReadOnly(_this, '_network', knownNetwork);
+                properties_1.defineReadOnly(_this, 'ready', Promise.resolve(_this._network));
+            }
+            else {
+                errors.throwError('invalid network', errors.INVALID_ARGUMENT, { arg: 'network', value: network });
+            }
+        }
+        _this._lastBlockNumber = -2;
+        // Balances being watched for changes
+        _this._balances = {};
+        // Events being listened to
+        _this._events = [];
+        _this._pollingInterval = 4000;
+        _this._emitted = { block: -2 };
+        _this._fastQueryDate = 0;
+        return _this;
+    }
+    BaseProvider.prototype._doPoll = function () {
+        var _this = this;
+        this.getBlockNumber().then(function (blockNumber) {
+            _this._setFastBlockNumber(blockNumber);
+            // If the block hasn't changed, meh.
+            if (blockNumber === _this._lastBlockNumber) {
+                return;
+            }
+            // First polling cycle, trigger a "block" events
+            if (_this._emitted.block === -2) {
+                _this._emitted.block = blockNumber - 1;
+            }
+            // Notify all listener for each block that has passed
+            for (var i = _this._emitted.block + 1; i <= blockNumber; i++) {
+                _this.emit('block', i);
+            }
+            // The emitted block was updated, check for obsolete events
+            if (_this._emitted.block !== blockNumber) {
+                _this._emitted.block = blockNumber;
+                Object.keys(_this._emitted).forEach(function (key) {
+                    // The block event does not expire
+                    if (key === 'block') {
+                        return;
                     }
-
-                    utils.defineFrozen(func, 'inputs', inputParams);
-                    utils.defineProperty(func, 'payable', (method.payable == null || !!method.payable))
-
-                    return func;
-                })();
-
-                if (!deploy) { deploy = func; }
-
-                break;
-
-            case 'function':
-                var func = (function() {
-                    var inputParams = parseParams(method.inputs);
-                    var outputParams = parseParams(method.outputs);
-
-                    var signature = '(' + inputParams.types.join(',') + ')';
-                    signature = signature.replace(/tuple/g, '');
-                    signature = method.name + signature;
-
-                    var parse = function(data) {
-                        try {
-                            return utils.coder.decode(method.outputs, utils.arrayify(data));
-                        } catch(error) {
-                            errors.throwError('invalid data for function output', errors.INVALID_ARGUMENT, {
-                                arg: 'data',
-                                errorArg: error.arg,
-                                errorValue: error.value,
-                                value: data,
-                                reason: error.reason
-                            });
+                    // The block we were at when we emitted this event
+                    var eventBlockNumber = _this._emitted[key];
+                    // We cannot garbage collect pending transactions or blocks here
+                    // They should be garbage collected by the Provider when setting
+                    // "pending" events
+                    if (eventBlockNumber === 'pending') {
+                        return;
+                    }
+                    // Evict any transaction hashes or block hashes over 12 blocks
+                    // old, since they should not return null anyways
+                    if (blockNumber - eventBlockNumber > 12) {
+                        delete _this._emitted[key];
+                    }
+                });
+            }
+            // First polling cycle
+            if (_this._lastBlockNumber === -2) {
+                _this._lastBlockNumber = blockNumber - 1;
+            }
+            // Sweep balances and remove addresses we no longer have events for
+            var newBalances = {};
+            // Find all transaction hashes we are waiting on
+            var uniqueEventTags = {};
+            _this._events.forEach(function (event) {
+                uniqueEventTags[event.tag] = true;
+            });
+            Object.keys(uniqueEventTags).forEach(function (tag) {
+                var comps = tag.split(':');
+                switch (comps[0]) {
+                    case 'tx': {
+                        var hash_2 = comps[1];
+                        _this.getTransactionReceipt(hash_2).then(function (receipt) {
+                            if (!receipt || receipt.blockNumber == null) {
+                                return null;
+                            }
+                            _this._emitted['t:' + hash_2] = receipt.blockNumber;
+                            _this.emit(hash_2, receipt);
+                            return null;
+                        }).catch(function (error) { _this.emit('error', error); });
+                        break;
+                    }
+                    case 'address': {
+                        var address_2 = comps[1];
+                        if (_this._balances[address_2]) {
+                            newBalances[address_2] = _this._balances[address_2];
                         }
-                    };
-
-                    var sighash = utils.keccak256(utils.toUtf8Bytes(signature)).substring(0, 10);
-                    var func = function() {
-                        var result = {
-                            name: method.name,
-                            signature: signature,
-                            sighash: sighash,
-                            type: ((method.constant) ? 'call': 'transaction')
+                        _this.getBalance(address_2, 'latest').then(function (balance) {
+                            var lastBalance = _this._balances[address_2];
+                            if (lastBalance && balance.eq(lastBalance)) {
+                                return;
+                            }
+                            _this._balances[address_2] = balance;
+                            _this.emit(address_2, balance);
+                            return null;
+                        }).catch(function (error) { _this.emit('error', error); });
+                        break;
+                    }
+                    case 'filter': {
+                        var topics = deserializeTopics(comps[2]);
+                        var filter_1 = {
+                            address: comps[1],
+                            fromBlock: _this._lastBlockNumber + 1,
+                            toBlock: blockNumber,
+                            topics: topics
                         };
-
-                        var params = Array.prototype.slice.call(arguments, 0);
-
-                        if (params.length < inputParams.types.length) {
-                            errors.throwError('missing input argument', errors.MISSING_ARGUMENT, {
-                                arg: (inputParams.names[params.length] || 'unknown'),
-                                count: params.length,
-                                expectedCount: inputParams.types.length,
-                                name: method.name
-                            });
-                        } else if (params.length > inputParams.types.length) {
-                            errors.throwError('too many input arguments', errors.UNEXPECTED_ARGUMENT, {
-                                count: params.length,
-                                expectedCount: inputParams.types.length
-                            });
+                        if (!filter_1.address) {
+                            delete filter_1.address;
                         }
-
-                        try {
-                            var encodedParams = utils.coder.encode(method.inputs, params);
-                        } catch (error) {
-                            errors.throwError('invalid input argument', errors.INVALID_ARGUMENT, {
-                                arg: error.arg,
-                                reason: error.reason,
-                                value: error.value
+                        _this.getLogs(filter_1).then(function (logs) {
+                            if (logs.length === 0) {
+                                return;
+                            }
+                            logs.forEach(function (log) {
+                                _this._emitted['b:' + log.blockHash] = log.blockNumber;
+                                _this._emitted['t:' + log.transactionHash] = log.blockNumber;
+                                _this.emit(filter_1, log);
                             });
-                        }
-
-                        result.data = sighash + encodedParams.substring(2);
-                        result.parse = parse;
-
-                        return populateDescription(new FunctionDescription(), result);
+                            return null;
+                        }).catch(function (error) { _this.emit('error', error); });
+                        break;
                     }
-
-                    utils.defineFrozen(func, 'inputs', inputParams);
-                    utils.defineFrozen(func, 'outputs', outputParams);
-
-                    utils.defineProperty(func, 'payable', (method.payable == null || !!method.payable))
-
-                    utils.defineProperty(func, 'parseResult', parse);
-
-                    utils.defineProperty(func, 'signature', signature);
-                    utils.defineProperty(func, 'sighash', sighash);
-
-                    return func;
-                })();
-
-                // Expose the first (and hopefully unique named function
-                if (method.name && methods[method.name] == null) {
-                    utils.defineProperty(methods, method.name, func);
                 }
-
-                // Expose all methods by their signature, for overloaded functions
-                if (methods[func.signature] == null) {
-                    utils.defineProperty(methods, func.signature, func);
-                }
-
-                break;
-
-            case 'event':
-                var func = (function() {
-                    var inputParams = parseParams(method.inputs);
-
-                    var signature = '(' + inputParams.types.join(',') + ')';
-                    signature = signature.replace(/tuple/g, '');
-                    signature = method.name + signature;
-
-                    var result = {
-                        anonymous: (!!method.anonymous),
-                        name: method.name,
-                        signature: signature,
-                        type: 'event'
-                    };
-
-                    result.parse = function(topics, data) {
-                        if (data == null) {
-                            data = topics;
-                            topics = null;
-                        }
-
-                        // Strip the signature off of non-anonymous topics
-                        if (topics != null && !method.anonymous) { topics = topics.slice(1); }
-
-                        var inputIndexed = [], inputNonIndexed = [];
-                        var inputDynamic = [];
-                        method.inputs.forEach(function(param, index) {
-
-                            if (param.indexed) {
-                                if (param.type === 'string' || param.type === 'bytes' || param.type.indexOf('[') >= 0 || param.type.substring(0, 5) === 'tuple') {
-                                    inputIndexed.push({ type: 'bytes32', name: (param.name || '')});
-                                    inputDynamic.push(true);
-                                } else {
-                                    inputIndexed.push(param);
-                                    inputDynamic.push(false);
-                                }
-                            } else {
-                                inputNonIndexed.push(param);
-                                inputDynamic.push(false);
-                            }
-                        });
-
-                        if (topics != null) {
-                            var resultIndexed = utils.coder.decode(
-                                inputIndexed,
-                                utils.concat(topics)
-                            );
-                        }
-
-                        var resultNonIndexed = utils.coder.decode(
-                            inputNonIndexed,
-                            utils.arrayify(data)
-                        );
-
-                        var result = new Result();
-                        var nonIndexedIndex = 0, indexedIndex = 0;
-                        method.inputs.forEach(function(input, index) {
-                            if (input.indexed) {
-                                if (topics == null) {
-                                    result[index] = new Indexed(null);
-
-                                } else if (inputDynamic[index]) {
-                                    result[index] = new Indexed(resultIndexed[indexedIndex++]);
-                                } else {
-                                    result[index] = resultIndexed[indexedIndex++];
-                                }
-                            } else {
-                                result[index] = resultNonIndexed[nonIndexedIndex++];
-                            }
-                            if (input.name) { result[input.name] = result[index]; }
-                        });
-
-                        result.length = method.inputs.length;
-
-                        return result;
-                    };
-
-                    var func =  populateDescription(new EventDescription(), result)
-                    utils.defineFrozen(func, 'topics', [ utils.keccak256(utils.toUtf8Bytes(signature)) ]);
-                    utils.defineFrozen(func, 'inputs', inputParams);
-                    return func;
-                })();
-
-                // Expose the first (and hopefully unique) event name
-                if (method.name && events[method.name] == null) {
-                    utils.defineProperty(events, method.name, func);
-                }
-
-                // Expose all events by their signature, for overloaded functions
-                if (methods[func.signature] == null) {
-                    utils.defineProperty(methods, func.signature, func);
-                }
-
-                break;
-
-            case 'fallback':
-                // Nothing to do for fallback
-                break;
-
-            default:
-                console.log('WARNING: unsupported ABI type - ' + method.type);
-                break;
+            });
+            _this._lastBlockNumber = blockNumber;
+            _this._balances = newBalances;
+            return null;
+        }).catch(function (error) { });
+        this.doPoll();
+    };
+    BaseProvider.prototype.resetEventsBlock = function (blockNumber) {
+        this._lastBlockNumber = blockNumber - 1;
+        if (this.polling) {
+            this._doPoll();
         }
     };
-
-    _abi.forEach(addMethod, this);
-
-    // If there wasn't a constructor, create the default constructor
-    if (!deploy) {
-        addMethod({type: 'constructor', inputs: []});
-    }
-
-    utils.defineProperty(this, 'deployFunction', deploy);
-}
-
-utils.defineProperty(Interface.prototype, 'parseTransaction', function(tx) {
-    var sighash = tx.data.substring(0, 10).toLowerCase();
-    for (var name in this.functions) {
-        if (name.indexOf('(') === -1) { continue; }
-        var func = this.functions[name];
-        if (func.sighash === sighash) {
-            var result = utils.coder.decode(func.inputs.types, '0x' + tx.data.substring(10));
-            return {
-                args: result,
-                signature: func.signature,
-                sighash: func.sighash,
-                parse: func.parseResult,
-                value: tx.value,
-            };
+    Object.defineProperty(BaseProvider.prototype, "network", {
+        get: function () {
+            return this._network;
+        },
+        enumerable: true,
+        configurable: true
+    });
+    BaseProvider.prototype.getNetwork = function () {
+        return this.ready;
+    };
+    Object.defineProperty(BaseProvider.prototype, "blockNumber", {
+        get: function () {
+            return this._fastBlockNumber;
+        },
+        enumerable: true,
+        configurable: true
+    });
+    Object.defineProperty(BaseProvider.prototype, "polling", {
+        get: function () {
+            return (this._poller != null);
+        },
+        set: function (value) {
+            var _this = this;
+            setTimeout(function () {
+                if (value && !_this._poller) {
+                    _this._poller = setInterval(_this._doPoll.bind(_this), _this.pollingInterval);
+                }
+                else if (!value && _this._poller) {
+                    clearInterval(_this._poller);
+                    _this._poller = null;
+                }
+            }, 0);
+        },
+        enumerable: true,
+        configurable: true
+    });
+    Object.defineProperty(BaseProvider.prototype, "pollingInterval", {
+        get: function () {
+            return this._pollingInterval;
+        },
+        set: function (value) {
+            var _this = this;
+            if (typeof (value) !== 'number' || value <= 0 || parseInt(String(value)) != value) {
+                throw new Error('invalid polling interval');
+            }
+            this._pollingInterval = value;
+            if (this._poller) {
+                clearInterval(this._poller);
+                this._poller = setInterval(function () { _this._doPoll(); }, this._pollingInterval);
+            }
+        },
+        enumerable: true,
+        configurable: true
+    });
+    BaseProvider.prototype._getFastBlockNumber = function () {
+        var _this = this;
+        var now = getTime();
+        // Stale block number, request a newer value
+        if ((now - this._fastQueryDate) > 2 * this._pollingInterval) {
+            this._fastQueryDate = now;
+            this._fastBlockNumberPromise = this.getBlockNumber().then(function (blockNumber) {
+                if (_this._fastBlockNumber == null || blockNumber > _this._fastBlockNumber) {
+                    _this._fastBlockNumber = blockNumber;
+                }
+                return _this._fastBlockNumber;
+            });
         }
-    }
-    return null;
-});
-
-module.exports = Interface;
+        return this._fastBlockNumberPromise;
+    };
+    BaseProvider.prototype._setFastBlockNumber = function (blockNumber) {
+        // Older block, maybe a stale request
+        if (this._fastBlockNumber != null && blockNumber < this._fastBlockNumber) {
+            return;
+        }
+        // Update the time we updated the blocknumber
+        this._fastQueryDate = getTime();
+        // Newer block number, use  it
+        if (this._fastBlockNumber == null || blockNumber > this._fastBlockNumber) {
+            this._fastBlockNumber = blockNumber;
+            this._fastBlockNumberPromise = Promise.resolve(blockNumber);
+        }
+    };
+    // @TODO: Add .poller which must be an event emitter with a 'start', 'stop' and 'block' event;
+    //        this will be used once we move to the WebSocket or other alternatives to polling
+    BaseProvider.prototype.waitForTransaction = function (transactionHash, confirmations) {
+        var _this = this;
+        if (confirmations == null) {
+            confirmations = 1;
+        }
+        return this.getTransactionReceipt(transactionHash).then(function (receipt) {
+            if (confirmations === 0 || (receipt && receipt.confirmations >= confirmations)) {
+                return receipt;
+            }
+            return (new Promise(function (resolve) {
+                var handler = function (receipt) {
+                    if (receipt.confirmations < confirmations) {
+                        return;
+                    }
+                    _this.removeListener(transactionHash, handler);
+                    resolve(receipt);
+                };
+                _this.on(transactionHash, handler);
+            }));
+        });
+    };
+    BaseProvider.prototype.getBlockNumber = function () {
+        var _this = this;
+        return this.ready.then(function () {
+            return _this.perform('getBlockNumber', {}).then(function (result) {
+                var value = parseInt(result);
+                if (value != result) {
+                    throw new Error('invalid response - getBlockNumber');
+                }
+                _this._setFastBlockNumber(value);
+                return value;
+            });
+        });
+    };
+    BaseProvider.prototype.getGasPrice = function () {
+        var _this = this;
+        return this.ready.then(function () {
+            return _this.perform('getGasPrice', {}).then(function (result) {
+                return bignumber_1.bigNumberify(result);
+            });
+        });
+    };
+    BaseProvider.prototype.getBalance = function (addressOrName, blockTag) {
+        var _this = this;
+        return this.ready.then(function () {
+            return properties_1.resolveProperties({ addressOrName: addressOrName, blockTag: blockTag }).then(function (_a) {
+                var addressOrName = _a.addressOrName, blockTag = _a.blockTag;
+                return _this.resolveName(addressOrName).then(function (address) {
+                    var params = { address: address, blockTag: checkBlockTag(blockTag) };
+                    return _this.perform('getBalance', params).then(function (result) {
+                        return bignumber_1.bigNumberify(result);
+                    });
+                });
+            });
+        });
+    };
+    BaseProvider.prototype.getTransactionCount = function (addressOrName, blockTag) {
+        var _this = this;
+        return this.ready.then(function () {
+            return properties_1.resolveProperties({ addressOrName: addressOrName, blockTag: blockTag }).then(function (_a) {
+                var addressOrName = _a.addressOrName, blockTag = _a.blockTag;
+                return _this.resolveName(addressOrName).then(function (address) {
+                    var params = { address: address, blockTag: checkBlockTag(blockTag) };
+                    return _this.perform('getTransactionCount', params).then(function (result) {
+                        return bignumber_1.bigNumberify(result).toNumber();
+                    });
+                });
+            });
+        });
+    };
+    BaseProvider.prototype.getCode = function (addressOrName, blockTag) {
+        var _this = this;
+        return this.ready.then(function () {
+            return properties_1.resolveProperties({ addressOrName: addressOrName, blockTag: blockTag }).then(function (_a) {
+                var addressOrName = _a.addressOrName, blockTag = _a.blockTag;
+                return _this.resolveName(addressOrName).then(function (address) {
+                    var params = { address: address, blockTag: checkBlockTag(blockTag) };
+                    return _this.perform('getCode', params).then(function (result) {
+                        return bytes_1.hexlify(result);
+                    });
+                });
+            });
+        });
+    };
+    BaseProvider.prototype.getStorageAt = function (addressOrName, position, blockTag) {
+        var _this = this;
+        return this.ready.then(function () {
+            return properties_1.resolveProperties({ addressOrName: addressOrName, position: position, blockTag: blockTag }).then(function (_a) {
+                var addressOrName = _a.addressOrName, position = _a.position, blockTag = _a.blockTag;
+                return _this.resolveName(addressOrName).then(function (address) {
+                    var params = {
+                        address: address,
+                        blockTag: checkBlockTag(blockTag),
+                        position: bytes_1.hexStripZeros(bytes_1.hexlify(position)),
+                    };
+                    return _this.perform('getStorageAt', params).then(function (result) {
+                        return bytes_1.hexlify(result);
+                    });
+                });
+            });
+        });
+    };
+    BaseProvider.prototype.sendTransaction = function (signedTransaction) {
+        var _this = this;
+        return this.ready.then(function () {
+            return properties_1.resolveProperties({ signedTransaction: signedTransaction }).then(function (_a) {
+                var signedTransaction = _a.signedTransaction;
+                var params = { signedTransaction: bytes_1.hexlify(signedTransaction) };
+                return _this.perform('sendTransaction', params).then(function (hash) {
+                    return _this._wrapTransaction(transaction_1.parse(signedTransaction), hash);
+                }, function (error) {
+                    error.transaction = transaction_1.parse(signedTransaction);
+                    if (error.transaction.hash) {
+                        error.transactionHash = error.transaction.hash;
+                    }
+                    throw error;
+                });
+            });
+        });
+    };
+    // This should be called by any subclass wrapping a TransactionResponse
+    BaseProvider.prototype._wrapTransaction = function (tx, hash) {
+        var _this = this;
+        if (hash != null && bytes_1.hexDataLength(hash) !== 32) {
+            throw new Error('invalid response - sendTransaction');
+        }
+        var result = tx;
+        // Check the hash we expect is the same as the hash the server reported
+        if (hash != null && tx.hash !== hash) {
+            errors.throwError('Transaction hash mismatch from Provider.sendTransaction.', errors.UNKNOWN_ERROR, { expectedHash: tx.hash, returnedHash: hash });
+        }
+        // @TODO: (confirmations? number, timeout? number)
+        result.wait = function (confirmations) {
+            // We know this transaction *must* exist (whether it gets mined is
+            // another story), so setting an emitted value forces us to
+            // wait even if the node returns null for the receipt
+            if (confirmations !== 0) {
+                _this._emitted['t:' + tx.hash] = 'pending';
+            }
+            return _this.waitForTransaction(tx.hash, confirmations).then(function (receipt) {
+                if (receipt == null && confirmations === 0) {
+                    return null;
+                }
+                // No longer pending, allow the polling loop to garbage collect this
+                _this._emitted['t:' + tx.hash] = receipt.blockNumber;
+                if (receipt.status === 0) {
+                    errors.throwError('transaction failed', errors.CALL_EXCEPTION, {
+                        transactionHash: tx.hash,
+                        transaction: tx
+                    });
+                }
+                return receipt;
+            });
+        };
+        return result;
+    };
+    BaseProvider.prototype.call = function (transaction, blockTag) {
+        var _this = this;
+        var tx = properties_1.shallowCopy(transaction);
+        return this.ready.then(function () {
+            return properties_1.resolveProperties({ blockTag: blockTag, tx: tx }).then(function (_a) {
+                var blockTag = _a.blockTag, tx = _a.tx;
+                return _this._resolveNames(tx, ['to', 'from']).then(function (tx) {
+                    var params = { blockTag: checkBlockTag(blockTag), transaction: checkTransactionRequest(tx) };
+                    return _this.perform('call', params).then(function (result) {
+                        return bytes_1.hexlify(result);
+                    });
+                });
+            });
+        });
+    };
+    BaseProvider.prototype.estimateGas = function (transaction) {
+        var _this = this;
+        var tx = {
+            to: transaction.to,
+            from: transaction.from,
+            data: transaction.data,
+            gasPrice: transaction.gasPrice,
+            value: transaction.value
+        };
+        return this.ready.then(function () {
+            return properties_1.resolveProperties(tx).then(function (tx) {
+                return _this._resolveNames(tx, ['to', 'from']).then(function (tx) {
+                    var params = { transaction: checkTransactionRequest(tx) };
+                    return _this.perform('estimateGas', params).then(function (result) {
+                        return bignumber_1.bigNumberify(result);
+                    });
+                });
+            });
+        });
+    };
+    BaseProvider.prototype.getBlock = function (blockHashOrBlockTag, includeTransactions) {
+        var _this = this;
+        return this.ready.then(function () {
+            return properties_1.resolveProperties({ blockHashOrBlockTag: blockHashOrBlockTag }).then(function (_a) {
+                var blockHashOrBlockTag = _a.blockHashOrBlockTag;
+                try {
+                    var blockHash_1 = bytes_1.hexlify(blockHashOrBlockTag);
+                    if (bytes_1.hexDataLength(blockHash_1) === 32) {
+                        return web_1.poll(function () {
+                            return _this.perform('getBlock', { blockHash: blockHash_1, includeTransactions: !!includeTransactions }).then(function (block) {
+                                if (block == null) {
+                                    if (_this._emitted['b:' + blockHash_1] == null) {
+                                        return null;
+                                    }
+                                    return undefined;
+                                }
+                                return checkBlock(block, includeTransactions);
+                            });
+                        }, { onceBlock: _this });
+                    }
+                }
+                catch (error) { }
+                try {
+                    var blockNumber_1 = -128;
+                    var blockTag_1 = checkBlockTag(blockHashOrBlockTag);
+                    if (bytes_1.isHexString(blockTag_1)) {
+                        blockNumber_1 = parseInt(blockTag_1.substring(2), 16);
+                    }
+                    return web_1.poll(function () {
+                        return _this.perform('getBlock', { blockTag: blockTag_1, includeTransactions: !!includeTransactions }).then(function (block) {
+                            if (block == null) {
+                                if (blockNumber_1 <= _this._emitted.block) {
+                                    return undefined;
+                                }
+                                return null;
+                            }
+                            return checkBlock(block, includeTransactions);
+                        });
+                    }, { onceBlock: _this });
+                }
+                catch (error) { }
+                throw new Error('invalid block hash or block tag');
+            });
+        });
+    };
+    BaseProvider.prototype.getTransaction = function (transactionHash) {
+        var _this = this;
+        return this.ready.then(function () {
+            return properties_1.resolveProperties({ transactionHash: transactionHash }).then(function (_a) {
+                var transactionHash = _a.transactionHash;
+                var params = { transactionHash: checkHash(transactionHash, true) };
+                return web_1.poll(function () {
+                    return _this.perform('getTransaction', params).then(function (result) {
+                        if (result == null) {
+                            if (_this._emitted['t:' + transactionHash] == null) {
+                                return null;
+                            }
+                            return undefined;
+                        }
+                        var tx = BaseProvider.checkTransactionResponse(result);
+                        if (tx.blockNumber == null) {
+                            tx.confirmations = 0;
+                        }
+                        else if (tx.confirmations == null) {
+                            return _this._getFastBlockNumber().then(function (blockNumber) {
+                                // Add the confirmations using the fast block number (pessimistic)
+                                var confirmations = (blockNumber - tx.blockNumber) + 1;
+                                if (confirmations <= 0) {
+                                    confirmations = 1;
+                                }
+                                tx.confirmations = confirmations;
+                                return _this._wrapTransaction(tx);
+                            });
+                        }
+                        return _this._wrapTransaction(tx);
+                    });
+                }, { onceBlock: _this });
+            });
+        });
+    };
+    BaseProvider.prototype.getTransactionReceipt = function (transactionHash) {
+        var _this = this;
+        return this.ready.then(function () {
+            return properties_1.resolveProperties({ transactionHash: transactionHash }).then(function (_a) {
+                var transactionHash = _a.transactionHash;
+                var params = { transactionHash: checkHash(transactionHash, true) };
+                return web_1.poll(function () {
+                    return _this.perform('getTransactionReceipt', params).then(function (result) {
+                        if (result == null) {
+                            if (_this._emitted['t:' + transactionHash] == null) {
+                                return null;
+                            }
+                            return undefined;
+                        }
+                        // "geth-etc" returns receipts before they are ready
+                        if (result.blockHash == null) {
+                            return undefined;
+                        }
+                        var receipt = checkTransactionReceipt(result);
+                        if (receipt.blockNumber == null) {
+                            receipt.confirmations = 0;
+                        }
+                        else if (receipt.confirmations == null) {
+                            return _this._getFastBlockNumber().then(function (blockNumber) {
+                                // Add the confirmations using the fast block number (pessimistic)
+                                var confirmations = (blockNumber - receipt.blockNumber) + 1;
+                                if (confirmations <= 0) {
+                                    confirmations = 1;
+                                }
+                                receipt.confirmations = confirmations;
+                                return receipt;
+                            });
+                        }
+                        return receipt;
+                    });
+                }, { onceBlock: _this });
+            });
+        });
+    };
+    BaseProvider.prototype.getLogs = function (filter) {
+        var _this = this;
+        return this.ready.then(function () {
+            return properties_1.resolveProperties(filter).then(function (filter) {
+                return _this._resolveNames(filter, ['address']).then(function (filter) {
+                    var params = { filter: checkFilter(filter) };
+                    return _this.perform('getLogs', params).then(function (result) {
+                        return arrayOf(checkLog)(result);
+                    });
+                });
+            });
+        });
+    };
+    BaseProvider.prototype.getEtherPrice = function () {
+        var _this = this;
+        return this.ready.then(function () {
+            return _this.perform('getEtherPrice', {}).then(function (result) {
+                // @TODO: Check valid float
+                return result;
+            });
+        });
+    };
+    // @TODO: Could probably use resolveProperties instead?
+    BaseProvider.prototype._resolveNames = function (object, keys) {
+        var promises = [];
+        var result = properties_1.shallowCopy(object);
+        keys.forEach(function (key) {
+            if (result[key] == null) {
+                return;
+            }
+            promises.push(this.resolveName(result[key]).then(function (address) {
+                result[key] = address;
+                return;
+            }));
+        }, this);
+        return Promise.all(promises).then(function () { return result; });
+    };
+    BaseProvider.prototype._getResolver = function (name) {
+        var _this = this;
+        // Get the resolver from the blockchain
+        return this.getNetwork().then(function (network) {
+            // No ENS...
+            if (!network.ensAddress) {
+                errors.throwError('network does support ENS', errors.UNSUPPORTED_OPERATION, { operation: 'ENS', network: network.name });
+            }
+            // keccak256('resolver(bytes32)')
+            var data = '0x0178b8bf' + hash_1.namehash(name).substring(2);
+            var transaction = { to: network.ensAddress, data: data };
+            return _this.call(transaction).then(function (data) {
+                // extract the address from the data
+                if (bytes_1.hexDataLength(data) !== 32) {
+                    return null;
+                }
+                return address_1.getAddress(bytes_1.hexDataSlice(data, 12));
+            });
+        });
+    };
+    BaseProvider.prototype.resolveName = function (name) {
+        var _this = this;
+        // If it is a promise, resolve it then recurse
+        if (name instanceof Promise) {
+            return name.then(function (addressOrName) {
+                return _this.resolveName(addressOrName);
+            });
+        }
+        // If it is already an address, nothing to resolve
+        try {
+            return Promise.resolve(address_1.getAddress(name));
+        }
+        catch (error) { }
+        var self = this;
+        var nodeHash = hash_1.namehash(name);
+        // Get the addr from the resovler
+        return this._getResolver(name).then(function (resolverAddress) {
+            // keccak256('addr(bytes32)')
+            var data = '0x3b3b57de' + nodeHash.substring(2);
+            var transaction = { to: resolverAddress, data: data };
+            return self.call(transaction);
+            // extract the address from the data
+        }).then(function (data) {
+            if (bytes_1.hexDataLength(data) !== 32) {
+                return null;
+            }
+            var address = address_1.getAddress(bytes_1.hexDataSlice(data, 12));
+            if (address === '0x0000000000000000000000000000000000000000') {
+                return null;
+            }
+            return address;
+        });
+    };
+    BaseProvider.prototype.lookupAddress = function (address) {
+        var _this = this;
+        if (address instanceof Promise) {
+            return address.then(function (address) {
+                return _this.lookupAddress(address);
+            });
+        }
+        address = address_1.getAddress(address);
+        var name = address.substring(2) + '.addr.reverse';
+        var nodehash = hash_1.namehash(name);
+        var self = this;
+        return this._getResolver(name).then(function (resolverAddress) {
+            if (!resolverAddress) {
+                return null;
+            }
+            // keccak('name(bytes32)')
+            var data = '0x691f3431' + nodehash.substring(2);
+            var transaction = { to: resolverAddress, data: data };
+            return self.call(transaction);
+        }).then(function (data) {
+            // Strip off the "0x"
+            data = data.substring(2);
+            // Strip off the dynamic string pointer (0x20)
+            if (data.length < 64) {
+                return null;
+            }
+            data = data.substring(64);
+            if (data.length < 64) {
+                return null;
+            }
+            var length = bignumber_1.bigNumberify('0x' + data.substring(0, 64)).toNumber();
+            data = data.substring(64);
+            if (2 * length > data.length) {
+                return null;
+            }
+            var name = utf8_1.toUtf8String('0x' + data.substring(0, 2 * length));
+            // Make sure the reverse record matches the foward record
+            return self.resolveName(name).then(function (addr) {
+                if (addr != address) {
+                    return null;
+                }
+                return name;
+            });
+        });
+    };
+    BaseProvider.checkTransactionResponse = function (transaction) {
+        return checkTransactionResponse(transaction);
+    };
+    BaseProvider.prototype.doPoll = function () {
+    };
+    BaseProvider.prototype.perform = function (method, params) {
+        errors.throwError(method + ' not implemented', errors.NOT_IMPLEMENTED, { operation: method });
+        return null;
+    };
+    BaseProvider.prototype._startPending = function () {
+        errors.warn('WARNING: this provider does not support pending events');
+    };
+    BaseProvider.prototype._stopPending = function () {
+    };
+    BaseProvider.prototype._addEventListener = function (eventName, listener, once) {
+        this._events.push({
+            tag: getEventTag(eventName),
+            listener: listener,
+            once: once,
+        });
+        if (eventName === 'pending') {
+            this._startPending();
+        }
+        this.polling = true;
+    };
+    BaseProvider.prototype.on = function (eventName, listener) {
+        this._addEventListener(eventName, listener, false);
+        return this;
+    };
+    BaseProvider.prototype.once = function (eventName, listener) {
+        this._addEventListener(eventName, listener, true);
+        return this;
+    };
+    BaseProvider.prototype.addEventListener = function (eventName, listener) {
+        return this.on(eventName, listener);
+    };
+    BaseProvider.prototype.emit = function (eventName) {
+        var _this = this;
+        var args = [];
+        for (var _i = 1; _i < arguments.length; _i++) {
+            args[_i - 1] = arguments[_i];
+        }
+        var result = false;
+        var eventTag = getEventTag(eventName);
+        this._events = this._events.filter(function (event) {
+            if (event.tag !== eventTag) {
+                return true;
+            }
+            setTimeout(function () {
+                event.listener.apply(_this, args);
+            }, 0);
+            result = true;
+            return !(event.once);
+        });
+        if (this.listenerCount() === 0) {
+            this.polling = false;
+        }
+        return result;
+    };
+    BaseProvider.prototype.listenerCount = function (eventName) {
+        if (!eventName) {
+            return this._events.length;
+        }
+        var eventTag = getEventTag(eventName);
+        return this._events.filter(function (event) {
+            return (event.tag === eventTag);
+        }).length;
+    };
+    BaseProvider.prototype.listeners = function (eventName) {
+        var eventTag = getEventTag(eventName);
+        return this._events.filter(function (event) {
+            return (event.tag === eventTag);
+        }).map(function (event) {
+            return event.listener;
+        });
+    };
+    BaseProvider.prototype.removeAllListeners = function (eventName) {
+        if (eventName == null) {
+            this._events = [];
+            this._stopPending();
+        }
+        else {
+            var eventTag_1 = getEventTag(eventName);
+            this._events = this._events.filter(function (event) {
+                return (event.tag !== eventTag_1);
+            });
+            if (eventName === 'pending') {
+                this._stopPending();
+            }
+        }
+        if (this._events.length === 0) {
+            this.polling = false;
+        }
+        return this;
+    };
+    BaseProvider.prototype.removeListener = function (eventName, listener) {
+        var found = false;
+        var eventTag = getEventTag(eventName);
+        this._events = this._events.filter(function (event) {
+            if (event.tag !== eventTag || event.listener != listener) {
+                return true;
+            }
+            if (found) {
+                return true;
+            }
+            found = true;
+            return false;
+        });
+        if (eventName === 'pending' && this.listenerCount('pending') === 0) {
+            this._stopPending();
+        }
+        if (this.listenerCount() === 0) {
+            this.polling = false;
+        }
+        return this;
+    };
+    return BaseProvider;
+}(abstract_provider_1.Provider));
+exports.BaseProvider = BaseProvider;
+properties_1.defineReadOnly(abstract_provider_1.Provider, 'inherits', properties_1.inheritable(abstract_provider_1.Provider));
 
 
 /***/ }),
@@ -7488,117 +7368,897 @@ module.exports = Interface;
 
 "use strict";
 
-
-// See: https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI
-
-var utils = (function() {
-    var convert = __webpack_require__(3);
-    var utf8 = __webpack_require__(8);
-
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var errors = __importStar(__webpack_require__(3));
+function ethDefaultProvider(network) {
+    return function (providers) {
+        var providerList = [];
+        if (providers.InfuraProvider) {
+            providerList.push(new providers.InfuraProvider(network));
+        }
+        if (providers.EtherscanProvider) {
+            providerList.push(new providers.EtherscanProvider(network));
+        }
+        if (providerList.length === 0) {
+            return null;
+        }
+        if (providers.FallbackProvider) {
+            return new providers.FallbackProvider(providerList);
+            ;
+        }
+        return providerList[0];
+    };
+}
+function etcDefaultProvider(url, network) {
+    return function (providers) {
+        if (providers.JsonRpcProvider) {
+            return new providers.JsonRpcProvider(url, network);
+        }
+        return null;
+    };
+}
+var homestead = {
+    chainId: 1,
+    ensAddress: "0x314159265dd8dbb310642f98f50c066173c1259b",
+    name: "homestead",
+    _defaultProvider: ethDefaultProvider('homestead')
+};
+var ropsten = {
+    chainId: 3,
+    ensAddress: "0x112234455c3a32fd11230c42e7bccd4a84e02010",
+    name: "ropsten",
+    _defaultProvider: ethDefaultProvider('ropsten')
+};
+var networks = {
+    unspecified: {
+        chainId: 0,
+        name: 'unspecified'
+    },
+    homestead: homestead,
+    mainnet: homestead,
+    morden: {
+        chainId: 2,
+        name: 'morden'
+    },
+    ropsten: ropsten,
+    testnet: ropsten,
+    rinkeby: {
+        chainId: 4,
+        ensAddress: "0xe7410170f87102DF0055eB195163A03B7F2Bff4A",
+        name: 'rinkeby',
+        _defaultProvider: ethDefaultProvider('rinkeby')
+    },
+    goerli: {
+        chainId: 5,
+        ensAddress: "0x112234455c3a32fd11230c42e7bccd4a84e02010",
+        name: "goerli",
+        _defaultProvider: ethDefaultProvider('goerli')
+    },
+    kovan: {
+        chainId: 42,
+        name: 'kovan',
+        _defaultProvider: ethDefaultProvider('kovan')
+    },
+    classic: {
+        chainId: 61,
+        name: 'classic',
+        _defaultProvider: etcDefaultProvider('https://web3.gastracker.io', 'classic')
+    },
+    classicTestnet: {
+        chainId: 62,
+        name: 'classicTestnet',
+        _defaultProvider: etcDefaultProvider('https://web3.gastracker.io/morden', 'classicTestnet')
+    }
+};
+/**
+ *  getNetwork
+ *
+ *  Converts a named common networks or chain ID (network ID) to a Network
+ *  and verifies a network is a valid Network..
+ */
+function getNetwork(network) {
+    // No network (null)
+    if (network == null) {
+        return null;
+    }
+    if (typeof (network) === 'number') {
+        for (var name_1 in networks) {
+            var n_1 = networks[name_1];
+            if (n_1.chainId === network) {
+                return {
+                    name: n_1.name,
+                    chainId: n_1.chainId,
+                    ensAddress: (n_1.ensAddress || null),
+                    _defaultProvider: (n_1._defaultProvider || null)
+                };
+            }
+        }
+        return {
+            chainId: network,
+            name: 'unknown'
+        };
+    }
+    if (typeof (network) === 'string') {
+        var n_2 = networks[network];
+        if (n_2 == null) {
+            return null;
+        }
+        return {
+            name: n_2.name,
+            chainId: n_2.chainId,
+            ensAddress: n_2.ensAddress,
+            _defaultProvider: (n_2._defaultProvider || null)
+        };
+    }
+    var n = networks[network.name];
+    // Not a standard network; check that it is a valid network in general
+    if (!n) {
+        if (typeof (network.chainId) !== 'number') {
+            errors.throwError('invalid network chainId', errors.INVALID_ARGUMENT, { arg: 'network', value: network });
+        }
+        return network;
+    }
+    // Make sure the chainId matches the expected network chainId (or is 0; disable EIP-155)
+    if (network.chainId !== 0 && network.chainId !== n.chainId) {
+        errors.throwError('network chainId mismatch', errors.INVALID_ARGUMENT, { arg: 'network', value: network });
+    }
+    // Standard Network (allow overriding the ENS address)
     return {
-        defineProperty: __webpack_require__(4).defineProperty,
+        name: network.name,
+        chainId: n.chainId,
+        ensAddress: (network.ensAddress || n.ensAddress || null),
+        _defaultProvider: (network._defaultProvider || n._defaultProvider || null)
+    };
+}
+exports.getNetwork = getNetwork;
 
-        arrayify: convert.arrayify,
-        padZeros: convert.padZeros,
 
-        bigNumberify: __webpack_require__(12).bigNumberify,
+/***/ }),
+/* 31 */
+/***/ (function(module, exports, __webpack_require__) {
 
-        getAddress: __webpack_require__(10).getAddress,
+"use strict";
 
-        concat: convert.concat,
-        isHexString: convert.isHexString,
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var xmlhttprequest_1 = __webpack_require__(93);
+var base64_1 = __webpack_require__(48);
+var properties_1 = __webpack_require__(5);
+var utf8_1 = __webpack_require__(6);
+var errors = __importStar(__webpack_require__(3));
+function fetchJson(connection, json, processFunc) {
+    var headers = {};
+    var url = null;
+    var timeout = 2 * 60 * 1000;
+    if (typeof (connection) === 'string') {
+        url = connection;
+    }
+    else if (typeof (connection) === 'object') {
+        if (connection.url == null) {
+            errors.throwError('missing URL', errors.MISSING_ARGUMENT, { arg: 'url' });
+        }
+        url = connection.url;
+        if (typeof (connection.timeout) === 'number' && connection.timeout > 0) {
+            timeout = connection.timeout;
+        }
+        if (connection.headers) {
+            for (var key in connection.headers) {
+                headers[key.toLowerCase()] = { key: key, value: String(connection.headers[key]) };
+            }
+        }
+        if (connection.user != null && connection.password != null) {
+            if (url.substring(0, 6) !== 'https:' && connection.allowInsecure !== true) {
+                errors.throwError('basic authentication requires a secure https url', errors.INVALID_ARGUMENT, { arg: 'url', url: url, user: connection.user, password: '[REDACTED]' });
+            }
+            var authorization = connection.user + ':' + connection.password;
+            headers['authorization'] = {
+                key: 'Authorization',
+                value: 'Basic ' + base64_1.encode(utf8_1.toUtf8Bytes(authorization))
+            };
+        }
+    }
+    return new Promise(function (resolve, reject) {
+        var request = new xmlhttprequest_1.XMLHttpRequest();
+        var timer = null;
+        timer = setTimeout(function () {
+            if (timer == null) {
+                return;
+            }
+            timer = null;
+            reject(new Error('timeout'));
+            setTimeout(function () {
+                request.abort();
+            }, 0);
+        }, timeout);
+        var cancelTimeout = function () {
+            if (timer == null) {
+                return;
+            }
+            clearTimeout(timer);
+            timer = null;
+        };
+        if (json) {
+            request.open('POST', url, true);
+            headers['content-type'] = { key: 'Content-Type', value: 'application/json' };
+        }
+        else {
+            request.open('GET', url, true);
+        }
+        Object.keys(headers).forEach(function (key) {
+            var header = headers[key];
+            request.setRequestHeader(header.key, header.value);
+        });
+        request.onreadystatechange = function () {
+            if (request.readyState !== 4) {
+                return;
+            }
+            if (request.status != 200) {
+                cancelTimeout();
+                // @TODO: not any!
+                var error = new Error('invalid response - ' + request.status);
+                error.statusCode = request.status;
+                if (request.responseText) {
+                    error.responseText = request.responseText;
+                }
+                reject(error);
+                return;
+            }
+            var result = null;
+            try {
+                result = JSON.parse(request.responseText);
+            }
+            catch (error) {
+                cancelTimeout();
+                // @TODO: not any!
+                var jsonError = new Error('invalid json response');
+                jsonError.orginialError = error;
+                jsonError.responseText = request.responseText;
+                if (json != null) {
+                    jsonError.requestBody = json;
+                }
+                jsonError.url = url;
+                reject(jsonError);
+                return;
+            }
+            if (processFunc) {
+                try {
+                    result = processFunc(result);
+                }
+                catch (error) {
+                    cancelTimeout();
+                    error.url = url;
+                    error.body = json;
+                    error.responseText = request.responseText;
+                    reject(error);
+                    return;
+                }
+            }
+            cancelTimeout();
+            resolve(result);
+        };
+        request.onerror = function (error) {
+            cancelTimeout();
+            reject(error);
+        };
+        try {
+            if (json != null) {
+                request.send(json);
+            }
+            else {
+                request.send();
+            }
+        }
+        catch (error) {
+            cancelTimeout();
+            // @TODO: not any!
+            var connectionError = new Error('connection error');
+            connectionError.error = error;
+            reject(connectionError);
+        }
+    });
+}
+exports.fetchJson = fetchJson;
+function poll(func, options) {
+    if (!options) {
+        options = {};
+    }
+    options = properties_1.shallowCopy(options);
+    if (options.floor == null) {
+        options.floor = 0;
+    }
+    if (options.ceiling == null) {
+        options.ceiling = 10000;
+    }
+    if (options.interval == null) {
+        options.interval = 250;
+    }
+    return new Promise(function (resolve, reject) {
+        var timer = null;
+        var done = false;
+        // Returns true if cancel was successful. Unsuccessful cancel means we're already done.
+        var cancel = function () {
+            if (done) {
+                return false;
+            }
+            done = true;
+            if (timer) {
+                clearTimeout(timer);
+            }
+            return true;
+        };
+        if (options.timeout) {
+            timer = setTimeout(function () {
+                if (cancel()) {
+                    reject(new Error('timeout'));
+                }
+            }, options.timeout);
+        }
+        var fastTimeout = options.fastRetry || null;
+        var attempt = 0;
+        function check() {
+            return func().then(function (result) {
+                // If we have a result, or are allowed null then we're done
+                if (result !== undefined) {
+                    if (cancel()) {
+                        resolve(result);
+                    }
+                }
+                else if (options.onceBlock) {
+                    options.onceBlock.once('block', check);
+                    // Otherwise, exponential back-off (up to 10s) our next request
+                }
+                else if (!done) {
+                    attempt++;
+                    var timeout = options.interval * parseInt(String(Math.random() * Math.pow(2, attempt)));
+                    if (timeout < options.floor) {
+                        timeout = options.floor;
+                    }
+                    if (timeout > options.ceiling) {
+                        timeout = options.ceiling;
+                    }
+                    // Fast Timeout, means we quickly try again the first time
+                    if (fastTimeout) {
+                        attempt--;
+                        timeout = fastTimeout;
+                        fastTimeout = null;
+                    }
+                    setTimeout(check, timeout);
+                }
+                return null;
+            }, function (error) {
+                if (cancel()) {
+                    reject(error);
+                }
+            });
+        }
+        check();
+    });
+}
+exports.poll = poll;
 
-        toUtf8Bytes: utf8.toUtf8Bytes,
-        toUtf8String: utf8.toUtf8String,
 
-        hexlify: convert.hexlify,
+/***/ }),
+/* 32 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
     };
 })();
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+// See: https://github.com/ethereum/wiki/wiki/JSON-RPC
+var base_provider_1 = __webpack_require__(29);
+var abstract_signer_1 = __webpack_require__(22);
+var errors = __importStar(__webpack_require__(3));
+var address_1 = __webpack_require__(10);
+var bytes_1 = __webpack_require__(4);
+var networks_1 = __webpack_require__(30);
+var properties_1 = __webpack_require__(5);
+var utf8_1 = __webpack_require__(6);
+var web_1 = __webpack_require__(31);
+function timer(timeout) {
+    return new Promise(function (resolve) {
+        setTimeout(function () {
+            resolve();
+        }, timeout);
+    });
+}
+function getResult(payload) {
+    if (payload.error) {
+        // @TODO: not any
+        var error = new Error(payload.error.message);
+        error.code = payload.error.code;
+        error.data = payload.error.data;
+        throw error;
+    }
+    return payload.result;
+}
+function getLowerCase(value) {
+    if (value) {
+        return value.toLowerCase();
+    }
+    return value;
+}
+var _constructorGuard = {};
+var JsonRpcSigner = /** @class */ (function (_super) {
+    __extends(JsonRpcSigner, _super);
+    function JsonRpcSigner(constructorGuard, provider, addressOrIndex) {
+        var _this = _super.call(this) || this;
+        errors.checkNew(_this, JsonRpcSigner);
+        if (constructorGuard !== _constructorGuard) {
+            throw new Error('do not call the JsonRpcSigner constructor directly; use provider.getSigner');
+        }
+        properties_1.defineReadOnly(_this, 'provider', provider);
+        // Statically attach to a given address
+        if (addressOrIndex) {
+            if (typeof (addressOrIndex) === 'string') {
+                properties_1.defineReadOnly(_this, '_address', address_1.getAddress(addressOrIndex));
+            }
+            else if (typeof (addressOrIndex) === 'number') {
+                properties_1.defineReadOnly(_this, '_index', addressOrIndex);
+            }
+            else {
+                errors.throwError('invalid address or index', errors.INVALID_ARGUMENT, { argument: 'addressOrIndex', value: addressOrIndex });
+            }
+        }
+        else {
+            properties_1.defineReadOnly(_this, '_index', 0);
+        }
+        return _this;
+    }
+    JsonRpcSigner.prototype.getAddress = function () {
+        var _this = this;
+        if (this._address) {
+            return Promise.resolve(this._address);
+        }
+        return this.provider.send('eth_accounts', []).then(function (accounts) {
+            if (accounts.length <= _this._index) {
+                errors.throwError('unknown account #' + _this._index, errors.UNSUPPORTED_OPERATION, { operation: 'getAddress' });
+            }
+            _this._address = address_1.getAddress(accounts[_this._index]);
+            return _this._address;
+        });
+    };
+    JsonRpcSigner.prototype.getBalance = function (blockTag) {
+        return this.provider.getBalance(this.getAddress(), blockTag);
+    };
+    JsonRpcSigner.prototype.getTransactionCount = function (blockTag) {
+        return this.provider.getTransactionCount(this.getAddress(), blockTag);
+    };
+    JsonRpcSigner.prototype.sendUncheckedTransaction = function (transaction) {
+        var _this = this;
+        transaction = properties_1.shallowCopy(transaction);
+        var fromAddress = this.getAddress().then(function (address) {
+            if (address) {
+                address = address.toLowerCase();
+            }
+            return address;
+        });
+        // The JSON-RPC for eth_sendTransaction uses 90000 gas; if the user
+        // wishes to use this, it is easy to specify explicitly, otherwise
+        // we look it up for them.
+        if (transaction.gasLimit == null) {
+            var estimate = properties_1.shallowCopy(transaction);
+            estimate.from = fromAddress;
+            transaction.gasLimit = this.provider.estimateGas(estimate);
+        }
+        return Promise.all([
+            properties_1.resolveProperties(transaction),
+            fromAddress
+        ]).then(function (results) {
+            var tx = results[0];
+            var hexTx = JsonRpcProvider.hexlifyTransaction(tx);
+            hexTx.from = results[1];
+            return _this.provider.send('eth_sendTransaction', [hexTx]).then(function (hash) {
+                return hash;
+            }, function (error) {
+                if (error.responseText) {
+                    // See: JsonRpcProvider.sendTransaction (@TODO: Expose a ._throwError??)
+                    if (error.responseText.indexOf('insufficient funds') >= 0) {
+                        errors.throwError('insufficient funds', errors.INSUFFICIENT_FUNDS, {
+                            transaction: tx
+                        });
+                    }
+                    if (error.responseText.indexOf('nonce too low') >= 0) {
+                        errors.throwError('nonce has already been used', errors.NONCE_EXPIRED, {
+                            transaction: tx
+                        });
+                    }
+                    if (error.responseText.indexOf('replacement transaction underpriced') >= 0) {
+                        errors.throwError('replacement fee too low', errors.REPLACEMENT_UNDERPRICED, {
+                            transaction: tx
+                        });
+                    }
+                }
+                throw error;
+            });
+        });
+    };
+    JsonRpcSigner.prototype.sendTransaction = function (transaction) {
+        var _this = this;
+        return this.sendUncheckedTransaction(transaction).then(function (hash) {
+            return web_1.poll(function () {
+                return _this.provider.getTransaction(hash).then(function (tx) {
+                    if (tx === null) {
+                        return undefined;
+                    }
+                    return _this.provider._wrapTransaction(tx, hash);
+                });
+            }, { fastRetry: 250, onceBlock: _this.provider }).catch(function (error) {
+                error.transactionHash = hash;
+                throw error;
+            });
+        });
+    };
+    JsonRpcSigner.prototype.signMessage = function (message) {
+        var _this = this;
+        var data = ((typeof (message) === 'string') ? utf8_1.toUtf8Bytes(message) : message);
+        return this.getAddress().then(function (address) {
+            // https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_sign
+            return _this.provider.send('eth_sign', [address.toLowerCase(), bytes_1.hexlify(data)]);
+        });
+    };
+    JsonRpcSigner.prototype.unlock = function (password) {
+        var provider = this.provider;
+        return this.getAddress().then(function (address) {
+            return provider.send('personal_unlockAccount', [address.toLowerCase(), password, null]);
+        });
+    };
+    return JsonRpcSigner;
+}(abstract_signer_1.Signer));
+exports.JsonRpcSigner = JsonRpcSigner;
+var allowedTransactionKeys = {
+    chainId: true, data: true, gasLimit: true, gasPrice: true, nonce: true, to: true, value: true
+};
+var JsonRpcProvider = /** @class */ (function (_super) {
+    __extends(JsonRpcProvider, _super);
+    function JsonRpcProvider(url, network) {
+        var _this = this;
+        // One parameter, but it is a network name, so swap it with the URL
+        if (typeof (url) === 'string') {
+            if (network === null && networks_1.getNetwork(url)) {
+                network = url;
+                url = null;
+            }
+        }
+        if (network) {
+            // The network has been specified explicitly, we can use it
+            _this = _super.call(this, network) || this;
+        }
+        else {
+            // The network is unknown, query the JSON-RPC for it
+            var ready = new Promise(function (resolve, reject) {
+                setTimeout(function () {
+                    _this.send('net_version', []).then(function (result) {
+                        return resolve(networks_1.getNetwork(parseInt(result)));
+                    }).catch(function (error) {
+                        reject(error);
+                    });
+                });
+            });
+            _this = _super.call(this, ready) || this;
+        }
+        errors.checkNew(_this, JsonRpcProvider);
+        // Default URL
+        if (!url) {
+            url = 'http://localhost:8545';
+        }
+        if (typeof (url) === 'string') {
+            _this.connection = {
+                url: url
+            };
+        }
+        else {
+            _this.connection = url;
+        }
+        return _this;
+    }
+    JsonRpcProvider.prototype.getSigner = function (addressOrIndex) {
+        return new JsonRpcSigner(_constructorGuard, this, addressOrIndex);
+    };
+    JsonRpcProvider.prototype.listAccounts = function () {
+        return this.send('eth_accounts', []).then(function (accounts) {
+            return accounts.map(function (a) { return address_1.getAddress(a); });
+        });
+    };
+    JsonRpcProvider.prototype.send = function (method, params) {
+        var _this = this;
+        var request = {
+            method: method,
+            params: params,
+            id: 42,
+            jsonrpc: "2.0"
+        };
+        return web_1.fetchJson(this.connection, JSON.stringify(request), getResult).then(function (result) {
+            _this.emit('debug', {
+                action: 'send',
+                request: request,
+                response: result,
+                provider: _this
+            });
+            return result;
+        });
+    };
+    JsonRpcProvider.prototype.perform = function (method, params) {
+        switch (method) {
+            case 'getBlockNumber':
+                return this.send('eth_blockNumber', []);
+            case 'getGasPrice':
+                return this.send('eth_gasPrice', []);
+            case 'getBalance':
+                return this.send('eth_getBalance', [getLowerCase(params.address), params.blockTag]);
+            case 'getTransactionCount':
+                return this.send('eth_getTransactionCount', [getLowerCase(params.address), params.blockTag]);
+            case 'getCode':
+                return this.send('eth_getCode', [getLowerCase(params.address), params.blockTag]);
+            case 'getStorageAt':
+                return this.send('eth_getStorageAt', [getLowerCase(params.address), params.position, params.blockTag]);
+            case 'sendTransaction':
+                return this.send('eth_sendRawTransaction', [params.signedTransaction]).catch(function (error) {
+                    if (error.responseText) {
+                        // "insufficient funds for gas * price + value"
+                        if (error.responseText.indexOf('insufficient funds') > 0) {
+                            errors.throwError('insufficient funds', errors.INSUFFICIENT_FUNDS, {});
+                        }
+                        // "nonce too low"
+                        if (error.responseText.indexOf('nonce too low') > 0) {
+                            errors.throwError('nonce has already been used', errors.NONCE_EXPIRED, {});
+                        }
+                        // "replacement transaction underpriced"
+                        if (error.responseText.indexOf('replacement transaction underpriced') > 0) {
+                            errors.throwError('replacement fee too low', errors.REPLACEMENT_UNDERPRICED, {});
+                        }
+                    }
+                    throw error;
+                });
+            case 'getBlock':
+                if (params.blockTag) {
+                    return this.send('eth_getBlockByNumber', [params.blockTag, !!params.includeTransactions]);
+                }
+                else if (params.blockHash) {
+                    return this.send('eth_getBlockByHash', [params.blockHash, !!params.includeTransactions]);
+                }
+                return Promise.reject(new Error('invalid block tag or block hash'));
+            case 'getTransaction':
+                return this.send('eth_getTransactionByHash', [params.transactionHash]);
+            case 'getTransactionReceipt':
+                return this.send('eth_getTransactionReceipt', [params.transactionHash]);
+            case 'call':
+                return this.send('eth_call', [JsonRpcProvider.hexlifyTransaction(params.transaction, { from: true }), params.blockTag]);
+            case 'estimateGas':
+                return this.send('eth_estimateGas', [JsonRpcProvider.hexlifyTransaction(params.transaction, { from: true })]);
+            case 'getLogs':
+                if (params.filter && params.filter.address != null) {
+                    params.filter.address = getLowerCase(params.filter.address);
+                }
+                return this.send('eth_getLogs', [params.filter]);
+            default:
+                break;
+        }
+        errors.throwError(method + ' not implemented', errors.NOT_IMPLEMENTED, { operation: method });
+        return null;
+    };
+    JsonRpcProvider.prototype._startPending = function () {
+        if (this._pendingFilter != null) {
+            return;
+        }
+        var self = this;
+        var pendingFilter = this.send('eth_newPendingTransactionFilter', []);
+        this._pendingFilter = pendingFilter;
+        pendingFilter.then(function (filterId) {
+            function poll() {
+                self.send('eth_getFilterChanges', [filterId]).then(function (hashes) {
+                    if (self._pendingFilter != pendingFilter) {
+                        return null;
+                    }
+                    var seq = Promise.resolve();
+                    hashes.forEach(function (hash) {
+                        // @TODO: This should be garbage collected at some point... How? When?
+                        self._emitted['t:' + hash.toLowerCase()] = 'pending';
+                        seq = seq.then(function () {
+                            return self.getTransaction(hash).then(function (tx) {
+                                self.emit('pending', tx);
+                                return null;
+                            });
+                        });
+                    });
+                    return seq.then(function () {
+                        return timer(1000);
+                    });
+                }).then(function () {
+                    if (self._pendingFilter != pendingFilter) {
+                        self.send('eth_uninstallFilter', [filterId]);
+                        return;
+                    }
+                    setTimeout(function () { poll(); }, 0);
+                    return null;
+                }).catch(function (error) { });
+            }
+            poll();
+            return filterId;
+        }).catch(function (error) { });
+    };
+    JsonRpcProvider.prototype._stopPending = function () {
+        this._pendingFilter = null;
+    };
+    // Convert an ethers.js transaction into a JSON-RPC transaction
+    //  - gasLimit => gas
+    //  - All values hexlified
+    //  - All numeric values zero-striped
+    // NOTE: This allows a TransactionRequest, but all values should be resolved
+    //       before this is called
+    JsonRpcProvider.hexlifyTransaction = function (transaction, allowExtra) {
+        // Check only allowed properties are given
+        var allowed = properties_1.shallowCopy(allowedTransactionKeys);
+        if (allowExtra) {
+            for (var key in allowExtra) {
+                if (allowExtra[key]) {
+                    allowed[key] = true;
+                }
+            }
+        }
+        properties_1.checkProperties(transaction, allowed);
+        var result = {};
+        // Some nodes (INFURA ropsten; INFURA mainnet is fine) don't like leading zeros.
+        ['gasLimit', 'gasPrice', 'nonce', 'value'].forEach(function (key) {
+            if (transaction[key] == null) {
+                return;
+            }
+            var value = bytes_1.hexStripZeros(bytes_1.hexlify(transaction[key]));
+            if (key === 'gasLimit') {
+                key = 'gas';
+            }
+            result[key] = value;
+        });
+        ['from', 'to', 'data'].forEach(function (key) {
+            if (transaction[key] == null) {
+                return;
+            }
+            result[key] = bytes_1.hexlify(transaction[key]);
+        });
+        return result;
+    };
+    return JsonRpcProvider;
+}(base_provider_1.BaseProvider));
+exports.JsonRpcProvider = JsonRpcProvider;
 
-var errors = __webpack_require__(6);
 
+/***/ }),
+/* 33 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+// See: https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI
+var constants_1 = __webpack_require__(15);
+var errors = __importStar(__webpack_require__(3));
+var address_1 = __webpack_require__(10);
+var bignumber_1 = __webpack_require__(9);
+var bytes_1 = __webpack_require__(4);
+var utf8_1 = __webpack_require__(6);
+var properties_1 = __webpack_require__(5);
+///////////////////////////////
 var paramTypeBytes = new RegExp(/^bytes([0-9]*)$/);
 var paramTypeNumber = new RegExp(/^(u?int)([0-9]*)$/);
 var paramTypeArray = new RegExp(/^(.*)\[([0-9]*)\]$/);
-
-var defaultCoerceFunc = function(type, value) {
-    var match = type.match(paramTypeNumber)
-    if (match && parseInt(match[2]) <= 48) { return value.toNumber(); }
+exports.defaultCoerceFunc = function (type, value) {
+    var match = type.match(paramTypeNumber);
+    if (match && parseInt(match[2]) <= 48) {
+        return value.toNumber();
+    }
     return value;
-}
-
-// Shallow copy object (will move to utils/properties in v4)
-function shallowCopy(object) {
-    var result = {};
-    for (var key in object) { result[key] = object[key]; }
-    return result;
-}
-
+};
 ///////////////////////////////////
 // Parsing for Solidity Signatures
-
 var regexParen = new RegExp("^([^)(]*)\\((.*)\\)([^)(]*)$");
 var regexIdentifier = new RegExp("^[A-Za-z_][A-Za-z0-9_]*$");
-
-var close = { "(": ")", "[": "]" };
-
 function verifyType(type) {
-
     // These need to be transformed to their full description
     if (type.match(/^uint($|[^1-9])/)) {
         type = 'uint256' + type.substring(4);
-    } else if (type.match(/^int($|[^1-9])/)) {
+    }
+    else if (type.match(/^int($|[^1-9])/)) {
         type = 'int256' + type.substring(3);
     }
-
     return type;
 }
-
 function parseParam(param, allowIndexed) {
+    var originalParam = param;
     function throwError(i) {
-        throw new Error('unexpected character "' + param[i] + '" at position ' + i + ' in "' + param + '"');
+        throw new Error('unexpected character "' + originalParam[i] + '" at position ' + i + ' in "' + originalParam + '"');
     }
-
+    param = param.replace(/\s/g, ' ');
     var parent = { type: '', name: '', state: { allowType: true } };
     var node = parent;
-
     for (var i = 0; i < param.length; i++) {
         var c = param[i];
         switch (c) {
             case '(':
-                if (!node.state.allowParams) { throwError(i); }
-                delete node.state.allowType;
+                if (!node.state.allowParams) {
+                    throwError(i);
+                }
+                node.state.allowType = false;
                 node.type = verifyType(node.type);
-                node.components = [ { type: '', name: '', parent: node, state: { allowType: true } } ];
+                node.components = [{ type: '', name: '', parent: node, state: { allowType: true } }];
                 node = node.components[0];
                 break;
-
             case ')':
                 delete node.state;
+                if (allowIndexed && node.name === 'indexed') {
+                    node.indexed = true;
+                    node.name = '';
+                }
                 node.type = verifyType(node.type);
-
                 var child = node;
                 node = node.parent;
-                if (!node) { throwError(i); }
+                if (!node) {
+                    throwError(i);
+                }
                 delete child.parent;
-                delete node.state.allowParams;
+                node.state.allowParams = false;
                 node.state.allowName = true;
                 node.state.allowArray = true;
                 break;
-
             case ',':
                 delete node.state;
+                if (allowIndexed && node.name === 'indexed') {
+                    node.indexed = true;
+                    node.name = '';
+                }
                 node.type = verifyType(node.type);
-
                 var sibling = { type: '', name: '', parent: node.parent, state: { allowType: true } };
                 node.parent.components.push(sibling);
                 delete node.parent;
                 node = sibling;
                 break;
-
             // Hit a space...
             case ' ':
-
                 // If reading type, the type is done and may read a param or name
                 if (node.state.allowType) {
                     if (node.type !== '') {
@@ -7608,138 +8268,142 @@ function parseParam(param, allowIndexed) {
                         node.state.allowParams = true;
                     }
                 }
-
                 // If reading name, the name is done
                 if (node.state.allowName) {
                     if (node.name !== '') {
                         if (allowIndexed && node.name === 'indexed') {
                             node.indexed = true;
                             node.name = '';
-                        } else {
-                            delete node.state.allowName;
+                        }
+                        else {
+                            node.state.allowName = false;
                         }
                     }
                 }
-
                 break;
-
             case '[':
-                if (!node.state.allowArray) { throwError(i); }
-
-                //if (!node.array) { node.array = ''; }
-                //node.array += c;
+                if (!node.state.allowArray) {
+                    throwError(i);
+                }
                 node.type += c;
-
-                delete node.state.allowArray;
-                delete node.state.allowName;
+                node.state.allowArray = false;
+                node.state.allowName = false;
                 node.state.readArray = true;
                 break;
-
             case ']':
-                if (!node.state.readArray) { throwError(i); }
-
-                //node.array += c;
+                if (!node.state.readArray) {
+                    throwError(i);
+                }
                 node.type += c;
-
-                delete node.state.readArray;
+                node.state.readArray = false;
                 node.state.allowArray = true;
                 node.state.allowName = true;
                 break;
-
             default:
                 if (node.state.allowType) {
                     node.type += c;
                     node.state.allowParams = true;
                     node.state.allowArray = true;
-                } else if (node.state.allowName) {
+                }
+                else if (node.state.allowName) {
                     node.name += c;
                     delete node.state.allowArray;
-                } else if (node.state.readArray) {
-                    //node.array += c;
+                }
+                else if (node.state.readArray) {
                     node.type += c;
-                } else {
+                }
+                else {
                     throwError(i);
                 }
         }
     }
-
-    if (node.parent) { throw new Error("unexpected eof"); }
-
+    if (node.parent) {
+        throw new Error("unexpected eof");
+    }
     delete parent.state;
+    if (allowIndexed && node.name === 'indexed') {
+        node.indexed = true;
+        node.name = '';
+    }
     parent.type = verifyType(parent.type);
-
-    //verifyType(parent);
-
     return parent;
 }
-
+// @TODO: Better return type
 function parseSignatureEvent(fragment) {
-
     var abi = {
         anonymous: false,
         inputs: [],
+        name: '',
         type: 'event'
-    }
-
+    };
     var match = fragment.match(regexParen);
-    if (!match) { throw new Error('invalid event: ' + fragment); }
-
+    if (!match) {
+        throw new Error('invalid event: ' + fragment);
+    }
     abi.name = match[1].trim();
-
-    splitNesting(match[2]).forEach(function(param) {
+    splitNesting(match[2]).forEach(function (param) {
         param = parseParam(param, true);
         param.indexed = !!param.indexed;
         abi.inputs.push(param);
     });
-
-    match[3].split(' ').forEach(function(modifier) {
-        switch(modifier) {
+    match[3].split(' ').forEach(function (modifier) {
+        switch (modifier) {
             case 'anonymous':
                 abi.anonymous = true;
                 break;
             case '':
                 break;
             default:
-                console.log('unknown modifier: ' + mdifier);
+                errors.info('unknown modifier: ' + modifier);
         }
     });
-
     if (abi.name && !abi.name.match(regexIdentifier)) {
-        throw new Error('invalid identifier: "' + result.name + '"');
+        throw new Error('invalid identifier: "' + abi.name + '"');
     }
-
     return abi;
 }
-
 function parseSignatureFunction(fragment) {
     var abi = {
         constant: false,
+        gas: null,
         inputs: [],
+        name: '',
         outputs: [],
         payable: false,
+        stateMutability: null,
         type: 'function'
     };
-
-    var comps = fragment.split(' returns ');
+    var comps = fragment.split('@');
+    if (comps.length !== 1) {
+        if (comps.length > 2) {
+            throw new Error('invalid signature');
+        }
+        if (!comps[1].match(/^[0-9]+$/)) {
+            throw new Error('invalid signature gas');
+        }
+        abi.gas = bignumber_1.bigNumberify(comps[1]);
+        fragment = comps[0];
+    }
+    comps = fragment.split(' returns ');
     var left = comps[0].match(regexParen);
-    if (!left) { throw new Error('invalid signature'); }
-
+    if (!left) {
+        throw new Error('invalid signature');
+    }
     abi.name = left[1].trim();
     if (!abi.name.match(regexIdentifier)) {
         throw new Error('invalid identifier: "' + left[1] + '"');
     }
-
-    splitNesting(left[2]).forEach(function(param) {
+    splitNesting(left[2]).forEach(function (param) {
         abi.inputs.push(parseParam(param));
     });
-
-    left[3].split(' ').forEach(function(modifier) {
+    left[3].split(' ').forEach(function (modifier) {
         switch (modifier) {
             case 'constant':
                 abi.constant = true;
                 break;
             case 'payable':
                 abi.payable = true;
+                abi.stateMutability = 'payable';
                 break;
             case 'pure':
                 abi.constant = true;
@@ -7749,567 +8413,561 @@ function parseSignatureFunction(fragment) {
                 abi.constant = true;
                 abi.stateMutability = 'view';
                 break;
+            case 'external':
+            case 'public':
             case '':
                 break;
             default:
-                console.log('unknown modifier: ' + modifier);
+                errors.info('unknown modifier: ' + modifier);
         }
     });
-
     // We have outputs
     if (comps.length > 1) {
         var right = comps[1].match(regexParen);
         if (right[1].trim() != '' || right[3].trim() != '') {
             throw new Error('unexpected tokens');
         }
-
-        splitNesting(right[2]).forEach(function(param) {
+        splitNesting(right[2]).forEach(function (param) {
             abi.outputs.push(parseParam(param));
         });
     }
-
+    if (abi.name === 'constructor') {
+        abi.type = "constructor";
+        if (abi.outputs.length) {
+            throw new Error('constructor may not have outputs');
+        }
+        delete abi.name;
+        delete abi.outputs;
+    }
     return abi;
 }
-
-
+function parseParamType(type) {
+    return parseParam(type, true);
+}
+exports.parseParamType = parseParamType;
+// @TODO: Allow a second boolean to expose names
+function formatParamType(paramType) {
+    return getParamCoder(exports.defaultCoerceFunc, paramType).type;
+}
+exports.formatParamType = formatParamType;
+// @TODO: Allow a second boolean to expose names and modifiers
+function formatSignature(fragment) {
+    return fragment.name + '(' + fragment.inputs.map(function (i) { return formatParamType(i); }).join(',') + ')';
+}
+exports.formatSignature = formatSignature;
 function parseSignature(fragment) {
-    if(typeof(fragment) === 'string') {
+    if (typeof (fragment) === 'string') {
         // Make sure the "returns" is surrounded by a space and all whitespace is exactly one space
+        fragment = fragment.replace(/\s/g, ' ');
         fragment = fragment.replace(/\(/g, ' (').replace(/\)/g, ') ').replace(/\s+/g, ' ');
         fragment = fragment.trim();
-
         if (fragment.substring(0, 6) === 'event ') {
-           return parseSignatureEvent(fragment.substring(6).trim());
-
-        } else {
+            return parseSignatureEvent(fragment.substring(6).trim());
+        }
+        else {
             if (fragment.substring(0, 9) === 'function ') {
                 fragment = fragment.substring(9);
             }
             return parseSignatureFunction(fragment.trim());
         }
     }
-
-    throw new Error('unknown fragment');
+    throw new Error('unknown signature');
 }
-
-
-///////////////////////////////////
-// Coders
-
-var coderNull = function(coerceFunc) {
-    return {
-        name: 'null',
-        type: '',
-        encode: function(value) {
-            return utils.arrayify([]);
-        },
-        decode: function(data, offset) {
-            if (offset > data.length) { throw new Error('invalid null'); }
-            return {
-                consumed: 0,
-                value: coerceFunc('null', undefined)
-            }
-        },
-        dynamic: false
-    };
-}
-
-var coderNumber = function(coerceFunc, size, signed, localName) {
-    var name = ((signed ? 'int': 'uint') + (size * 8));
-    return {
-        localName: localName,
-        name: name,
-        type: name,
-        encode: function(value) {
-            try {
-                value = utils.bigNumberify(value)
-            } catch (error) {
-                errors.throwError('invalid number value', errors.INVALID_ARGUMENT, {
-                    arg: localName,
-                    type: typeof(value),
-                    value: value
-                });
-            }
-            value = value.toTwos(size * 8).maskn(size * 8);
-
-            if (signed) {
-                value = value.fromTwos(size * 8).toTwos(256);
-            }
-
-            return utils.padZeros(utils.arrayify(value), 32);
-        },
-        decode: function(data, offset) {
-            if (data.length < offset + 32) {
-                errors.throwError('insufficient data for ' + name + ' type', errors.INVALID_ARGUMENT, {
-                    arg: localName,
-                    coderType: name,
-                    value: utils.hexlify(data.slice(offset, offset + 32))
-                });
-            }
-            var junkLength = 32 - size;
-            var value = utils.bigNumberify(data.slice(offset + junkLength, offset + 32));
-            if (signed) {
-                value = value.fromTwos(size * 8);
-            } else {
-                value = value.maskn(size * 8);
-            }
-
-            //if (size <= 6) { value = value.toNumber(); }
-
-            return {
-                consumed: 32,
-                value: coerceFunc(name, value),
-            }
-        }
-    };
-}
-var uint256Coder = coderNumber(function(type, value) { return value; }, 32, false);
-
-var coderBoolean = function(coerceFunc, localName) {
-    return {
-        localName: localName,
-        name: 'bool',
-        type: 'bool',
-        encode: function(value) {
-           return uint256Coder.encode(!!value ? 1: 0);
-        },
-        decode: function(data, offset) {
-            try {
-                var result = uint256Coder.decode(data, offset);
-            } catch (error) {
-                if (error.reason === 'insufficient data for uint256 type') {
-                    errors.throwError('insufficient data for boolean type', errors.INVALID_ARGUMENT, {
-                        arg: localName,
-                        coderType: 'boolean',
-                        value: error.value
-                    });
-                }
-                throw error;
-            }
-            return {
-                consumed: result.consumed,
-                value: coerceFunc('boolean', !result.value.isZero())
-            }
-        }
+exports.parseSignature = parseSignature;
+var Coder = /** @class */ (function () {
+    function Coder(coerceFunc, name, type, localName, dynamic) {
+        this.coerceFunc = coerceFunc;
+        this.name = name;
+        this.type = type;
+        this.localName = localName;
+        this.dynamic = dynamic;
     }
-}
-
-var coderFixedBytes = function(coerceFunc, length, localName) {
-    var name = ('bytes' + length);
-    return {
-        localName: localName,
-        name: name,
-        type: name,
-        encode: function(value) {
-            if (utils.isHexString(value) && (value.length % 2) !== 0) {
-                throw new Error('hex string cannot be odd-length');
-            }
-            try {
-                value = utils.arrayify(value);
-
-                // @TODO: In next major change, the value.length MUST equal the
-                // length, but that is a backward-incompatible change, so here
-                // we just check for things that can cause problems.
-                if (value.length > 32) {
-                    throw new Error('too many bytes for field');
+    return Coder;
+}());
+// Clones the functionality of an existing Coder, but without a localName
+var CoderAnonymous = /** @class */ (function (_super) {
+    __extends(CoderAnonymous, _super);
+    function CoderAnonymous(coder) {
+        var _this = _super.call(this, coder.coerceFunc, coder.name, coder.type, undefined, coder.dynamic) || this;
+        properties_1.defineReadOnly(_this, 'coder', coder);
+        return _this;
+    }
+    CoderAnonymous.prototype.encode = function (value) { return this.coder.encode(value); };
+    CoderAnonymous.prototype.decode = function (data, offset) { return this.coder.decode(data, offset); };
+    return CoderAnonymous;
+}(Coder));
+var CoderNull = /** @class */ (function (_super) {
+    __extends(CoderNull, _super);
+    function CoderNull(coerceFunc, localName) {
+        return _super.call(this, coerceFunc, 'null', '', localName, false) || this;
+    }
+    CoderNull.prototype.encode = function (value) {
+        return bytes_1.arrayify([]);
+    };
+    CoderNull.prototype.decode = function (data, offset) {
+        if (offset > data.length) {
+            throw new Error('invalid null');
+        }
+        return {
+            consumed: 0,
+            value: this.coerceFunc('null', undefined)
+        };
+    };
+    return CoderNull;
+}(Coder));
+var CoderNumber = /** @class */ (function (_super) {
+    __extends(CoderNumber, _super);
+    function CoderNumber(coerceFunc, size, signed, localName) {
+        var _this = this;
+        var name = ((signed ? 'int' : 'uint') + (size * 8));
+        _this = _super.call(this, coerceFunc, name, name, localName, false) || this;
+        _this.size = size;
+        _this.signed = signed;
+        return _this;
+    }
+    CoderNumber.prototype.encode = function (value) {
+        try {
+            var v = bignumber_1.bigNumberify(value);
+            if (this.signed) {
+                var bounds = constants_1.MaxUint256.maskn(this.size * 8 - 1);
+                if (v.gt(bounds)) {
+                    throw new Error('out-of-bounds');
                 }
-
-            } catch (error) {
-                errors.throwError('invalid ' + name + ' value', errors.INVALID_ARGUMENT, {
-                    arg: localName,
-                    type: typeof(value),
+                bounds = bounds.add(constants_1.One).mul(constants_1.NegativeOne);
+                if (v.lt(bounds)) {
+                    throw new Error('out-of-bounds');
+                }
+            }
+            else if (v.lt(constants_1.Zero) || v.gt(constants_1.MaxUint256.maskn(this.size * 8))) {
+                throw new Error('out-of-bounds');
+            }
+            v = v.toTwos(this.size * 8).maskn(this.size * 8);
+            if (this.signed) {
+                v = v.fromTwos(this.size * 8).toTwos(256);
+            }
+            return bytes_1.padZeros(bytes_1.arrayify(v), 32);
+        }
+        catch (error) {
+            errors.throwError('invalid number value', errors.INVALID_ARGUMENT, {
+                arg: this.localName,
+                coderType: this.name,
+                value: value
+            });
+        }
+        return null;
+    };
+    CoderNumber.prototype.decode = function (data, offset) {
+        if (data.length < offset + 32) {
+            errors.throwError('insufficient data for ' + this.name + ' type', errors.INVALID_ARGUMENT, {
+                arg: this.localName,
+                coderType: this.name,
+                value: bytes_1.hexlify(data.slice(offset, offset + 32))
+            });
+        }
+        var junkLength = 32 - this.size;
+        var value = bignumber_1.bigNumberify(data.slice(offset + junkLength, offset + 32));
+        if (this.signed) {
+            value = value.fromTwos(this.size * 8);
+        }
+        else {
+            value = value.maskn(this.size * 8);
+        }
+        return {
+            consumed: 32,
+            value: this.coerceFunc(this.name, value),
+        };
+    };
+    return CoderNumber;
+}(Coder));
+var uint256Coder = new CoderNumber(function (type, value) { return value; }, 32, false, 'none');
+var CoderBoolean = /** @class */ (function (_super) {
+    __extends(CoderBoolean, _super);
+    function CoderBoolean(coerceFunc, localName) {
+        return _super.call(this, coerceFunc, 'bool', 'bool', localName, false) || this;
+    }
+    CoderBoolean.prototype.encode = function (value) {
+        return uint256Coder.encode(!!value ? 1 : 0);
+    };
+    CoderBoolean.prototype.decode = function (data, offset) {
+        try {
+            var result = uint256Coder.decode(data, offset);
+        }
+        catch (error) {
+            if (error.reason === 'insufficient data for uint256 type') {
+                errors.throwError('insufficient data for boolean type', errors.INVALID_ARGUMENT, {
+                    arg: this.localName,
+                    coderType: 'boolean',
                     value: error.value
                 });
             }
-
-            if (value.length === 32) { return value; }
-
-            var result = new Uint8Array(32);
-            result.set(value);
-            return result;
-        },
-        decode: function(data, offset) {
-            if (data.length < offset + 32) {
-                errors.throwError('insufficient data for ' + name + ' type', errors.INVALID_ARGUMENT, {
-                    arg: localName,
-                    coderType: name,
-                    value: utils.hexlify(data.slice(offset, offset + 32))
-                });
-            }
-
-            return {
-                consumed: 32,
-                value: coerceFunc(name, utils.hexlify(data.slice(offset, offset + length)))
-            }
+            throw error;
         }
+        return {
+            consumed: result.consumed,
+            value: this.coerceFunc('bool', !result.value.isZero())
+        };
     };
-}
-
-var coderAddress = function(coerceFunc, localName) {
-    return {
-        localName: localName,
-        name: 'address',
-        type: 'address',
-        encode: function(value) {
-            try {
-                value = utils.arrayify(utils.getAddress(value));
-            } catch (error) {
-                errors.throwError('invalid address', errors.INVALID_ARGUMENT, {
-                    arg: localName,
-                    type: typeof(value),
-                    value: value
-                });
-            }
-            var result = new Uint8Array(32);
-            result.set(value, 12);
-            return result;
-        },
-        decode: function(data, offset) {
-            if (data.length < offset + 32) {
-                errors.throwError('insufficuent data for address type', errors.INVALID_ARGUMENT, {
-                    arg: localName,
-                    coderType: 'address',
-                    value: utils.hexlify(data.slice(offset, offset + 32))
-                });
-            }
-            return {
-                consumed: 32,
-                value: coerceFunc('address', utils.getAddress(utils.hexlify(data.slice(offset + 12, offset + 32))))
-           }
-        }
+    return CoderBoolean;
+}(Coder));
+var CoderFixedBytes = /** @class */ (function (_super) {
+    __extends(CoderFixedBytes, _super);
+    function CoderFixedBytes(coerceFunc, length, localName) {
+        var _this = this;
+        var name = ('bytes' + length);
+        _this = _super.call(this, coerceFunc, name, name, localName, false) || this;
+        _this.length = length;
+        return _this;
     }
-}
-
+    CoderFixedBytes.prototype.encode = function (value) {
+        var result = new Uint8Array(32);
+        try {
+            var data = bytes_1.arrayify(value);
+            if (data.length !== this.length) {
+                throw new Error('incorrect data length');
+            }
+            result.set(data);
+        }
+        catch (error) {
+            errors.throwError('invalid ' + this.name + ' value', errors.INVALID_ARGUMENT, {
+                arg: this.localName,
+                coderType: this.name,
+                value: (error.value || value)
+            });
+        }
+        return result;
+    };
+    CoderFixedBytes.prototype.decode = function (data, offset) {
+        if (data.length < offset + 32) {
+            errors.throwError('insufficient data for ' + name + ' type', errors.INVALID_ARGUMENT, {
+                arg: this.localName,
+                coderType: this.name,
+                value: bytes_1.hexlify(data.slice(offset, offset + 32))
+            });
+        }
+        return {
+            consumed: 32,
+            value: this.coerceFunc(this.name, bytes_1.hexlify(data.slice(offset, offset + this.length)))
+        };
+    };
+    return CoderFixedBytes;
+}(Coder));
+var CoderAddress = /** @class */ (function (_super) {
+    __extends(CoderAddress, _super);
+    function CoderAddress(coerceFunc, localName) {
+        return _super.call(this, coerceFunc, 'address', 'address', localName, false) || this;
+    }
+    CoderAddress.prototype.encode = function (value) {
+        var result = new Uint8Array(32);
+        try {
+            result.set(bytes_1.arrayify(address_1.getAddress(value)), 12);
+        }
+        catch (error) {
+            errors.throwError('invalid address', errors.INVALID_ARGUMENT, {
+                arg: this.localName,
+                coderType: 'address',
+                value: value
+            });
+        }
+        return result;
+    };
+    CoderAddress.prototype.decode = function (data, offset) {
+        if (data.length < offset + 32) {
+            errors.throwError('insufficuent data for address type', errors.INVALID_ARGUMENT, {
+                arg: this.localName,
+                coderType: 'address',
+                value: bytes_1.hexlify(data.slice(offset, offset + 32))
+            });
+        }
+        return {
+            consumed: 32,
+            value: this.coerceFunc('address', address_1.getAddress(bytes_1.hexlify(data.slice(offset + 12, offset + 32))))
+        };
+    };
+    return CoderAddress;
+}(Coder));
 function _encodeDynamicBytes(value) {
-    var dataLength = parseInt(32 * Math.ceil(value.length / 32));
+    var dataLength = 32 * Math.ceil(value.length / 32);
     var padding = new Uint8Array(dataLength - value.length);
-
-    return utils.concat([
+    return bytes_1.concat([
         uint256Coder.encode(value.length),
         value,
         padding
     ]);
 }
-
 function _decodeDynamicBytes(data, offset, localName) {
     if (data.length < offset + 32) {
         errors.throwError('insufficient data for dynamicBytes length', errors.INVALID_ARGUMENT, {
             arg: localName,
             coderType: 'dynamicBytes',
-            value: utils.hexlify(data.slice(offset, offset + 32))
+            value: bytes_1.hexlify(data.slice(offset, offset + 32))
         });
     }
-
     var length = uint256Coder.decode(data, offset).value;
     try {
         length = length.toNumber();
-    } catch (error) {
+    }
+    catch (error) {
         errors.throwError('dynamic bytes count too large', errors.INVALID_ARGUMENT, {
             arg: localName,
             coderType: 'dynamicBytes',
             value: length.toString()
         });
     }
-
     if (data.length < offset + 32 + length) {
         errors.throwError('insufficient data for dynamicBytes type', errors.INVALID_ARGUMENT, {
             arg: localName,
             coderType: 'dynamicBytes',
-            value: utils.hexlify(data.slice(offset, offset + 32 + length))
+            value: bytes_1.hexlify(data.slice(offset, offset + 32 + length))
         });
     }
-
     return {
-        consumed: parseInt(32 + 32 * Math.ceil(length / 32)),
+        consumed: 32 + 32 * Math.ceil(length / 32),
         value: data.slice(offset + 32, offset + 32 + length),
+    };
+}
+var CoderDynamicBytes = /** @class */ (function (_super) {
+    __extends(CoderDynamicBytes, _super);
+    function CoderDynamicBytes(coerceFunc, localName) {
+        return _super.call(this, coerceFunc, 'bytes', 'bytes', localName, true) || this;
     }
-}
-
-var coderDynamicBytes = function(coerceFunc, localName) {
-    return {
-        localName: localName,
-        name: 'bytes',
-        type: 'bytes',
-        encode: function(value) {
-            try {
-                value = utils.arrayify(value);
-            } catch (error) {
-                errors.throwError('invalid bytes value', errors.INVALID_ARGUMENT, {
-                    arg: localName,
-                    type: typeof(value),
-                    value: error.value
-                });
-            }
-            return _encodeDynamicBytes(value);
-        },
-        decode: function(data, offset) {
-            var result = _decodeDynamicBytes(data, offset, localName);
-            result.value = coerceFunc('bytes', utils.hexlify(result.value));
-            return result;
-        },
-        dynamic: true
+    CoderDynamicBytes.prototype.encode = function (value) {
+        try {
+            return _encodeDynamicBytes(bytes_1.arrayify(value));
+        }
+        catch (error) {
+            errors.throwError('invalid bytes value', errors.INVALID_ARGUMENT, {
+                arg: this.localName,
+                coderType: 'bytes',
+                value: error.value
+            });
+        }
+        return null;
     };
-}
-
-var coderString = function(coerceFunc, localName) {
-    return {
-        localName: localName,
-        name: 'string',
-        type: 'string',
-        encode: function(value) {
-            if (typeof(value) !== 'string') {
-                errors.throwError('invalid string value', errors.INVALID_ARGUMENT, {
-                    arg: localName,
-                    type: typeof(value),
-                    value: value
-                });
-            }
-            return _encodeDynamicBytes(utils.toUtf8Bytes(value));
-        },
-        decode: function(data, offset) {
-            var result = _decodeDynamicBytes(data, offset, localName);
-            result.value = coerceFunc('string', utils.toUtf8String(result.value));
-            return result;
-        },
-        dynamic: true
+    CoderDynamicBytes.prototype.decode = function (data, offset) {
+        var result = _decodeDynamicBytes(data, offset, this.localName);
+        result.value = this.coerceFunc('bytes', bytes_1.hexlify(result.value));
+        return result;
     };
-}
-
+    return CoderDynamicBytes;
+}(Coder));
+var CoderString = /** @class */ (function (_super) {
+    __extends(CoderString, _super);
+    function CoderString(coerceFunc, localName) {
+        return _super.call(this, coerceFunc, 'string', 'string', localName, true) || this;
+    }
+    CoderString.prototype.encode = function (value) {
+        if (typeof (value) !== 'string') {
+            errors.throwError('invalid string value', errors.INVALID_ARGUMENT, {
+                arg: this.localName,
+                coderType: 'string',
+                value: value
+            });
+        }
+        return _encodeDynamicBytes(utf8_1.toUtf8Bytes(value));
+    };
+    CoderString.prototype.decode = function (data, offset) {
+        var result = _decodeDynamicBytes(data, offset, this.localName);
+        result.value = this.coerceFunc('string', utf8_1.toUtf8String(result.value));
+        return result;
+    };
+    return CoderString;
+}(Coder));
 function alignSize(size) {
-    return parseInt(32 * Math.ceil(size / 32));
+    return 32 * Math.ceil(size / 32);
 }
-
 function pack(coders, values) {
-
     if (Array.isArray(values)) {
-       // do nothing
-
-    } else if (values && typeof(values) === 'object') {
+        // do nothing
+    }
+    else if (values && typeof (values) === 'object') {
         var arrayValues = [];
-        coders.forEach(function(coder) {
+        coders.forEach(function (coder) {
             arrayValues.push(values[coder.localName]);
         });
         values = arrayValues;
-
-    } else {
+    }
+    else {
         errors.throwError('invalid tuple value', errors.INVALID_ARGUMENT, {
             coderType: 'tuple',
-            type: typeof(values),
             value: values
         });
     }
-
     if (coders.length !== values.length) {
         errors.throwError('types/value length mismatch', errors.INVALID_ARGUMENT, {
             coderType: 'tuple',
             value: values
         });
     }
-
     var parts = [];
-
-    coders.forEach(function(coder, index) {
+    coders.forEach(function (coder, index) {
         parts.push({ dynamic: coder.dynamic, value: coder.encode(values[index]) });
     });
-
     var staticSize = 0, dynamicSize = 0;
-    parts.forEach(function(part, index) {
+    parts.forEach(function (part) {
         if (part.dynamic) {
             staticSize += 32;
             dynamicSize += alignSize(part.value.length);
-        } else {
+        }
+        else {
             staticSize += alignSize(part.value.length);
         }
     });
-
     var offset = 0, dynamicOffset = staticSize;
     var data = new Uint8Array(staticSize + dynamicSize);
-
-    parts.forEach(function(part, index) {
+    parts.forEach(function (part) {
         if (part.dynamic) {
             //uint256Coder.encode(dynamicOffset).copy(data, offset);
             data.set(uint256Coder.encode(dynamicOffset), offset);
             offset += 32;
-
             //part.value.copy(data, dynamicOffset);  @TODO
             data.set(part.value, dynamicOffset);
             dynamicOffset += alignSize(part.value.length);
-        } else {
+        }
+        else {
             //part.value.copy(data, offset);  @TODO
             data.set(part.value, offset);
             offset += alignSize(part.value.length);
         }
     });
-
     return data;
 }
-
 function unpack(coders, data, offset) {
     var baseOffset = offset;
     var consumed = 0;
     var value = [];
-    coders.forEach(function(coder) {
+    coders.forEach(function (coder) {
         if (coder.dynamic) {
             var dynamicOffset = uint256Coder.decode(data, offset);
             var result = coder.decode(data, baseOffset + dynamicOffset.value.toNumber());
             // The dynamic part is leap-frogged somewhere else; doesn't count towards size
             result.consumed = dynamicOffset.consumed;
-        } else {
+        }
+        else {
             var result = coder.decode(data, offset);
         }
-
         if (result.value != undefined) {
             value.push(result.value);
         }
-
         offset += result.consumed;
         consumed += result.consumed;
     });
-
-    coders.forEach(function(coder, index) {
+    coders.forEach(function (coder, index) {
         var name = coder.localName;
-        if (!name) { return; }
-
-        if (typeof(name) === 'object') { name = name.name; }
-        if (!name) { return; }
-
-        if (name === 'length') { name = '_length'; }
-
-        if (value[name] != null) { return; }
-
+        if (!name) {
+            return;
+        }
+        if (name === 'length') {
+            name = '_length';
+        }
+        if (value[name] != null) {
+            return;
+        }
         value[name] = value[index];
     });
-
     return {
         value: value,
         consumed: consumed
-    }
-
-    return result;
-}
-
-function coderArray(coerceFunc, coder, length, localName) {
-    var type = (coder.type + '[' + (length >= 0 ? length: '') + ']');
-
-    return {
-        coder: coder,
-        localName: localName,
-        length: length,
-        name: 'array',
-        type: type,
-        encode: function(value) {
-            if (!Array.isArray(value)) {
-                errors.throwError('expected array value', errors.INVALID_ARGUMENT, {
-                    arg: localName,
-                    coderType: 'array',
-                    type: typeof(value),
-                    value: value
-                });
-            }
-
-            var count = length;
-
-            var result = new Uint8Array(0);
-            if (count === -1) {
-                count = value.length;
-                result = uint256Coder.encode(count);
-            }
-
-            if (count !== value.length) {
-                error.throwError('array value length mismatch', errors.INVALID_ARGUMENT, {
-                    arg: localName,
-                    coderType: 'array',
-                    count: value.length,
-                    expectedCount: count,
-                    value: value
-                });
-            }
-
-            var coders = [];
-            value.forEach(function(value) { coders.push(coder); });
-
-            return utils.concat([result, pack(coders, value)]);
-        },
-        decode: function(data, offset) {
-            // @TODO:
-            //if (data.length < offset + length * 32) { throw new Error('invalid array'); }
-
-            var consumed = 0;
-
-            var count = length;
-
-            if (count === -1) {
-                 try {
-                      var decodedLength = uint256Coder.decode(data, offset);
-                 } catch (error) {
-                     errors.throwError('insufficient data for dynamic array length', errors.INVALID_ARGUMENT, {
-                         arg: localName,
-                         coderType: 'array',
-                         value: error.value
-                     });
-                 }
-                 try {
-                     count = decodedLength.value.toNumber();
-                 } catch (error) {
-                     errors.throwError('array count too large', errors.INVALID_ARGUMENT, {
-                         arg: localName,
-                         coderType: 'array',
-                         value: decodedLength.value.toString()
-                     });
-                 }
-                 consumed += decodedLength.consumed;
-                 offset += decodedLength.consumed;
-            }
-
-            // We don't want the children to have a localName
-            var subCoder = {
-                name: coder.name,
-                type: coder.type,
-                encode: coder.encode,
-                decode: coder.decode,
-                dynamic: coder.dynamic
-            };
-
-            var coders = [];
-            for (var i = 0; i < count; i++) { coders.push(subCoder); }
-
-            var result = unpack(coders, data, offset);
-            result.consumed += consumed;
-            result.value = coerceFunc(type, result.value);
-            return result;
-        },
-        dynamic: (length === -1 || coder.dynamic)
-    }
-}
-
-
-function coderTuple(coerceFunc, coders, localName) {
-
-    var dynamic = false;
-    var types = [];
-    coders.forEach(function(coder) {
-        if (coder.dynamic) { dynamic = true; }
-        types.push(coder.type);
-    });
-
-    var type = ('tuple(' + types.join(',') + ')');
-
-    return {
-        coders: coders,
-        localName: localName,
-        name: 'tuple',
-        type: type,
-        encode: function(value) {
-            return pack(coders, value);
-        },
-        decode: function(data, offset) {
-            var result = unpack(coders, data, offset);
-            result.value = coerceFunc(type, result.value);
-            return result;
-        },
-        dynamic: dynamic
     };
 }
+var CoderArray = /** @class */ (function (_super) {
+    __extends(CoderArray, _super);
+    function CoderArray(coerceFunc, coder, length, localName) {
+        var _this = this;
+        var type = (coder.type + '[' + (length >= 0 ? length : '') + ']');
+        var dynamic = (length === -1 || coder.dynamic);
+        _this = _super.call(this, coerceFunc, 'array', type, localName, dynamic) || this;
+        _this.coder = coder;
+        _this.length = length;
+        return _this;
+    }
+    CoderArray.prototype.encode = function (value) {
+        if (!Array.isArray(value)) {
+            errors.throwError('expected array value', errors.INVALID_ARGUMENT, {
+                arg: this.localName,
+                coderType: 'array',
+                value: value
+            });
+        }
+        var count = this.length;
+        var result = new Uint8Array(0);
+        if (count === -1) {
+            count = value.length;
+            result = uint256Coder.encode(count);
+        }
+        errors.checkArgumentCount(count, value.length, ' in coder array' + (this.localName ? (" " + this.localName) : ""));
+        var coders = [];
+        for (var i = 0; i < value.length; i++) {
+            coders.push(this.coder);
+        }
+        return bytes_1.concat([result, pack(coders, value)]);
+    };
+    CoderArray.prototype.decode = function (data, offset) {
+        // @TODO:
+        //if (data.length < offset + length * 32) { throw new Error('invalid array'); }
+        var consumed = 0;
+        var count = this.length;
+        if (count === -1) {
+            try {
+                var decodedLength = uint256Coder.decode(data, offset);
+            }
+            catch (error) {
+                errors.throwError('insufficient data for dynamic array length', errors.INVALID_ARGUMENT, {
+                    arg: this.localName,
+                    coderType: 'array',
+                    value: error.value
+                });
+            }
+            try {
+                count = decodedLength.value.toNumber();
+            }
+            catch (error) {
+                errors.throwError('array count too large', errors.INVALID_ARGUMENT, {
+                    arg: this.localName,
+                    coderType: 'array',
+                    value: decodedLength.value.toString()
+                });
+            }
+            consumed += decodedLength.consumed;
+            offset += decodedLength.consumed;
+        }
+        var coders = [];
+        for (var i = 0; i < count; i++) {
+            coders.push(new CoderAnonymous(this.coder));
+        }
+        var result = unpack(coders, data, offset);
+        result.consumed += consumed;
+        result.value = this.coerceFunc(this.type, result.value);
+        return result;
+    };
+    return CoderArray;
+}(Coder));
+var CoderTuple = /** @class */ (function (_super) {
+    __extends(CoderTuple, _super);
+    function CoderTuple(coerceFunc, coders, localName) {
+        var _this = this;
+        var dynamic = false;
+        var types = [];
+        coders.forEach(function (coder) {
+            if (coder.dynamic) {
+                dynamic = true;
+            }
+            types.push(coder.type);
+        });
+        var type = ('tuple(' + types.join(',') + ')');
+        _this = _super.call(this, coerceFunc, 'tuple', type, localName, dynamic) || this;
+        _this.coders = coders;
+        return _this;
+    }
+    CoderTuple.prototype.encode = function (value) {
+        return pack(this.coders, value);
+    };
+    CoderTuple.prototype.decode = function (data, offset) {
+        var result = unpack(this.coders, data, offset);
+        result.value = this.coerceFunc(this.type, result.value);
+        return result;
+    };
+    return CoderTuple;
+}(Coder));
 /*
 function getTypes(coders) {
     var type = coderTuple(coders).type;
@@ -8317,6 +8975,7 @@ function getTypes(coders) {
 }
 */
 function splitNesting(value) {
+    value = value.trim();
     var result = [];
     var accum = '';
     var depth = 0;
@@ -8325,11 +8984,13 @@ function splitNesting(value) {
         if (c === ',' && depth === 0) {
             result.push(accum);
             accum = '';
-        } else {
+        }
+        else {
             accum += c;
             if (c === '(') {
                 depth++;
-            } else if (c === ')') {
+            }
+            else if (c === ')') {
                 depth--;
                 if (depth === -1) {
                     throw new Error('unbalanced parenthsis');
@@ -8337,44 +8998,44 @@ function splitNesting(value) {
             }
         }
     }
-    result.push(accum);
-
+    if (accum) {
+        result.push(accum);
+    }
     return result;
 }
-
+// @TODO: Is there a way to return "class"?
 var paramTypeSimple = {
-    address: coderAddress,
-    bool: coderBoolean,
-    string: coderString,
-    bytes: coderDynamicBytes,
+    address: CoderAddress,
+    bool: CoderBoolean,
+    string: CoderString,
+    bytes: CoderDynamicBytes,
 };
-
 function getTupleParamCoder(coerceFunc, components, localName) {
-    if (!components) { components = []; }
+    if (!components) {
+        components = [];
+    }
     var coders = [];
-    components.forEach(function(component) {
+    components.forEach(function (component) {
         coders.push(getParamCoder(coerceFunc, component));
     });
-
-    return coderTuple(coerceFunc, coders, localName);
+    return new CoderTuple(coerceFunc, coders, localName);
 }
-
 function getParamCoder(coerceFunc, param) {
     var coder = paramTypeSimple[param.type];
-    if (coder) { return coder(coerceFunc, param.name); }
-
+    if (coder) {
+        return new coder(coerceFunc, param.name);
+    }
     var match = param.type.match(paramTypeNumber);
     if (match) {
-        var size = parseInt(match[2] || 256);
+        var size = parseInt(match[2] || "256");
         if (size === 0 || size > 256 || (size % 8) !== 0) {
             errors.throwError('invalid ' + match[1] + ' bit length', errors.INVALID_ARGUMENT, {
                 arg: 'param',
                 value: param
             });
         }
-        return coderNumber(coerceFunc, size / 8, (match[1] === 'int'), param.name);
+        return new CoderNumber(coerceFunc, size / 8, (match[1] === 'int'), param.name);
     }
-
     var match = param.type.match(paramTypeBytes);
     if (match) {
         var size = parseInt(match[1]);
@@ -8384,183 +9045,78 @@ function getParamCoder(coerceFunc, param) {
                 value: param
             });
         }
-        return coderFixedBytes(coerceFunc, size, param.name);
+        return new CoderFixedBytes(coerceFunc, size, param.name);
     }
-
     var match = param.type.match(paramTypeArray);
     if (match) {
-        param = shallowCopy(param);
-        var size = parseInt(match[2] || -1);
+        var size = parseInt(match[2] || "-1");
+        param = properties_1.shallowCopy(param);
         param.type = match[1];
-        return coderArray(coerceFunc, getParamCoder(coerceFunc, param), size, param.name);
+        param = properties_1.deepCopy(param);
+        return new CoderArray(coerceFunc, getParamCoder(coerceFunc, param), size, param.name);
     }
-
     if (param.type.substring(0, 5) === 'tuple') {
         return getTupleParamCoder(coerceFunc, param.components, param.name);
     }
-
-    if (type === '') {
-        return coderNull(coerceFunc);
+    if (param.type === '') {
+        return new CoderNull(coerceFunc, param.name);
     }
-
     errors.throwError('invalid type', errors.INVALID_ARGUMENT, {
         arg: 'type',
-        value: type
+        value: param.type
     });
+    return null;
 }
-
-function Coder(coerceFunc) {
-    if (!(this instanceof Coder)) { throw new Error('missing new'); }
-    if (!coerceFunc) { coerceFunc = defaultCoerceFunc; }
-    utils.defineProperty(this, 'coerceFunc', coerceFunc);
-}
-
-// Legacy name support
-// @TODO: In the next major version, remove names from decode/encode and don't do this
-function populateNames(type, name) {
-    if (!name) { return; }
-
-    if (type.type.substring(0, 5) === 'tuple' && typeof(name) !== 'string') {
-        if (type.components.length != name.names.length) {
-            errors.throwError('names/types length mismatch', errors.INVALID_ARGUMENT, {
-                count: { names: name.names.length, types: type.components.length },
-                value: { names: name.names, types: type.components }
+var AbiCoder = /** @class */ (function () {
+    function AbiCoder(coerceFunc) {
+        errors.checkNew(this, AbiCoder);
+        if (!coerceFunc) {
+            coerceFunc = exports.defaultCoerceFunc;
+        }
+        properties_1.defineReadOnly(this, 'coerceFunc', coerceFunc);
+    }
+    AbiCoder.prototype.encode = function (types, values) {
+        if (types.length !== values.length) {
+            errors.throwError('types/values length mismatch', errors.INVALID_ARGUMENT, {
+                count: { types: types.length, values: values.length },
+                value: { types: types, values: values }
             });
         }
-
-        name.names.forEach(function(name, index) {
-            populateNames(type.components[index], name);
-        });
-
-        name = (name.name || '');
-    }
-
-    if (!type.name && typeof(name) === 'string') {
-        type.name = name;
-    }
-}
-
-utils.defineProperty(Coder.prototype, 'encode', function(names, types, values) {
-
-    // Names is optional, so shift over all the parameters if not provided
-    if (arguments.length < 3) {
-        values = types;
-        types = names;
-        names = [];
-    }
-
-    if (types.length !== values.length) {
-        errors.throwError('types/values length mismatch', errors.INVALID_ARGUMENT, {
-            count: { types: types.length, values: values.length },
-            value: { types: types, values: values }
-        });
-    }
-
-    var coders = [];
-    types.forEach(function(type, index) {
-        // Convert types to type objects
-        //   - "uint foo" => { type: "uint", name: "foo" }
-        //   - "tuple(uint, uint)" => { type: "tuple", components: [ { type: "uint" }, { type: "uint" }, ] }
-        if (typeof(type) === 'string') {
-            type = parseParam(type);
-        }
-
-        // Legacy support for passing in names (this is going away in the next major version)
-        populateNames(type, names[index]);
-
-        coders.push(getParamCoder(this.coerceFunc, type));
-    }, this);
-
-    return utils.hexlify(coderTuple(this.coerceFunc, coders).encode(values));
-});
-
-utils.defineProperty(Coder.prototype, 'decode', function(names, types, data) {
-
-    // Names is optional, so shift over all the parameters if not provided
-    if (arguments.length < 3) {
-        data = types;
-        types = names;
-        names = [];
-    }
-
-    data = utils.arrayify(data);
-
-    var coders = [];
-    types.forEach(function(type, index) {
-
-        // See encode for details
-        if (typeof(type) === 'string') {
-            type = parseParam(type);
-        }
-
-        // Legacy; going away in the next major version
-        populateNames(type, names[index]);
-
-        coders.push(getParamCoder(this.coerceFunc, type));
-    }, this);
-
-    return coderTuple(this.coerceFunc, coders).decode(data, 0).value;
-
-});
-
-utils.defineProperty(Coder, 'defaultCoder', new Coder());
-
-utils.defineProperty(Coder, 'parseSignature', parseSignature);
-
-
-module.exports = Coder
-
-
-/***/ }),
-/* 31 */
-/***/ (function(module, exports) {
-
-module.exports = require("util");
-
-/***/ }),
-/* 32 */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var getAddress = __webpack_require__(10).getAddress;
-var convert = __webpack_require__(3);
-var keccak256 = __webpack_require__(11);
-var RLP = __webpack_require__(19);
-
-// http://ethereum.stackexchange.com/questions/760/how-is-the-address-of-an-ethereum-contract-computed
-function getContractAddress(transaction) {
-    if (!transaction.from) { throw new Error('missing from address'); }
-    var nonce = transaction.nonce;
-
-    return getAddress('0x' + keccak256(RLP.encode([
-        getAddress(transaction.from),
-        convert.stripZeros(convert.hexlify(nonce, 'nonce'))
-    ])).substring(26));
-}
-
-module.exports = {
-    getContractAddress: getContractAddress,
-}
-
-
-/***/ }),
-/* 33 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var convert = __webpack_require__(3);
-
-module.exports = {
-    decode: function(textData) {
-        return convert.arrayify(new Buffer(textData, 'base64'));
-    },
-
-    encode: function(data) {
-        return (new Buffer(convert.arrayify(data))).toString('base64');
-    }
-};
+        var coders = [];
+        types.forEach(function (type) {
+            // Convert types to type objects
+            //   - "uint foo" => { type: "uint", name: "foo" }
+            //   - "tuple(uint, uint)" => { type: "tuple", components: [ { type: "uint" }, { type: "uint" }, ] }
+            var typeObject = null;
+            if (typeof (type) === 'string') {
+                typeObject = parseParam(type);
+            }
+            else {
+                typeObject = type;
+            }
+            coders.push(getParamCoder(this.coerceFunc, typeObject));
+        }, this);
+        return bytes_1.hexlify(new CoderTuple(this.coerceFunc, coders, '_').encode(values));
+    };
+    AbiCoder.prototype.decode = function (types, data) {
+        var coders = [];
+        types.forEach(function (type) {
+            // See encode for details
+            var typeObject = null;
+            if (typeof (type) === 'string') {
+                typeObject = parseParam(type);
+            }
+            else {
+                typeObject = properties_1.deepCopy(type);
+            }
+            coders.push(getParamCoder(this.coerceFunc, typeObject));
+        }, this);
+        return new CoderTuple(this.coerceFunc, coders, '_').decode(bytes_1.arrayify(data), 0).value;
+    };
+    return AbiCoder;
+}());
+exports.AbiCoder = AbiCoder;
+exports.defaultAbiCoder = new AbiCoder();
 
 
 /***/ }),
@@ -8569,43 +9125,24 @@ module.exports = {
 
 "use strict";
 
-
-var convert = __webpack_require__(3);
-var utf8 = __webpack_require__(8);
-var keccak256 = __webpack_require__(11);
-
-var Zeros = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-var Partition = new RegExp("^((.*)\\.)?([^.]+)$");
-var UseSTD3ASCIIRules = new RegExp("^[a-z0-9.-]*$");
-
-function namehash(name, depth) {
-    name = name.toLowerCase();
-
-    // Supporting the full UTF-8 space requires additional (and large)
-    // libraries, so for now we simply do not support them.
-    // It should be fairly easy in the future to support systems with
-    // String.normalize, but that is future work.
-    if (!name.match(UseSTD3ASCIIRules)) {
-        throw new Error('contains invalid UseSTD3ASCIIRules characters');
-    }
-
-    var result = Zeros;
-    var processed = 0;
-    while (name.length && (!depth || processed < depth)) {
-        var partition = name.match(Partition);
-        var label = utf8.toUtf8Bytes(partition[3]);
-        result = keccak256(convert.concat([result, keccak256(label)]));
-
-        name = partition[2] || '';
-
-        processed++;
-    }
-
-    return convert.hexlify(result);
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var hash_js_1 = __importDefault(__webpack_require__(25));
+var bytes_1 = __webpack_require__(4);
+function ripemd160(data) {
+    return '0x' + (hash_js_1.default.ripemd160().update(bytes_1.arrayify(data)).digest('hex'));
 }
-
-module.exports = namehash;
-
+exports.ripemd160 = ripemd160;
+function sha256(data) {
+    return '0x' + (hash_js_1.default.sha256().update(bytes_1.arrayify(data)).digest('hex'));
+}
+exports.sha256 = sha256;
+function sha512(data) {
+    return '0x' + (hash_js_1.default.sha512().update(bytes_1.arrayify(data)).digest('hex'));
+}
+exports.sha512 = sha512;
 
 
 /***/ }),
@@ -8614,8 +9151,678 @@ module.exports = namehash;
 
 "use strict";
 
+Object.defineProperty(exports, "__esModule", { value: true });
+var bytes_1 = __webpack_require__(4);
+var crypto_1 = __webpack_require__(18);
+function randomBytes(length) {
+    return bytes_1.arrayify(crypto_1.randomBytes(length));
+}
+exports.randomBytes = randomBytes;
 
-var utils = __webpack_require__(9);
+
+/***/ }),
+/* 36 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+/**
+ *  SigningKey
+ *
+ *
+ */
+var hdnode_1 = __webpack_require__(23);
+var bytes_1 = __webpack_require__(4);
+var properties_1 = __webpack_require__(5);
+var secp256k1_1 = __webpack_require__(24);
+var errors = __importStar(__webpack_require__(3));
+///////////////////////////////
+var SigningKey = /** @class */ (function () {
+    function SigningKey(privateKey) {
+        errors.checkNew(this, SigningKey);
+        var privateKeyBytes = null;
+        if (hdnode_1.HDNode.isHDNode(privateKey)) {
+            properties_1.defineReadOnly(this, 'mnemonic', privateKey.mnemonic);
+            properties_1.defineReadOnly(this, 'path', privateKey.path);
+            privateKeyBytes = bytes_1.arrayify(privateKey.privateKey);
+        }
+        else {
+            // A lot of common tools do not prefix private keys with a 0x
+            if (typeof (privateKey) === 'string' && privateKey.match(/^[0-9a-f]*$/i) && privateKey.length === 64) {
+                privateKey = '0x' + privateKey;
+            }
+            privateKeyBytes = bytes_1.arrayify(privateKey);
+        }
+        try {
+            if (privateKeyBytes.length !== 32) {
+                errors.throwError('exactly 32 bytes required', errors.INVALID_ARGUMENT, { arg: 'privateKey', value: '[REDACTED]' });
+            }
+        }
+        catch (error) {
+            var params = { arg: 'privateKey', reason: error.reason, value: '[REDACTED]' };
+            if (error.value) {
+                if (typeof (error.value.length) === 'number') {
+                    params.length = error.value.length;
+                }
+                params.type = typeof (error.value);
+            }
+            errors.throwError('invalid private key', error.code, params);
+        }
+        properties_1.defineReadOnly(this, 'privateKey', bytes_1.hexlify(privateKeyBytes));
+        properties_1.defineReadOnly(this, 'keyPair', new secp256k1_1.KeyPair(privateKeyBytes));
+        properties_1.defineReadOnly(this, 'publicKey', this.keyPair.publicKey);
+        properties_1.defineReadOnly(this, 'address', secp256k1_1.computeAddress(this.keyPair.publicKey));
+        properties_1.setType(this, 'SigningKey');
+    }
+    SigningKey.prototype.signDigest = function (digest) {
+        return this.keyPair.sign(digest);
+    };
+    SigningKey.prototype.computeSharedSecret = function (key) {
+        return this.keyPair.computeSharedSecret(bytes_1.arrayify(key));
+    };
+    SigningKey.isSigningKey = function (value) {
+        return properties_1.isType(value, 'SigningKey');
+    };
+    return SigningKey;
+}());
+exports.SigningKey = SigningKey;
+
+
+/***/ }),
+/* 37 */
+/***/ (function(module, exports, __webpack_require__) {
+
+var arrayWithHoles = __webpack_require__(118);
+
+var iterableToArrayLimit = __webpack_require__(119);
+
+var nonIterableRest = __webpack_require__(120);
+
+function _slicedToArray(arr, i) {
+  return arrayWithHoles(arr) || iterableToArrayLimit(arr, i) || nonIterableRest();
+}
+
+module.exports = _slicedToArray;
+
+/***/ }),
+/* 38 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var contract_1 = __webpack_require__(57);
+exports.Contract = contract_1.Contract;
+exports.ContractFactory = contract_1.ContractFactory;
+exports.VoidSigner = contract_1.VoidSigner;
+var abstract_signer_1 = __webpack_require__(22);
+exports.Signer = abstract_signer_1.Signer;
+var wallet_1 = __webpack_require__(61);
+exports.Wallet = wallet_1.Wallet;
+var constants = __importStar(__webpack_require__(15));
+exports.constants = constants;
+var errors = __importStar(__webpack_require__(3));
+exports.errors = errors;
+var providers = __importStar(__webpack_require__(92));
+exports.providers = providers;
+var utils = __importStar(__webpack_require__(105));
+exports.utils = utils;
+var wordlists = __importStar(__webpack_require__(108));
+exports.wordlists = wordlists;
+////////////////////////
+// Compile-Time Constants
+// This is empty in node, and used by browserify to inject extra goodies
+var shims_1 = __webpack_require__(115);
+exports.platform = shims_1.platform;
+// This is generated by "npm run dist"
+var _version_1 = __webpack_require__(39);
+exports.version = _version_1.version;
+////////////////////////
+// Helper Functions
+function getDefaultProvider(network) {
+    if (network == null) {
+        network = 'homestead';
+    }
+    var n = utils.getNetwork(network);
+    if (!n || !n._defaultProvider) {
+        errors.throwError('unsupported getDefaultProvider network', errors.UNSUPPORTED_OPERATION, {
+            operation: 'getDefaultProvider',
+            network: network
+        });
+    }
+    return n._defaultProvider(providers);
+}
+exports.getDefaultProvider = getDefaultProvider;
+
+
+/***/ }),
+/* 39 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.version = "4.0.27";
+
+
+/***/ }),
+/* 40 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+// See: https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI
+var address_1 = __webpack_require__(10);
+var abi_coder_1 = __webpack_require__(33);
+var bignumber_1 = __webpack_require__(9);
+var bytes_1 = __webpack_require__(4);
+var hash_1 = __webpack_require__(16);
+var keccak256_1 = __webpack_require__(12);
+var properties_1 = __webpack_require__(5);
+var errors = __importStar(__webpack_require__(3));
+///////////////////////////////
+var _Indexed = /** @class */ (function () {
+    function _Indexed(hash) {
+        properties_1.setType(this, 'Indexed');
+        properties_1.defineReadOnly(this, 'hash', hash);
+    }
+    return _Indexed;
+}());
+var Description = /** @class */ (function () {
+    function Description(info) {
+        properties_1.setType(this, 'Description');
+        for (var key in info) {
+            properties_1.defineReadOnly(this, key, properties_1.deepCopy(info[key], true));
+        }
+        Object.freeze(this);
+    }
+    return Description;
+}());
+var _DeployDescription = /** @class */ (function (_super) {
+    __extends(_DeployDescription, _super);
+    function _DeployDescription() {
+        return _super !== null && _super.apply(this, arguments) || this;
+    }
+    _DeployDescription.prototype.encode = function (bytecode, params) {
+        if (!bytes_1.isHexString(bytecode)) {
+            errors.throwError('invalid contract bytecode', errors.INVALID_ARGUMENT, {
+                arg: 'bytecode',
+                value: bytecode
+            });
+        }
+        errors.checkArgumentCount(params.length, this.inputs.length, ' in Interface constructor');
+        try {
+            return (bytecode + abi_coder_1.defaultAbiCoder.encode(this.inputs, params).substring(2));
+        }
+        catch (error) {
+            errors.throwError('invalid constructor argument', errors.INVALID_ARGUMENT, {
+                arg: error.arg,
+                reason: error.reason,
+                value: error.value
+            });
+        }
+        return null;
+    };
+    return _DeployDescription;
+}(Description));
+var _FunctionDescription = /** @class */ (function (_super) {
+    __extends(_FunctionDescription, _super);
+    function _FunctionDescription() {
+        return _super !== null && _super.apply(this, arguments) || this;
+    }
+    _FunctionDescription.prototype.encode = function (params) {
+        errors.checkArgumentCount(params.length, this.inputs.length, ' in interface function ' + this.name);
+        try {
+            return this.sighash + abi_coder_1.defaultAbiCoder.encode(this.inputs, params).substring(2);
+        }
+        catch (error) {
+            errors.throwError('invalid input argument', errors.INVALID_ARGUMENT, {
+                arg: error.arg,
+                reason: error.reason,
+                value: error.value
+            });
+        }
+        return null;
+    };
+    _FunctionDescription.prototype.decode = function (data) {
+        try {
+            return abi_coder_1.defaultAbiCoder.decode(this.outputs, bytes_1.arrayify(data));
+        }
+        catch (error) {
+            errors.throwError('invalid data for function output', errors.INVALID_ARGUMENT, {
+                arg: 'data',
+                errorArg: error.arg,
+                errorValue: error.value,
+                value: data,
+                reason: error.reason
+            });
+        }
+    };
+    return _FunctionDescription;
+}(Description));
+var Result = /** @class */ (function (_super) {
+    __extends(Result, _super);
+    function Result() {
+        return _super !== null && _super.apply(this, arguments) || this;
+    }
+    return Result;
+}(Description));
+var _EventDescription = /** @class */ (function (_super) {
+    __extends(_EventDescription, _super);
+    function _EventDescription() {
+        return _super !== null && _super.apply(this, arguments) || this;
+    }
+    _EventDescription.prototype.encodeTopics = function (params) {
+        var _this = this;
+        if (params.length > this.inputs.length) {
+            errors.throwError('too many arguments for ' + this.name, errors.UNEXPECTED_ARGUMENT, { maxCount: params.length, expectedCount: this.inputs.length });
+        }
+        var topics = [];
+        if (!this.anonymous) {
+            topics.push(this.topic);
+        }
+        params.forEach(function (arg, index) {
+            var param = _this.inputs[index];
+            if (!param.indexed) {
+                if (arg != null) {
+                    errors.throwError('cannot filter non-indexed parameters; must be null', errors.INVALID_ARGUMENT, { argument: (param.name || index), value: arg });
+                }
+                return;
+            }
+            if (arg == null) {
+                topics.push(null);
+            }
+            else if (param.type === 'string') {
+                topics.push(hash_1.id(arg));
+            }
+            else if (param.type === 'bytes') {
+                topics.push(keccak256_1.keccak256(arg));
+            }
+            else if (param.type.indexOf('[') !== -1 || param.type.substring(0, 5) === 'tuple') {
+                errors.throwError('filtering with tuples or arrays not implemented yet; bug us on GitHub', errors.NOT_IMPLEMENTED, { operation: 'filter(array|tuple)' });
+            }
+            else {
+                if (param.type === 'address') {
+                    address_1.getAddress(arg);
+                }
+                topics.push(bytes_1.hexZeroPad(bytes_1.hexlify(arg), 32).toLowerCase());
+            }
+        });
+        // Trim off trailing nulls
+        while (topics.length && topics[topics.length - 1] === null) {
+            topics.pop();
+        }
+        return topics;
+    };
+    _EventDescription.prototype.decode = function (data, topics) {
+        // Strip the signature off of non-anonymous topics
+        if (topics != null && !this.anonymous) {
+            topics = topics.slice(1);
+        }
+        var inputIndexed = [];
+        var inputNonIndexed = [];
+        var inputDynamic = [];
+        this.inputs.forEach(function (param, index) {
+            if (param.indexed) {
+                if (param.type === 'string' || param.type === 'bytes' || param.type.indexOf('[') >= 0 || param.type.substring(0, 5) === 'tuple') {
+                    inputIndexed.push({ type: 'bytes32', name: (param.name || '') });
+                    inputDynamic.push(true);
+                }
+                else {
+                    inputIndexed.push(param);
+                    inputDynamic.push(false);
+                }
+            }
+            else {
+                inputNonIndexed.push(param);
+                inputDynamic.push(false);
+            }
+        });
+        if (topics != null) {
+            var resultIndexed = abi_coder_1.defaultAbiCoder.decode(inputIndexed, bytes_1.concat(topics));
+        }
+        var resultNonIndexed = abi_coder_1.defaultAbiCoder.decode(inputNonIndexed, bytes_1.arrayify(data));
+        var result = {};
+        var nonIndexedIndex = 0, indexedIndex = 0;
+        this.inputs.forEach(function (input, index) {
+            if (input.indexed) {
+                if (topics == null) {
+                    result[index] = new _Indexed(null);
+                }
+                else if (inputDynamic[index]) {
+                    result[index] = new _Indexed(resultIndexed[indexedIndex++]);
+                }
+                else {
+                    result[index] = resultIndexed[indexedIndex++];
+                }
+            }
+            else {
+                result[index] = resultNonIndexed[nonIndexedIndex++];
+            }
+            if (input.name) {
+                result[input.name] = result[index];
+            }
+        });
+        result.length = this.inputs.length;
+        return new Result(result);
+    };
+    return _EventDescription;
+}(Description));
+var _TransactionDescription = /** @class */ (function (_super) {
+    __extends(_TransactionDescription, _super);
+    function _TransactionDescription() {
+        return _super !== null && _super.apply(this, arguments) || this;
+    }
+    return _TransactionDescription;
+}(Description));
+var _LogDescription = /** @class */ (function (_super) {
+    __extends(_LogDescription, _super);
+    function _LogDescription() {
+        return _super !== null && _super.apply(this, arguments) || this;
+    }
+    return _LogDescription;
+}(Description));
+function addMethod(method) {
+    switch (method.type) {
+        case 'constructor': {
+            var description = new _DeployDescription({
+                inputs: method.inputs,
+                payable: (method.payable == null || !!method.payable)
+            });
+            if (!this.deployFunction) {
+                this.deployFunction = description;
+            }
+            break;
+        }
+        case 'function': {
+            var signature = abi_coder_1.formatSignature(method).replace(/tuple/g, '');
+            var sighash = hash_1.id(signature).substring(0, 10);
+            var description = new _FunctionDescription({
+                inputs: method.inputs,
+                outputs: method.outputs,
+                gas: method.gas,
+                payable: (method.payable == null || !!method.payable),
+                type: ((method.constant) ? 'call' : 'transaction'),
+                name: method.name,
+                signature: signature,
+                sighash: sighash,
+            });
+            // Expose the first (and hopefully unique named function)
+            if (method.name) {
+                if (this.functions[method.name] == null) {
+                    properties_1.defineReadOnly(this.functions, method.name, description);
+                }
+                else {
+                    errors.warn('WARNING: Multiple definitions for ' + method.name);
+                }
+            }
+            // Expose all methods by their signature, for overloaded functions
+            if (this.functions[description.signature] == null) {
+                properties_1.defineReadOnly(this.functions, description.signature, description);
+            }
+            break;
+        }
+        case 'event': {
+            var signature = abi_coder_1.formatSignature(method).replace(/tuple/g, '');
+            var description = new _EventDescription({
+                name: method.name,
+                signature: signature,
+                inputs: method.inputs,
+                topic: hash_1.id(signature),
+                anonymous: (!!method.anonymous)
+            });
+            // Expose the first (and hopefully unique) event name
+            if (method.name && this.events[method.name] == null) {
+                properties_1.defineReadOnly(this.events, method.name, description);
+            }
+            // Expose all events by their signature, for overloaded functions
+            if (this.events[description.signature] == null) {
+                properties_1.defineReadOnly(this.events, description.signature, description);
+            }
+            break;
+        }
+        case 'fallback':
+            // Nothing to do for fallback
+            break;
+        default:
+            errors.warn('WARNING: unsupported ABI type - ' + method.type);
+            break;
+    }
+}
+var Interface = /** @class */ (function () {
+    function Interface(abi) {
+        errors.checkNew(this, Interface);
+        if (typeof (abi) === 'string') {
+            try {
+                abi = JSON.parse(abi);
+            }
+            catch (error) {
+                errors.throwError('could not parse ABI JSON', errors.INVALID_ARGUMENT, {
+                    arg: 'abi',
+                    errorMessage: error.message,
+                    value: abi
+                });
+            }
+            if (!Array.isArray(abi)) {
+                errors.throwError('invalid abi', errors.INVALID_ARGUMENT, { arg: 'abi', value: abi });
+                return null;
+            }
+        }
+        properties_1.defineReadOnly(this, 'functions', {});
+        properties_1.defineReadOnly(this, 'events', {});
+        // Convert any supported ABI format into a standard ABI format
+        var _abi = [];
+        abi.forEach(function (fragment) {
+            if (typeof (fragment) === 'string') {
+                fragment = abi_coder_1.parseSignature(fragment);
+            }
+            // @TODO: We should probable do some validation; create abiCoder.formatSignature for checking
+            _abi.push(fragment);
+        });
+        properties_1.defineReadOnly(this, 'abi', properties_1.deepCopy(_abi, true));
+        _abi.forEach(addMethod, this);
+        // If there wasn't a constructor, create the default constructor
+        if (!this.deployFunction) {
+            addMethod.call(this, { type: 'constructor', inputs: [] });
+        }
+        properties_1.setType(this, 'Interface');
+    }
+    Interface.prototype.parseTransaction = function (tx) {
+        var sighash = tx.data.substring(0, 10).toLowerCase();
+        for (var name in this.functions) {
+            if (name.indexOf('(') === -1) {
+                continue;
+            }
+            var func = this.functions[name];
+            if (func.sighash === sighash) {
+                var result = abi_coder_1.defaultAbiCoder.decode(func.inputs, '0x' + tx.data.substring(10));
+                return new _TransactionDescription({
+                    args: result,
+                    decode: func.decode,
+                    name: func.name,
+                    signature: func.signature,
+                    sighash: func.sighash,
+                    value: bignumber_1.bigNumberify(tx.value || '0'),
+                });
+            }
+        }
+        return null;
+    };
+    Interface.prototype.parseLog = function (log) {
+        for (var name in this.events) {
+            if (name.indexOf('(') === -1) {
+                continue;
+            }
+            var event = this.events[name];
+            if (event.anonymous) {
+                continue;
+            }
+            if (event.topic !== log.topics[0]) {
+                continue;
+            }
+            // @TODO: If anonymous, and the only method, and the input count matches, should we parse and return it?
+            return new _LogDescription({
+                decode: event.decode,
+                name: event.name,
+                signature: event.signature,
+                topic: event.topic,
+                values: event.decode(log.data, log.topics)
+            });
+        }
+        return null;
+    };
+    Interface.isInterface = function (value) {
+        return properties_1.isType(value, 'Interface');
+    };
+    Interface.isIndexed = function (value) {
+        return properties_1.isType(value, 'Indexed');
+    };
+    return Interface;
+}());
+exports.Interface = Interface;
+
+
+/***/ }),
+/* 41 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+var wordlist_1 = __webpack_require__(13);
+var words = "AbandonAbilityAbleAboutAboveAbsentAbsorbAbstractAbsurdAbuseAccessAccidentAccountAccuseAchieveAcidAcousticAcquireAcrossActActionActorActressActualAdaptAddAddictAddressAdjustAdmitAdultAdvanceAdviceAerobicAffairAffordAfraidAgainAgeAgentAgreeAheadAimAirAirportAisleAlarmAlbumAlcoholAlertAlienAllAlleyAllowAlmostAloneAlphaAlreadyAlsoAlterAlwaysAmateurAmazingAmongAmountAmusedAnalystAnchorAncientAngerAngleAngryAnimalAnkleAnnounceAnnualAnotherAnswerAntennaAntiqueAnxietyAnyApartApologyAppearAppleApproveAprilArchArcticAreaArenaArgueArmArmedArmorArmyAroundArrangeArrestArriveArrowArtArtefactArtistArtworkAskAspectAssaultAssetAssistAssumeAsthmaAthleteAtomAttackAttendAttitudeAttractAuctionAuditAugustAuntAuthorAutoAutumnAverageAvocadoAvoidAwakeAwareAwayAwesomeAwfulAwkwardAxisBabyBachelorBaconBadgeBagBalanceBalconyBallBambooBananaBannerBarBarelyBargainBarrelBaseBasicBasketBattleBeachBeanBeautyBecauseBecomeBeefBeforeBeginBehaveBehindBelieveBelowBeltBenchBenefitBestBetrayBetterBetweenBeyondBicycleBidBikeBindBiologyBirdBirthBitterBlackBladeBlameBlanketBlastBleakBlessBlindBloodBlossomBlouseBlueBlurBlushBoardBoatBodyBoilBombBoneBonusBookBoostBorderBoringBorrowBossBottomBounceBoxBoyBracketBrainBrandBrassBraveBreadBreezeBrickBridgeBriefBrightBringBriskBroccoliBrokenBronzeBroomBrotherBrownBrushBubbleBuddyBudgetBuffaloBuildBulbBulkBulletBundleBunkerBurdenBurgerBurstBusBusinessBusyButterBuyerBuzzCabbageCabinCableCactusCageCakeCallCalmCameraCampCanCanalCancelCandyCannonCanoeCanvasCanyonCapableCapitalCaptainCarCarbonCardCargoCarpetCarryCartCaseCashCasinoCastleCasualCatCatalogCatchCategoryCattleCaughtCauseCautionCaveCeilingCeleryCementCensusCenturyCerealCertainChairChalkChampionChangeChaosChapterChargeChaseChatCheapCheckCheeseChefCherryChestChickenChiefChildChimneyChoiceChooseChronicChuckleChunkChurnCigarCinnamonCircleCitizenCityCivilClaimClapClarifyClawClayCleanClerkCleverClickClientCliffClimbClinicClipClockClogCloseClothCloudClownClubClumpClusterClutchCoachCoastCoconutCodeCoffeeCoilCoinCollectColorColumnCombineComeComfortComicCommonCompanyConcertConductConfirmCongressConnectConsiderControlConvinceCookCoolCopperCopyCoralCoreCornCorrectCostCottonCouchCountryCoupleCourseCousinCoverCoyoteCrackCradleCraftCramCraneCrashCraterCrawlCrazyCreamCreditCreekCrewCricketCrimeCrispCriticCropCrossCrouchCrowdCrucialCruelCruiseCrumbleCrunchCrushCryCrystalCubeCultureCupCupboardCuriousCurrentCurtainCurveCushionCustomCuteCycleDadDamageDampDanceDangerDaringDashDaughterDawnDayDealDebateDebrisDecadeDecemberDecideDeclineDecorateDecreaseDeerDefenseDefineDefyDegreeDelayDeliverDemandDemiseDenialDentistDenyDepartDependDepositDepthDeputyDeriveDescribeDesertDesignDeskDespairDestroyDetailDetectDevelopDeviceDevoteDiagramDialDiamondDiaryDiceDieselDietDifferDigitalDignityDilemmaDinnerDinosaurDirectDirtDisagreeDiscoverDiseaseDishDismissDisorderDisplayDistanceDivertDivideDivorceDizzyDoctorDocumentDogDollDolphinDomainDonateDonkeyDonorDoorDoseDoubleDoveDraftDragonDramaDrasticDrawDreamDressDriftDrillDrinkDripDriveDropDrumDryDuckDumbDuneDuringDustDutchDutyDwarfDynamicEagerEagleEarlyEarnEarthEasilyEastEasyEchoEcologyEconomyEdgeEditEducateEffortEggEightEitherElbowElderElectricElegantElementElephantElevatorEliteElseEmbarkEmbodyEmbraceEmergeEmotionEmployEmpowerEmptyEnableEnactEndEndlessEndorseEnemyEnergyEnforceEngageEngineEnhanceEnjoyEnlistEnoughEnrichEnrollEnsureEnterEntireEntryEnvelopeEpisodeEqualEquipEraEraseErodeErosionErrorEruptEscapeEssayEssenceEstateEternalEthicsEvidenceEvilEvokeEvolveExactExampleExcessExchangeExciteExcludeExcuseExecuteExerciseExhaustExhibitExileExistExitExoticExpandExpectExpireExplainExposeExpressExtendExtraEyeEyebrowFabricFaceFacultyFadeFaintFaithFallFalseFameFamilyFamousFanFancyFantasyFarmFashionFatFatalFatherFatigueFaultFavoriteFeatureFebruaryFederalFeeFeedFeelFemaleFenceFestivalFetchFeverFewFiberFictionFieldFigureFileFilmFilterFinalFindFineFingerFinishFireFirmFirstFiscalFishFitFitnessFixFlagFlameFlashFlatFlavorFleeFlightFlipFloatFlockFloorFlowerFluidFlushFlyFoamFocusFogFoilFoldFollowFoodFootForceForestForgetForkFortuneForumForwardFossilFosterFoundFoxFragileFrameFrequentFreshFriendFringeFrogFrontFrostFrownFrozenFruitFuelFunFunnyFurnaceFuryFutureGadgetGainGalaxyGalleryGameGapGarageGarbageGardenGarlicGarmentGasGaspGateGatherGaugeGazeGeneralGeniusGenreGentleGenuineGestureGhostGiantGiftGiggleGingerGiraffeGirlGiveGladGlanceGlareGlassGlideGlimpseGlobeGloomGloryGloveGlowGlueGoatGoddessGoldGoodGooseGorillaGospelGossipGovernGownGrabGraceGrainGrantGrapeGrassGravityGreatGreenGridGriefGritGroceryGroupGrowGruntGuardGuessGuideGuiltGuitarGunGymHabitHairHalfHammerHamsterHandHappyHarborHardHarshHarvestHatHaveHawkHazardHeadHealthHeartHeavyHedgehogHeightHelloHelmetHelpHenHeroHiddenHighHillHintHipHireHistoryHobbyHockeyHoldHoleHolidayHollowHomeHoneyHoodHopeHornHorrorHorseHospitalHostHotelHourHoverHubHugeHumanHumbleHumorHundredHungryHuntHurdleHurryHurtHusbandHybridIceIconIdeaIdentifyIdleIgnoreIllIllegalIllnessImageImitateImmenseImmuneImpactImposeImproveImpulseInchIncludeIncomeIncreaseIndexIndicateIndoorIndustryInfantInflictInformInhaleInheritInitialInjectInjuryInmateInnerInnocentInputInquiryInsaneInsectInsideInspireInstallIntactInterestIntoInvestInviteInvolveIronIslandIsolateIssueItemIvoryJacketJaguarJarJazzJealousJeansJellyJewelJobJoinJokeJourneyJoyJudgeJuiceJumpJungleJuniorJunkJustKangarooKeenKeepKetchupKeyKickKidKidneyKindKingdomKissKitKitchenKiteKittenKiwiKneeKnifeKnockKnowLabLabelLaborLadderLadyLakeLampLanguageLaptopLargeLaterLatinLaughLaundryLavaLawLawnLawsuitLayerLazyLeaderLeafLearnLeaveLectureLeftLegLegalLegendLeisureLemonLendLengthLensLeopardLessonLetterLevelLiarLibertyLibraryLicenseLifeLiftLightLikeLimbLimitLinkLionLiquidListLittleLiveLizardLoadLoanLobsterLocalLockLogicLonelyLongLoopLotteryLoudLoungeLoveLoyalLuckyLuggageLumberLunarLunchLuxuryLyricsMachineMadMagicMagnetMaidMailMainMajorMakeMammalManManageMandateMangoMansionManualMapleMarbleMarchMarginMarineMarketMarriageMaskMassMasterMatchMaterialMathMatrixMatterMaximumMazeMeadowMeanMeasureMeatMechanicMedalMediaMelodyMeltMemberMemoryMentionMenuMercyMergeMeritMerryMeshMessageMetalMethodMiddleMidnightMilkMillionMimicMindMinimumMinorMinuteMiracleMirrorMiseryMissMistakeMixMixedMixtureMobileModelModifyMomMomentMonitorMonkeyMonsterMonthMoonMoralMoreMorningMosquitoMotherMotionMotorMountainMouseMoveMovieMuchMuffinMuleMultiplyMuscleMuseumMushroomMusicMustMutualMyselfMysteryMythNaiveNameNapkinNarrowNastyNationNatureNearNeckNeedNegativeNeglectNeitherNephewNerveNestNetNetworkNeutralNeverNewsNextNiceNightNobleNoiseNomineeNoodleNormalNorthNoseNotableNoteNothingNoticeNovelNowNuclearNumberNurseNutOakObeyObjectObligeObscureObserveObtainObviousOccurOceanOctoberOdorOffOfferOfficeOftenOilOkayOldOliveOlympicOmitOnceOneOnionOnlineOnlyOpenOperaOpinionOpposeOptionOrangeOrbitOrchardOrderOrdinaryOrganOrientOriginalOrphanOstrichOtherOutdoorOuterOutputOutsideOvalOvenOverOwnOwnerOxygenOysterOzonePactPaddlePagePairPalacePalmPandaPanelPanicPantherPaperParadeParentParkParrotPartyPassPatchPathPatientPatrolPatternPausePavePaymentPeacePeanutPearPeasantPelicanPenPenaltyPencilPeoplePepperPerfectPermitPersonPetPhonePhotoPhrasePhysicalPianoPicnicPicturePiecePigPigeonPillPilotPinkPioneerPipePistolPitchPizzaPlacePlanetPlasticPlatePlayPleasePledgePluckPlugPlungePoemPoetPointPolarPolePolicePondPonyPoolPopularPortionPositionPossiblePostPotatoPotteryPovertyPowderPowerPracticePraisePredictPreferPreparePresentPrettyPreventPricePridePrimaryPrintPriorityPrisonPrivatePrizeProblemProcessProduceProfitProgramProjectPromoteProofPropertyProsperProtectProudProvidePublicPuddingPullPulpPulsePumpkinPunchPupilPuppyPurchasePurityPurposePursePushPutPuzzlePyramidQualityQuantumQuarterQuestionQuickQuitQuizQuoteRabbitRaccoonRaceRackRadarRadioRailRainRaiseRallyRampRanchRandomRangeRapidRareRateRatherRavenRawRazorReadyRealReasonRebelRebuildRecallReceiveRecipeRecordRecycleReduceReflectReformRefuseRegionRegretRegularRejectRelaxReleaseReliefRelyRemainRememberRemindRemoveRenderRenewRentReopenRepairRepeatReplaceReportRequireRescueResembleResistResourceResponseResultRetireRetreatReturnReunionRevealReviewRewardRhythmRibRibbonRiceRichRideRidgeRifleRightRigidRingRiotRippleRiskRitualRivalRiverRoadRoastRobotRobustRocketRomanceRoofRookieRoomRoseRotateRoughRoundRouteRoyalRubberRudeRugRuleRunRunwayRuralSadSaddleSadnessSafeSailSaladSalmonSalonSaltSaluteSameSampleSandSatisfySatoshiSauceSausageSaveSayScaleScanScareScatterSceneSchemeSchoolScienceScissorsScorpionScoutScrapScreenScriptScrubSeaSearchSeasonSeatSecondSecretSectionSecuritySeedSeekSegmentSelectSellSeminarSeniorSenseSentenceSeriesServiceSessionSettleSetupSevenShadowShaftShallowShareShedShellSheriffShieldShiftShineShipShiverShockShoeShootShopShortShoulderShoveShrimpShrugShuffleShySiblingSickSideSiegeSightSignSilentSilkSillySilverSimilarSimpleSinceSingSirenSisterSituateSixSizeSkateSketchSkiSkillSkinSkirtSkullSlabSlamSleepSlenderSliceSlideSlightSlimSloganSlotSlowSlushSmallSmartSmileSmokeSmoothSnackSnakeSnapSniffSnowSoapSoccerSocialSockSodaSoftSolarSoldierSolidSolutionSolveSomeoneSongSoonSorrySortSoulSoundSoupSourceSouthSpaceSpareSpatialSpawnSpeakSpecialSpeedSpellSpendSphereSpiceSpiderSpikeSpinSpiritSplitSpoilSponsorSpoonSportSpotSpraySpreadSpringSpySquareSqueezeSquirrelStableStadiumStaffStageStairsStampStandStartStateStaySteakSteelStemStepStereoStickStillStingStockStomachStoneStoolStoryStoveStrategyStreetStrikeStrongStruggleStudentStuffStumbleStyleSubjectSubmitSubwaySuccessSuchSuddenSufferSugarSuggestSuitSummerSunSunnySunsetSuperSupplySupremeSureSurfaceSurgeSurpriseSurroundSurveySuspectSustainSwallowSwampSwapSwarmSwearSweetSwiftSwimSwingSwitchSwordSymbolSymptomSyrupSystemTableTackleTagTailTalentTalkTankTapeTargetTaskTasteTattooTaxiTeachTeamTellTenTenantTennisTentTermTestTextThankThatThemeThenTheoryThereTheyThingThisThoughtThreeThriveThrowThumbThunderTicketTideTigerTiltTimberTimeTinyTipTiredTissueTitleToastTobaccoTodayToddlerToeTogetherToiletTokenTomatoTomorrowToneTongueTonightToolToothTopTopicToppleTorchTornadoTortoiseTossTotalTouristTowardTowerTownToyTrackTradeTrafficTragicTrainTransferTrapTrashTravelTrayTreatTreeTrendTrialTribeTrickTriggerTrimTripTrophyTroubleTruckTrueTrulyTrumpetTrustTruthTryTubeTuitionTumbleTunaTunnelTurkeyTurnTurtleTwelveTwentyTwiceTwinTwistTwoTypeTypicalUglyUmbrellaUnableUnawareUncleUncoverUnderUndoUnfairUnfoldUnhappyUniformUniqueUnitUniverseUnknownUnlockUntilUnusualUnveilUpdateUpgradeUpholdUponUpperUpsetUrbanUrgeUsageUseUsedUsefulUselessUsualUtilityVacantVacuumVagueValidValleyValveVanVanishVaporVariousVastVaultVehicleVelvetVendorVentureVenueVerbVerifyVersionVeryVesselVeteranViableVibrantViciousVictoryVideoViewVillageVintageViolinVirtualVirusVisaVisitVisualVitalVividVocalVoiceVoidVolcanoVolumeVoteVoyageWageWagonWaitWalkWallWalnutWantWarfareWarmWarriorWashWaspWasteWaterWaveWayWealthWeaponWearWeaselWeatherWebWeddingWeekendWeirdWelcomeWestWetWhaleWhatWheatWheelWhenWhereWhipWhisperWideWidthWifeWildWillWinWindowWineWingWinkWinnerWinterWireWisdomWiseWishWitnessWolfWomanWonderWoodWoolWordWorkWorldWorryWorthWrapWreckWrestleWristWriteWrongYardYearYellowYouYoungYouthZebraZeroZoneZoo";
+var wordlist = null;
+function loadWords(lang) {
+    if (wordlist != null) {
+        return;
+    }
+    wordlist = words.replace(/([A-Z])/g, ' $1').toLowerCase().substring(1).split(' ');
+    if (wordlist_1.check(lang) !== '0x3c8acc1e7b08d8e76f9fda015ef48dc8c710a73cb7e0f77b2c18a9b5a7adde60') {
+        wordlist = null;
+        throw new Error('BIP39 Wordlist for en (English) FAILED');
+    }
+}
+var LangEn = /** @class */ (function (_super) {
+    __extends(LangEn, _super);
+    function LangEn() {
+        return _super.call(this, 'en') || this;
+    }
+    LangEn.prototype.getWord = function (index) {
+        loadWords(this);
+        return wordlist[index];
+    };
+    LangEn.prototype.getWordIndex = function (word) {
+        loadWords(this);
+        return wordlist.indexOf(word);
+    };
+    return LangEn;
+}(wordlist_1.Wordlist));
+var langEn = new LangEn();
+exports.langEn = langEn;
+wordlist_1.register(langEn);
+
+
+/***/ }),
+/* 42 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var crypto_1 = __webpack_require__(18);
+var bytes_1 = __webpack_require__(4);
+function bufferify(value) {
+    return Buffer.from(bytes_1.arrayify(value));
+}
+function pbkdf2(password, salt, iterations, keylen, hashAlgorithm) {
+    return bytes_1.arrayify(crypto_1.pbkdf2Sync(bufferify(password), bufferify(salt), iterations, keylen, hashAlgorithm));
+}
+exports.pbkdf2 = pbkdf2;
+
+
+/***/ }),
+/* 43 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var crypto_1 = __webpack_require__(18);
+var bytes_1 = __webpack_require__(4);
+var errors = __importStar(__webpack_require__(3));
+var SupportedAlgorithms;
+(function (SupportedAlgorithms) {
+    SupportedAlgorithms["sha256"] = "sha256";
+    SupportedAlgorithms["sha512"] = "sha512";
+})(SupportedAlgorithms = exports.SupportedAlgorithms || (exports.SupportedAlgorithms = {}));
+;
+function computeHmac(algorithm, key, data) {
+    if (!SupportedAlgorithms[algorithm]) {
+        errors.throwError('unsupported algorithm ' + algorithm, errors.UNSUPPORTED_OPERATION, { operation: 'hmac', algorithm: algorithm });
+    }
+    return bytes_1.arrayify(crypto_1.createHmac(algorithm, Buffer.from(bytes_1.arrayify(key))).update(Buffer.from(bytes_1.arrayify(data))).digest());
+}
+exports.computeHmac = computeHmac;
+
+
+/***/ }),
+/* 44 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var utils = __webpack_require__(11);
 var rotr32 = utils.rotr32;
 
 function ft_1(s, x, y, z) {
@@ -8665,16 +9872,16 @@ exports.g1_256 = g1_256;
 
 
 /***/ }),
-/* 36 */
+/* 45 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var utils = __webpack_require__(9);
-var common = __webpack_require__(18);
-var shaCommon = __webpack_require__(35);
-var assert = __webpack_require__(17);
+var utils = __webpack_require__(11);
+var common = __webpack_require__(20);
+var shaCommon = __webpack_require__(44);
+var assert = __webpack_require__(19);
 
 var sum32 = utils.sum32;
 var sum32_4 = utils.sum32_4;
@@ -8777,15 +9984,15 @@ SHA256.prototype._digest = function digest(enc) {
 
 
 /***/ }),
-/* 37 */
+/* 46 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var utils = __webpack_require__(9);
-var common = __webpack_require__(18);
-var assert = __webpack_require__(17);
+var utils = __webpack_require__(11);
+var common = __webpack_require__(20);
+var assert = __webpack_require__(19);
 
 var rotr64_hi = utils.rotr64_hi;
 var rotr64_lo = utils.rotr64_lo;
@@ -9114,546 +10321,149 @@ function g1_512_lo(xh, xl) {
 
 
 /***/ }),
-/* 38 */
+/* 47 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
-
-(function(root) {
-    var MAX_VALUE = 0x7fffffff;
-
-    // The SHA256 and PBKDF2 implementation are from scrypt-async-js:
-    // See: https://github.com/dchest/scrypt-async-js
-    function SHA256(m) {
-        var K = [
-           0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b,
-           0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01,
-           0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7,
-           0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc,
-           0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152,
-           0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
-           0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
-           0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-           0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819,
-           0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08,
-           0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f,
-           0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
-           0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-       ];
-
-        var h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
-        var h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
-        var w = new Array(64);
-
-        function blocks(p) {
-            var off = 0, len = p.length;
-            while (len >= 64) {
-                var a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7, u, i, j, t1, t2;
-
-                for (i = 0; i < 16; i++) {
-                    j = off + i*4;
-                    w[i] = ((p[j] & 0xff)<<24) | ((p[j+1] & 0xff)<<16) |
-                    ((p[j+2] & 0xff)<<8) | (p[j+3] & 0xff);
-                }
-
-                for (i = 16; i < 64; i++) {
-                    u = w[i-2];
-                    t1 = ((u>>>17) | (u<<(32-17))) ^ ((u>>>19) | (u<<(32-19))) ^ (u>>>10);
-
-                    u = w[i-15];
-                    t2 = ((u>>>7) | (u<<(32-7))) ^ ((u>>>18) | (u<<(32-18))) ^ (u>>>3);
-
-                    w[i] = (((t1 + w[i-7]) | 0) + ((t2 + w[i-16]) | 0)) | 0;
-                }
-
-                for (i = 0; i < 64; i++) {
-                    t1 = ((((((e>>>6) | (e<<(32-6))) ^ ((e>>>11) | (e<<(32-11))) ^
-                             ((e>>>25) | (e<<(32-25)))) + ((e & f) ^ (~e & g))) | 0) +
-                          ((h + ((K[i] + w[i]) | 0)) | 0)) | 0;
-
-                    t2 = ((((a>>>2) | (a<<(32-2))) ^ ((a>>>13) | (a<<(32-13))) ^
-                           ((a>>>22) | (a<<(32-22)))) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
-
-                    h = g;
-                    g = f;
-                    f = e;
-                    e = (d + t1) | 0;
-                    d = c;
-                    c = b;
-                    b = a;
-                    a = (t1 + t2) | 0;
-                }
-
-                h0 = (h0 + a) | 0;
-                h1 = (h1 + b) | 0;
-                h2 = (h2 + c) | 0;
-                h3 = (h3 + d) | 0;
-                h4 = (h4 + e) | 0;
-                h5 = (h5 + f) | 0;
-                h6 = (h6 + g) | 0;
-                h7 = (h7 + h) | 0;
-
-                off += 64;
-                len -= 64;
-            }
-        }
-
-        blocks(m);
-
-        var i, bytesLeft = m.length % 64,
-        bitLenHi = (m.length / 0x20000000) | 0,
-        bitLenLo = m.length << 3,
-        numZeros = (bytesLeft < 56) ? 56 : 120,
-        p = m.slice(m.length - bytesLeft, m.length);
-
-        p.push(0x80);
-        for (i = bytesLeft + 1; i < numZeros; i++) { p.push(0); }
-        p.push((bitLenHi>>>24) & 0xff);
-        p.push((bitLenHi>>>16) & 0xff);
-        p.push((bitLenHi>>>8)  & 0xff);
-        p.push((bitLenHi>>>0)  & 0xff);
-        p.push((bitLenLo>>>24) & 0xff);
-        p.push((bitLenLo>>>16) & 0xff);
-        p.push((bitLenLo>>>8)  & 0xff);
-        p.push((bitLenLo>>>0)  & 0xff);
-
-        blocks(p);
-
-        return [
-            (h0>>>24) & 0xff, (h0>>>16) & 0xff, (h0>>>8) & 0xff, (h0>>>0) & 0xff,
-            (h1>>>24) & 0xff, (h1>>>16) & 0xff, (h1>>>8) & 0xff, (h1>>>0) & 0xff,
-            (h2>>>24) & 0xff, (h2>>>16) & 0xff, (h2>>>8) & 0xff, (h2>>>0) & 0xff,
-            (h3>>>24) & 0xff, (h3>>>16) & 0xff, (h3>>>8) & 0xff, (h3>>>0) & 0xff,
-            (h4>>>24) & 0xff, (h4>>>16) & 0xff, (h4>>>8) & 0xff, (h4>>>0) & 0xff,
-            (h5>>>24) & 0xff, (h5>>>16) & 0xff, (h5>>>8) & 0xff, (h5>>>0) & 0xff,
-            (h6>>>24) & 0xff, (h6>>>16) & 0xff, (h6>>>8) & 0xff, (h6>>>0) & 0xff,
-            (h7>>>24) & 0xff, (h7>>>16) & 0xff, (h7>>>8) & 0xff, (h7>>>0) & 0xff
-        ];
+Object.defineProperty(exports, "__esModule", { value: true });
+var address_1 = __webpack_require__(10);
+function isCrowdsaleWallet(json) {
+    try {
+        var data = JSON.parse(json);
     }
-
-    function PBKDF2_HMAC_SHA256_OneIter(password, salt, dkLen) {
-        // compress password if it's longer than hash block length
-        password = password.length <= 64 ? password : SHA256(password);
-
-        var i;
-        var innerLen = 64 + salt.length + 4;
-        var inner = new Array(innerLen);
-        var outerKey = new Array(64);
-        var dk = [];
-
-        // inner = (password ^ ipad) || salt || counter
-        for (i = 0; i < 64; i++) inner[i] = 0x36;
-        for (i = 0; i < password.length; i++) inner[i] ^= password[i];
-        for (i = 0; i < salt.length; i++) inner[64+i] = salt[i];
-        for (i = innerLen - 4; i < innerLen; i++) inner[i] = 0;
-
-        // outerKey = password ^ opad
-        for (i = 0; i < 64; i++) outerKey[i] = 0x5c;
-        for (i = 0; i < password.length; i++) outerKey[i] ^= password[i];
-
-        // increments counter inside inner
-        function incrementCounter() {
-            for (var i = innerLen-1; i >= innerLen-4; i--) {
-                inner[i]++;
-                if (inner[i] <= 0xff) return;
-                inner[i] = 0;
-            }
-        }
-
-        // output blocks = SHA256(outerKey || SHA256(inner)) ...
-        while (dkLen >= 32) {
-            incrementCounter();
-            dk = dk.concat(SHA256(outerKey.concat(SHA256(inner))));
-            dkLen -= 32;
-        }
-        if (dkLen > 0) {
-            incrementCounter();
-            dk = dk.concat(SHA256(outerKey.concat(SHA256(inner))).slice(0, dkLen));
-        }
-
-        return dk;
+    catch (error) {
+        return false;
     }
-
-    // The following is an adaptation of scryptsy
-    // See: https://www.npmjs.com/package/scryptsy
-    function blockmix_salsa8(BY, Yi, r, x, _X) {
-        var i;
-
-        arraycopy(BY, (2 * r - 1) * 16, _X, 0, 16);
-        for (i = 0; i < 2 * r; i++) {
-            blockxor(BY, i * 16, _X, 16);
-            salsa20_8(_X, x);
-            arraycopy(_X, 0, BY, Yi + (i * 16), 16);
+    return (data.encseed && data.ethaddr);
+}
+exports.isCrowdsaleWallet = isCrowdsaleWallet;
+function isSecretStorageWallet(json) {
+    try {
+        var data = JSON.parse(json);
+    }
+    catch (error) {
+        return false;
+    }
+    if (!data.version || parseInt(data.version) !== data.version || parseInt(data.version) !== 3) {
+        return false;
+    }
+    // @TODO: Put more checks to make sure it has kdf, iv and all that good stuff
+    return true;
+}
+exports.isSecretStorageWallet = isSecretStorageWallet;
+//export function isJsonWallet(json: string): boolean {
+//    return (isSecretStorageWallet(json) || isCrowdsaleWallet(json));
+//}
+function getJsonWalletAddress(json) {
+    if (isCrowdsaleWallet(json)) {
+        try {
+            return address_1.getAddress(JSON.parse(json).ethaddr);
         }
-
-        for (i = 0; i < r; i++) {
-            arraycopy(BY, Yi + (i * 2) * 16, BY, (i * 16), 16);
-        }
-
-        for (i = 0; i < r; i++) {
-            arraycopy(BY, Yi + (i * 2 + 1) * 16, BY, (i + r) * 16, 16);
+        catch (error) {
+            return null;
         }
     }
-
-    function R(a, b) {
-        return (a << b) | (a >>> (32 - b));
-    }
-
-    function salsa20_8(B, x) {
-        arraycopy(B, 0, x, 0, 16);
-
-        for (var i = 8; i > 0; i -= 2) {
-            x[ 4] ^= R(x[ 0] + x[12], 7);
-            x[ 8] ^= R(x[ 4] + x[ 0], 9);
-            x[12] ^= R(x[ 8] + x[ 4], 13);
-            x[ 0] ^= R(x[12] + x[ 8], 18);
-            x[ 9] ^= R(x[ 5] + x[ 1], 7);
-            x[13] ^= R(x[ 9] + x[ 5], 9);
-            x[ 1] ^= R(x[13] + x[ 9], 13);
-            x[ 5] ^= R(x[ 1] + x[13], 18);
-            x[14] ^= R(x[10] + x[ 6], 7);
-            x[ 2] ^= R(x[14] + x[10], 9);
-            x[ 6] ^= R(x[ 2] + x[14], 13);
-            x[10] ^= R(x[ 6] + x[ 2], 18);
-            x[ 3] ^= R(x[15] + x[11], 7);
-            x[ 7] ^= R(x[ 3] + x[15], 9);
-            x[11] ^= R(x[ 7] + x[ 3], 13);
-            x[15] ^= R(x[11] + x[ 7], 18);
-            x[ 1] ^= R(x[ 0] + x[ 3], 7);
-            x[ 2] ^= R(x[ 1] + x[ 0], 9);
-            x[ 3] ^= R(x[ 2] + x[ 1], 13);
-            x[ 0] ^= R(x[ 3] + x[ 2], 18);
-            x[ 6] ^= R(x[ 5] + x[ 4], 7);
-            x[ 7] ^= R(x[ 6] + x[ 5], 9);
-            x[ 4] ^= R(x[ 7] + x[ 6], 13);
-            x[ 5] ^= R(x[ 4] + x[ 7], 18);
-            x[11] ^= R(x[10] + x[ 9], 7);
-            x[ 8] ^= R(x[11] + x[10], 9);
-            x[ 9] ^= R(x[ 8] + x[11], 13);
-            x[10] ^= R(x[ 9] + x[ 8], 18);
-            x[12] ^= R(x[15] + x[14], 7);
-            x[13] ^= R(x[12] + x[15], 9);
-            x[14] ^= R(x[13] + x[12], 13);
-            x[15] ^= R(x[14] + x[13], 18);
+    if (isSecretStorageWallet(json)) {
+        try {
+            return address_1.getAddress(JSON.parse(json).address);
         }
-
-        for (i = 0; i < 16; ++i) {
-            B[i] += x[i];
+        catch (error) {
+            return null;
         }
     }
-
-    // naive approach... going back to loop unrolling may yield additional performance
-    function blockxor(S, Si, D, len) {
-        for (var i = 0; i < len; i++) {
-            D[i] ^= S[Si + i]
-        }
-    }
-
-    function arraycopy(src, srcPos, dest, destPos, length) {
-        while (length--) {
-            dest[destPos++] = src[srcPos++];
-        }
-    }
-
-    function checkBufferish(o) {
-        if (!o || typeof(o.length) !== 'number') {
-            return false;
-        }
-        for (var i = 0; i < o.length; i++) {
-            if (typeof(o[i]) !== 'number') { return false; }
-
-            var v = parseInt(o[i]);
-            if (v != o[i] || v < 0 || v >= 256) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    function ensureInteger(value, name) {
-        var intValue = parseInt(value);
-        if (value != intValue) { throw new Error('invalid ' + name); }
-        return intValue;
-    }
-
-    // N = Cpu cost, r = Memory cost, p = parallelization cost
-    // callback(error, progress, key)
-    function scrypt(password, salt, N, r, p, dkLen, callback) {
-
-        if (!callback) { throw new Error('missing callback'); }
-
-        N = ensureInteger(N, 'N');
-        r = ensureInteger(r, 'r');
-        p = ensureInteger(p, 'p');
-
-        dkLen = ensureInteger(dkLen, 'dkLen');
-
-        if (N === 0 || (N & (N - 1)) !== 0) { throw new Error('N must be power of 2'); }
-
-        if (N > MAX_VALUE / 128 / r) { throw new Error('N too large'); }
-        if (r > MAX_VALUE / 128 / p) { throw new Error('r too large'); }
-
-        if (!checkBufferish(password)) {
-            throw new Error('password must be an array or buffer');
-        }
-
-        if (!checkBufferish(salt)) {
-            throw new Error('salt must be an array or buffer');
-        }
-
-        var b = PBKDF2_HMAC_SHA256_OneIter(password, salt, p * 128 * r);
-        var B = new Uint32Array(p * 32 * r)
-        for (var i = 0; i < B.length; i++) {
-            var j = i * 4;
-            B[i] = ((b[j + 3] & 0xff) << 24) |
-                   ((b[j + 2] & 0xff) << 16) |
-                   ((b[j + 1] & 0xff) << 8) |
-                   ((b[j + 0] & 0xff) << 0);
-        }
-
-        var XY = new Uint32Array(64 * r);
-        var V = new Uint32Array(32 * r * N);
-
-        var Yi = 32 * r;
-
-        // scratch space
-        var x = new Uint32Array(16);       // salsa20_8
-        var _X = new Uint32Array(16);      // blockmix_salsa8
-
-        var totalOps = p * N * 2;
-        var currentOp = 0;
-        var lastPercent10 = null;
-
-        // Set this to true to abandon the scrypt on the next step
-        var stop = false;
-
-        // State information
-        var state = 0;
-        var i0 = 0, i1;
-        var Bi;
-
-        // How many blockmix_salsa8 can we do per step?
-        var limit = parseInt(1000 / r);
-
-        // Trick from scrypt-async; if there is a setImmediate shim in place, use it
-        var nextTick = (typeof(setImmediate) !== 'undefined') ? setImmediate : setTimeout;
-
-        // This is really all I changed; making scryptsy a state machine so we occasionally
-        // stop and give other evnts on the evnt loop a chance to run. ~RicMoo
-        var incrementalSMix = function() {
-            if (stop) {
-                return callback(new Error('cancelled'), currentOp / totalOps);
-            }
-
-            switch (state) {
-                case 0:
-                    // for (var i = 0; i < p; i++)...
-                    Bi = i0 * 32 * r;
-
-                    arraycopy(B, Bi, XY, 0, Yi);                       // ROMix - 1
-
-                    state = 1;                                         // Move to ROMix 2
-                    i1 = 0;
-
-                    // Fall through
-
-                case 1:
-
-                    // Run up to 1000 steps of the first inner smix loop
-                    var steps = N - i1;
-                    if (steps > limit) { steps = limit; }
-                    for (var i = 0; i < steps; i++) {                  // ROMix - 2
-                        arraycopy(XY, 0, V, (i1 + i) * Yi, Yi)         // ROMix - 3
-                        blockmix_salsa8(XY, Yi, r, x, _X);             // ROMix - 4
-                    }
-
-                    // for (var i = 0; i < N; i++)
-                    i1 += steps;
-                    currentOp += steps;
-
-                    // Call the callback with the progress (optionally stopping us)
-                    var percent10 = parseInt(1000 * currentOp / totalOps);
-                    if (percent10 !== lastPercent10) {
-                        stop = callback(null, currentOp / totalOps);
-                        if (stop) { break; }
-                        lastPercent10 = percent10;
-                    }
-
-                    if (i1 < N) {
-                        break;
-                    }
-
-                    i1 = 0;                                          // Move to ROMix 6
-                    state = 2;
-
-                    // Fall through
-
-                case 2:
-
-                    // Run up to 1000 steps of the second inner smix loop
-                    var steps = N - i1;
-                    if (steps > limit) { steps = limit; }
-                    for (var i = 0; i < steps; i++) {                // ROMix - 6
-                        var offset = (2 * r - 1) * 16;               // ROMix - 7
-                        var j = XY[offset] & (N - 1);
-                        blockxor(V, j * Yi, XY, Yi);                 // ROMix - 8 (inner)
-                        blockmix_salsa8(XY, Yi, r, x, _X);           // ROMix - 9 (outer)
-                    }
-
-                    // for (var i = 0; i < N; i++)...
-                    i1 += steps;
-                    currentOp += steps;
-
-                    // Call the callback with the progress (optionally stopping us)
-                    var percent10 = parseInt(1000 * currentOp / totalOps);
-                    if (percent10 !== lastPercent10) {
-                        stop = callback(null, currentOp / totalOps);
-                        if (stop) { break; }
-                        lastPercent10 = percent10;
-                    }
-
-                    if (i1 < N) {
-                        break;
-                    }
-
-                    arraycopy(XY, 0, B, Bi, Yi);                     // ROMix - 10
-
-                    // for (var i = 0; i < p; i++)...
-                    i0++;
-                    if (i0 < p) {
-                        state = 0;
-                        break;
-                    }
-
-                    b = [];
-                    for (var i = 0; i < B.length; i++) {
-                        b.push((B[i] >>  0) & 0xff);
-                        b.push((B[i] >>  8) & 0xff);
-                        b.push((B[i] >> 16) & 0xff);
-                        b.push((B[i] >> 24) & 0xff);
-                    }
-
-                    var derivedKey = PBKDF2_HMAC_SHA256_OneIter(password, b, dkLen);
-
-                    // Done; don't break (which would reschedule)
-                    return callback(null, 1.0, derivedKey);
-                }
-
-                // Schedule the next steps
-                nextTick(incrementalSMix);
-            }
-
-            // Bootstrap the incremental smix
-            incrementalSMix();
-    }
-
-    // node.js
-    if (true) {
-       module.exports = scrypt;
-
-    // RequireJS/AMD
-    // http://www.requirejs.org/docs/api.html
-    // https://github.com/amdjs/amdjs-api/wiki/AMD
-    } else {}
-
-})(this);
+    return null;
+}
+exports.getJsonWalletAddress = getJsonWalletAddress;
 
 
 /***/ }),
-/* 39 */
+/* 48 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
-
-var hash = __webpack_require__(16);
-
-var sha2 = __webpack_require__(21);
-
-var convert = __webpack_require__(3);
-
-// @TODO: Make this use create-hmac in node
-
-function createSha256Hmac(key) {
-    if (!key.buffer) { key = convert.arrayify(key); }
-    return new hash.hmac(sha2.createSha256, key);
+Object.defineProperty(exports, "__esModule", { value: true });
+var bytes_1 = __webpack_require__(4);
+///////////////////////////////
+/*
+declare class Buffer implements ArrayLike<number> {
+    constructor(data: any, encoding?: string);
+    toString(encoding?: string): any;
+    [key: number]: number;
+    length: number;
 }
-
-function createSha512Hmac(key) {
-    if (!key.buffer) { key = convert.arrayify(key); }
-    return new hash.hmac(sha2.createSha512, key);
+*/
+function decode(textData) {
+    return bytes_1.arrayify(new Uint8Array(Buffer.from(textData, 'base64')));
 }
-
-module.exports = {
-    createSha256Hmac: createSha256Hmac,
-    createSha512Hmac: createSha512Hmac,
-};
+exports.decode = decode;
+;
+function encode(data) {
+    return Buffer.from(bytes_1.arrayify(data)).toString('base64');
+}
+exports.encode = encode;
 
 
 /***/ }),
-/* 40 */
+/* 49 */
 /***/ (function(module, exports, __webpack_require__) {
 
-"use strict";
+var _typeof = __webpack_require__(54);
 
+var assertThisInitialized = __webpack_require__(55);
 
-var convert = __webpack_require__(3);
+function _possibleConstructorReturn(self, call) {
+  if (call && (_typeof(call) === "object" || typeof call === "function")) {
+    return call;
+  }
 
-function pbkdf2(password, salt, iterations, keylen, createHmac) {
-    var hLen
-    var l = 1
-    var DK = new Uint8Array(keylen)
-    var block1 = new Uint8Array(salt.length + 4)
-    block1.set(salt);
-    //salt.copy(block1, 0, 0, salt.length)
+  return assertThisInitialized(self);
+}
 
-    var r
-    var T
+module.exports = _possibleConstructorReturn;
 
-    for (var i = 1; i <= l; i++) {
-        //block1.writeUInt32BE(i, salt.length)
-        block1[salt.length] = (i >> 24) & 0xff;
-        block1[salt.length + 1] = (i >> 16) & 0xff;
-        block1[salt.length + 2] = (i >> 8) & 0xff;
-        block1[salt.length + 3] = i & 0xff;
+/***/ }),
+/* 50 */
+/***/ (function(module, exports) {
 
-        var U = createHmac(password).update(block1).digest();
+function _getPrototypeOf(o) {
+  module.exports = _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf : function _getPrototypeOf(o) {
+    return o.__proto__ || Object.getPrototypeOf(o);
+  };
+  return _getPrototypeOf(o);
+}
 
-        if (!hLen) {
-            hLen = U.length
-            T = new Uint8Array(hLen)
-            l = Math.ceil(keylen / hLen)
-            r = keylen - (l - 1) * hLen
-        }
+module.exports = _getPrototypeOf;
 
-        //U.copy(T, 0, 0, hLen)
-        T.set(U);
+/***/ }),
+/* 51 */
+/***/ (function(module, exports, __webpack_require__) {
 
+var setPrototypeOf = __webpack_require__(56);
 
-        for (var j = 1; j < iterations; j++) {
-            U = createHmac(password).update(U).digest()
-            for (var k = 0; k < hLen; k++) T[k] ^= U[k]
-        }
+function _inherits(subClass, superClass) {
+  if (typeof superClass !== "function" && superClass !== null) {
+    throw new TypeError("Super expression must either be null or a function");
+  }
 
-
-        var destPos = (i - 1) * hLen
-        var len = (i === l ? r : hLen)
-        //T.copy(DK, destPos, 0, len)
-        DK.set(convert.arrayify(T).slice(0, len), destPos);
+  subClass.prototype = Object.create(superClass && superClass.prototype, {
+    constructor: {
+      value: subClass,
+      writable: true,
+      configurable: true
     }
-
-    return convert.arrayify(DK)
+  });
+  if (superClass) setPrototypeOf(subClass, superClass);
 }
 
-module.exports = pbkdf2;
-
+module.exports = _inherits;
 
 /***/ }),
-/* 41 */
+/* 52 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var defineProperty = __webpack_require__(104);
+var defineProperty = __webpack_require__(121);
 
 function _objectSpread(target) {
   for (var i = 1; i < arguments.length; i++) {
@@ -9677,7 +10487,7 @@ function _objectSpread(target) {
 module.exports = _objectSpread;
 
 /***/ }),
-/* 42 */
+/* 53 */
 /***/ (function(module, exports) {
 
 function _defineProperties(target, props) {
@@ -9699,1138 +10509,775 @@ function _createClass(Constructor, protoProps, staticProps) {
 module.exports = _createClass;
 
 /***/ }),
-/* 43 */
-/***/ (function(module, exports, __webpack_require__) {
-
-/**
- * Copyright (c) 2014-present, Facebook, Inc.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-// This method of obtaining a reference to the global object needs to be
-// kept identical to the way it is obtained in runtime.js
-var g = (function() {
-  return this || (typeof self === "object" && self);
-})() || Function("return this")();
-
-// Use `getOwnPropertyNames` because not all browsers support calling
-// `hasOwnProperty` on the global `self` object in a worker. See #183.
-var hadRuntime = g.regeneratorRuntime &&
-  Object.getOwnPropertyNames(g).indexOf("regeneratorRuntime") >= 0;
-
-// Save the old regeneratorRuntime in case it needs to be restored later.
-var oldRuntime = hadRuntime && g.regeneratorRuntime;
-
-// Force reevalutation of runtime.js.
-g.regeneratorRuntime = undefined;
-
-module.exports = __webpack_require__(44);
-
-if (hadRuntime) {
-  // Restore the original runtime.
-  g.regeneratorRuntime = oldRuntime;
-} else {
-  // Remove the global property added by runtime.js.
-  try {
-    delete g.regeneratorRuntime;
-  } catch(e) {
-    g.regeneratorRuntime = undefined;
-  }
-}
-
-
-/***/ }),
-/* 44 */
+/* 54 */
 /***/ (function(module, exports) {
 
-/**
- * Copyright (c) 2014-present, Facebook, Inc.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
+function _typeof2(obj) { if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") { _typeof2 = function _typeof2(obj) { return typeof obj; }; } else { _typeof2 = function _typeof2(obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; } return _typeof2(obj); }
 
-!(function(global) {
-  "use strict";
-
-  var Op = Object.prototype;
-  var hasOwn = Op.hasOwnProperty;
-  var undefined; // More compressible than void 0.
-  var $Symbol = typeof Symbol === "function" ? Symbol : {};
-  var iteratorSymbol = $Symbol.iterator || "@@iterator";
-  var asyncIteratorSymbol = $Symbol.asyncIterator || "@@asyncIterator";
-  var toStringTagSymbol = $Symbol.toStringTag || "@@toStringTag";
-
-  var inModule = typeof module === "object";
-  var runtime = global.regeneratorRuntime;
-  if (runtime) {
-    if (inModule) {
-      // If regeneratorRuntime is defined globally and we're in a module,
-      // make the exports object identical to regeneratorRuntime.
-      module.exports = runtime;
-    }
-    // Don't bother evaluating the rest of this file if the runtime was
-    // already defined globally.
-    return;
-  }
-
-  // Define the runtime globally (as expected by generated code) as either
-  // module.exports (if we're in a module) or a new, empty object.
-  runtime = global.regeneratorRuntime = inModule ? module.exports : {};
-
-  function wrap(innerFn, outerFn, self, tryLocsList) {
-    // If outerFn provided and outerFn.prototype is a Generator, then outerFn.prototype instanceof Generator.
-    var protoGenerator = outerFn && outerFn.prototype instanceof Generator ? outerFn : Generator;
-    var generator = Object.create(protoGenerator.prototype);
-    var context = new Context(tryLocsList || []);
-
-    // The ._invoke method unifies the implementations of the .next,
-    // .throw, and .return methods.
-    generator._invoke = makeInvokeMethod(innerFn, self, context);
-
-    return generator;
-  }
-  runtime.wrap = wrap;
-
-  // Try/catch helper to minimize deoptimizations. Returns a completion
-  // record like context.tryEntries[i].completion. This interface could
-  // have been (and was previously) designed to take a closure to be
-  // invoked without arguments, but in all the cases we care about we
-  // already have an existing method we want to call, so there's no need
-  // to create a new function object. We can even get away with assuming
-  // the method takes exactly one argument, since that happens to be true
-  // in every case, so we don't have to touch the arguments object. The
-  // only additional allocation required is the completion record, which
-  // has a stable shape and so hopefully should be cheap to allocate.
-  function tryCatch(fn, obj, arg) {
-    try {
-      return { type: "normal", arg: fn.call(obj, arg) };
-    } catch (err) {
-      return { type: "throw", arg: err };
-    }
-  }
-
-  var GenStateSuspendedStart = "suspendedStart";
-  var GenStateSuspendedYield = "suspendedYield";
-  var GenStateExecuting = "executing";
-  var GenStateCompleted = "completed";
-
-  // Returning this object from the innerFn has the same effect as
-  // breaking out of the dispatch switch statement.
-  var ContinueSentinel = {};
-
-  // Dummy constructor functions that we use as the .constructor and
-  // .constructor.prototype properties for functions that return Generator
-  // objects. For full spec compliance, you may wish to configure your
-  // minifier not to mangle the names of these two functions.
-  function Generator() {}
-  function GeneratorFunction() {}
-  function GeneratorFunctionPrototype() {}
-
-  // This is a polyfill for %IteratorPrototype% for environments that
-  // don't natively support it.
-  var IteratorPrototype = {};
-  IteratorPrototype[iteratorSymbol] = function () {
-    return this;
-  };
-
-  var getProto = Object.getPrototypeOf;
-  var NativeIteratorPrototype = getProto && getProto(getProto(values([])));
-  if (NativeIteratorPrototype &&
-      NativeIteratorPrototype !== Op &&
-      hasOwn.call(NativeIteratorPrototype, iteratorSymbol)) {
-    // This environment has a native %IteratorPrototype%; use it instead
-    // of the polyfill.
-    IteratorPrototype = NativeIteratorPrototype;
-  }
-
-  var Gp = GeneratorFunctionPrototype.prototype =
-    Generator.prototype = Object.create(IteratorPrototype);
-  GeneratorFunction.prototype = Gp.constructor = GeneratorFunctionPrototype;
-  GeneratorFunctionPrototype.constructor = GeneratorFunction;
-  GeneratorFunctionPrototype[toStringTagSymbol] =
-    GeneratorFunction.displayName = "GeneratorFunction";
-
-  // Helper for defining the .next, .throw, and .return methods of the
-  // Iterator interface in terms of a single ._invoke method.
-  function defineIteratorMethods(prototype) {
-    ["next", "throw", "return"].forEach(function(method) {
-      prototype[method] = function(arg) {
-        return this._invoke(method, arg);
-      };
-    });
-  }
-
-  runtime.isGeneratorFunction = function(genFun) {
-    var ctor = typeof genFun === "function" && genFun.constructor;
-    return ctor
-      ? ctor === GeneratorFunction ||
-        // For the native GeneratorFunction constructor, the best we can
-        // do is to check its .name property.
-        (ctor.displayName || ctor.name) === "GeneratorFunction"
-      : false;
-  };
-
-  runtime.mark = function(genFun) {
-    if (Object.setPrototypeOf) {
-      Object.setPrototypeOf(genFun, GeneratorFunctionPrototype);
-    } else {
-      genFun.__proto__ = GeneratorFunctionPrototype;
-      if (!(toStringTagSymbol in genFun)) {
-        genFun[toStringTagSymbol] = "GeneratorFunction";
-      }
-    }
-    genFun.prototype = Object.create(Gp);
-    return genFun;
-  };
-
-  // Within the body of any async function, `await x` is transformed to
-  // `yield regeneratorRuntime.awrap(x)`, so that the runtime can test
-  // `hasOwn.call(value, "__await")` to determine if the yielded value is
-  // meant to be awaited.
-  runtime.awrap = function(arg) {
-    return { __await: arg };
-  };
-
-  function AsyncIterator(generator) {
-    function invoke(method, arg, resolve, reject) {
-      var record = tryCatch(generator[method], generator, arg);
-      if (record.type === "throw") {
-        reject(record.arg);
-      } else {
-        var result = record.arg;
-        var value = result.value;
-        if (value &&
-            typeof value === "object" &&
-            hasOwn.call(value, "__await")) {
-          return Promise.resolve(value.__await).then(function(value) {
-            invoke("next", value, resolve, reject);
-          }, function(err) {
-            invoke("throw", err, resolve, reject);
-          });
-        }
-
-        return Promise.resolve(value).then(function(unwrapped) {
-          // When a yielded Promise is resolved, its final value becomes
-          // the .value of the Promise<{value,done}> result for the
-          // current iteration.
-          result.value = unwrapped;
-          resolve(result);
-        }, function(error) {
-          // If a rejected Promise was yielded, throw the rejection back
-          // into the async generator function so it can be handled there.
-          return invoke("throw", error, resolve, reject);
-        });
-      }
-    }
-
-    var previousPromise;
-
-    function enqueue(method, arg) {
-      function callInvokeWithMethodAndArg() {
-        return new Promise(function(resolve, reject) {
-          invoke(method, arg, resolve, reject);
-        });
-      }
-
-      return previousPromise =
-        // If enqueue has been called before, then we want to wait until
-        // all previous Promises have been resolved before calling invoke,
-        // so that results are always delivered in the correct order. If
-        // enqueue has not been called before, then it is important to
-        // call invoke immediately, without waiting on a callback to fire,
-        // so that the async generator function has the opportunity to do
-        // any necessary setup in a predictable way. This predictability
-        // is why the Promise constructor synchronously invokes its
-        // executor callback, and why async functions synchronously
-        // execute code before the first await. Since we implement simple
-        // async functions in terms of async generators, it is especially
-        // important to get this right, even though it requires care.
-        previousPromise ? previousPromise.then(
-          callInvokeWithMethodAndArg,
-          // Avoid propagating failures to Promises returned by later
-          // invocations of the iterator.
-          callInvokeWithMethodAndArg
-        ) : callInvokeWithMethodAndArg();
-    }
-
-    // Define the unified helper method that is used to implement .next,
-    // .throw, and .return (see defineIteratorMethods).
-    this._invoke = enqueue;
-  }
-
-  defineIteratorMethods(AsyncIterator.prototype);
-  AsyncIterator.prototype[asyncIteratorSymbol] = function () {
-    return this;
-  };
-  runtime.AsyncIterator = AsyncIterator;
-
-  // Note that simple async functions are implemented on top of
-  // AsyncIterator objects; they just return a Promise for the value of
-  // the final result produced by the iterator.
-  runtime.async = function(innerFn, outerFn, self, tryLocsList) {
-    var iter = new AsyncIterator(
-      wrap(innerFn, outerFn, self, tryLocsList)
-    );
-
-    return runtime.isGeneratorFunction(outerFn)
-      ? iter // If outerFn is a generator, return the full iterator.
-      : iter.next().then(function(result) {
-          return result.done ? result.value : iter.next();
-        });
-  };
-
-  function makeInvokeMethod(innerFn, self, context) {
-    var state = GenStateSuspendedStart;
-
-    return function invoke(method, arg) {
-      if (state === GenStateExecuting) {
-        throw new Error("Generator is already running");
-      }
-
-      if (state === GenStateCompleted) {
-        if (method === "throw") {
-          throw arg;
-        }
-
-        // Be forgiving, per 25.3.3.3.3 of the spec:
-        // https://people.mozilla.org/~jorendorff/es6-draft.html#sec-generatorresume
-        return doneResult();
-      }
-
-      context.method = method;
-      context.arg = arg;
-
-      while (true) {
-        var delegate = context.delegate;
-        if (delegate) {
-          var delegateResult = maybeInvokeDelegate(delegate, context);
-          if (delegateResult) {
-            if (delegateResult === ContinueSentinel) continue;
-            return delegateResult;
-          }
-        }
-
-        if (context.method === "next") {
-          // Setting context._sent for legacy support of Babel's
-          // function.sent implementation.
-          context.sent = context._sent = context.arg;
-
-        } else if (context.method === "throw") {
-          if (state === GenStateSuspendedStart) {
-            state = GenStateCompleted;
-            throw context.arg;
-          }
-
-          context.dispatchException(context.arg);
-
-        } else if (context.method === "return") {
-          context.abrupt("return", context.arg);
-        }
-
-        state = GenStateExecuting;
-
-        var record = tryCatch(innerFn, self, context);
-        if (record.type === "normal") {
-          // If an exception is thrown from innerFn, we leave state ===
-          // GenStateExecuting and loop back for another invocation.
-          state = context.done
-            ? GenStateCompleted
-            : GenStateSuspendedYield;
-
-          if (record.arg === ContinueSentinel) {
-            continue;
-          }
-
-          return {
-            value: record.arg,
-            done: context.done
-          };
-
-        } else if (record.type === "throw") {
-          state = GenStateCompleted;
-          // Dispatch the exception by looping back around to the
-          // context.dispatchException(context.arg) call above.
-          context.method = "throw";
-          context.arg = record.arg;
-        }
-      }
+function _typeof(obj) {
+  if (typeof Symbol === "function" && _typeof2(Symbol.iterator) === "symbol") {
+    module.exports = _typeof = function _typeof(obj) {
+      return _typeof2(obj);
+    };
+  } else {
+    module.exports = _typeof = function _typeof(obj) {
+      return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : _typeof2(obj);
     };
   }
 
-  // Call delegate.iterator[context.method](context.arg) and handle the
-  // result, either by returning a { value, done } result from the
-  // delegate iterator, or by modifying context.method and context.arg,
-  // setting context.delegate to null, and returning the ContinueSentinel.
-  function maybeInvokeDelegate(delegate, context) {
-    var method = delegate.iterator[context.method];
-    if (method === undefined) {
-      // A .throw or .return when the delegate iterator has no .throw
-      // method always terminates the yield* loop.
-      context.delegate = null;
-
-      if (context.method === "throw") {
-        if (delegate.iterator.return) {
-          // If the delegate iterator has a return method, give it a
-          // chance to clean up.
-          context.method = "return";
-          context.arg = undefined;
-          maybeInvokeDelegate(delegate, context);
-
-          if (context.method === "throw") {
-            // If maybeInvokeDelegate(context) changed context.method from
-            // "return" to "throw", let that override the TypeError below.
-            return ContinueSentinel;
-          }
-        }
-
-        context.method = "throw";
-        context.arg = new TypeError(
-          "The iterator does not provide a 'throw' method");
-      }
-
-      return ContinueSentinel;
-    }
-
-    var record = tryCatch(method, delegate.iterator, context.arg);
-
-    if (record.type === "throw") {
-      context.method = "throw";
-      context.arg = record.arg;
-      context.delegate = null;
-      return ContinueSentinel;
-    }
-
-    var info = record.arg;
-
-    if (! info) {
-      context.method = "throw";
-      context.arg = new TypeError("iterator result is not an object");
-      context.delegate = null;
-      return ContinueSentinel;
-    }
-
-    if (info.done) {
-      // Assign the result of the finished delegate to the temporary
-      // variable specified by delegate.resultName (see delegateYield).
-      context[delegate.resultName] = info.value;
-
-      // Resume execution at the desired location (see delegateYield).
-      context.next = delegate.nextLoc;
-
-      // If context.method was "throw" but the delegate handled the
-      // exception, let the outer generator proceed normally. If
-      // context.method was "next", forget context.arg since it has been
-      // "consumed" by the delegate iterator. If context.method was
-      // "return", allow the original .return call to continue in the
-      // outer generator.
-      if (context.method !== "return") {
-        context.method = "next";
-        context.arg = undefined;
-      }
-
-    } else {
-      // Re-yield the result returned by the delegate method.
-      return info;
-    }
-
-    // The delegate iterator is finished, so forget it and continue with
-    // the outer generator.
-    context.delegate = null;
-    return ContinueSentinel;
-  }
-
-  // Define Generator.prototype.{next,throw,return} in terms of the
-  // unified ._invoke helper method.
-  defineIteratorMethods(Gp);
-
-  Gp[toStringTagSymbol] = "Generator";
-
-  // A Generator should always return itself as the iterator object when the
-  // @@iterator function is called on it. Some browsers' implementations of the
-  // iterator prototype chain incorrectly implement this, causing the Generator
-  // object to not be returned from this call. This ensures that doesn't happen.
-  // See https://github.com/facebook/regenerator/issues/274 for more details.
-  Gp[iteratorSymbol] = function() {
-    return this;
-  };
-
-  Gp.toString = function() {
-    return "[object Generator]";
-  };
-
-  function pushTryEntry(locs) {
-    var entry = { tryLoc: locs[0] };
-
-    if (1 in locs) {
-      entry.catchLoc = locs[1];
-    }
-
-    if (2 in locs) {
-      entry.finallyLoc = locs[2];
-      entry.afterLoc = locs[3];
-    }
-
-    this.tryEntries.push(entry);
-  }
-
-  function resetTryEntry(entry) {
-    var record = entry.completion || {};
-    record.type = "normal";
-    delete record.arg;
-    entry.completion = record;
-  }
-
-  function Context(tryLocsList) {
-    // The root entry object (effectively a try statement without a catch
-    // or a finally block) gives us a place to store values thrown from
-    // locations where there is no enclosing try statement.
-    this.tryEntries = [{ tryLoc: "root" }];
-    tryLocsList.forEach(pushTryEntry, this);
-    this.reset(true);
-  }
-
-  runtime.keys = function(object) {
-    var keys = [];
-    for (var key in object) {
-      keys.push(key);
-    }
-    keys.reverse();
-
-    // Rather than returning an object with a next method, we keep
-    // things simple and return the next function itself.
-    return function next() {
-      while (keys.length) {
-        var key = keys.pop();
-        if (key in object) {
-          next.value = key;
-          next.done = false;
-          return next;
-        }
-      }
-
-      // To avoid creating an additional object, we just hang the .value
-      // and .done properties off the next function object itself. This
-      // also ensures that the minifier will not anonymize the function.
-      next.done = true;
-      return next;
-    };
-  };
-
-  function values(iterable) {
-    if (iterable) {
-      var iteratorMethod = iterable[iteratorSymbol];
-      if (iteratorMethod) {
-        return iteratorMethod.call(iterable);
-      }
-
-      if (typeof iterable.next === "function") {
-        return iterable;
-      }
-
-      if (!isNaN(iterable.length)) {
-        var i = -1, next = function next() {
-          while (++i < iterable.length) {
-            if (hasOwn.call(iterable, i)) {
-              next.value = iterable[i];
-              next.done = false;
-              return next;
-            }
-          }
-
-          next.value = undefined;
-          next.done = true;
-
-          return next;
-        };
-
-        return next.next = next;
-      }
-    }
-
-    // Return an iterator with no values.
-    return { next: doneResult };
-  }
-  runtime.values = values;
-
-  function doneResult() {
-    return { value: undefined, done: true };
-  }
-
-  Context.prototype = {
-    constructor: Context,
-
-    reset: function(skipTempReset) {
-      this.prev = 0;
-      this.next = 0;
-      // Resetting context._sent for legacy support of Babel's
-      // function.sent implementation.
-      this.sent = this._sent = undefined;
-      this.done = false;
-      this.delegate = null;
-
-      this.method = "next";
-      this.arg = undefined;
-
-      this.tryEntries.forEach(resetTryEntry);
-
-      if (!skipTempReset) {
-        for (var name in this) {
-          // Not sure about the optimal order of these conditions:
-          if (name.charAt(0) === "t" &&
-              hasOwn.call(this, name) &&
-              !isNaN(+name.slice(1))) {
-            this[name] = undefined;
-          }
-        }
-      }
-    },
-
-    stop: function() {
-      this.done = true;
-
-      var rootEntry = this.tryEntries[0];
-      var rootRecord = rootEntry.completion;
-      if (rootRecord.type === "throw") {
-        throw rootRecord.arg;
-      }
-
-      return this.rval;
-    },
-
-    dispatchException: function(exception) {
-      if (this.done) {
-        throw exception;
-      }
-
-      var context = this;
-      function handle(loc, caught) {
-        record.type = "throw";
-        record.arg = exception;
-        context.next = loc;
-
-        if (caught) {
-          // If the dispatched exception was caught by a catch block,
-          // then let that catch block handle the exception normally.
-          context.method = "next";
-          context.arg = undefined;
-        }
-
-        return !! caught;
-      }
-
-      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
-        var entry = this.tryEntries[i];
-        var record = entry.completion;
-
-        if (entry.tryLoc === "root") {
-          // Exception thrown outside of any try block that could handle
-          // it, so set the completion value of the entire function to
-          // throw the exception.
-          return handle("end");
-        }
-
-        if (entry.tryLoc <= this.prev) {
-          var hasCatch = hasOwn.call(entry, "catchLoc");
-          var hasFinally = hasOwn.call(entry, "finallyLoc");
-
-          if (hasCatch && hasFinally) {
-            if (this.prev < entry.catchLoc) {
-              return handle(entry.catchLoc, true);
-            } else if (this.prev < entry.finallyLoc) {
-              return handle(entry.finallyLoc);
-            }
-
-          } else if (hasCatch) {
-            if (this.prev < entry.catchLoc) {
-              return handle(entry.catchLoc, true);
-            }
-
-          } else if (hasFinally) {
-            if (this.prev < entry.finallyLoc) {
-              return handle(entry.finallyLoc);
-            }
-
-          } else {
-            throw new Error("try statement without catch or finally");
-          }
-        }
-      }
-    },
-
-    abrupt: function(type, arg) {
-      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
-        var entry = this.tryEntries[i];
-        if (entry.tryLoc <= this.prev &&
-            hasOwn.call(entry, "finallyLoc") &&
-            this.prev < entry.finallyLoc) {
-          var finallyEntry = entry;
-          break;
-        }
-      }
-
-      if (finallyEntry &&
-          (type === "break" ||
-           type === "continue") &&
-          finallyEntry.tryLoc <= arg &&
-          arg <= finallyEntry.finallyLoc) {
-        // Ignore the finally entry if control is not jumping to a
-        // location outside the try/catch block.
-        finallyEntry = null;
-      }
-
-      var record = finallyEntry ? finallyEntry.completion : {};
-      record.type = type;
-      record.arg = arg;
-
-      if (finallyEntry) {
-        this.method = "next";
-        this.next = finallyEntry.finallyLoc;
-        return ContinueSentinel;
-      }
-
-      return this.complete(record);
-    },
-
-    complete: function(record, afterLoc) {
-      if (record.type === "throw") {
-        throw record.arg;
-      }
-
-      if (record.type === "break" ||
-          record.type === "continue") {
-        this.next = record.arg;
-      } else if (record.type === "return") {
-        this.rval = this.arg = record.arg;
-        this.method = "return";
-        this.next = "end";
-      } else if (record.type === "normal" && afterLoc) {
-        this.next = afterLoc;
-      }
-
-      return ContinueSentinel;
-    },
-
-    finish: function(finallyLoc) {
-      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
-        var entry = this.tryEntries[i];
-        if (entry.finallyLoc === finallyLoc) {
-          this.complete(entry.completion, entry.afterLoc);
-          resetTryEntry(entry);
-          return ContinueSentinel;
-        }
-      }
-    },
-
-    "catch": function(tryLoc) {
-      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
-        var entry = this.tryEntries[i];
-        if (entry.tryLoc === tryLoc) {
-          var record = entry.completion;
-          if (record.type === "throw") {
-            var thrown = record.arg;
-            resetTryEntry(entry);
-          }
-          return thrown;
-        }
-      }
-
-      // The context.catch method must only be called with a location
-      // argument that corresponds to a known catch block.
-      throw new Error("illegal catch attempt");
-    },
-
-    delegateYield: function(iterable, resultName, nextLoc) {
-      this.delegate = {
-        iterator: values(iterable),
-        resultName: resultName,
-        nextLoc: nextLoc
-      };
-
-      if (this.method === "next") {
-        // Deliberately forget the last sent value so that we don't
-        // accidentally pass it on to the delegate.
-        this.arg = undefined;
-      }
-
-      return ContinueSentinel;
-    }
-  };
-})(
-  // In sloppy mode, unbound `this` refers to the global object, fallback to
-  // Function constructor if we're in global strict mode. That is sadly a form
-  // of indirect eval which violates Content Security Policy.
-  (function() {
-    return this || (typeof self === "object" && self);
-  })() || Function("return this")()
-);
-
-
-/***/ }),
-/* 45 */
-/***/ (function(module) {
-
-module.exports = {"_args":[["ethers@3.0.29","/Users/clementbalestrat/Workspace/synthetix-js"]],"_from":"ethers@3.0.29","_id":"ethers@3.0.29","_inBundle":false,"_integrity":"sha512-OGyA5pW5xFC5o/ZV5MfIoVp/EdA1QMg2bMJFf7Kznsz8m7IzzbgsPHTCjzSfKQDs/XDphGyRcA7A6bkIeJL4gw==","_location":"/ethers","_phantomChildren":{"bn.js":"4.11.8","brorand":"1.1.0","hash.js":"1.1.5"},"_requested":{"type":"version","registry":true,"raw":"ethers@3.0.29","name":"ethers","escapedName":"ethers","rawSpec":"3.0.29","saveSpec":null,"fetchSpec":"3.0.29"},"_requiredBy":["/"],"_resolved":"https://registry.npmjs.org/ethers/-/ethers-3.0.29.tgz","_spec":"3.0.29","_where":"/Users/clementbalestrat/Workspace/synthetix-js","author":{"name":"Richard Moore","email":"me@ricmoo.com"},"browser":{"fs":"./tests/browser-fs.js","zlib":"browserify-zlib","./utils/base64.js":"./utils/browser-base64.js","./utils/random-bytes.js":"./utils/browser-random-bytes.js","./providers/ipc-provider.js":"./utils/empty.js","xmlhttprequest":"./providers/browser-xmlhttprequest.js"},"bugs":{"url":"https://github.com/ethers-io/ethers-wallet/issues"},"dependencies":{"aes-js":"3.0.0","bn.js":"^4.4.0","elliptic":"6.3.3","hash.js":"^1.0.0","inherits":"2.0.1","js-sha3":"0.5.7","scrypt-js":"2.0.3","setimmediate":"1.0.4","uuid":"2.0.1","xmlhttprequest":"1.8.0"},"description":"Ethereum wallet library.","devDependencies":{"browserify-zlib":"^0.2.0","eslint":"^5.0.1","eslint-plugin-promise":"^3.8.0","grunt":"^0.4.5","grunt-browserify":"^5.0.0","grunt-cli":"1.2.0","grunt-contrib-uglify":"^1.0.1","mocha":"^5.2.0","mocha-phantomjs-core":"2.1.2","solc":"0.4.20","web3":"0.20.2"},"homepage":"https://github.com/ethers-io/ethers-wallet#readme","keywords":["ethereum","wallet"],"license":"MIT","main":"index.js","name":"ethers","repository":{"type":"git","url":"git://github.com/ethers-io/ethers-wallet.git"},"scripts":{"eslint":"eslint index.js contracts/*.js providers/*.js utils/*.js wallet/*.js","test":"if [ \"$RUN_PHANTOMJS\" = \"1\" ]; then npm run-script test-phantomjs; else npm run-script test-node; fi","test-node":"mocha tests/test-*.js","test-phantomjs":"grunt dist && ./node_modules/.bin/grunt --gruntfile Gruntfile-test.js dist && phantomjs --web-security=false ./node_modules/mocha-phantomjs-core/mocha-phantomjs-core.js ./tests/test.html","version":"grunt dist"},"version":"3.0.29"};
-
-/***/ }),
-/* 46 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var Contract = __webpack_require__(47);
-var Interface = __webpack_require__(29);
-
-module.exports = {
-    Contract: Contract,
-    Interface: Interface,
+  return _typeof(obj);
 }
 
-
+module.exports = _typeof;
 
 /***/ }),
-/* 47 */
+/* 55 */
+/***/ (function(module, exports) {
+
+function _assertThisInitialized(self) {
+  if (self === void 0) {
+    throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+  }
+
+  return self;
+}
+
+module.exports = _assertThisInitialized;
+
+/***/ }),
+/* 56 */
+/***/ (function(module, exports) {
+
+function _setPrototypeOf(o, p) {
+  module.exports = _setPrototypeOf = Object.setPrototypeOf || function _setPrototypeOf(o, p) {
+    o.__proto__ = p;
+    return o;
+  };
+
+  return _setPrototypeOf(o, p);
+}
+
+module.exports = _setPrototypeOf;
+
+/***/ }),
+/* 57 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
-
-var Interface = __webpack_require__(29);
-
-var utils = (function() {
-    var convert = __webpack_require__(3);
-    return {
-        defineProperty: __webpack_require__(4).defineProperty,
-
-        getAddress: __webpack_require__(10).getAddress,
-
-        bigNumberify: __webpack_require__(12).bigNumberify,
-
-        arrayify: convert.arrayify,
-        hexlify: convert.hexlify,
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
     };
 })();
-
-var errors = __webpack_require__(6);
-
-var allowedTransactionKeys = {
-    data: true, from: true, gasLimit: true, gasPrice:true, nonce: true, to: true, value: true
-}
-
-function copyObject(object) {
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
     var result = {};
-    for (var key in object) {
-        result[key] = object[key];
-    }
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
     return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var constants_1 = __webpack_require__(15);
+var errors = __importStar(__webpack_require__(3));
+var abi_coder_1 = __webpack_require__(33);
+var address_1 = __webpack_require__(10);
+var bignumber_1 = __webpack_require__(9);
+var bytes_1 = __webpack_require__(4);
+var interface_1 = __webpack_require__(40);
+var properties_1 = __webpack_require__(5);
+///////////////////////////////
+// Imported Abstracts
+var abstract_provider_1 = __webpack_require__(17);
+var abstract_signer_1 = __webpack_require__(22);
+///////////////////////////////
+var VoidSigner = /** @class */ (function (_super) {
+    __extends(VoidSigner, _super);
+    function VoidSigner(address, provider) {
+        var _this = _super.call(this) || this;
+        properties_1.defineReadOnly(_this, 'address', address);
+        properties_1.defineReadOnly(_this, 'provider', provider);
+        return _this;
+    }
+    VoidSigner.prototype.getAddress = function () {
+        return Promise.resolve(this.address);
+    };
+    VoidSigner.prototype._fail = function (message, operation) {
+        return Promise.resolve().then(function () {
+            errors.throwError(message, errors.UNSUPPORTED_OPERATION, { operation: operation });
+        });
+    };
+    VoidSigner.prototype.signMessage = function (message) {
+        return this._fail('VoidSigner cannot sign messages', 'signMessage');
+    };
+    VoidSigner.prototype.sendTransaction = function (transaction) {
+        return this._fail('VoidSigner cannot sign transactions', 'sendTransaction');
+    };
+    VoidSigner.prototype.connect = function (provider) {
+        return new VoidSigner(this.address, provider);
+    };
+    return VoidSigner;
+}(abstract_signer_1.Signer));
+exports.VoidSigner = VoidSigner;
+var allowedTransactionKeys = {
+    chainId: true, data: true, from: true, gasLimit: true, gasPrice: true, nonce: true, to: true, value: true
+};
+// Recursively replaces ENS names with promises to resolve the name and
+// stalls until all promises have returned
+// @TODO: Expand this to resolve any promises too
+function resolveAddresses(provider, value, paramType) {
+    if (Array.isArray(paramType)) {
+        var promises_1 = [];
+        paramType.forEach(function (paramType, index) {
+            var v = null;
+            if (Array.isArray(value)) {
+                v = value[index];
+            }
+            else {
+                v = value[paramType.name];
+            }
+            promises_1.push(resolveAddresses(provider, v, paramType));
+        });
+        return Promise.all(promises_1);
+    }
+    if (paramType.type === 'address') {
+        return provider.resolveName(value);
+    }
+    if (paramType.type === 'tuple') {
+        return resolveAddresses(provider, value, paramType.components);
+    }
+    // Strips one level of array indexing off the end to recuse into
+    var isArrayMatch = paramType.type.match(/(.*)(\[[0-9]*\]$)/);
+    if (isArrayMatch) {
+        if (!Array.isArray(value)) {
+            throw new Error('invalid value for array');
+        }
+        var promises = [];
+        var subParamType = {
+            components: paramType.components,
+            type: isArrayMatch[1],
+        };
+        value.forEach(function (v) {
+            promises.push(resolveAddresses(provider, v, subParamType));
+        });
+        return Promise.all(promises);
+    }
+    return Promise.resolve(value);
 }
-
-
-function Contract(addressOrName, contractInterface, signerOrProvider) {
-    if (!(this instanceof Contract)) { throw new Error('missing new'); }
-
-    // @TODO: Maybe still check the addressOrName looks like a valid address or name?
-    //address = utils.getAddress(address);
-
-    if (!(contractInterface instanceof Interface)) {
-        contractInterface = new Interface(contractInterface);
-    }
-
-    if (!signerOrProvider) { throw new Error('missing signer or provider'); }
-
-    var signer = signerOrProvider;
-    var provider = null;
-
-    if (signerOrProvider.provider) {
-        provider = signerOrProvider.provider;
-    } else {
-        provider = signerOrProvider;
-        signer = null;
-    }
-
-    utils.defineProperty(this, 'address', addressOrName);
-    utils.defineProperty(this, 'interface', contractInterface);
-    utils.defineProperty(this, 'signer', signer);
-    utils.defineProperty(this, 'provider', provider);
-
-    var addressPromise = provider.resolveName(addressOrName);
-
-    function runMethod(method, estimateOnly) {
-        return function() {
-            var transaction = {}
-
-            var params = Array.prototype.slice.call(arguments);
-
-            // If 1 extra parameter was passed in, it contains overrides
-            if (params.length === method.inputs.types.length + 1 && typeof(params[params.length - 1]) === 'object') {
-                transaction = copyObject(params.pop());
-
-                // Check for unexpected keys (e.g. using "gas" instead of "gasLimit")
-                for (var key in transaction) {
-                    if (!allowedTransactionKeys[key]) {
-                        throw new Error('unknown transaction override ' + key);
-                    }
+function runMethod(contract, functionName, estimateOnly) {
+    var method = contract.interface.functions[functionName];
+    return function () {
+        var params = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            params[_i] = arguments[_i];
+        }
+        var tx = {};
+        var blockTag = null;
+        // If 1 extra parameter was passed in, it contains overrides
+        if (params.length === method.inputs.length + 1 && typeof (params[params.length - 1]) === 'object') {
+            tx = properties_1.shallowCopy(params.pop());
+            if (tx.blockTag != null) {
+                blockTag = tx.blockTag;
+            }
+            delete tx.blockTag;
+            // Check for unexpected keys (e.g. using "gas" instead of "gasLimit")
+            for (var key in tx) {
+                if (!allowedTransactionKeys[key]) {
+                    throw new Error('unknown transaction override ' + key);
                 }
             }
-
-            // Check overrides make sense
-            ['data', 'to'].forEach(function(key) {
-                if (transaction[key] != null) {
-                    throw new Error('cannot override ' + key) ;
+        }
+        if (params.length != method.inputs.length) {
+            throw new Error('incorrect number of arguments');
+        }
+        // Check overrides make sense
+        ['data', 'to'].forEach(function (key) {
+            if (tx[key] != null) {
+                errors.throwError('cannot override ' + key, errors.UNSUPPORTED_OPERATION, { operation: key });
+            }
+        });
+        tx.to = contract._deployed(blockTag).then(function () {
+            return contract.addressPromise;
+        });
+        return resolveAddresses(contract.provider, params, method.inputs).then(function (params) {
+            tx.data = method.encode(params);
+            if (method.type === 'call') {
+                // Call (constant functions) always cost 0 ether
+                if (estimateOnly) {
+                    return Promise.resolve(constants_1.Zero);
                 }
-            });
-
-            var call = method.apply(contractInterface, params);
-
-            // Send to the contract address
-            transaction.to = addressOrName;
-
-            // Set the transaction data
-            transaction.data = call.data;
-
-            switch (call.type) {
-                case 'call':
-
-                    // Call (constant functions) always cost 0 ether
-                    if (estimateOnly) {
-                        return Promise.resolve(new utils.bigNumberify(0));
+                if (!contract.provider) {
+                    errors.throwError('call (constant functions) require a provider or a signer with a provider', errors.UNSUPPORTED_OPERATION, { operation: 'call' });
+                }
+                // Check overrides make sense
+                ['gasLimit', 'gasPrice', 'value'].forEach(function (key) {
+                    if (tx[key] != null) {
+                        throw new Error('call cannot override ' + key);
                     }
-
-                    // Check overrides make sense
-                    ['gasLimit', 'gasPrice', 'value'].forEach(function(key) {
-                        if (transaction[key] != null) {
-                            throw new Error('call cannot override ' + key) ;
-                        }
-                    });
-
-                    var fromPromise = null;
-                    if (transaction.from == null && signer && signer.getAddress) {
-                        fromPromise = signer.getAddress();
-                        if (!(fromPromise instanceof Promise)) {
-                            fromPromise = Promise.resolve(fromPromise);
-                        }
-                    } else {
-                        fromPromise = Promise.resolve(null);
-                    }
-
-                    return fromPromise.then(function(address) {
-                        if (address) {
-                            transaction.from = utils.getAddress(address);
-                        }
-                        return provider.call(transaction);
-
-                    }).then(function(value) {
-                        try {
-                            if ((utils.arrayify(value).length % 32) !== 0) {
-                                throw new Error('call exception');
-                            }
-                            var result = call.parse(value);
-                        } catch (error) {
-                            if ((value === '0x' && method.outputs.types.length > 0) || error.message === 'call exception') {
-                                errors.throwError('call exception', errors.CALL_EXCEPTION, {
-                                    address: addressOrName,
-                                    method: call.signature,
-                                    value: params
-                                });
-                            }
-                            throw error;
-                        }
-                        if (method.outputs.types.length === 1) {
-                             result = result[0];
-                        }
-                        return result;
-                    });
-
-                case 'transaction':
-                    if (!signer) { return Promise.reject(new Error('missing signer')); }
-
-                    // Make sure they aren't overriding something they shouldn't
-                    if (transaction.from != null) {
-                        throw new Error('transaction cannot override from') ;
-                    }
-
-                    // Only computing the transaction estimate
-                    if (estimateOnly) {
-                        if (signer && signer.estimateGas) {
-                            return signer.estimateGas(transaction);
-                        }
-
-                        return provider.estimateGas(transaction)
-                    }
-
-                    // If the signer supports sendTrasaction, use it
-                    if (signer.sendTransaction) {
-                        return signer.sendTransaction(transaction);
-                    }
-
-                    if (!signer.sign) {
-                        return Promise.reject(new Error('custom signer does not support signing'));
-                    }
-
-                    if (transaction.gasLimit == null) {
-                        transaction.gasLimit = signer.defaultGasLimit || 2000000;
-                    }
-
-                    var noncePromise = null;
-                    if (transaction.nonce != null) {
-                        noncePromise = Promise.resolve(transaction.nonce)
-                    } else if (signer.getTransactionCount) {
-                        noncePromise = signer.getTransactionCount();
-                        if (!(noncePromise instanceof Promise)) {
-                            noncePromise = Promise.resolve(noncePromise);
-                        }
-                    } else {
-                        var addressPromise = signer.getAddress();
-                        if (!(addressPromise instanceof Promise)) {
-                            addressPromise = Promise.resolve(addressPromise);
-                        }
-                        noncePromise = addressPromise.then(function(address) {
-                            return provider.getTransactionCount(address, 'pending');
+                });
+                if (tx.from == null && contract.signer) {
+                    tx.from = contract.signer.getAddress();
+                }
+                return contract.provider.call(tx, blockTag).then(function (value) {
+                    if ((bytes_1.hexDataLength(value) % 32) === 4 && bytes_1.hexDataSlice(value, 0, 4) === '0x08c379a0') {
+                        var reason = abi_coder_1.defaultAbiCoder.decode(['string'], bytes_1.hexDataSlice(value, 4));
+                        errors.throwError('call revert exception', errors.CALL_EXCEPTION, {
+                            address: contract.address,
+                            args: params,
+                            method: method.signature,
+                            errorSignature: 'Error(string)',
+                            errorArgs: [reason],
+                            reason: reason,
+                            transaction: tx
                         });
                     }
-
-                    var gasPricePromise = null;
-                    if (transaction.gasPrice) {
-                        gasPricePromise = Promise.resolve(transaction.gasPrice);
-                    } else {
-                        gasPricePromise = provider.getGasPrice();
+                    try {
+                        var result = method.decode(value);
+                        if (method.outputs.length === 1) {
+                            result = result[0];
+                        }
+                        return result;
                     }
-
-                    return Promise.all([
-                        noncePromise,
-                        gasPricePromise
-
-                    ]).then(function(results) {
-                        transaction.nonce = results[0];
-                        transaction.gasPrice = results[1];
-                        return signer.sign(transaction);
-
-                    }).then(function(signedTransaction) {
-                        return provider.sendTransaction(signedTransaction);
-                    });
-            }
-        };
-    }
-
-    var estimate = {};
-    utils.defineProperty(this, 'estimate', estimate);
-
-    var functions = {};
-    utils.defineProperty(this, 'functions', functions);
-
-    var events = {};
-    utils.defineProperty(this, 'events', events);
-
-    Object.keys(contractInterface.functions).forEach(function(methodName) {
-        var method = contractInterface.functions[methodName];
-
-        var run = runMethod(method, false);
-
-        if (this[methodName] == null) {
-            utils.defineProperty(this, methodName, run);
-        } else {
-            console.log('WARNING: Multiple definitions for ' + method);
-        }
-
-        if (functions[method] == null) {
-            utils.defineProperty(functions, methodName, run);
-            utils.defineProperty(estimate, methodName, runMethod(method, true));
-        }
-    }, this);
-
-    Object.keys(contractInterface.events).forEach(function(eventName) {
-        var eventInfo = contractInterface.events[eventName];
-
-        var eventCallback = null;
-
-        function handleEvent(log) {
-            addressPromise.then(function(address) {
-
-                // Not meant for us (the topics just has the same name)
-                if (address != log.address) { return; }
-
-                try {
-                    var result = eventInfo.parse(log.topics, log.data);
-
-                    // Some useful things to have with the log
-                    log.args = result;
-                    log.event = eventName;
-                    log.parse = eventInfo.parse;
-                    log.removeListener = function() {
-                        provider.removeListener(eventInfo.topics, handleEvent);
+                    catch (error) {
+                        if (value === '0x' && method.outputs.length > 0) {
+                            errors.throwError('call exception', errors.CALL_EXCEPTION, {
+                                address: contract.address,
+                                method: method.signature,
+                                args: params
+                            });
+                        }
+                        throw error;
                     }
-
-                    log.getBlock = function() { return provider.getBlock(log.blockHash);; }
-                    log.getTransaction = function() { return provider.getTransaction(log.transactionHash); }
-                    log.getTransactionReceipt = function() { return provider.getTransactionReceipt(log.transactionHash); }
-                    log.eventSignature = eventInfo.signature;
-
-                    eventCallback.apply(log, Array.prototype.slice.call(result));
-                } catch (error) {
-                    console.log(error);
-                }
-
-                return null;
-            }).catch(function(error) {
-                //console.log(error);
-            });
-        }
-
-        var property = {
-            enumerable: true,
-            get: function() {
-                return eventCallback;
-            },
-            set: function(value) {
-                if (!value) { value = null; }
-
-                if (!value && eventCallback) {
-                    provider.removeListener(eventInfo.topics, handleEvent);
-
-                } else if (value && !eventCallback) {
-                    provider.on(eventInfo.topics, handleEvent);
-                }
-
-                eventCallback = value;
+                });
             }
-        };
-
-        var propertyName = 'on' + eventName.toLowerCase();
-        if (this[propertyName] == null) {
-            Object.defineProperty(this, propertyName, property);
-        }
-
-        Object.defineProperty(events, eventName, property);
-
-    }, this);
+            else if (method.type === 'transaction') {
+                // Only computing the transaction estimate
+                if (estimateOnly) {
+                    if (!contract.provider) {
+                        errors.throwError('estimate gas require a provider or a signer with a provider', errors.UNSUPPORTED_OPERATION, { operation: 'estimateGas' });
+                    }
+                    if (tx.from == null && contract.signer) {
+                        tx.from = contract.signer.getAddress();
+                    }
+                    return contract.provider.estimateGas(tx);
+                }
+                if (tx.gasLimit == null && method.gas != null) {
+                    tx.gasLimit = bignumber_1.bigNumberify(method.gas).add(21000);
+                }
+                if (!contract.signer) {
+                    errors.throwError('sending a transaction require a signer', errors.UNSUPPORTED_OPERATION, { operation: 'sendTransaction' });
+                }
+                // Make sure they aren't overriding something they shouldn't
+                if (tx.from != null) {
+                    errors.throwError('cannot override from in a transaction', errors.UNSUPPORTED_OPERATION, { operation: 'sendTransaction' });
+                }
+                return contract.signer.sendTransaction(tx).then(function (tx) {
+                    var wait = tx.wait.bind(tx);
+                    tx.wait = function (confirmations) {
+                        return wait(confirmations).then(function (receipt) {
+                            receipt.events = receipt.logs.map(function (log) {
+                                var event = properties_1.deepCopy(log);
+                                var parsed = contract.interface.parseLog(log);
+                                if (parsed) {
+                                    event.args = parsed.values;
+                                    event.decode = parsed.decode;
+                                    event.event = parsed.name;
+                                    event.eventSignature = parsed.signature;
+                                }
+                                event.removeListener = function () { return contract.provider; };
+                                event.getBlock = function () {
+                                    return contract.provider.getBlock(receipt.blockHash);
+                                };
+                                event.getTransaction = function () {
+                                    return contract.provider.getTransaction(receipt.transactionHash);
+                                };
+                                event.getTransactionReceipt = function () {
+                                    return Promise.resolve(receipt);
+                                };
+                                return event;
+                            });
+                            return receipt;
+                        });
+                    };
+                    return tx;
+                });
+            }
+            throw new Error('invalid type - ' + method.type);
+            return null;
+        });
+    };
 }
-
-utils.defineProperty(Contract.prototype, 'connect', function(signerOrProvider) {
-    return new Contract(this.address, this.interface, signerOrProvider);
-});
-
-utils.defineProperty(Contract, 'getDeployTransaction', function(bytecode, contractInterface) {
-
-    if (!(contractInterface instanceof Interface)) {
-        contractInterface = new Interface(contractInterface);
+function getEventTag(filter) {
+    if (filter.address && (filter.topics == null || filter.topics.length === 0)) {
+        return '*';
     }
-
-    var args = Array.prototype.slice.call(arguments);
-    args.splice(1, 1);
-
-    return {
-        data: contractInterface.deployFunction.apply(contractInterface, args).bytecode
+    return (filter.address || '*') + '@' + (filter.topics ? filter.topics.join(':') : '');
+}
+var Contract = /** @class */ (function () {
+    // https://github.com/Microsoft/TypeScript/issues/5453
+    // Once this issue is resolved (there are open PR) we can do this nicer
+    // by making addressOrName default to null for 2 operand calls. :)
+    function Contract(addressOrName, contractInterface, signerOrProvider) {
+        var _this = this;
+        errors.checkNew(this, Contract);
+        // @TODO: Maybe still check the addressOrName looks like a valid address or name?
+        //address = getAddress(address);
+        if (interface_1.Interface.isInterface(contractInterface)) {
+            properties_1.defineReadOnly(this, 'interface', contractInterface);
+        }
+        else {
+            properties_1.defineReadOnly(this, 'interface', new interface_1.Interface(contractInterface));
+        }
+        if (abstract_signer_1.Signer.isSigner(signerOrProvider)) {
+            properties_1.defineReadOnly(this, 'provider', signerOrProvider.provider);
+            properties_1.defineReadOnly(this, 'signer', signerOrProvider);
+        }
+        else if (abstract_provider_1.Provider.isProvider(signerOrProvider)) {
+            properties_1.defineReadOnly(this, 'provider', signerOrProvider);
+            properties_1.defineReadOnly(this, 'signer', null);
+        }
+        else {
+            errors.throwError('invalid signer or provider', errors.INVALID_ARGUMENT, { arg: 'signerOrProvider', value: signerOrProvider });
+        }
+        properties_1.defineReadOnly(this, 'estimate', {});
+        properties_1.defineReadOnly(this, 'functions', {});
+        properties_1.defineReadOnly(this, 'filters', {});
+        Object.keys(this.interface.events).forEach(function (eventName) {
+            var event = _this.interface.events[eventName];
+            properties_1.defineReadOnly(_this.filters, eventName, function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                return {
+                    address: _this.address,
+                    topics: event.encodeTopics(args)
+                };
+            });
+        });
+        this._events = [];
+        properties_1.defineReadOnly(this, 'address', addressOrName);
+        if (this.provider) {
+            properties_1.defineReadOnly(this, 'addressPromise', this.provider.resolveName(addressOrName).then(function (address) {
+                if (address == null) {
+                    throw new Error('name not found');
+                }
+                return address;
+            }).catch(function (error) {
+                throw error;
+            }));
+        }
+        else {
+            try {
+                properties_1.defineReadOnly(this, 'addressPromise', Promise.resolve(address_1.getAddress(addressOrName)));
+            }
+            catch (error) {
+                // Without a provider, we cannot use ENS names
+                errors.throwError('provider is required to use non-address contract address', errors.INVALID_ARGUMENT, { argument: 'addressOrName', value: addressOrName });
+            }
+        }
+        Object.keys(this.interface.functions).forEach(function (name) {
+            var run = runMethod(_this, name, false);
+            if (_this[name] == null) {
+                properties_1.defineReadOnly(_this, name, run);
+            }
+            else {
+                errors.warn('WARNING: Multiple definitions for ' + name);
+            }
+            if (_this.functions[name] == null) {
+                properties_1.defineReadOnly(_this.functions, name, run);
+                properties_1.defineReadOnly(_this.estimate, name, runMethod(_this, name, true));
+            }
+        });
     }
-});
-
-module.exports = Contract;
+    // @TODO: Allow timeout?
+    Contract.prototype.deployed = function () {
+        return this._deployed();
+    };
+    Contract.prototype._deployed = function (blockTag) {
+        var _this = this;
+        if (!this._deployedPromise) {
+            // If we were just deployed, we know the transaction we should occur in
+            if (this.deployTransaction) {
+                this._deployedPromise = this.deployTransaction.wait().then(function () {
+                    return _this;
+                });
+            }
+            else {
+                // @TODO: Once we allow a timeout to be passed in, we will wait
+                // up to that many blocks for getCode
+                // Otherwise, poll for our code to be deployed
+                this._deployedPromise = this.provider.getCode(this.address, blockTag).then(function (code) {
+                    if (code === '0x') {
+                        errors.throwError('contract not deployed', errors.UNSUPPORTED_OPERATION, {
+                            contractAddress: _this.address,
+                            operation: 'getDeployed'
+                        });
+                    }
+                    return _this;
+                });
+            }
+        }
+        return this._deployedPromise;
+    };
+    // @TODO:
+    // estimateFallback(overrides?: TransactionRequest): Promise<BigNumber>
+    // @TODO:
+    // estimateDeploy(bytecode: string, ...args): Promise<BigNumber>
+    Contract.prototype.fallback = function (overrides) {
+        var _this = this;
+        if (!this.signer) {
+            errors.throwError('sending a transaction require a signer', errors.UNSUPPORTED_OPERATION, { operation: 'sendTransaction(fallback)' });
+        }
+        var tx = properties_1.shallowCopy(overrides || {});
+        ['from', 'to'].forEach(function (key) {
+            if (tx[key] == null) {
+                return;
+            }
+            errors.throwError('cannot override ' + key, errors.UNSUPPORTED_OPERATION, { operation: key });
+        });
+        tx.to = this.addressPromise;
+        return this.deployed().then(function () {
+            return _this.signer.sendTransaction(tx);
+        });
+    };
+    // Reconnect to a different signer or provider
+    Contract.prototype.connect = function (signerOrProvider) {
+        if (typeof (signerOrProvider) === 'string') {
+            signerOrProvider = new VoidSigner(signerOrProvider, this.provider);
+        }
+        var contract = new Contract(this.address, this.interface, signerOrProvider);
+        if (this.deployTransaction) {
+            properties_1.defineReadOnly(contract, 'deployTransaction', this.deployTransaction);
+        }
+        return contract;
+    };
+    // Re-attach to a different on=chain instance of this contract
+    Contract.prototype.attach = function (addressOrName) {
+        return new Contract(addressOrName, this.interface, this.signer || this.provider);
+    };
+    Contract.isIndexed = function (value) {
+        return interface_1.Interface.isIndexed(value);
+    };
+    Contract.prototype._getEventFilter = function (eventName) {
+        var _this = this;
+        if (typeof (eventName) === 'string') {
+            // Listen for any event
+            if (eventName === '*') {
+                return {
+                    prepareEvent: function (e) {
+                        var parsed = _this.interface.parseLog(e);
+                        if (parsed) {
+                            e.args = parsed.values;
+                            e.decode = parsed.decode;
+                            e.event = parsed.name;
+                            e.eventSignature = parsed.signature;
+                        }
+                        return [e];
+                    },
+                    eventTag: '*',
+                    filter: { address: this.address },
+                };
+            }
+            // Normalize the eventName
+            if (eventName.indexOf('(') !== -1) {
+                eventName = abi_coder_1.formatSignature(abi_coder_1.parseSignature('event ' + eventName));
+            }
+            var event_1 = this.interface.events[eventName];
+            if (!event_1) {
+                errors.throwError('unknown event - ' + eventName, errors.INVALID_ARGUMENT, { argumnet: 'eventName', value: eventName });
+            }
+            var filter_1 = {
+                address: this.address,
+                topics: [event_1.topic]
+            };
+            return {
+                prepareEvent: function (e) {
+                    var args = event_1.decode(e.data, e.topics);
+                    e.args = args;
+                    var result = Array.prototype.slice.call(args);
+                    result.push(e);
+                    return result;
+                },
+                event: event_1,
+                eventTag: getEventTag(filter_1),
+                filter: filter_1
+            };
+        }
+        var filter = {
+            address: this.address
+        };
+        // Find the matching event in the ABI; if none, we still allow filtering
+        // since it may be a filter for an otherwise unknown event
+        var event = null;
+        if (eventName.topics && eventName.topics[0]) {
+            filter.topics = eventName.topics;
+            for (var name_1 in this.interface.events) {
+                if (name_1.indexOf('(') === -1) {
+                    continue;
+                }
+                var e = this.interface.events[name_1];
+                if (e.topic === eventName.topics[0].toLowerCase()) {
+                    event = e;
+                    break;
+                }
+            }
+        }
+        return {
+            prepareEvent: function (e) {
+                if (!event) {
+                    return [e];
+                }
+                var args = event.decode(e.data, e.topics);
+                e.args = args;
+                var result = Array.prototype.slice.call(args);
+                result.push(e);
+                return result;
+            },
+            event: event,
+            eventTag: getEventTag(filter),
+            filter: filter
+        };
+    };
+    Contract.prototype._addEventListener = function (eventFilter, listener, once) {
+        var _this = this;
+        if (!this.provider) {
+            errors.throwError('events require a provider or a signer with a provider', errors.UNSUPPORTED_OPERATION, { operation: 'once' });
+        }
+        var wrappedListener = function (log) {
+            var event = properties_1.deepCopy(log);
+            var args = eventFilter.prepareEvent(event);
+            if (eventFilter.event) {
+                event.decode = eventFilter.event.decode;
+                event.event = eventFilter.event.name;
+                event.eventSignature = eventFilter.event.signature;
+            }
+            event.removeListener = function () { _this.removeListener(eventFilter.filter, listener); };
+            event.getBlock = function () { return _this.provider.getBlock(log.blockHash); };
+            event.getTransaction = function () { return _this.provider.getTransaction(log.transactionHash); };
+            event.getTransactionReceipt = function () { return _this.provider.getTransactionReceipt(log.transactionHash); };
+            _this.emit.apply(_this, [eventFilter.filter].concat(args));
+        };
+        this.provider.on(eventFilter.filter, wrappedListener);
+        this._events.push({ eventFilter: eventFilter, listener: listener, wrappedListener: wrappedListener, once: once });
+    };
+    Contract.prototype.on = function (event, listener) {
+        this._addEventListener(this._getEventFilter(event), listener, false);
+        return this;
+    };
+    Contract.prototype.once = function (event, listener) {
+        this._addEventListener(this._getEventFilter(event), listener, true);
+        return this;
+    };
+    Contract.prototype.addListener = function (eventName, listener) {
+        return this.on(eventName, listener);
+    };
+    Contract.prototype.emit = function (eventName) {
+        var _this = this;
+        var args = [];
+        for (var _i = 1; _i < arguments.length; _i++) {
+            args[_i - 1] = arguments[_i];
+        }
+        if (!this.provider) {
+            return false;
+        }
+        var result = false;
+        var eventFilter = this._getEventFilter(eventName);
+        this._events = this._events.filter(function (event) {
+            // Not this event (keep it for later)
+            if (event.eventFilter.eventTag !== eventFilter.eventTag) {
+                return true;
+            }
+            // Call the callback in the next event loop
+            setTimeout(function () {
+                event.listener.apply(_this, args);
+            }, 0);
+            result = true;
+            // Reschedule it if it not "once"
+            return !(event.once);
+        });
+        return result;
+    };
+    Contract.prototype.listenerCount = function (eventName) {
+        if (!this.provider) {
+            return 0;
+        }
+        var eventFilter = this._getEventFilter(eventName);
+        return this._events.filter(function (event) {
+            return event.eventFilter.eventTag === eventFilter.eventTag;
+        }).length;
+    };
+    Contract.prototype.listeners = function (eventName) {
+        if (!this.provider) {
+            return [];
+        }
+        var eventFilter = this._getEventFilter(eventName);
+        return this._events.filter(function (event) {
+            return event.eventFilter.eventTag === eventFilter.eventTag;
+        }).map(function (event) { return event.listener; });
+    };
+    Contract.prototype.removeAllListeners = function (eventName) {
+        var _this = this;
+        if (!this.provider) {
+            return this;
+        }
+        var eventFilter = this._getEventFilter(eventName);
+        this._events = this._events.filter(function (event) {
+            // Keep all other events
+            if (event.eventFilter.eventTag !== eventFilter.eventTag) {
+                return true;
+            }
+            // Deregister this event from the provider and filter it out
+            _this.provider.removeListener(event.eventFilter.filter, event.wrappedListener);
+            return false;
+        });
+        return this;
+    };
+    Contract.prototype.removeListener = function (eventName, listener) {
+        var _this = this;
+        if (!this.provider) {
+            return this;
+        }
+        var found = false;
+        var eventFilter = this._getEventFilter(eventName);
+        this._events = this._events.filter(function (event) {
+            // Make sure this event and listener match
+            if (event.eventFilter.eventTag !== eventFilter.eventTag) {
+                return true;
+            }
+            if (event.listener !== listener) {
+                return true;
+            }
+            _this.provider.removeListener(event.eventFilter.filter, event.wrappedListener);
+            // Already found a matching event in a previous loop
+            if (found) {
+                return true;
+            }
+            // REmove this event (returning false filters us out)
+            found = true;
+            return false;
+        });
+        return this;
+    };
+    return Contract;
+}());
+exports.Contract = Contract;
+var ContractFactory = /** @class */ (function () {
+    function ContractFactory(contractInterface, bytecode, signer) {
+        var bytecodeHex = null;
+        // Allow the bytecode object from the Solidity compiler
+        if (typeof (bytecode) === 'string') {
+            bytecodeHex = bytecode;
+        }
+        else if (bytes_1.isArrayish(bytecode)) {
+            bytecodeHex = bytes_1.hexlify(bytecode);
+        }
+        else if (typeof (bytecode.object) === 'string') {
+            bytecodeHex = bytecode.object;
+        }
+        else {
+            errors.throwError('bytecode must be a valid hex string', errors.INVALID_ARGUMENT, { arg: 'bytecode', value: bytecode });
+        }
+        // Make sure it is 0x prefixed
+        if (bytecodeHex.substring(0, 2) !== '0x') {
+            bytecodeHex = '0x' + bytecodeHex;
+        }
+        if (!bytes_1.isHexString(bytecodeHex)) {
+            errors.throwError('bytecode must be a valid hex string', errors.INVALID_ARGUMENT, { arg: 'bytecode', value: bytecode });
+        }
+        if ((bytecodeHex.length % 2) !== 0) {
+            errors.throwError('bytecode must be valid data (even length)', errors.INVALID_ARGUMENT, { arg: 'bytecode', value: bytecode });
+        }
+        properties_1.defineReadOnly(this, 'bytecode', bytecodeHex);
+        if (interface_1.Interface.isInterface(contractInterface)) {
+            properties_1.defineReadOnly(this, 'interface', contractInterface);
+        }
+        else {
+            properties_1.defineReadOnly(this, 'interface', new interface_1.Interface(contractInterface));
+        }
+        if (signer && !abstract_signer_1.Signer.isSigner(signer)) {
+            errors.throwError('invalid signer', errors.INVALID_ARGUMENT, { arg: 'signer', value: null });
+        }
+        properties_1.defineReadOnly(this, 'signer', signer || null);
+    }
+    ContractFactory.prototype.getDeployTransaction = function () {
+        var args = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            args[_i] = arguments[_i];
+        }
+        var tx = {};
+        // If we have 1 additional argument, we allow transaction overrides
+        if (args.length === this.interface.deployFunction.inputs.length + 1) {
+            tx = properties_1.shallowCopy(args.pop());
+            for (var key in tx) {
+                if (!allowedTransactionKeys[key]) {
+                    throw new Error('unknown transaction override ' + key);
+                }
+            }
+        }
+        // Do not allow these to be overridden in a deployment transaction
+        ['data', 'from', 'to'].forEach(function (key) {
+            if (tx[key] == null) {
+                return;
+            }
+            errors.throwError('cannot override ' + key, errors.UNSUPPORTED_OPERATION, { operation: key });
+        });
+        // Make sure the call matches the constructor signature
+        errors.checkArgumentCount(args.length, this.interface.deployFunction.inputs.length, ' in Contract constructor');
+        // Set the data to the bytecode + the encoded constructor arguments
+        tx.data = this.interface.deployFunction.encode(this.bytecode, args);
+        return tx;
+    };
+    ContractFactory.prototype.deploy = function () {
+        var _this = this;
+        var args = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            args[_i] = arguments[_i];
+        }
+        // Get the deployment transaction (with optional overrides)
+        var tx = this.getDeployTransaction.apply(this, args);
+        // Send the deployment transaction
+        return this.signer.sendTransaction(tx).then(function (tx) {
+            var contract = new Contract(address_1.getContractAddress(tx), _this.interface, _this.signer);
+            properties_1.defineReadOnly(contract, 'deployTransaction', tx);
+            return contract;
+        });
+    };
+    ContractFactory.prototype.attach = function (address) {
+        return new Contract(address, this.interface, this.signer);
+    };
+    ContractFactory.prototype.connect = function (signer) {
+        return new ContractFactory(this.interface, this.bytecode, signer);
+    };
+    ContractFactory.fromSolidity = function (compilerOutput, signer) {
+        if (compilerOutput == null) {
+            errors.throwError('missing compiler output', errors.MISSING_ARGUMENT, { argument: 'compilerOutput' });
+        }
+        if (typeof (compilerOutput) === 'string') {
+            compilerOutput = JSON.parse(compilerOutput);
+        }
+        var abi = compilerOutput.abi;
+        var bytecode = null;
+        if (compilerOutput.bytecode) {
+            bytecode = compilerOutput.bytecode;
+        }
+        else if (compilerOutput.evm && compilerOutput.evm.bytecode) {
+            bytecode = compilerOutput.evm.bytecode;
+        }
+        return new ContractFactory(abi, bytecode, signer);
+    };
+    return ContractFactory;
+}());
+exports.ContractFactory = ContractFactory;
 
 
 /***/ }),
-/* 48 */
+/* 58 */
 /***/ (function(module, exports) {
 
 module.exports = function(module) {
@@ -10858,13 +11305,13 @@ module.exports = function(module) {
 
 
 /***/ }),
-/* 49 */
+/* 59 */
 /***/ (function(module, exports) {
 
 module.exports = require("buffer");
 
 /***/ }),
-/* 50 */
+/* 60 */
 /***/ (function(module, exports) {
 
 /**
@@ -11345,1223 +11792,331 @@ module.exports = require("buffer");
 
 
 /***/ }),
-/* 51 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var Provider = __webpack_require__(13);
-
-var EtherscanProvider = __webpack_require__(59);
-var FallbackProvider = __webpack_require__(60);
-var IpcProvider = __webpack_require__(61);
-var InfuraProvider = __webpack_require__(63);
-var JsonRpcProvider = __webpack_require__(20);
-var Web3Provider = __webpack_require__(64);
-
-function getDefaultProvider(network) {
-    return new FallbackProvider([
-        new InfuraProvider(network),
-        new EtherscanProvider(network),
-    ]);
-}
-
-var exports = {
-    EtherscanProvider: EtherscanProvider,
-    FallbackProvider: FallbackProvider,
-    InfuraProvider: InfuraProvider,
-    JsonRpcProvider: JsonRpcProvider,
-    Web3Provider: Web3Provider,
-
-    isProvider: Provider.isProvider,
-
-    networks: Provider.networks,
-
-    getDefaultProvider:getDefaultProvider,
-
-    Provider: Provider,
-}
-
-// Only available in node, so we do not include it in browsers
-if (IpcProvider) {
-    exports.IpcProvider = IpcProvider;
-}
-
-module.exports = exports;
-
-
-/***/ }),
-/* 52 */
-/***/ (function(module, exports, __webpack_require__) {
-
-/**
- * Wrapper for built-in http.js to emulate the browser XMLHttpRequest object.
- *
- * This can be used with JS designed for browsers to improve reuse of code and
- * allow the use of existing libraries.
- *
- * Usage: include("XMLHttpRequest.js") and use XMLHttpRequest per W3C specs.
- *
- * @author Dan DeFelippi <dan@driverdan.com>
- * @contributor David Ellis <d.f.ellis@ieee.org>
- * @license MIT
- */
-
-var Url = __webpack_require__(53);
-var spawn = __webpack_require__(54).spawn;
-var fs = __webpack_require__(55);
-
-exports.XMLHttpRequest = function() {
-  "use strict";
-
-  /**
-   * Private variables
-   */
-  var self = this;
-  var http = __webpack_require__(56);
-  var https = __webpack_require__(57);
-
-  // Holds http.js objects
-  var request;
-  var response;
-
-  // Request settings
-  var settings = {};
-
-  // Disable header blacklist.
-  // Not part of XHR specs.
-  var disableHeaderCheck = false;
-
-  // Set some default headers
-  var defaultHeaders = {
-    "User-Agent": "node-XMLHttpRequest",
-    "Accept": "*/*",
-  };
-
-  var headers = {};
-  var headersCase = {};
-
-  // These headers are not user setable.
-  // The following are allowed but banned in the spec:
-  // * user-agent
-  var forbiddenRequestHeaders = [
-    "accept-charset",
-    "accept-encoding",
-    "access-control-request-headers",
-    "access-control-request-method",
-    "connection",
-    "content-length",
-    "content-transfer-encoding",
-    "cookie",
-    "cookie2",
-    "date",
-    "expect",
-    "host",
-    "keep-alive",
-    "origin",
-    "referer",
-    "te",
-    "trailer",
-    "transfer-encoding",
-    "upgrade",
-    "via"
-  ];
-
-  // These request methods are not allowed
-  var forbiddenRequestMethods = [
-    "TRACE",
-    "TRACK",
-    "CONNECT"
-  ];
-
-  // Send flag
-  var sendFlag = false;
-  // Error flag, used when errors occur or abort is called
-  var errorFlag = false;
-
-  // Event listeners
-  var listeners = {};
-
-  /**
-   * Constants
-   */
-
-  this.UNSENT = 0;
-  this.OPENED = 1;
-  this.HEADERS_RECEIVED = 2;
-  this.LOADING = 3;
-  this.DONE = 4;
-
-  /**
-   * Public vars
-   */
-
-  // Current state
-  this.readyState = this.UNSENT;
-
-  // default ready state change handler in case one is not set or is set late
-  this.onreadystatechange = null;
-
-  // Result & response
-  this.responseText = "";
-  this.responseXML = "";
-  this.status = null;
-  this.statusText = null;
-  
-  // Whether cross-site Access-Control requests should be made using
-  // credentials such as cookies or authorization headers
-  this.withCredentials = false;
-
-  /**
-   * Private methods
-   */
-
-  /**
-   * Check if the specified header is allowed.
-   *
-   * @param string header Header to validate
-   * @return boolean False if not allowed, otherwise true
-   */
-  var isAllowedHttpHeader = function(header) {
-    return disableHeaderCheck || (header && forbiddenRequestHeaders.indexOf(header.toLowerCase()) === -1);
-  };
-
-  /**
-   * Check if the specified method is allowed.
-   *
-   * @param string method Request method to validate
-   * @return boolean False if not allowed, otherwise true
-   */
-  var isAllowedHttpMethod = function(method) {
-    return (method && forbiddenRequestMethods.indexOf(method) === -1);
-  };
-
-  /**
-   * Public methods
-   */
-
-  /**
-   * Open the connection. Currently supports local server requests.
-   *
-   * @param string method Connection method (eg GET, POST)
-   * @param string url URL for the connection.
-   * @param boolean async Asynchronous connection. Default is true.
-   * @param string user Username for basic authentication (optional)
-   * @param string password Password for basic authentication (optional)
-   */
-  this.open = function(method, url, async, user, password) {
-    this.abort();
-    errorFlag = false;
-
-    // Check for valid request method
-    if (!isAllowedHttpMethod(method)) {
-      throw new Error("SecurityError: Request method not allowed");
-    }
-
-    settings = {
-      "method": method,
-      "url": url.toString(),
-      "async": (typeof async !== "boolean" ? true : async),
-      "user": user || null,
-      "password": password || null
-    };
-
-    setState(this.OPENED);
-  };
-
-  /**
-   * Disables or enables isAllowedHttpHeader() check the request. Enabled by default.
-   * This does not conform to the W3C spec.
-   *
-   * @param boolean state Enable or disable header checking.
-   */
-  this.setDisableHeaderCheck = function(state) {
-    disableHeaderCheck = state;
-  };
-
-  /**
-   * Sets a header for the request or appends the value if one is already set.
-   *
-   * @param string header Header name
-   * @param string value Header value
-   */
-  this.setRequestHeader = function(header, value) {
-    if (this.readyState !== this.OPENED) {
-      throw new Error("INVALID_STATE_ERR: setRequestHeader can only be called when state is OPEN");
-    }
-    if (!isAllowedHttpHeader(header)) {
-      console.warn("Refused to set unsafe header \"" + header + "\"");
-      return;
-    }
-    if (sendFlag) {
-      throw new Error("INVALID_STATE_ERR: send flag is true");
-    }
-    header = headersCase[header.toLowerCase()] || header;
-    headersCase[header.toLowerCase()] = header;
-    headers[header] = headers[header] ? headers[header] + ', ' + value : value;
-  };
-
-  /**
-   * Gets a header from the server response.
-   *
-   * @param string header Name of header to get.
-   * @return string Text of the header or null if it doesn't exist.
-   */
-  this.getResponseHeader = function(header) {
-    if (typeof header === "string"
-      && this.readyState > this.OPENED
-      && response
-      && response.headers
-      && response.headers[header.toLowerCase()]
-      && !errorFlag
-    ) {
-      return response.headers[header.toLowerCase()];
-    }
-
-    return null;
-  };
-
-  /**
-   * Gets all the response headers.
-   *
-   * @return string A string with all response headers separated by CR+LF
-   */
-  this.getAllResponseHeaders = function() {
-    if (this.readyState < this.HEADERS_RECEIVED || errorFlag) {
-      return "";
-    }
-    var result = "";
-
-    for (var i in response.headers) {
-      // Cookie headers are excluded
-      if (i !== "set-cookie" && i !== "set-cookie2") {
-        result += i + ": " + response.headers[i] + "\r\n";
-      }
-    }
-    return result.substr(0, result.length - 2);
-  };
-
-  /**
-   * Gets a request header
-   *
-   * @param string name Name of header to get
-   * @return string Returns the request header or empty string if not set
-   */
-  this.getRequestHeader = function(name) {
-    if (typeof name === "string" && headersCase[name.toLowerCase()]) {
-      return headers[headersCase[name.toLowerCase()]];
-    }
-
-    return "";
-  };
-
-  /**
-   * Sends the request to the server.
-   *
-   * @param string data Optional data to send as request body.
-   */
-  this.send = function(data) {
-    if (this.readyState !== this.OPENED) {
-      throw new Error("INVALID_STATE_ERR: connection must be opened before send() is called");
-    }
-
-    if (sendFlag) {
-      throw new Error("INVALID_STATE_ERR: send has already been called");
-    }
-
-    var ssl = false, local = false;
-    var url = Url.parse(settings.url);
-    var host;
-    // Determine the server
-    switch (url.protocol) {
-      case "https:":
-        ssl = true;
-        // SSL & non-SSL both need host, no break here.
-      case "http:":
-        host = url.hostname;
-        break;
-
-      case "file:":
-        local = true;
-        break;
-
-      case undefined:
-      case null:
-      case "":
-        host = "localhost";
-        break;
-
-      default:
-        throw new Error("Protocol not supported.");
-    }
-
-    // Load files off the local filesystem (file://)
-    if (local) {
-      if (settings.method !== "GET") {
-        throw new Error("XMLHttpRequest: Only GET method is supported");
-      }
-
-      if (settings.async) {
-        fs.readFile(url.pathname, "utf8", function(error, data) {
-          if (error) {
-            self.handleError(error);
-          } else {
-            self.status = 200;
-            self.responseText = data;
-            setState(self.DONE);
-          }
-        });
-      } else {
-        try {
-          this.responseText = fs.readFileSync(url.pathname, "utf8");
-          this.status = 200;
-          setState(self.DONE);
-        } catch(e) {
-          this.handleError(e);
-        }
-      }
-
-      return;
-    }
-
-    // Default to port 80. If accessing localhost on another port be sure
-    // to use http://localhost:port/path
-    var port = url.port || (ssl ? 443 : 80);
-    // Add query string if one is used
-    var uri = url.pathname + (url.search ? url.search : "");
-
-    // Set the defaults if they haven't been set
-    for (var name in defaultHeaders) {
-      if (!headersCase[name.toLowerCase()]) {
-        headers[name] = defaultHeaders[name];
-      }
-    }
-
-    // Set the Host header or the server may reject the request
-    headers.Host = host;
-    if (!((ssl && port === 443) || port === 80)) {
-      headers.Host += ":" + url.port;
-    }
-
-    // Set Basic Auth if necessary
-    if (settings.user) {
-      if (typeof settings.password === "undefined") {
-        settings.password = "";
-      }
-      var authBuf = new Buffer(settings.user + ":" + settings.password);
-      headers.Authorization = "Basic " + authBuf.toString("base64");
-    }
-
-    // Set content length header
-    if (settings.method === "GET" || settings.method === "HEAD") {
-      data = null;
-    } else if (data) {
-      headers["Content-Length"] = Buffer.isBuffer(data) ? data.length : Buffer.byteLength(data);
-
-      if (!headers["Content-Type"]) {
-        headers["Content-Type"] = "text/plain;charset=UTF-8";
-      }
-    } else if (settings.method === "POST") {
-      // For a post with no data set Content-Length: 0.
-      // This is required by buggy servers that don't meet the specs.
-      headers["Content-Length"] = 0;
-    }
-
-    var options = {
-      host: host,
-      port: port,
-      path: uri,
-      method: settings.method,
-      headers: headers,
-      agent: false,
-      withCredentials: self.withCredentials
-    };
-
-    // Reset error flag
-    errorFlag = false;
-
-    // Handle async requests
-    if (settings.async) {
-      // Use the proper protocol
-      var doRequest = ssl ? https.request : http.request;
-
-      // Request is being sent, set send flag
-      sendFlag = true;
-
-      // As per spec, this is called here for historical reasons.
-      self.dispatchEvent("readystatechange");
-
-      // Handler for the response
-      var responseHandler = function responseHandler(resp) {
-        // Set response var to the response we got back
-        // This is so it remains accessable outside this scope
-        response = resp;
-        // Check for redirect
-        // @TODO Prevent looped redirects
-        if (response.statusCode === 301 || response.statusCode === 302 || response.statusCode === 303 || response.statusCode === 307) {
-          // Change URL to the redirect location
-          settings.url = response.headers.location;
-          var url = Url.parse(settings.url);
-          // Set host var in case it's used later
-          host = url.hostname;
-          // Options for the new request
-          var newOptions = {
-            hostname: url.hostname,
-            port: url.port,
-            path: url.path,
-            method: response.statusCode === 303 ? "GET" : settings.method,
-            headers: headers,
-            withCredentials: self.withCredentials
-          };
-
-          // Issue the new request
-          request = doRequest(newOptions, responseHandler).on("error", errorHandler);
-          request.end();
-          // @TODO Check if an XHR event needs to be fired here
-          return;
-        }
-
-        response.setEncoding("utf8");
-
-        setState(self.HEADERS_RECEIVED);
-        self.status = response.statusCode;
-
-        response.on("data", function(chunk) {
-          // Make sure there's some data
-          if (chunk) {
-            self.responseText += chunk;
-          }
-          // Don't emit state changes if the connection has been aborted.
-          if (sendFlag) {
-            setState(self.LOADING);
-          }
-        });
-
-        response.on("end", function() {
-          if (sendFlag) {
-            // Discard the end event if the connection has been aborted
-            setState(self.DONE);
-            sendFlag = false;
-          }
-        });
-
-        response.on("error", function(error) {
-          self.handleError(error);
-        });
-      };
-
-      // Error handler for the request
-      var errorHandler = function errorHandler(error) {
-        self.handleError(error);
-      };
-
-      // Create the request
-      request = doRequest(options, responseHandler).on("error", errorHandler);
-
-      // Node 0.4 and later won't accept empty data. Make sure it's needed.
-      if (data) {
-        request.write(data);
-      }
-
-      request.end();
-
-      self.dispatchEvent("loadstart");
-    } else { // Synchronous
-      // Create a temporary file for communication with the other Node process
-      var contentFile = ".node-xmlhttprequest-content-" + process.pid;
-      var syncFile = ".node-xmlhttprequest-sync-" + process.pid;
-      fs.writeFileSync(syncFile, "", "utf8");
-      // The async request the other Node process executes
-      var execString = "var http = require('http'), https = require('https'), fs = require('fs');"
-        + "var doRequest = http" + (ssl ? "s" : "") + ".request;"
-        + "var options = " + JSON.stringify(options) + ";"
-        + "var responseText = '';"
-        + "var req = doRequest(options, function(response) {"
-        + "response.setEncoding('utf8');"
-        + "response.on('data', function(chunk) {"
-        + "  responseText += chunk;"
-        + "});"
-        + "response.on('end', function() {"
-        + "fs.writeFileSync('" + contentFile + "', JSON.stringify({err: null, data: {statusCode: response.statusCode, headers: response.headers, text: responseText}}), 'utf8');"
-        + "fs.unlinkSync('" + syncFile + "');"
-        + "});"
-        + "response.on('error', function(error) {"
-        + "fs.writeFileSync('" + contentFile + "', JSON.stringify({err: error}), 'utf8');"
-        + "fs.unlinkSync('" + syncFile + "');"
-        + "});"
-        + "}).on('error', function(error) {"
-        + "fs.writeFileSync('" + contentFile + "', JSON.stringify({err: error}), 'utf8');"
-        + "fs.unlinkSync('" + syncFile + "');"
-        + "});"
-        + (data ? "req.write('" + JSON.stringify(data).slice(1,-1).replace(/'/g, "\\'") + "');":"")
-        + "req.end();";
-      // Start the other Node Process, executing this string
-      var syncProc = spawn(process.argv[0], ["-e", execString]);
-      while(fs.existsSync(syncFile)) {
-        // Wait while the sync file is empty
-      }
-      var resp = JSON.parse(fs.readFileSync(contentFile, 'utf8'));
-      // Kill the child process once the file has data
-      syncProc.stdin.end();
-      // Remove the temporary file
-      fs.unlinkSync(contentFile);
-
-      if (resp.err) {
-        self.handleError(resp.err);
-      } else {
-        response = resp.data;
-        self.status = resp.data.statusCode;
-        self.responseText = resp.data.text;
-        setState(self.DONE);
-      }
-    }
-  };
-
-  /**
-   * Called when an error is encountered to deal with it.
-   */
-  this.handleError = function(error) {
-    this.status = 0;
-    this.statusText = error;
-    this.responseText = error.stack;
-    errorFlag = true;
-    setState(this.DONE);
-    this.dispatchEvent('error');
-  };
-
-  /**
-   * Aborts a request.
-   */
-  this.abort = function() {
-    if (request) {
-      request.abort();
-      request = null;
-    }
-
-    headers = defaultHeaders;
-    this.status = 0;
-    this.responseText = "";
-    this.responseXML = "";
-
-    errorFlag = true;
-
-    if (this.readyState !== this.UNSENT
-        && (this.readyState !== this.OPENED || sendFlag)
-        && this.readyState !== this.DONE) {
-      sendFlag = false;
-      setState(this.DONE);
-    }
-    this.readyState = this.UNSENT;
-    this.dispatchEvent('abort');
-  };
-
-  /**
-   * Adds an event listener. Preferred method of binding to events.
-   */
-  this.addEventListener = function(event, callback) {
-    if (!(event in listeners)) {
-      listeners[event] = [];
-    }
-    // Currently allows duplicate callbacks. Should it?
-    listeners[event].push(callback);
-  };
-
-  /**
-   * Remove an event callback that has already been bound.
-   * Only works on the matching funciton, cannot be a copy.
-   */
-  this.removeEventListener = function(event, callback) {
-    if (event in listeners) {
-      // Filter will return a new array with the callback removed
-      listeners[event] = listeners[event].filter(function(ev) {
-        return ev !== callback;
-      });
-    }
-  };
-
-  /**
-   * Dispatch any events, including both "on" methods and events attached using addEventListener.
-   */
-  this.dispatchEvent = function(event) {
-    if (typeof self["on" + event] === "function") {
-      self["on" + event]();
-    }
-    if (event in listeners) {
-      for (var i = 0, len = listeners[event].length; i < len; i++) {
-        listeners[event][i].call(self);
-      }
-    }
-  };
-
-  /**
-   * Changes readyState and calls onreadystatechange.
-   *
-   * @param int state New state
-   */
-  var setState = function(state) {
-    if (state == self.LOADING || self.readyState !== state) {
-      self.readyState = state;
-
-      if (settings.async || self.readyState < self.OPENED || self.readyState === self.DONE) {
-        self.dispatchEvent("readystatechange");
-      }
-
-      if (self.readyState === self.DONE && !errorFlag) {
-        self.dispatchEvent("load");
-        // @TODO figure out InspectorInstrumentation::didLoadXHR(cookie)
-        self.dispatchEvent("loadend");
-      }
-    }
-  };
-};
-
-
-/***/ }),
-/* 53 */
-/***/ (function(module, exports) {
-
-module.exports = require("url");
-
-/***/ }),
-/* 54 */
-/***/ (function(module, exports) {
-
-module.exports = require("child_process");
-
-/***/ }),
-/* 55 */
-/***/ (function(module, exports) {
-
-module.exports = require("fs");
-
-/***/ }),
-/* 56 */
-/***/ (function(module, exports) {
-
-module.exports = require("http");
-
-/***/ }),
-/* 57 */
-/***/ (function(module, exports) {
-
-module.exports = require("https");
-
-/***/ }),
-/* 58 */
-/***/ (function(module) {
-
-module.exports = {"unspecified":{"chainId":0,"name":"unspecified"},"homestead":{"chainId":1,"ensAddress":"0x314159265dd8dbb310642f98f50c066173c1259b","name":"homestead"},"mainnet":{"chainId":1,"ensAddress":"0x314159265dd8dbb310642f98f50c066173c1259b","name":"homestead"},"morden":{"chainId":2,"name":"morden"},"ropsten":{"chainId":3,"ensAddress":"0x112234455c3a32fd11230c42e7bccd4a84e02010","name":"ropsten"},"testnet":{"chainId":3,"ensAddress":"0x112234455c3a32fd11230c42e7bccd4a84e02010","name":"ropsten"},"rinkeby":{"chainId":4,"name":"rinkeby"},"kovan":{"chainId":42,"name":"kovan"},"classic":{"chainId":61,"name":"classic"}};
-
-/***/ }),
-/* 59 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var Provider = __webpack_require__(13);
-
-var utils = (function() {
-    var convert = __webpack_require__(3);
-    return {
-        defineProperty: __webpack_require__(4).defineProperty,
-
-        hexlify: convert.hexlify,
-        hexStripZeros: convert.hexStripZeros,
-    };
-})();
-
-
-function getTransactionString(transaction) {
-    var result = [];
-    for (var key in transaction) {
-        if (transaction[key] == null) { continue; }
-        var value = utils.hexlify(transaction[key]);
-        if ({ gasLimit: true, gasPrice: true, nonce: true, value: true }[key]) {
-            value = utils.hexStripZeros(value);
-        }
-        result.push(key + '=' + value);
-    }
-    return result.join('&');
-}
-
-function EtherscanProvider(network, apiKey) {
-    Provider.call(this, network);
-
-    var baseUrl = null;
-    switch(this.name) {
-        case 'homestead':
-            baseUrl = 'https://api.etherscan.io';
-            break;
-        case 'ropsten':
-            baseUrl = 'https://api-ropsten.etherscan.io';
-            break;
-        case 'rinkeby':
-            baseUrl = 'https://api-rinkeby.etherscan.io';
-            break;
-        case 'kovan':
-            baseUrl = 'https://api-kovan.etherscan.io';
-            break;
-        default:
-            throw new Error('unsupported network');
-    }
-    utils.defineProperty(this, 'baseUrl', baseUrl);
-
-    utils.defineProperty(this, 'apiKey', apiKey || null);
-}
-Provider.inherits(EtherscanProvider);
-
-utils.defineProperty(EtherscanProvider.prototype, '_call', function() {
-});
-
-utils.defineProperty(EtherscanProvider.prototype, '_callProxy', function() {
-});
-
-function getResult(result) {
-    // getLogs, getHistory have weird success responses
-    if (result.status == 0 && (result.message === 'No records found' || result.message === 'No transactions found')) {
-        return result.result;
-    }
-
-    if (result.status != 1 || result.message != 'OK') {
-        var error = new Error('invalid response');
-        error.result = JSON.stringify(result);
-        throw error;
-    }
-
-    return result.result;
-}
-
-function getJsonResult(result) {
-    if (result.jsonrpc != '2.0') {
-        var error = new Error('invalid response');
-        error.result = JSON.stringify(result);
-        throw error;
-    }
-
-    if (result.error) {
-        var error = new Error(result.error.message || 'unknown error');
-        if (result.error.code) { error.code = result.error.code; }
-        if (result.error.data) { error.data = result.error.data; }
-        throw error;
-    }
-
-    return result.result;
-}
-
-function checkLogTag(blockTag) {
-    if (blockTag === 'pending') { throw new Error('pending not supported'); }
-    if (blockTag === 'latest') { return blockTag; }
-
-    return parseInt(blockTag.substring(2), 16);
-}
-
-
-utils.defineProperty(EtherscanProvider.prototype, 'perform', function(method, params) {
-    if (!params) { params = {}; }
-
-    var url = this.baseUrl;
-
-    var apiKey = '';
-    if (this.apiKey) { apiKey += '&apikey=' + this.apiKey; }
-
-    switch (method) {
-        case 'getBlockNumber':
-            url += '/api?module=proxy&action=eth_blockNumber' + apiKey;
-            return Provider.fetchJSON(url, null, getJsonResult);
-
-        case 'getGasPrice':
-            url += '/api?module=proxy&action=eth_gasPrice' + apiKey;
-            return Provider.fetchJSON(url, null, getJsonResult);
-
-
-        case 'getBalance':
-            // Returns base-10 result
-            url += '/api?module=account&action=balance&address=' + params.address;
-            url += '&tag=' + params.blockTag + apiKey;
-            return Provider.fetchJSON(url, null, getResult);
-
-        case 'getTransactionCount':
-            url += '/api?module=proxy&action=eth_getTransactionCount&address=' + params.address;
-            url += '&tag=' + params.blockTag + apiKey;
-            return Provider.fetchJSON(url, null, getJsonResult);
-
-        case 'getCode':
-            url += '/api?module=proxy&action=eth_getCode&address=' + params.address;
-            url += '&tag=' + params.blockTag + apiKey;
-            return Provider.fetchJSON(url, null, getJsonResult);
-
-        case 'getStorageAt':
-            url += '/api?module=proxy&action=eth_getStorageAt&address=' + params.address;
-            url += '&position=' + params.position;
-            url += '&tag=' + params.blockTag + apiKey;
-            return Provider.fetchJSON(url, null, getJsonResult);
-
-        case 'sendTransaction':
-            url += '/api?module=proxy&action=eth_sendRawTransaction&hex=' + params.signedTransaction;
-            url += apiKey;
-            return Provider.fetchJSON(url, null, getJsonResult);
-
-
-        case 'getBlock':
-            if (params.blockTag) {
-                url += '/api?module=proxy&action=eth_getBlockByNumber&tag=' + params.blockTag;
-                url += '&boolean=false';
-                url += apiKey;
-                return Provider.fetchJSON(url, null, getJsonResult);
-            }
-            throw new Error('getBlock by blockHash not implmeneted');
-
-        case 'getTransaction':
-            url += '/api?module=proxy&action=eth_getTransactionByHash&txhash=' + params.transactionHash;
-            url += apiKey;
-            return Provider.fetchJSON(url, null, getJsonResult);
-
-        case 'getTransactionReceipt':
-            url += '/api?module=proxy&action=eth_getTransactionReceipt&txhash=' + params.transactionHash;
-            url += apiKey;
-            return Provider.fetchJSON(url, null, getJsonResult);
-
-
-        case 'call':
-            var transaction = getTransactionString(params.transaction);
-            if (transaction) { transaction = '&' + transaction; }
-            url += '/api?module=proxy&action=eth_call' + transaction;
-            url += apiKey;
-            return Provider.fetchJSON(url, null, getJsonResult);
-
-        case 'estimateGas':
-            var transaction = getTransactionString(params.transaction);
-            if (transaction) { transaction = '&' + transaction; }
-            url += '/api?module=proxy&action=eth_estimateGas&' + transaction;
-            url += apiKey;
-            return Provider.fetchJSON(url, null, getJsonResult);
-
-        case 'getLogs':
-            url += '/api?module=logs&action=getLogs';
-            try {
-                if (params.filter.fromBlock) {
-                    url += '&fromBlock=' + checkLogTag(params.filter.fromBlock);
-                }
-
-                if (params.filter.toBlock) {
-                    url += '&toBlock=' + checkLogTag(params.filter.toBlock);
-                }
-
-                if (params.filter.address) {
-                    url += '&address=' + params.filter.address;
-                }
-
-                // @TODO: We can handle slightly more complicated logs using the logs API
-                if (params.filter.topics && params.filter.topics.length > 0) {
-                    if (params.filter.topics.length > 1) {
-                        throw new Error('unsupported topic format');
-                    }
-                    var topic0 = params.filter.topics[0];
-                    if (typeof(topic0) !== 'string' || topic0.length !== 66) {
-                        throw new Error('unsupported topic0 format');
-                    }
-                    url += '&topic0=' + topic0;
-                }
-            } catch (error) {
-                return Promise.reject(error);
-            }
-
-
-            url += apiKey;
-
-            var self = this;
-            return Provider.fetchJSON(url, null, getResult).then(function(logs) {
-                var txs = {};
-
-                var seq = Promise.resolve();
-                logs.forEach(function(log) {
-                    seq = seq.then(function() {
-                        if (log.blockHash != null) { return null; }
-                        log.blockHash = txs[log.transactionHash];
-                        if (log.blockHash == null) {
-                            return self.getTransaction(log.transactionHash).then(function(tx) {
-                                txs[log.transactionHash] = tx.blockHash;
-                                log.blockHash = tx.blockHash;
-                                return log;
-                            });
-                        }
-                        return null;
-                    });
-                })
-
-                return seq.then(function() {
-                    return logs;
-                });
-            });
-
-        case 'getEtherPrice':
-            if (this.name !== 'homestead') { return Promise.resolve(0.0); }
-            url += '/api?module=stats&action=ethprice';
-            url += apiKey;
-            return Provider.fetchJSON(url, null, getResult).then(function(result) {
-                return parseFloat(result.ethusd);
-            });
-
-        default:
-            break;
-    }
-
-    return Promise.reject(new Error('not implemented - ' + method));
-});
-
-utils.defineProperty(EtherscanProvider.prototype, 'getHistory', function(addressOrName, startBlock, endBlock) {
-
-    var url = this.baseUrl;
-
-    var apiKey = '';
-    if (this.apiKey) { apiKey += '&apikey=' + this.apiKey; }
-
-    if (startBlock == null) { startBlock = 0; }
-    if (endBlock == null) { endBlock = 99999999; }
-
-    return this.resolveName(addressOrName).then(function(address) {
-        url += '/api?module=account&action=txlist&address=' + address;
-        url += '&startblock=' + startBlock;
-        url += '&endblock=' + endBlock;
-        url += '&sort=asc';
-
-        return Provider.fetchJSON(url, null, getResult).then(function(result) {
-            var output = [];
-            result.forEach(function(tx) {
-                ['contractAddress', 'to'].forEach(function(key) {
-                    if (tx[key] == '') { delete tx[key]; }
-                });
-                if (tx.creates == null && tx.contractAddress != null) {
-                    tx.creates = tx.contractAddress;
-                }
-                var item = Provider._formatters.checkTransactionResponse(tx);
-                if (tx.timeStamp) { item.timestamp = parseInt(tx.timeStamp); }
-                output.push(item);
-            });
-            return output;
-        });
-    });
-});
-
-module.exports = EtherscanProvider;;
-
-
-/***/ }),
-/* 60 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var inherits = __webpack_require__(15);
-
-var Provider = __webpack_require__(13);
-
-var utils = (function() {
-    return {
-        defineProperty: __webpack_require__(4).defineProperty,
-    };
-})();
-
-
-function FallbackProvider(providers) {
-    if (providers.length === 0) { throw new Error('no providers'); }
-
-    var network = {};
-    ['chainId', 'ensAddress', 'name', 'testnet'].forEach(function(key) {
-        for (var i = 1; i < providers.length; i++) {
-            if (providers[0][key] !== providers[i][key]) {
-                throw new Error('incompatible providers - ' + key + ' mismatch');
-            }
-        }
-        network[key] = providers[0][key];
-    });
-
-    if (!(this instanceof FallbackProvider)) { throw new Error('missing new'); }
-    Provider.call(this, network);
-
-    providers = providers.slice(0);
-    Object.defineProperty(this, 'providers', {
-        get: function() {
-            return providers.slice(0);
-        }
-    });
-}
-inherits(FallbackProvider, Provider);
-
-
-utils.defineProperty(FallbackProvider.prototype, 'perform', function(method, params) {
-    var providers = this.providers;
-    return new Promise(function(resolve, reject) {
-        var firstError = null;
-        function next() {
-            if (!providers.length) {
-                reject(firstError);
-                return;
-            }
-
-            var provider = providers.shift();
-            provider.perform(method, params).then(function(result) {
-                return resolve(result);
-            }, function (error) {
-                if (!firstError) { firstError = error; }
-                next();
-            }).catch(function(error) { });
-        }
-        next();
-    });
-});
-
-module.exports = FallbackProvider;
-
-
-/***/ }),
 /* 61 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
-
-var net = __webpack_require__(62);
-
-var JsonRpcProvider = __webpack_require__(20);
-
-var defineProperty = __webpack_require__(4).defineProperty;
-var errors = __webpack_require__(6);
-
-function IpcProvider(path, network) {
-    errors.checkNew(this, IpcProvider);
-
-    if (path == null) {
-        errors.throwError('missing path', errors.MISSING_ARGUMENT, { arg: 'path' });
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var bytes_1 = __webpack_require__(4);
+var hash_1 = __webpack_require__(16);
+var hdnode_1 = __webpack_require__(23);
+var json_wallet_1 = __webpack_require__(47);
+var keccak256_1 = __webpack_require__(12);
+var properties_1 = __webpack_require__(5);
+var random_bytes_1 = __webpack_require__(35);
+var secretStorage = __importStar(__webpack_require__(87));
+var signing_key_1 = __webpack_require__(36);
+var transaction_1 = __webpack_require__(28);
+// Imported Abstracts
+var abstract_signer_1 = __webpack_require__(22);
+var abstract_provider_1 = __webpack_require__(17);
+var errors = __importStar(__webpack_require__(3));
+var Wallet = /** @class */ (function (_super) {
+    __extends(Wallet, _super);
+    function Wallet(privateKey, provider) {
+        var _this = _super.call(this) || this;
+        errors.checkNew(_this, Wallet);
+        // Make sure we have a valid signing key
+        if (signing_key_1.SigningKey.isSigningKey(privateKey)) {
+            properties_1.defineReadOnly(_this, 'signingKey', privateKey);
+        }
+        else {
+            properties_1.defineReadOnly(_this, 'signingKey', new signing_key_1.SigningKey(privateKey));
+        }
+        properties_1.defineReadOnly(_this, 'provider', provider);
+        return _this;
     }
-    if (network == null) { network = 'homestead'; }
-
-    JsonRpcProvider.call(this, 'ipc://' + path, network);
-
-    defineProperty(this, 'path', path);
-}
-JsonRpcProvider.inherits(IpcProvider);
-
-// @TODO: Create a connection to the IPC path and use filters instead of polling for block
-
-defineProperty(IpcProvider.prototype, 'send', function(method, params) {
-    // This method is very simple right now. We create a new socket
-    // connection each time, which may be slower, but the main
-    // advantage we are aiming for now is security. This simplifies
-    // multiplexing requests (since we do not need to multiplex).
-
-    var payload = JSON.stringify({
-        method: method,
-        params: params,
-        id: 42,
-        jsonrpc: "2.0"
+    Object.defineProperty(Wallet.prototype, "address", {
+        get: function () { return this.signingKey.address; },
+        enumerable: true,
+        configurable: true
     });
-
-    var self = this;
-    return new Promise(function(resolve, reject) {
-        var stream = net.connect(self.path);
-        stream.on('data', function(data) {
+    Object.defineProperty(Wallet.prototype, "mnemonic", {
+        get: function () { return this.signingKey.mnemonic; },
+        enumerable: true,
+        configurable: true
+    });
+    Object.defineProperty(Wallet.prototype, "path", {
+        get: function () { return this.signingKey.path; },
+        enumerable: true,
+        configurable: true
+    });
+    Object.defineProperty(Wallet.prototype, "privateKey", {
+        get: function () { return this.signingKey.privateKey; },
+        enumerable: true,
+        configurable: true
+    });
+    /**
+     *  Create a new instance of this Wallet connected to provider.
+     */
+    Wallet.prototype.connect = function (provider) {
+        if (!(abstract_provider_1.Provider.isProvider(provider))) {
+            errors.throwError('invalid provider', errors.INVALID_ARGUMENT, { argument: 'provider', value: provider });
+        }
+        return new Wallet(this.signingKey, provider);
+    };
+    Wallet.prototype.getAddress = function () {
+        return Promise.resolve(this.address);
+    };
+    Wallet.prototype.sign = function (transaction) {
+        var _this = this;
+        return properties_1.resolveProperties(transaction).then(function (tx) {
+            var rawTx = transaction_1.serialize(tx);
+            var signature = _this.signingKey.signDigest(keccak256_1.keccak256(rawTx));
+            return transaction_1.serialize(tx, signature);
+        });
+    };
+    Wallet.prototype.signMessage = function (message) {
+        return Promise.resolve(bytes_1.joinSignature(this.signingKey.signDigest(hash_1.hashMessage(message))));
+    };
+    Wallet.prototype.getBalance = function (blockTag) {
+        if (!this.provider) {
+            throw new Error('missing provider');
+        }
+        return this.provider.getBalance(this.address, blockTag);
+    };
+    Wallet.prototype.getTransactionCount = function (blockTag) {
+        if (!this.provider) {
+            throw new Error('missing provider');
+        }
+        return this.provider.getTransactionCount(this.address, blockTag);
+    };
+    Wallet.prototype.sendTransaction = function (transaction) {
+        var _this = this;
+        if (!this.provider) {
+            throw new Error('missing provider');
+        }
+        if (transaction.nonce == null) {
+            transaction = properties_1.shallowCopy(transaction);
+            transaction.nonce = this.getTransactionCount("pending");
+        }
+        return transaction_1.populateTransaction(transaction, this.provider, this.address).then(function (tx) {
+            return _this.sign(tx).then(function (signedTransaction) {
+                return _this.provider.sendTransaction(signedTransaction);
+            });
+        });
+    };
+    Wallet.prototype.encrypt = function (password, options, progressCallback) {
+        if (typeof (options) === 'function' && !progressCallback) {
+            progressCallback = options;
+            options = {};
+        }
+        if (progressCallback && typeof (progressCallback) !== 'function') {
+            throw new Error('invalid callback');
+        }
+        if (!options) {
+            options = {};
+        }
+        if (this.mnemonic) {
+            // Make sure we don't accidentally bubble the mnemonic up the call-stack
+            options = properties_1.shallowCopy(options);
+            // Set the mnemonic and path
+            options.mnemonic = this.mnemonic;
+            options.path = this.path;
+        }
+        return secretStorage.encrypt(this.privateKey, password, options, progressCallback);
+    };
+    /**
+     *  Static methods to create Wallet instances.
+     */
+    Wallet.createRandom = function (options) {
+        var entropy = random_bytes_1.randomBytes(16);
+        if (!options) {
+            options = {};
+        }
+        if (options.extraEntropy) {
+            entropy = bytes_1.arrayify(keccak256_1.keccak256(bytes_1.concat([entropy, options.extraEntropy])).substring(0, 34));
+        }
+        var mnemonic = hdnode_1.entropyToMnemonic(entropy, options.locale);
+        return Wallet.fromMnemonic(mnemonic, options.path, options.locale);
+    };
+    Wallet.fromEncryptedJson = function (json, password, progressCallback) {
+        if (json_wallet_1.isCrowdsaleWallet(json)) {
             try {
-                resolve(JSON.parse(data.toString('utf8')).result);
-                // @TODO: Better pull apart the error
-                stream.destroy();
-            } catch (error) {
-                reject(error);
-                stream.destroy();
+                if (progressCallback) {
+                    progressCallback(0);
+                }
+                var privateKey = secretStorage.decryptCrowdsale(json, password);
+                if (progressCallback) {
+                    progressCallback(1);
+                }
+                return Promise.resolve(new Wallet(privateKey));
             }
-        });
-
-        stream.on('end', function() {
-            stream.destroy();
-        });
-
-        stream.on('error', function(error) {
-            reject(error);
-            stream.destroy();
-        });
-        stream.write(payload);
-        stream.end();
-    });
-});
-
-module.exports = IpcProvider;
+            catch (error) {
+                return Promise.reject(error);
+            }
+        }
+        else if (json_wallet_1.isSecretStorageWallet(json)) {
+            return secretStorage.decrypt(json, password, progressCallback).then(function (signingKey) {
+                return new Wallet(signingKey);
+            });
+        }
+        return Promise.reject('invalid wallet JSON');
+    };
+    Wallet.fromMnemonic = function (mnemonic, path, wordlist) {
+        if (!path) {
+            path = hdnode_1.defaultPath;
+        }
+        return new Wallet(hdnode_1.fromMnemonic(mnemonic, wordlist).derivePath(path));
+    };
+    return Wallet;
+}(abstract_signer_1.Signer));
+exports.Wallet = Wallet;
 
 
 /***/ }),
 /* 62 */
-/***/ (function(module, exports) {
-
-module.exports = require("net");
-
-/***/ }),
-/* 63 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
+/**
+ * var basex = require('base-x');
+ *
+ * This implementation is heavily based on base-x. The main reason to
+ * deviate was to prevent the dependency of Buffer.
+ *
+ * Contributors:
+ *
+ * base-x encoding
+ * Forked from https://github.com/cryptocoinjs/bs58
+ * Originally written by Mike Hearn for BitcoinJ
+ * Copyright (c) 2011 Google Inc
+ * Ported to JavaScript by Stefan Thomas
+ * Merged Buffer refactorings from base58-native by Stephen Pair
+ * Copyright (c) 2013 BitPay Inc
+ *
+ * The MIT License (MIT)
+ *
+ * Copyright base-x contributors (c) 2016
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the "Software"),
+ * to deal in the Software without restriction, including without limitation
+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ * and/or sell copies of the Software, and to permit persons to whom the
+ * Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
 
-var Provider = __webpack_require__(13);
-var JsonRpcProvider = __webpack_require__(20);
-
-var utils = (function() {
-    return {
-        defineProperty: __webpack_require__(4).defineProperty
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+ * IN THE SOFTWARE.
+ *
+ */
+Object.defineProperty(exports, "__esModule", { value: true });
+var bytes_1 = __webpack_require__(4);
+var properties_1 = __webpack_require__(5);
+var BaseX = /** @class */ (function () {
+    function BaseX(alphabet) {
+        properties_1.defineReadOnly(this, "alphabet", alphabet);
+        properties_1.defineReadOnly(this, "base", alphabet.length);
+        properties_1.defineReadOnly(this, "_alphabetMap", {});
+        properties_1.defineReadOnly(this, "_leader", alphabet.charAt(0));
+        // pre-compute lookup table
+        for (var i = 0; i < alphabet.length; i++) {
+            this._alphabetMap[alphabet.charAt(i)] = i;
+        }
     }
-})();
+    BaseX.prototype.encode = function (value) {
+        var source = bytes_1.arrayify(value);
+        if (source.length === 0) {
+            return '';
+        }
+        var digits = [0];
+        for (var i = 0; i < source.length; ++i) {
+            var carry = source[i];
+            for (var j = 0; j < digits.length; ++j) {
+                carry += digits[j] << 8;
+                digits[j] = carry % this.base;
+                carry = (carry / this.base) | 0;
+            }
+            while (carry > 0) {
+                digits.push(carry % this.base);
+                carry = (carry / this.base) | 0;
+            }
+        }
+        var string = '';
+        // deal with leading zeros
+        for (var k = 0; source[k] === 0 && k < source.length - 1; ++k) {
+            string += this._leader;
+        }
+        // convert digits to a string
+        for (var q = digits.length - 1; q >= 0; --q) {
+            string += this.alphabet[digits[q]];
+        }
+        return string;
+    };
+    BaseX.prototype.decode = function (value) {
+        if (typeof (value) !== 'string') {
+            throw new TypeError('Expected String');
+        }
+        var bytes = [];
+        if (value.length === 0) {
+            return new Uint8Array(bytes);
+        }
+        bytes.push(0);
+        for (var i = 0; i < value.length; i++) {
+            var byte = this._alphabetMap[value[i]];
+            if (byte === undefined) {
+                throw new Error('Non-base' + this.base + ' character');
+            }
+            var carry = byte;
+            for (var j = 0; j < bytes.length; ++j) {
+                carry += bytes[j] * this.base;
+                bytes[j] = carry & 0xff;
+                carry >>= 8;
+            }
+            while (carry > 0) {
+                bytes.push(carry & 0xff);
+                carry >>= 8;
+            }
+        }
+        // deal with leading zeros
+        for (var k = 0; value[k] === this._leader && k < value.length - 1; ++k) {
+            bytes.push(0);
+        }
+        return bytes_1.arrayify(new Uint8Array(bytes.reverse()));
+    };
+    return BaseX;
+}());
+exports.BaseX = BaseX;
+var Base32 = new BaseX("abcdefghijklmnopqrstuvwxyz234567");
+exports.Base32 = Base32;
+var Base58 = new BaseX("123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz");
+exports.Base58 = Base58;
+//console.log(Base58.decode("Qmd2V777o5XvJbYMeMb8k2nU5f8d3ciUQ5YpYuWhzv8iDj"))
+//console.log(Base58.encode(Base58.decode("Qmd2V777o5XvJbYMeMb8k2nU5f8d3ciUQ5YpYuWhzv8iDj")))
 
-var errors = __webpack_require__(6);
 
-function InfuraProvider(network, apiAccessToken) {
-    errors.checkNew(this, InfuraProvider);
+/***/ }),
+/* 63 */
+/***/ (function(module) {
 
-    network = Provider.getNetwork(network);
-
-    var host = null;
-    switch(network.name) {
-        case 'homestead':
-            host = 'mainnet.infura.io';
-            break;
-        case 'ropsten':
-            host = 'ropsten.infura.io';
-            break;
-        case 'rinkeby':
-            host = 'rinkeby.infura.io';
-            break;
-        case 'kovan':
-            host = 'kovan.infura.io';
-            break;
-        default:
-            throw new Error('unsupported network');
-    }
-
-    var url = 'https://' + host + '/' + (apiAccessToken || '');
-
-    JsonRpcProvider.call(this, url, network);
-
-    utils.defineProperty(this, 'apiAccessToken', apiAccessToken || null);
-}
-JsonRpcProvider.inherits(InfuraProvider);
-
-utils.defineProperty(InfuraProvider.prototype, '_startPending', function() {
-    console.log('WARNING: INFURA does not support pending filters');
-});
-
-utils.defineProperty(InfuraProvider.prototype, '_stopPending', function() {
-});
-
-utils.defineProperty(InfuraProvider.prototype, 'getSigner', function(address) {
-    errors.throwError('INFURA does not support signing', errors.UNSUPPORTED_OPERATION, { operation: 'getSigner' });
-});
-
-utils.defineProperty(InfuraProvider.prototype, 'listAccounts', function() {
-    return Promise.resolve([]);
-});
-
-module.exports = InfuraProvider;
-
+module.exports = {"_from":"elliptic@6.3.3","_id":"elliptic@6.3.3","_inBundle":false,"_integrity":"sha1-VILZZG1UvLif19mU/J4ulWiHbj8=","_location":"/ethers/elliptic","_phantomChildren":{},"_requested":{"type":"version","registry":true,"raw":"elliptic@6.3.3","name":"elliptic","escapedName":"elliptic","rawSpec":"6.3.3","saveSpec":null,"fetchSpec":"6.3.3"},"_requiredBy":["/ethers"],"_resolved":"https://registry.npmjs.org/elliptic/-/elliptic-6.3.3.tgz","_shasum":"5482d9646d54bcb89fd7d994fc9e2e9568876e3f","_spec":"elliptic@6.3.3","_where":"/Users/jmoses/Library/Mobile Documents/com~apple~CloudDocs/github/Synthetixio/synthetix-js/node_modules/ethers","author":{"name":"Fedor Indutny","email":"fedor@indutny.com"},"bugs":{"url":"https://github.com/indutny/elliptic/issues"},"bundleDependencies":false,"dependencies":{"bn.js":"^4.4.0","brorand":"^1.0.1","hash.js":"^1.0.0","inherits":"^2.0.1"},"deprecated":false,"description":"EC cryptography","devDependencies":{"brfs":"^1.4.3","coveralls":"^2.11.3","grunt":"^0.4.5","grunt-browserify":"^5.0.0","grunt-cli":"^1.2.0","grunt-contrib-connect":"^1.0.0","grunt-contrib-copy":"^1.0.0","grunt-contrib-uglify":"^1.0.1","grunt-mocha-istanbul":"^3.0.1","grunt-saucelabs":"^8.6.2","istanbul":"^0.4.2","jscs":"^2.9.0","jshint":"^2.6.0","mocha":"^2.1.0"},"files":["lib"],"homepage":"https://github.com/indutny/elliptic","keywords":["EC","Elliptic","curve","Cryptography"],"license":"MIT","main":"lib/elliptic.js","name":"elliptic","repository":{"type":"git","url":"git+ssh://git@github.com/indutny/elliptic.git"},"scripts":{"jscs":"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js","jshint":"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js","lint":"npm run jscs && npm run jshint","test":"npm run lint && npm run unit","unit":"istanbul test _mocha --reporter=spec test/index.js","version":"grunt dist && git add dist/"},"version":"6.3.3"};
 
 /***/ }),
 /* 64 */
@@ -12570,1309 +12125,8 @@ module.exports = InfuraProvider;
 "use strict";
 
 
-var Provider = __webpack_require__(13);
-var JsonRpcProvider = __webpack_require__(20);
-
-var utils = (function() {
-    return {
-        defineProperty: __webpack_require__(4).defineProperty,
-    }
-})();
-
-var errors = __webpack_require__(6);
-
-/*
-@TODO
-utils.defineProperty(Web3Signer, 'onchange', {
-
-});
-*/
-
-function Web3Provider(web3Provider, network) {
-    errors.checkNew(this, Web3Provider);
-
-    // HTTP has a host; IPC has a path.
-    var url = web3Provider.host || web3Provider.path || 'unknown';
-
-    if (network == null) { network = 'homestead'; }
-
-    JsonRpcProvider.call(this, url, network);
-    utils.defineProperty(this, '_web3Provider', web3Provider);
-}
-JsonRpcProvider.inherits(Web3Provider);
-
-utils.defineProperty(Web3Provider.prototype, 'send', function(method, params) {
-
-    // Metamask complains about eth_sign (and on some versions hangs)
-    if (method == 'eth_sign' && this._web3Provider.isMetaMask) {
-        // https://github.com/ethereum/go-ethereum/wiki/Management-APIs#personal_sign
-        method = 'personal_sign';
-        params = [ params[1], params[0] ];
-    }
-
-    var provider = this._web3Provider;
-    return new Promise(function(resolve, reject) {
-        var request = {
-            method: method,
-            params: params,
-            id: 42,
-            jsonrpc: "2.0"
-        };
-        provider.sendAsync(request, function(error, result) {
-            if (error) {
-                reject(error);
-                return;
-            }
-            if (result.error) {
-                var error = new Error(result.error.message);
-                error.code = result.error.code;
-                error.data = result.error.data;
-                reject(error);
-                return;
-            }
-            resolve(result.result);
-        });
-    });
-});
-
-module.exports = Web3Provider;
-
-
-/***/ }),
-/* 65 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var keccak256 = __webpack_require__(11);
-var utf8 = __webpack_require__(8);
-
-function id(text) {
-    return keccak256(utf8.toUtf8Bytes(text));
-}
-
-module.exports = id;
-
-
-/***/ }),
-/* 66 */
-/***/ (function(module, exports, __webpack_require__) {
-
-try {
-  var util = __webpack_require__(31);
-  if (typeof util.inherits !== 'function') throw '';
-  module.exports = util.inherits;
-} catch (e) {
-  module.exports = __webpack_require__(67);
-}
-
-
-/***/ }),
-/* 67 */
-/***/ (function(module, exports) {
-
-if (typeof Object.create === 'function') {
-  // implementation from standard node.js 'util' module
-  module.exports = function inherits(ctor, superCtor) {
-    ctor.super_ = superCtor
-    ctor.prototype = Object.create(superCtor.prototype, {
-      constructor: {
-        value: ctor,
-        enumerable: false,
-        writable: true,
-        configurable: true
-      }
-    });
-  };
-} else {
-  // old school shim for old browsers
-  module.exports = function inherits(ctor, superCtor) {
-    ctor.super_ = superCtor
-    var TempCtor = function () {}
-    TempCtor.prototype = superCtor.prototype
-    ctor.prototype = new TempCtor()
-    ctor.prototype.constructor = ctor
-  }
-}
-
-
-/***/ }),
-/* 68 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-exports.sha1 = __webpack_require__(69);
-exports.sha224 = __webpack_require__(70);
-exports.sha256 = __webpack_require__(36);
-exports.sha384 = __webpack_require__(71);
-exports.sha512 = __webpack_require__(37);
-
-
-/***/ }),
-/* 69 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var utils = __webpack_require__(9);
-var common = __webpack_require__(18);
-var shaCommon = __webpack_require__(35);
-
-var rotl32 = utils.rotl32;
-var sum32 = utils.sum32;
-var sum32_5 = utils.sum32_5;
-var ft_1 = shaCommon.ft_1;
-var BlockHash = common.BlockHash;
-
-var sha1_K = [
-  0x5A827999, 0x6ED9EBA1,
-  0x8F1BBCDC, 0xCA62C1D6
-];
-
-function SHA1() {
-  if (!(this instanceof SHA1))
-    return new SHA1();
-
-  BlockHash.call(this);
-  this.h = [
-    0x67452301, 0xefcdab89, 0x98badcfe,
-    0x10325476, 0xc3d2e1f0 ];
-  this.W = new Array(80);
-}
-
-utils.inherits(SHA1, BlockHash);
-module.exports = SHA1;
-
-SHA1.blockSize = 512;
-SHA1.outSize = 160;
-SHA1.hmacStrength = 80;
-SHA1.padLength = 64;
-
-SHA1.prototype._update = function _update(msg, start) {
-  var W = this.W;
-
-  for (var i = 0; i < 16; i++)
-    W[i] = msg[start + i];
-
-  for(; i < W.length; i++)
-    W[i] = rotl32(W[i - 3] ^ W[i - 8] ^ W[i - 14] ^ W[i - 16], 1);
-
-  var a = this.h[0];
-  var b = this.h[1];
-  var c = this.h[2];
-  var d = this.h[3];
-  var e = this.h[4];
-
-  for (i = 0; i < W.length; i++) {
-    var s = ~~(i / 20);
-    var t = sum32_5(rotl32(a, 5), ft_1(s, b, c, d), e, W[i], sha1_K[s]);
-    e = d;
-    d = c;
-    c = rotl32(b, 30);
-    b = a;
-    a = t;
-  }
-
-  this.h[0] = sum32(this.h[0], a);
-  this.h[1] = sum32(this.h[1], b);
-  this.h[2] = sum32(this.h[2], c);
-  this.h[3] = sum32(this.h[3], d);
-  this.h[4] = sum32(this.h[4], e);
-};
-
-SHA1.prototype._digest = function digest(enc) {
-  if (enc === 'hex')
-    return utils.toHex32(this.h, 'big');
-  else
-    return utils.split32(this.h, 'big');
-};
-
-
-/***/ }),
-/* 70 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var utils = __webpack_require__(9);
-var SHA256 = __webpack_require__(36);
-
-function SHA224() {
-  if (!(this instanceof SHA224))
-    return new SHA224();
-
-  SHA256.call(this);
-  this.h = [
-    0xc1059ed8, 0x367cd507, 0x3070dd17, 0xf70e5939,
-    0xffc00b31, 0x68581511, 0x64f98fa7, 0xbefa4fa4 ];
-}
-utils.inherits(SHA224, SHA256);
-module.exports = SHA224;
-
-SHA224.blockSize = 512;
-SHA224.outSize = 224;
-SHA224.hmacStrength = 192;
-SHA224.padLength = 64;
-
-SHA224.prototype._digest = function digest(enc) {
-  // Just truncate output
-  if (enc === 'hex')
-    return utils.toHex32(this.h.slice(0, 7), 'big');
-  else
-    return utils.split32(this.h.slice(0, 7), 'big');
-};
-
-
-
-/***/ }),
-/* 71 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var utils = __webpack_require__(9);
-
-var SHA512 = __webpack_require__(37);
-
-function SHA384() {
-  if (!(this instanceof SHA384))
-    return new SHA384();
-
-  SHA512.call(this);
-  this.h = [
-    0xcbbb9d5d, 0xc1059ed8,
-    0x629a292a, 0x367cd507,
-    0x9159015a, 0x3070dd17,
-    0x152fecd8, 0xf70e5939,
-    0x67332667, 0xffc00b31,
-    0x8eb44a87, 0x68581511,
-    0xdb0c2e0d, 0x64f98fa7,
-    0x47b5481d, 0xbefa4fa4 ];
-}
-utils.inherits(SHA384, SHA512);
-module.exports = SHA384;
-
-SHA384.blockSize = 1024;
-SHA384.outSize = 384;
-SHA384.hmacStrength = 192;
-SHA384.padLength = 128;
-
-SHA384.prototype._digest = function digest(enc) {
-  if (enc === 'hex')
-    return utils.toHex32(this.h.slice(0, 12), 'big');
-  else
-    return utils.split32(this.h.slice(0, 12), 'big');
-};
-
-
-/***/ }),
-/* 72 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var utils = __webpack_require__(9);
-var common = __webpack_require__(18);
-
-var rotl32 = utils.rotl32;
-var sum32 = utils.sum32;
-var sum32_3 = utils.sum32_3;
-var sum32_4 = utils.sum32_4;
-var BlockHash = common.BlockHash;
-
-function RIPEMD160() {
-  if (!(this instanceof RIPEMD160))
-    return new RIPEMD160();
-
-  BlockHash.call(this);
-
-  this.h = [ 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0 ];
-  this.endian = 'little';
-}
-utils.inherits(RIPEMD160, BlockHash);
-exports.ripemd160 = RIPEMD160;
-
-RIPEMD160.blockSize = 512;
-RIPEMD160.outSize = 160;
-RIPEMD160.hmacStrength = 192;
-RIPEMD160.padLength = 64;
-
-RIPEMD160.prototype._update = function update(msg, start) {
-  var A = this.h[0];
-  var B = this.h[1];
-  var C = this.h[2];
-  var D = this.h[3];
-  var E = this.h[4];
-  var Ah = A;
-  var Bh = B;
-  var Ch = C;
-  var Dh = D;
-  var Eh = E;
-  for (var j = 0; j < 80; j++) {
-    var T = sum32(
-      rotl32(
-        sum32_4(A, f(j, B, C, D), msg[r[j] + start], K(j)),
-        s[j]),
-      E);
-    A = E;
-    E = D;
-    D = rotl32(C, 10);
-    C = B;
-    B = T;
-    T = sum32(
-      rotl32(
-        sum32_4(Ah, f(79 - j, Bh, Ch, Dh), msg[rh[j] + start], Kh(j)),
-        sh[j]),
-      Eh);
-    Ah = Eh;
-    Eh = Dh;
-    Dh = rotl32(Ch, 10);
-    Ch = Bh;
-    Bh = T;
-  }
-  T = sum32_3(this.h[1], C, Dh);
-  this.h[1] = sum32_3(this.h[2], D, Eh);
-  this.h[2] = sum32_3(this.h[3], E, Ah);
-  this.h[3] = sum32_3(this.h[4], A, Bh);
-  this.h[4] = sum32_3(this.h[0], B, Ch);
-  this.h[0] = T;
-};
-
-RIPEMD160.prototype._digest = function digest(enc) {
-  if (enc === 'hex')
-    return utils.toHex32(this.h, 'little');
-  else
-    return utils.split32(this.h, 'little');
-};
-
-function f(j, x, y, z) {
-  if (j <= 15)
-    return x ^ y ^ z;
-  else if (j <= 31)
-    return (x & y) | ((~x) & z);
-  else if (j <= 47)
-    return (x | (~y)) ^ z;
-  else if (j <= 63)
-    return (x & z) | (y & (~z));
-  else
-    return x ^ (y | (~z));
-}
-
-function K(j) {
-  if (j <= 15)
-    return 0x00000000;
-  else if (j <= 31)
-    return 0x5a827999;
-  else if (j <= 47)
-    return 0x6ed9eba1;
-  else if (j <= 63)
-    return 0x8f1bbcdc;
-  else
-    return 0xa953fd4e;
-}
-
-function Kh(j) {
-  if (j <= 15)
-    return 0x50a28be6;
-  else if (j <= 31)
-    return 0x5c4dd124;
-  else if (j <= 47)
-    return 0x6d703ef3;
-  else if (j <= 63)
-    return 0x7a6d76e9;
-  else
-    return 0x00000000;
-}
-
-var r = [
-  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
-  7, 4, 13, 1, 10, 6, 15, 3, 12, 0, 9, 5, 2, 14, 11, 8,
-  3, 10, 14, 4, 9, 15, 8, 1, 2, 7, 0, 6, 13, 11, 5, 12,
-  1, 9, 11, 10, 0, 8, 12, 4, 13, 3, 7, 15, 14, 5, 6, 2,
-  4, 0, 5, 9, 7, 12, 2, 10, 14, 1, 3, 8, 11, 6, 15, 13
-];
-
-var rh = [
-  5, 14, 7, 0, 9, 2, 11, 4, 13, 6, 15, 8, 1, 10, 3, 12,
-  6, 11, 3, 7, 0, 13, 5, 10, 14, 15, 8, 12, 4, 9, 1, 2,
-  15, 5, 1, 3, 7, 14, 6, 9, 11, 8, 12, 2, 10, 0, 4, 13,
-  8, 6, 4, 1, 3, 11, 15, 0, 5, 12, 2, 13, 9, 7, 10, 14,
-  12, 15, 10, 4, 1, 5, 8, 7, 6, 2, 13, 14, 0, 3, 9, 11
-];
-
-var s = [
-  11, 14, 15, 12, 5, 8, 7, 9, 11, 13, 14, 15, 6, 7, 9, 8,
-  7, 6, 8, 13, 11, 9, 7, 15, 7, 12, 15, 9, 11, 7, 13, 12,
-  11, 13, 6, 7, 14, 9, 13, 15, 14, 8, 13, 6, 5, 12, 7, 5,
-  11, 12, 14, 15, 14, 15, 9, 8, 9, 14, 5, 6, 8, 6, 5, 12,
-  9, 15, 5, 11, 6, 8, 13, 12, 5, 12, 13, 14, 11, 8, 5, 6
-];
-
-var sh = [
-  8, 9, 9, 11, 13, 15, 15, 5, 7, 7, 8, 11, 14, 14, 12, 6,
-  9, 13, 15, 7, 12, 8, 9, 11, 7, 7, 12, 7, 6, 15, 13, 11,
-  9, 7, 15, 11, 8, 6, 6, 14, 12, 13, 5, 14, 13, 13, 7, 5,
-  15, 5, 8, 11, 14, 14, 6, 14, 6, 9, 12, 9, 12, 5, 15, 8,
-  8, 5, 12, 9, 12, 5, 14, 6, 8, 13, 6, 5, 15, 13, 11, 11
-];
-
-
-/***/ }),
-/* 73 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var utils = __webpack_require__(9);
-var assert = __webpack_require__(17);
-
-function Hmac(hash, key, enc) {
-  if (!(this instanceof Hmac))
-    return new Hmac(hash, key, enc);
-  this.Hash = hash;
-  this.blockSize = hash.blockSize / 8;
-  this.outSize = hash.outSize / 8;
-  this.inner = null;
-  this.outer = null;
-
-  this._init(utils.toArray(key, enc));
-}
-module.exports = Hmac;
-
-Hmac.prototype._init = function init(key) {
-  // Shorten key, if needed
-  if (key.length > this.blockSize)
-    key = new this.Hash().update(key).digest();
-  assert(key.length <= this.blockSize);
-
-  // Add padding to key
-  for (var i = key.length; i < this.blockSize; i++)
-    key.push(0);
-
-  for (i = 0; i < key.length; i++)
-    key[i] ^= 0x36;
-  this.inner = new this.Hash().update(key);
-
-  // 0x36 ^ 0x5c = 0x6a
-  for (i = 0; i < key.length; i++)
-    key[i] ^= 0x6a;
-  this.outer = new this.Hash().update(key);
-};
-
-Hmac.prototype.update = function update(msg, enc) {
-  this.inner.update(msg, enc);
-  return this;
-};
-
-Hmac.prototype.digest = function digest(enc) {
-  this.outer.update(this.inner.digest());
-  return this.outer.digest(enc);
-};
-
-
-/***/ }),
-/* 74 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var bigNumberify = __webpack_require__(12).bigNumberify;
-var convert = __webpack_require__(3);
-var getAddress = __webpack_require__(10).getAddress;
-var utf8 = __webpack_require__(8);
-
-var hashKeccak256 = __webpack_require__(11);
-var hashSha256 = __webpack_require__(21).sha256;
-
-var regexBytes = new RegExp("^bytes([0-9]+)$");
-var regexNumber = new RegExp("^(u?int)([0-9]*)$");
-var regexArray = new RegExp("^(.*)\\[([0-9]*)\\]$");
-
-var Zeros = '0000000000000000000000000000000000000000000000000000000000000000';
-
-function _pack(type, value, isArray) {
-    switch(type) {
-        case 'address':
-            if (isArray) { return convert.padZeros(value, 32); }
-            return convert.arrayify(value);
-        case 'string':
-            return utf8.toUtf8Bytes(value);
-        case 'bytes':
-            return convert.arrayify(value);
-        case 'bool':
-            value = (value ? '0x01': '0x00');
-            if (isArray) { return convert.padZeros(value, 32); }
-            return convert.arrayify(value);
-    }
-
-    var match =  type.match(regexNumber);
-    if (match) {
-        var signed = (match[1] === 'int')
-        var size = parseInt(match[2] || "256")
-        if ((size % 8 != 0) || size === 0 || size > 256) {
-            throw new Error('invalid number type - ' + type);
-        }
-
-        if (isArray) { size = 256; }
-
-        value = bigNumberify(value).toTwos(size);
-
-        return convert.padZeros(value, size / 8);
-    }
-
-    match = type.match(regexBytes);
-    if (match) {
-        var size = match[1];
-        if (size != parseInt(size) || size === 0 || size > 32) {
-            throw new Error('invalid number type - ' + type);
-        }
-        size = parseInt(size);
-        if (convert.arrayify(value).byteLength !== size) { throw new Error('invalid value for ' + type); }
-        if (isArray) { return (value + Zeros).substring(0, 66); }
-        return value;
-    }
-
-    match = type.match(regexArray);
-    if (match) {
-        var baseType = match[1];
-        var count = parseInt(match[2] || value.length);
-        if (count != value.length) { throw new Error('invalid value for ' + type); }
-        var result = [];
-        value.forEach(function(value) {
-            value = _pack(baseType, value, true);
-            result.push(value);
-        });
-        return convert.concat(result);
-    }
-
-    throw new Error('unknown type - ' + type);
-}
-
-function pack(types, values) {
-    if (types.length != values.length) { throw new Error('type/value count mismatch'); }
-    var tight = [];
-    types.forEach(function(type, index) {
-        tight.push(_pack(type, values[index]));
-    });
-    return convert.hexlify(convert.concat(tight));
-}
-
-function keccak256(types, values) {
-    return hashKeccak256(pack(types, values));
-}
-
-function sha256(types, values) {
-    return hashSha256(pack(types, values));
-}
-
-module.exports = {
-    pack: pack,
-
-    keccak256: keccak256,
-    sha256: sha256,
-}
-
-
-/***/ }),
-/* 75 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var randomBytes = __webpack_require__(25).randomBytes;
-
-module.exports = function(length) {
-    return new Uint8Array(randomBytes(length));
-}
-
-
-
-/***/ }),
-/* 76 */
-/***/ (function(module, exports, __webpack_require__) {
-
-var bigNumberify = __webpack_require__(12).bigNumberify;
-var throwError = __webpack_require__(23);
-
-var zero = new bigNumberify(0);
-var negative1 = new bigNumberify(-1);
-
-var names = [
-    'wei',
-    'kwei',
-    'Mwei',
-    'Gwei',
-    'szabo',
-    'finny',
-    'ether',
-];
-
-var getUnitInfo = (function() {
-    var unitInfos = {};
-
-    function getUnitInfo(value) {
-        return {
-            decimals: value.length - 1,
-            tenPower: bigNumberify(value)
-        };
-    }
-
-    // Cache the common units
-    var value = '1';
-    names.forEach(function(name) {
-        var info = getUnitInfo(value);
-        unitInfos[name.toLowerCase()] = info;
-        unitInfos[String(info.decimals)] = info;
-        value += '000';
-    });
-
-    return function(name) {
-        // Try the cache
-        var info = unitInfos[String(name).toLowerCase()];
-
-        if (!info && typeof(name) === 'number' && parseInt(name) == name && name >= 0 && name <= 256) {
-            var value = '1';
-            for (var i = 0; i < name; i++) { value += '0'; }
-            info = getUnitInfo(value);
-        }
-
-        // Make sure we got something
-        if (!info) { throwError('invalid unitType', { unitType: name }); }
-
-        return info;
-    }
-})();
-
-function formatUnits(value, unitType, options) {
-    if (typeof(unitType) === 'object' && !options) {
-        options = unitType;
-        unitType = undefined;
-    }
-
-    if (unitType == null) { unitType = 18; }
-    var unitInfo = getUnitInfo(unitType);
-
-    // Make sure wei is a big number (convert as necessary)
-    value = bigNumberify(value);
-
-    if (!options) { options = {}; }
-
-    var negative = value.lt(zero);
-    if (negative) { value = value.mul(negative1); }
-
-    var fraction = value.mod(unitInfo.tenPower).toString(10);
-    while (fraction.length < unitInfo.decimals) { fraction = '0' + fraction; }
-
-    // Strip off trailing zeros (but keep one if would otherwise be bare decimal point)
-    if (!options.pad) {
-        fraction = fraction.match(/^([0-9]*[1-9]|0)(0*)/)[1];
-    }
-
-    var whole = value.div(unitInfo.tenPower).toString(10);
-
-    if (options.commify) {
-        whole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
-    }
-
-    var value = whole + '.' + fraction;
-
-    if (negative) { value = '-' + value; }
-
-    return value;
-}
-
-function parseUnits(value, unitType) {
-    if (unitType == null) { unitType = 18; }
-    var unitInfo = getUnitInfo(unitType);
-
-    if (typeof(value) !== 'string' || !value.match(/^-?[0-9.,]+$/)) {
-        throwError('invalid value', { input: value });
-    }
-
-    // Remove commas
-    var value = value.replace(/,/g,'');
-
-    // Is it negative?
-    var negative = (value.substring(0, 1) === '-');
-    if (negative) { value = value.substring(1); }
-
-    if (value === '.') { throwError('invalid value', { input: value }); }
-
-    // Split it into a whole and fractional part
-    var comps = value.split('.');
-    if (comps.length > 2) { throwError('too many decimal points', { input: value }); }
-
-    var whole = comps[0], fraction = comps[1];
-    if (!whole) { whole = '0'; }
-    if (!fraction) { fraction = '0'; }
-
-    // Prevent underflow
-    if (fraction.length > unitInfo.decimals) {
-        throwError('too many decimal places', { input: value, decimals: fraction.length });
-    }
-
-    // Fully pad the string with zeros to get to wei
-    while (fraction.length < unitInfo.decimals) { fraction += '0'; }
-
-    whole = bigNumberify(whole);
-    fraction = bigNumberify(fraction);
-
-    var wei = (whole.mul(unitInfo.tenPower)).add(fraction);
-
-    if (negative) { wei = wei.mul(negative1); }
-
-    return wei;
-}
-
-function formatEther(wei, options) {
-    return formatUnits(wei, 18, options);
-}
-
-function parseEther(ether) {
-    return parseUnits(ether, 18);
-}
-
-module.exports = {
-    formatEther: formatEther,
-    parseEther: parseEther,
-
-    formatUnits: formatUnits,
-    parseUnits: parseUnits,
-}
-
-
-/***/ }),
-/* 77 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var Wallet = __webpack_require__(78);
-var HDNode = __webpack_require__(26);
-var SigningKey = __webpack_require__(27);
-
-module.exports = {
-    HDNode: HDNode,
-    Wallet: Wallet,
-
-    SigningKey: SigningKey,
-}
-
-
-/***/ }),
-/* 78 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var scrypt = __webpack_require__(38);
-
-var utils = (function() {
-    var convert = __webpack_require__(3);
-    return {
-        defineProperty: __webpack_require__(4).defineProperty,
-
-        arrayify: convert.arrayify,
-        concat: convert.concat,
-        hexlify: convert.hexlify,
-        stripZeros: convert.stripZeros,
-        hexZeroPad: convert.hexZeroPad,
-
-        bigNumberify: __webpack_require__(12).bigNumberify,
-
-        toUtf8Bytes: __webpack_require__(8).toUtf8Bytes,
-
-        getAddress: __webpack_require__(10).getAddress,
-
-        keccak256: __webpack_require__(11),
-
-        //randomBytes: require('../utils/random-bytes'),
-        randomBytes: __webpack_require__(24).randomBytes,
-
-        RLP: __webpack_require__(19)
-    };
-})();
-
-var errors = __webpack_require__(6);
-
-var HDNode = __webpack_require__(26);
-
-var secretStorage = __webpack_require__(96);
-var SigningKey = __webpack_require__(27);
-
-// This ensures we inject a setImmediate into the global space, which
-// dramatically improves the performance of the scrypt PBKDF.
-__webpack_require__(100);
-
-var defaultPath = "m/44'/60'/0'/0/0";
-
-var transactionFields = [
-    {name: 'nonce',    maxLength: 32, },
-    {name: 'gasPrice', maxLength: 32, },
-    {name: 'gasLimit', maxLength: 32, },
-    {name: 'to',          length: 20, },
-    {name: 'value',    maxLength: 32, },
-    {name: 'data'},
-];
-
-function Wallet(privateKey, provider) {
-    errors.checkNew(this, Wallet);
-
-    // Make sure we have a valid signing key
-    var signingKey = privateKey;
-    if (!(privateKey instanceof SigningKey)) {
-        signingKey = new SigningKey(privateKey);
-    }
-    utils.defineProperty(this, 'privateKey', signingKey.privateKey);
-
-    // Provider
-    Object.defineProperty(this, 'provider', {
-        enumerable: true,
-        get: function() { return provider; },
-        set: function(value) {
-            provider = value;
-        }
-    });
-    if (provider) { this.provider = provider; }
-
-    var defaultGasLimit = 1500000;
-    Object.defineProperty(this, 'defaultGasLimit', {
-        enumerable: true,
-        get: function() { return defaultGasLimit; },
-        set: function(value) {
-            if (typeof(value) !== 'number') { throw new Error('invalid defaultGasLimit'); }
-            defaultGasLimit = value;
-        }
-    });
-
-    utils.defineProperty(this, 'address', signingKey.address);
-
-    utils.defineProperty(this, 'sign', function(transaction) {
-        var chainId = transaction.chainId;
-        if (chainId == null && this.provider) { chainId = this.provider.chainId; }
-        if (!chainId) { chainId = 0; }
-
-        var raw = [];
-        transactionFields.forEach(function(fieldInfo) {
-            var value = transaction[fieldInfo.name] || ([]);
-            value = utils.arrayify(utils.hexlify(value), fieldInfo.name);
-
-            // Fixed-width field
-            if (fieldInfo.length && value.length !== fieldInfo.length && value.length > 0) {
-                var error = new Error('invalid ' + fieldInfo.name);
-                error.reason = 'wrong length';
-                error.value = value;
-                throw error;
-            }
-
-            // Variable-width (with a maximum)
-            if (fieldInfo.maxLength) {
-                value = utils.stripZeros(value);
-                if (value.length > fieldInfo.maxLength) {
-                    var error = new Error('invalid ' + fieldInfo.name);
-                    error.reason = 'too long';
-                    error.value = value;
-                    throw error;
-                }
-            }
-
-            raw.push(utils.hexlify(value));
-        });
-
-        if (chainId) {
-            raw.push(utils.hexlify(chainId));
-            raw.push('0x');
-            raw.push('0x');
-        }
-
-        var digest = utils.keccak256(utils.RLP.encode(raw));
-
-        var signature = signingKey.signDigest(digest);
-
-        var v = 27 + signature.recoveryParam
-        if (chainId) {
-            raw.pop();
-            raw.pop();
-            raw.pop();
-            v += chainId * 2 + 8;
-        }
-
-        raw.push(utils.hexlify(v));
-        raw.push(utils.stripZeros(utils.arrayify(signature.r)));
-        raw.push(utils.stripZeros(utils.arrayify(signature.s)));
-
-        return utils.RLP.encode(raw);
-    });
-}
-
-utils.defineProperty(Wallet, 'parseTransaction', function(rawTransaction) {
-    rawTransaction = utils.hexlify(rawTransaction, 'rawTransaction');
-    var signedTransaction = utils.RLP.decode(rawTransaction);
-    if (signedTransaction.length !== 9) { throw new Error('invalid transaction'); }
-
-    var raw = [];
-
-    var transaction = {};
-    transactionFields.forEach(function(fieldInfo, index) {
-        transaction[fieldInfo.name] = signedTransaction[index];
-        raw.push(signedTransaction[index]);
-    });
-
-    if (transaction.to) {
-        if (transaction.to == '0x') {
-            delete transaction.to;
-        } else {
-            transaction.to = utils.getAddress(transaction.to);
-        }
-    }
-
-    ['gasPrice', 'gasLimit', 'nonce', 'value'].forEach(function(name) {
-        if (!transaction[name]) { return; }
-        if (transaction[name].length === 0) {
-            transaction[name] = utils.bigNumberify(0);
-        } else {
-            transaction[name] = utils.bigNumberify(transaction[name]);
-        }
-    });
-
-    if (transaction.nonce) {
-        transaction.nonce = transaction.nonce.toNumber();
-    } else {
-        transaction.nonce = 0;
-    }
-
-    var v = utils.arrayify(signedTransaction[6]);
-    var r = utils.arrayify(signedTransaction[7]);
-    var s = utils.arrayify(signedTransaction[8]);
-
-    if (v.length >= 1 && r.length >= 1 && r.length <= 32 && s.length >= 1 && s.length <= 32) {
-        transaction.v = utils.bigNumberify(v).toNumber();
-        transaction.r = signedTransaction[7];
-        transaction.s = signedTransaction[8];
-
-        var chainId = (transaction.v - 35) / 2;
-        if (chainId < 0) { chainId = 0; }
-        chainId = parseInt(chainId);
-
-        transaction.chainId = chainId;
-
-        var recoveryParam = transaction.v - 27;
-
-        if (chainId) {
-            raw.push(utils.hexlify(chainId));
-            raw.push('0x');
-            raw.push('0x');
-            recoveryParam -= chainId * 2 + 8;
-        }
-
-        var digest = utils.keccak256(utils.RLP.encode(raw));
-        try {
-            transaction.from = SigningKey.recover(digest, r, s, recoveryParam);
-        } catch (error) {
-            console.log(error);
-        }
-    }
-
-
-    return transaction;
-});
-
-utils.defineProperty(Wallet.prototype, 'getAddress', function() {
-    return this.address;
-});
-
-utils.defineProperty(Wallet.prototype, 'getBalance', function(blockTag) {
-    if (!this.provider) { throw new Error('missing provider'); }
-    return this.provider.getBalance(this.address, blockTag);
-});
-
-utils.defineProperty(Wallet.prototype, 'getTransactionCount', function(blockTag) {
-    if (!this.provider) { throw new Error('missing provider'); }
-    return this.provider.getTransactionCount(this.address, blockTag);
-});
-
-utils.defineProperty(Wallet.prototype, 'estimateGas', function(transaction) {
-    if (!this.provider) { throw new Error('missing provider'); }
-
-    var calculate = {};
-    ['from', 'to', 'data', 'value'].forEach(function(key) {
-        if (transaction[key] == null) { return; }
-        calculate[key] = transaction[key];
-    });
-
-    if (transaction.from == null) { calculate.from = this.address; }
-
-    return this.provider.estimateGas(calculate);
-});
-
-utils.defineProperty(Wallet.prototype, 'sendTransaction', function(transaction) {
-    if (!this.provider) { throw new Error('missing provider'); }
-
-    if (!transaction || typeof(transaction) !== 'object') {
-        throw new Error('invalid transaction object');
-    }
-
-    var gasLimit = transaction.gasLimit;
-    if (gasLimit == null) { gasLimit = this.defaultGasLimit; }
-
-    var self = this;
-
-    var gasPricePromise = null;
-    if (transaction.gasPrice) {
-        gasPricePromise = Promise.resolve(transaction.gasPrice);
-    } else {
-        gasPricePromise = this.provider.getGasPrice();
-    }
-
-    var noncePromise = null;
-    if (transaction.nonce) {
-        noncePromise = Promise.resolve(transaction.nonce);
-    } else {
-        noncePromise = this.provider.getTransactionCount(self.address, 'pending');
-    }
-
-    var chainId = this.provider.chainId;
-
-    var toPromise = null;
-    if (transaction.to) {
-        toPromise = this.provider.resolveName(transaction.to);
-    } else {
-        toPromise = Promise.resolve(undefined);
-    }
-
-    var data = utils.hexlify(transaction.data || '0x');
-    var value = utils.hexlify(transaction.value || 0);
-
-    return Promise.all([gasPricePromise, noncePromise, toPromise]).then(function(results) {
-        var signedTransaction = self.sign({
-            to: results[2],
-            data: data,
-            gasLimit: gasLimit,
-            gasPrice: results[0],
-            nonce: results[1],
-            value: value,
-            chainId: chainId
-        });
-
-        return self.provider.sendTransaction(signedTransaction).then(function(hash) {
-            var transaction = Wallet.parseTransaction(signedTransaction);
-            transaction.hash = hash;
-            transaction.wait = function() {
-                return self.provider.waitForTransaction(hash);
-            };
-            return transaction;
-        });
-    });
-});
-
-utils.defineProperty(Wallet.prototype, 'send', function(addressOrName, amountWei, options) {
-    if (!options) { options = {}; }
-
-    return this.sendTransaction({
-        to: addressOrName,
-        gasLimit: options.gasLimit,
-        gasPrice: options.gasPrice,
-        nonce: options.nonce,
-        value: amountWei,
-    });
-});
-
-utils.defineProperty(Wallet, 'hashMessage', function (message) {
-    var payload = utils.concat([
-        utils.toUtf8Bytes('\x19Ethereum Signed Message:\n'),
-        utils.toUtf8Bytes(String(message.length)),
-        ((typeof(message) === 'string') ? utils.toUtf8Bytes(message): message)
-    ]);
-    return utils.keccak256(payload);
-});
-
-utils.defineProperty(Wallet.prototype, 'signMessage', function(message) {
-    var signingKey = new SigningKey(this.privateKey);
-    var sig = signingKey.signDigest(Wallet.hashMessage(message));
-
-    return (utils.hexZeroPad(sig.r, 32) + utils.hexZeroPad(sig.s, 32).substring(2) + (sig.recoveryParam ? '1c': '1b'));
-});
-
-utils.defineProperty(Wallet, 'verifyMessage', function(message, signature) {
-    signature = utils.hexlify(signature);
-    if (signature.length != 132) { throw new Error('invalid signature'); }
-    var digest = Wallet.hashMessage(message);
-
-    var recoveryParam = parseInt(signature.substring(130), 16);
-    if (recoveryParam >= 27) { recoveryParam -= 27; }
-    if (recoveryParam < 0) { throw new Error('invalid signature'); }
-
-    return SigningKey.recover(
-        digest,
-        signature.substring(0, 66),
-        '0x' + signature.substring(66, 130),
-        recoveryParam
-    );
-});
-
-utils.defineProperty(Wallet.prototype, 'encrypt', function(password, options, progressCallback) {
-    if (typeof(options) === 'function' && !progressCallback) {
-        progressCallback = options;
-        options = {};
-    }
-
-    if (progressCallback && typeof(progressCallback) !== 'function') {
-        throw new Error('invalid callback');
-    }
-
-    if (!options) { options = {}; }
-
-    if (this.mnemonic) {
-        // Make sure we don't accidentally bubble the mnemonic up the call-stack
-        var safeOptions = {};
-        for (var key in options) { safeOptions[key] = options[key]; }
-        options = safeOptions;
-
-        // Set the mnemonic and path
-        options.mnemonic = this.mnemonic;
-        options.path = this.path
-    }
-
-    return secretStorage.encrypt(this.privateKey, password, options, progressCallback);
-});
-
-
-utils.defineProperty(Wallet, 'isEncryptedWallet', function(json) {
-    return (secretStorage.isValidWallet(json) || secretStorage.isCrowdsaleWallet(json));
-});
-
-
-
-utils.defineProperty(Wallet, 'createRandom', function(options) {
-    var entropy = utils.randomBytes(16);
-
-    if (!options) { options = { }; }
-
-    if (options.extraEntropy) {
-        entropy = utils.keccak256(utils.concat([entropy, options.extraEntropy])).substring(0, 34);
-    }
-
-    var mnemonic = HDNode.entropyToMnemonic(entropy);
-    return Wallet.fromMnemonic(mnemonic, options.path);
-});
-
-
-utils.defineProperty(Wallet, 'fromEncryptedWallet', function(json, password, progressCallback) {
-    if (progressCallback && typeof(progressCallback) !== 'function') {
-        throw new Error('invalid callback');
-    }
-
-    return new Promise(function(resolve, reject) {
-
-        if (secretStorage.isCrowdsaleWallet(json)) {
-            try {
-                var privateKey = secretStorage.decryptCrowdsale(json, password);
-                resolve(new Wallet(privateKey));
-            } catch (error) {
-                reject(error);
-            }
-
-        } else if (secretStorage.isValidWallet(json)) {
-
-            secretStorage.decrypt(json, password, progressCallback).then(function(signingKey) {
-                var wallet = new Wallet(signingKey);
-                if (signingKey.mnemonic && signingKey.path) {
-                    utils.defineProperty(wallet, 'mnemonic', signingKey.mnemonic);
-                    utils.defineProperty(wallet, 'path', signingKey.path);
-                }
-                resolve(wallet);
-                return null;
-            }, function(error) {
-                reject(error);
-            }).catch(function(error) { reject(error); });
-
-        } else {
-            reject('invalid wallet JSON');
-        }
-    });
-});
-
-utils.defineProperty(Wallet, 'fromMnemonic', function(mnemonic, path) {
-    if (!path) { path = defaultPath; }
-
-    var hdnode = HDNode.fromMnemonic(mnemonic).derivePath(path);
-
-    var wallet = new Wallet(hdnode.privateKey);
-    utils.defineProperty(wallet, 'mnemonic', mnemonic);
-    utils.defineProperty(wallet, 'path', path);
-
-    return wallet;
-});
-
-
-utils.defineProperty(Wallet, 'fromBrainWallet', function(username, password, progressCallback) {
-    if (progressCallback && typeof(progressCallback) !== 'function') {
-        throw new Error('invalid callback');
-    }
-
-    if (typeof(username) === 'string') {
-        username =  utils.toUtf8Bytes(username, 'NFKC');
-    } else {
-        username = utils.arrayify(username, 'password');
-    }
-
-    if (typeof(password) === 'string') {
-        password =  utils.toUtf8Bytes(password, 'NFKC');
-    } else {
-        password = utils.arrayify(password, 'password');
-    }
-
-    return new Promise(function(resolve, reject) {
-        scrypt(password, username, (1 << 18), 8, 1, 32, function(error, progress, key) {
-            if (error) {
-                reject(error);
-
-            } else if (key) {
-                resolve(new Wallet(utils.hexlify(key)));
-
-            } else if (progressCallback) {
-                return progressCallback(progress);
-            }
-        });
-    });
-});
-
-//utils.defineProperty(Wallet, 'isCrowdsaleWallet', secretStorage.isCrowdsaleWallet);
-
-//utils.defineProperty(Wallet, 'decryptCrowdsale', function(json, password) {
-//    return new Wallet(secretStorage.decryptCrowdsale(json, password));
-//});
-
-module.exports = Wallet;
-
-
-/***/ }),
-/* 79 */
-/***/ (function(module) {
-
-module.exports = {"_args":[["elliptic@6.3.3","/Users/clementbalestrat/Workspace/synthetix-js"]],"_from":"elliptic@6.3.3","_id":"elliptic@6.3.3","_inBundle":false,"_integrity":"sha1-VILZZG1UvLif19mU/J4ulWiHbj8=","_location":"/ethers/elliptic","_phantomChildren":{},"_requested":{"type":"version","registry":true,"raw":"elliptic@6.3.3","name":"elliptic","escapedName":"elliptic","rawSpec":"6.3.3","saveSpec":null,"fetchSpec":"6.3.3"},"_requiredBy":["/ethers"],"_resolved":"https://registry.npmjs.org/elliptic/-/elliptic-6.3.3.tgz","_spec":"6.3.3","_where":"/Users/clementbalestrat/Workspace/synthetix-js","author":{"name":"Fedor Indutny","email":"fedor@indutny.com"},"bugs":{"url":"https://github.com/indutny/elliptic/issues"},"dependencies":{"bn.js":"^4.4.0","brorand":"^1.0.1","hash.js":"^1.0.0","inherits":"^2.0.1"},"description":"EC cryptography","devDependencies":{"brfs":"^1.4.3","coveralls":"^2.11.3","grunt":"^0.4.5","grunt-browserify":"^5.0.0","grunt-cli":"^1.2.0","grunt-contrib-connect":"^1.0.0","grunt-contrib-copy":"^1.0.0","grunt-contrib-uglify":"^1.0.1","grunt-mocha-istanbul":"^3.0.1","grunt-saucelabs":"^8.6.2","istanbul":"^0.4.2","jscs":"^2.9.0","jshint":"^2.6.0","mocha":"^2.1.0"},"files":["lib"],"homepage":"https://github.com/indutny/elliptic","keywords":["EC","Elliptic","curve","Cryptography"],"license":"MIT","main":"lib/elliptic.js","name":"elliptic","repository":{"type":"git","url":"git+ssh://git@github.com/indutny/elliptic.git"},"scripts":{"jscs":"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js","jshint":"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js","lint":"npm run jscs && npm run jshint","test":"npm run lint && npm run unit","unit":"istanbul test _mocha --reporter=spec test/index.js","version":"grunt dist && git add dist/"},"version":"6.3.3"};
-
-/***/ }),
-/* 80 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
 var utils = exports;
-var BN = __webpack_require__(7);
+var BN = __webpack_require__(8);
 
 utils.assert = function assert(val, msg) {
   if (!val)
@@ -14044,7 +12298,7 @@ utils.intFromLE = intFromLE;
 
 
 /***/ }),
-/* 81 */
+/* 65 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var r;
@@ -14102,7 +12356,7 @@ if (typeof self === 'object') {
 } else {
   // Node.js or Web worker with no crypto support
   try {
-    var crypto = __webpack_require__(25);
+    var crypto = __webpack_require__(18);
     if (typeof crypto.randomBytes !== 'function')
       throw new Error('Not supported');
 
@@ -14115,14 +12369,14 @@ if (typeof self === 'object') {
 
 
 /***/ }),
-/* 82 */
+/* 66 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var hash = __webpack_require__(16);
-var elliptic = __webpack_require__(5);
+var hash = __webpack_require__(25);
+var elliptic = __webpack_require__(7);
 var utils = elliptic.utils;
 var assert = utils.assert;
 
@@ -14236,14 +12490,430 @@ HmacDRBG.prototype.generate = function generate(len, enc, add, addEnc) {
 
 
 /***/ }),
-/* 83 */
+/* 67 */
+/***/ (function(module, exports) {
+
+module.exports = require("util");
+
+/***/ }),
+/* 68 */
+/***/ (function(module, exports) {
+
+if (typeof Object.create === 'function') {
+  // implementation from standard node.js 'util' module
+  module.exports = function inherits(ctor, superCtor) {
+    ctor.super_ = superCtor
+    ctor.prototype = Object.create(superCtor.prototype, {
+      constructor: {
+        value: ctor,
+        enumerable: false,
+        writable: true,
+        configurable: true
+      }
+    });
+  };
+} else {
+  // old school shim for old browsers
+  module.exports = function inherits(ctor, superCtor) {
+    ctor.super_ = superCtor
+    var TempCtor = function () {}
+    TempCtor.prototype = superCtor.prototype
+    ctor.prototype = new TempCtor()
+    ctor.prototype.constructor = ctor
+  }
+}
+
+
+/***/ }),
+/* 69 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var BN = __webpack_require__(7);
-var elliptic = __webpack_require__(5);
+exports.sha1 = __webpack_require__(70);
+exports.sha224 = __webpack_require__(71);
+exports.sha256 = __webpack_require__(45);
+exports.sha384 = __webpack_require__(72);
+exports.sha512 = __webpack_require__(46);
+
+
+/***/ }),
+/* 70 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var utils = __webpack_require__(11);
+var common = __webpack_require__(20);
+var shaCommon = __webpack_require__(44);
+
+var rotl32 = utils.rotl32;
+var sum32 = utils.sum32;
+var sum32_5 = utils.sum32_5;
+var ft_1 = shaCommon.ft_1;
+var BlockHash = common.BlockHash;
+
+var sha1_K = [
+  0x5A827999, 0x6ED9EBA1,
+  0x8F1BBCDC, 0xCA62C1D6
+];
+
+function SHA1() {
+  if (!(this instanceof SHA1))
+    return new SHA1();
+
+  BlockHash.call(this);
+  this.h = [
+    0x67452301, 0xefcdab89, 0x98badcfe,
+    0x10325476, 0xc3d2e1f0 ];
+  this.W = new Array(80);
+}
+
+utils.inherits(SHA1, BlockHash);
+module.exports = SHA1;
+
+SHA1.blockSize = 512;
+SHA1.outSize = 160;
+SHA1.hmacStrength = 80;
+SHA1.padLength = 64;
+
+SHA1.prototype._update = function _update(msg, start) {
+  var W = this.W;
+
+  for (var i = 0; i < 16; i++)
+    W[i] = msg[start + i];
+
+  for(; i < W.length; i++)
+    W[i] = rotl32(W[i - 3] ^ W[i - 8] ^ W[i - 14] ^ W[i - 16], 1);
+
+  var a = this.h[0];
+  var b = this.h[1];
+  var c = this.h[2];
+  var d = this.h[3];
+  var e = this.h[4];
+
+  for (i = 0; i < W.length; i++) {
+    var s = ~~(i / 20);
+    var t = sum32_5(rotl32(a, 5), ft_1(s, b, c, d), e, W[i], sha1_K[s]);
+    e = d;
+    d = c;
+    c = rotl32(b, 30);
+    b = a;
+    a = t;
+  }
+
+  this.h[0] = sum32(this.h[0], a);
+  this.h[1] = sum32(this.h[1], b);
+  this.h[2] = sum32(this.h[2], c);
+  this.h[3] = sum32(this.h[3], d);
+  this.h[4] = sum32(this.h[4], e);
+};
+
+SHA1.prototype._digest = function digest(enc) {
+  if (enc === 'hex')
+    return utils.toHex32(this.h, 'big');
+  else
+    return utils.split32(this.h, 'big');
+};
+
+
+/***/ }),
+/* 71 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var utils = __webpack_require__(11);
+var SHA256 = __webpack_require__(45);
+
+function SHA224() {
+  if (!(this instanceof SHA224))
+    return new SHA224();
+
+  SHA256.call(this);
+  this.h = [
+    0xc1059ed8, 0x367cd507, 0x3070dd17, 0xf70e5939,
+    0xffc00b31, 0x68581511, 0x64f98fa7, 0xbefa4fa4 ];
+}
+utils.inherits(SHA224, SHA256);
+module.exports = SHA224;
+
+SHA224.blockSize = 512;
+SHA224.outSize = 224;
+SHA224.hmacStrength = 192;
+SHA224.padLength = 64;
+
+SHA224.prototype._digest = function digest(enc) {
+  // Just truncate output
+  if (enc === 'hex')
+    return utils.toHex32(this.h.slice(0, 7), 'big');
+  else
+    return utils.split32(this.h.slice(0, 7), 'big');
+};
+
+
+
+/***/ }),
+/* 72 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var utils = __webpack_require__(11);
+
+var SHA512 = __webpack_require__(46);
+
+function SHA384() {
+  if (!(this instanceof SHA384))
+    return new SHA384();
+
+  SHA512.call(this);
+  this.h = [
+    0xcbbb9d5d, 0xc1059ed8,
+    0x629a292a, 0x367cd507,
+    0x9159015a, 0x3070dd17,
+    0x152fecd8, 0xf70e5939,
+    0x67332667, 0xffc00b31,
+    0x8eb44a87, 0x68581511,
+    0xdb0c2e0d, 0x64f98fa7,
+    0x47b5481d, 0xbefa4fa4 ];
+}
+utils.inherits(SHA384, SHA512);
+module.exports = SHA384;
+
+SHA384.blockSize = 1024;
+SHA384.outSize = 384;
+SHA384.hmacStrength = 192;
+SHA384.padLength = 128;
+
+SHA384.prototype._digest = function digest(enc) {
+  if (enc === 'hex')
+    return utils.toHex32(this.h.slice(0, 12), 'big');
+  else
+    return utils.split32(this.h.slice(0, 12), 'big');
+};
+
+
+/***/ }),
+/* 73 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var utils = __webpack_require__(11);
+var common = __webpack_require__(20);
+
+var rotl32 = utils.rotl32;
+var sum32 = utils.sum32;
+var sum32_3 = utils.sum32_3;
+var sum32_4 = utils.sum32_4;
+var BlockHash = common.BlockHash;
+
+function RIPEMD160() {
+  if (!(this instanceof RIPEMD160))
+    return new RIPEMD160();
+
+  BlockHash.call(this);
+
+  this.h = [ 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0 ];
+  this.endian = 'little';
+}
+utils.inherits(RIPEMD160, BlockHash);
+exports.ripemd160 = RIPEMD160;
+
+RIPEMD160.blockSize = 512;
+RIPEMD160.outSize = 160;
+RIPEMD160.hmacStrength = 192;
+RIPEMD160.padLength = 64;
+
+RIPEMD160.prototype._update = function update(msg, start) {
+  var A = this.h[0];
+  var B = this.h[1];
+  var C = this.h[2];
+  var D = this.h[3];
+  var E = this.h[4];
+  var Ah = A;
+  var Bh = B;
+  var Ch = C;
+  var Dh = D;
+  var Eh = E;
+  for (var j = 0; j < 80; j++) {
+    var T = sum32(
+      rotl32(
+        sum32_4(A, f(j, B, C, D), msg[r[j] + start], K(j)),
+        s[j]),
+      E);
+    A = E;
+    E = D;
+    D = rotl32(C, 10);
+    C = B;
+    B = T;
+    T = sum32(
+      rotl32(
+        sum32_4(Ah, f(79 - j, Bh, Ch, Dh), msg[rh[j] + start], Kh(j)),
+        sh[j]),
+      Eh);
+    Ah = Eh;
+    Eh = Dh;
+    Dh = rotl32(Ch, 10);
+    Ch = Bh;
+    Bh = T;
+  }
+  T = sum32_3(this.h[1], C, Dh);
+  this.h[1] = sum32_3(this.h[2], D, Eh);
+  this.h[2] = sum32_3(this.h[3], E, Ah);
+  this.h[3] = sum32_3(this.h[4], A, Bh);
+  this.h[4] = sum32_3(this.h[0], B, Ch);
+  this.h[0] = T;
+};
+
+RIPEMD160.prototype._digest = function digest(enc) {
+  if (enc === 'hex')
+    return utils.toHex32(this.h, 'little');
+  else
+    return utils.split32(this.h, 'little');
+};
+
+function f(j, x, y, z) {
+  if (j <= 15)
+    return x ^ y ^ z;
+  else if (j <= 31)
+    return (x & y) | ((~x) & z);
+  else if (j <= 47)
+    return (x | (~y)) ^ z;
+  else if (j <= 63)
+    return (x & z) | (y & (~z));
+  else
+    return x ^ (y | (~z));
+}
+
+function K(j) {
+  if (j <= 15)
+    return 0x00000000;
+  else if (j <= 31)
+    return 0x5a827999;
+  else if (j <= 47)
+    return 0x6ed9eba1;
+  else if (j <= 63)
+    return 0x8f1bbcdc;
+  else
+    return 0xa953fd4e;
+}
+
+function Kh(j) {
+  if (j <= 15)
+    return 0x50a28be6;
+  else if (j <= 31)
+    return 0x5c4dd124;
+  else if (j <= 47)
+    return 0x6d703ef3;
+  else if (j <= 63)
+    return 0x7a6d76e9;
+  else
+    return 0x00000000;
+}
+
+var r = [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+  7, 4, 13, 1, 10, 6, 15, 3, 12, 0, 9, 5, 2, 14, 11, 8,
+  3, 10, 14, 4, 9, 15, 8, 1, 2, 7, 0, 6, 13, 11, 5, 12,
+  1, 9, 11, 10, 0, 8, 12, 4, 13, 3, 7, 15, 14, 5, 6, 2,
+  4, 0, 5, 9, 7, 12, 2, 10, 14, 1, 3, 8, 11, 6, 15, 13
+];
+
+var rh = [
+  5, 14, 7, 0, 9, 2, 11, 4, 13, 6, 15, 8, 1, 10, 3, 12,
+  6, 11, 3, 7, 0, 13, 5, 10, 14, 15, 8, 12, 4, 9, 1, 2,
+  15, 5, 1, 3, 7, 14, 6, 9, 11, 8, 12, 2, 10, 0, 4, 13,
+  8, 6, 4, 1, 3, 11, 15, 0, 5, 12, 2, 13, 9, 7, 10, 14,
+  12, 15, 10, 4, 1, 5, 8, 7, 6, 2, 13, 14, 0, 3, 9, 11
+];
+
+var s = [
+  11, 14, 15, 12, 5, 8, 7, 9, 11, 13, 14, 15, 6, 7, 9, 8,
+  7, 6, 8, 13, 11, 9, 7, 15, 7, 12, 15, 9, 11, 7, 13, 12,
+  11, 13, 6, 7, 14, 9, 13, 15, 14, 8, 13, 6, 5, 12, 7, 5,
+  11, 12, 14, 15, 14, 15, 9, 8, 9, 14, 5, 6, 8, 6, 5, 12,
+  9, 15, 5, 11, 6, 8, 13, 12, 5, 12, 13, 14, 11, 8, 5, 6
+];
+
+var sh = [
+  8, 9, 9, 11, 13, 15, 15, 5, 7, 7, 8, 11, 14, 14, 12, 6,
+  9, 13, 15, 7, 12, 8, 9, 11, 7, 7, 12, 7, 6, 15, 13, 11,
+  9, 7, 15, 11, 8, 6, 6, 14, 12, 13, 5, 14, 13, 13, 7, 5,
+  15, 5, 8, 11, 14, 14, 6, 14, 6, 9, 12, 9, 12, 5, 15, 8,
+  8, 5, 12, 9, 12, 5, 14, 6, 8, 13, 6, 5, 15, 13, 11, 11
+];
+
+
+/***/ }),
+/* 74 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var utils = __webpack_require__(11);
+var assert = __webpack_require__(19);
+
+function Hmac(hash, key, enc) {
+  if (!(this instanceof Hmac))
+    return new Hmac(hash, key, enc);
+  this.Hash = hash;
+  this.blockSize = hash.blockSize / 8;
+  this.outSize = hash.outSize / 8;
+  this.inner = null;
+  this.outer = null;
+
+  this._init(utils.toArray(key, enc));
+}
+module.exports = Hmac;
+
+Hmac.prototype._init = function init(key) {
+  // Shorten key, if needed
+  if (key.length > this.blockSize)
+    key = new this.Hash().update(key).digest();
+  assert(key.length <= this.blockSize);
+
+  // Add padding to key
+  for (var i = key.length; i < this.blockSize; i++)
+    key.push(0);
+
+  for (i = 0; i < key.length; i++)
+    key[i] ^= 0x36;
+  this.inner = new this.Hash().update(key);
+
+  // 0x36 ^ 0x5c = 0x6a
+  for (i = 0; i < key.length; i++)
+    key[i] ^= 0x6a;
+  this.outer = new this.Hash().update(key);
+};
+
+Hmac.prototype.update = function update(msg, enc) {
+  this.inner.update(msg, enc);
+  return this;
+};
+
+Hmac.prototype.digest = function digest(enc) {
+  this.outer.update(this.inner.digest());
+  return this.outer.digest(enc);
+};
+
+
+/***/ }),
+/* 75 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var BN = __webpack_require__(8);
+var elliptic = __webpack_require__(7);
 var utils = elliptic.utils;
 var getNAF = utils.getNAF;
 var getJSF = utils.getJSF;
@@ -14618,16 +13288,16 @@ BasePoint.prototype.dblp = function dblp(k) {
 
 
 /***/ }),
-/* 84 */
+/* 76 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var curve = __webpack_require__(22);
-var elliptic = __webpack_require__(5);
-var BN = __webpack_require__(7);
-var inherits = __webpack_require__(15);
+var curve = __webpack_require__(27);
+var elliptic = __webpack_require__(7);
+var BN = __webpack_require__(8);
+var inherits = __webpack_require__(26);
 var Base = curve.base;
 
 var assert = elliptic.utils.assert;
@@ -15563,18 +14233,18 @@ JPoint.prototype.isInfinity = function isInfinity() {
 
 
 /***/ }),
-/* 85 */
+/* 77 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var curve = __webpack_require__(22);
-var BN = __webpack_require__(7);
-var inherits = __webpack_require__(15);
+var curve = __webpack_require__(27);
+var BN = __webpack_require__(8);
+var inherits = __webpack_require__(26);
 var Base = curve.base;
 
-var elliptic = __webpack_require__(5);
+var elliptic = __webpack_require__(7);
 var utils = elliptic.utils;
 
 function MontCurve(conf) {
@@ -15750,16 +14420,16 @@ Point.prototype.getX = function getX() {
 
 
 /***/ }),
-/* 86 */
+/* 78 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var curve = __webpack_require__(22);
-var elliptic = __webpack_require__(5);
-var BN = __webpack_require__(7);
-var inherits = __webpack_require__(15);
+var curve = __webpack_require__(27);
+var elliptic = __webpack_require__(7);
+var BN = __webpack_require__(8);
+var inherits = __webpack_require__(26);
 var Base = curve.base;
 
 var assert = elliptic.utils.assert;
@@ -16190,7 +14860,7 @@ Point.prototype.mixedAdd = Point.prototype.add;
 
 
 /***/ }),
-/* 87 */
+/* 79 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -16198,8 +14868,8 @@ Point.prototype.mixedAdd = Point.prototype.add;
 
 var curves = exports;
 
-var hash = __webpack_require__(16);
-var elliptic = __webpack_require__(5);
+var hash = __webpack_require__(25);
+var elliptic = __webpack_require__(7);
 
 var assert = elliptic.utils.assert;
 
@@ -16363,7 +15033,7 @@ defineCurve('ed25519', {
 
 var pre;
 try {
-  pre = __webpack_require__(88);
+  pre = __webpack_require__(80);
 } catch (e) {
   pre = undefined;
 }
@@ -16402,7 +15072,7 @@ defineCurve('secp256k1', {
 
 
 /***/ }),
-/* 88 */
+/* 80 */
 /***/ (function(module, exports) {
 
 module.exports = {
@@ -17188,19 +15858,19 @@ module.exports = {
 
 
 /***/ }),
-/* 89 */
+/* 81 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var BN = __webpack_require__(7);
-var elliptic = __webpack_require__(5);
+var BN = __webpack_require__(8);
+var elliptic = __webpack_require__(7);
 var utils = elliptic.utils;
 var assert = utils.assert;
 
-var KeyPair = __webpack_require__(90);
-var Signature = __webpack_require__(91);
+var KeyPair = __webpack_require__(82);
+var Signature = __webpack_require__(83);
 
 function EC(options) {
   if (!(this instanceof EC))
@@ -17432,14 +16102,14 @@ EC.prototype.getKeyRecoveryParam = function(e, signature, Q, enc) {
 
 
 /***/ }),
-/* 90 */
+/* 82 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var BN = __webpack_require__(7);
-var elliptic = __webpack_require__(5);
+var BN = __webpack_require__(8);
+var elliptic = __webpack_require__(7);
 var utils = elliptic.utils;
 var assert = utils.assert;
 
@@ -17558,15 +16228,15 @@ KeyPair.prototype.inspect = function inspect() {
 
 
 /***/ }),
-/* 91 */
+/* 83 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var BN = __webpack_require__(7);
+var BN = __webpack_require__(8);
 
-var elliptic = __webpack_require__(5);
+var elliptic = __webpack_require__(7);
 var utils = elliptic.utils;
 var assert = utils.assert;
 
@@ -17700,19 +16370,19 @@ Signature.prototype.toDER = function toDER(enc) {
 
 
 /***/ }),
-/* 92 */
+/* 84 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var hash = __webpack_require__(16);
-var elliptic = __webpack_require__(5);
+var hash = __webpack_require__(25);
+var elliptic = __webpack_require__(7);
 var utils = elliptic.utils;
 var assert = utils.assert;
 var parseBytes = utils.parseBytes;
-var KeyPair = __webpack_require__(93);
-var Signature = __webpack_require__(94);
+var KeyPair = __webpack_require__(85);
+var Signature = __webpack_require__(86);
 
 function EDDSA(curve) {
   assert(curve === 'ed25519', 'only tested with ed25519 so far');
@@ -17825,13 +16495,13 @@ EDDSA.prototype.isPoint = function isPoint(val) {
 
 
 /***/ }),
-/* 93 */
+/* 85 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var elliptic = __webpack_require__(5);
+var elliptic = __webpack_require__(7);
 var utils = elliptic.utils;
 var assert = utils.assert;
 var parseBytes = utils.parseBytes;
@@ -17928,14 +16598,14 @@ module.exports = KeyPair;
 
 
 /***/ }),
-/* 94 */
+/* 86 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var BN = __webpack_require__(7);
-var elliptic = __webpack_require__(5);
+var BN = __webpack_require__(8);
+var elliptic = __webpack_require__(7);
 var utils = elliptic.utils;
 var assert = utils.assert;
 var cachedProperty = utils.cachedProperty;
@@ -18001,225 +16671,164 @@ module.exports = Signature;
 
 
 /***/ }),
-/* 95 */
-/***/ (function(module) {
-
-module.exports = "AbandonAbilityAbleAboutAboveAbsentAbsorbAbstractAbsurdAbuseAccessAccidentAccountAccuseAchieveAcidAcousticAcquireAcrossActActionActorActressActualAdaptAddAddictAddressAdjustAdmitAdultAdvanceAdviceAerobicAffairAffordAfraidAgainAgeAgentAgreeAheadAimAirAirportAisleAlarmAlbumAlcoholAlertAlienAllAlleyAllowAlmostAloneAlphaAlreadyAlsoAlterAlwaysAmateurAmazingAmongAmountAmusedAnalystAnchorAncientAngerAngleAngryAnimalAnkleAnnounceAnnualAnotherAnswerAntennaAntiqueAnxietyAnyApartApologyAppearAppleApproveAprilArchArcticAreaArenaArgueArmArmedArmorArmyAroundArrangeArrestArriveArrowArtArtefactArtistArtworkAskAspectAssaultAssetAssistAssumeAsthmaAthleteAtomAttackAttendAttitudeAttractAuctionAuditAugustAuntAuthorAutoAutumnAverageAvocadoAvoidAwakeAwareAwayAwesomeAwfulAwkwardAxisBabyBachelorBaconBadgeBagBalanceBalconyBallBambooBananaBannerBarBarelyBargainBarrelBaseBasicBasketBattleBeachBeanBeautyBecauseBecomeBeefBeforeBeginBehaveBehindBelieveBelowBeltBenchBenefitBestBetrayBetterBetweenBeyondBicycleBidBikeBindBiologyBirdBirthBitterBlackBladeBlameBlanketBlastBleakBlessBlindBloodBlossomBlouseBlueBlurBlushBoardBoatBodyBoilBombBoneBonusBookBoostBorderBoringBorrowBossBottomBounceBoxBoyBracketBrainBrandBrassBraveBreadBreezeBrickBridgeBriefBrightBringBriskBroccoliBrokenBronzeBroomBrotherBrownBrushBubbleBuddyBudgetBuffaloBuildBulbBulkBulletBundleBunkerBurdenBurgerBurstBusBusinessBusyButterBuyerBuzzCabbageCabinCableCactusCageCakeCallCalmCameraCampCanCanalCancelCandyCannonCanoeCanvasCanyonCapableCapitalCaptainCarCarbonCardCargoCarpetCarryCartCaseCashCasinoCastleCasualCatCatalogCatchCategoryCattleCaughtCauseCautionCaveCeilingCeleryCementCensusCenturyCerealCertainChairChalkChampionChangeChaosChapterChargeChaseChatCheapCheckCheeseChefCherryChestChickenChiefChildChimneyChoiceChooseChronicChuckleChunkChurnCigarCinnamonCircleCitizenCityCivilClaimClapClarifyClawClayCleanClerkCleverClickClientCliffClimbClinicClipClockClogCloseClothCloudClownClubClumpClusterClutchCoachCoastCoconutCodeCoffeeCoilCoinCollectColorColumnCombineComeComfortComicCommonCompanyConcertConductConfirmCongressConnectConsiderControlConvinceCookCoolCopperCopyCoralCoreCornCorrectCostCottonCouchCountryCoupleCourseCousinCoverCoyoteCrackCradleCraftCramCraneCrashCraterCrawlCrazyCreamCreditCreekCrewCricketCrimeCrispCriticCropCrossCrouchCrowdCrucialCruelCruiseCrumbleCrunchCrushCryCrystalCubeCultureCupCupboardCuriousCurrentCurtainCurveCushionCustomCuteCycleDadDamageDampDanceDangerDaringDashDaughterDawnDayDealDebateDebrisDecadeDecemberDecideDeclineDecorateDecreaseDeerDefenseDefineDefyDegreeDelayDeliverDemandDemiseDenialDentistDenyDepartDependDepositDepthDeputyDeriveDescribeDesertDesignDeskDespairDestroyDetailDetectDevelopDeviceDevoteDiagramDialDiamondDiaryDiceDieselDietDifferDigitalDignityDilemmaDinnerDinosaurDirectDirtDisagreeDiscoverDiseaseDishDismissDisorderDisplayDistanceDivertDivideDivorceDizzyDoctorDocumentDogDollDolphinDomainDonateDonkeyDonorDoorDoseDoubleDoveDraftDragonDramaDrasticDrawDreamDressDriftDrillDrinkDripDriveDropDrumDryDuckDumbDuneDuringDustDutchDutyDwarfDynamicEagerEagleEarlyEarnEarthEasilyEastEasyEchoEcologyEconomyEdgeEditEducateEffortEggEightEitherElbowElderElectricElegantElementElephantElevatorEliteElseEmbarkEmbodyEmbraceEmergeEmotionEmployEmpowerEmptyEnableEnactEndEndlessEndorseEnemyEnergyEnforceEngageEngineEnhanceEnjoyEnlistEnoughEnrichEnrollEnsureEnterEntireEntryEnvelopeEpisodeEqualEquipEraEraseErodeErosionErrorEruptEscapeEssayEssenceEstateEternalEthicsEvidenceEvilEvokeEvolveExactExampleExcessExchangeExciteExcludeExcuseExecuteExerciseExhaustExhibitExileExistExitExoticExpandExpectExpireExplainExposeExpressExtendExtraEyeEyebrowFabricFaceFacultyFadeFaintFaithFallFalseFameFamilyFamousFanFancyFantasyFarmFashionFatFatalFatherFatigueFaultFavoriteFeatureFebruaryFederalFeeFeedFeelFemaleFenceFestivalFetchFeverFewFiberFictionFieldFigureFileFilmFilterFinalFindFineFingerFinishFireFirmFirstFiscalFishFitFitnessFixFlagFlameFlashFlatFlavorFleeFlightFlipFloatFlockFloorFlowerFluidFlushFlyFoamFocusFogFoilFoldFollowFoodFootForceForestForgetForkFortuneForumForwardFossilFosterFoundFoxFragileFrameFrequentFreshFriendFringeFrogFrontFrostFrownFrozenFruitFuelFunFunnyFurnaceFuryFutureGadgetGainGalaxyGalleryGameGapGarageGarbageGardenGarlicGarmentGasGaspGateGatherGaugeGazeGeneralGeniusGenreGentleGenuineGestureGhostGiantGiftGiggleGingerGiraffeGirlGiveGladGlanceGlareGlassGlideGlimpseGlobeGloomGloryGloveGlowGlueGoatGoddessGoldGoodGooseGorillaGospelGossipGovernGownGrabGraceGrainGrantGrapeGrassGravityGreatGreenGridGriefGritGroceryGroupGrowGruntGuardGuessGuideGuiltGuitarGunGymHabitHairHalfHammerHamsterHandHappyHarborHardHarshHarvestHatHaveHawkHazardHeadHealthHeartHeavyHedgehogHeightHelloHelmetHelpHenHeroHiddenHighHillHintHipHireHistoryHobbyHockeyHoldHoleHolidayHollowHomeHoneyHoodHopeHornHorrorHorseHospitalHostHotelHourHoverHubHugeHumanHumbleHumorHundredHungryHuntHurdleHurryHurtHusbandHybridIceIconIdeaIdentifyIdleIgnoreIllIllegalIllnessImageImitateImmenseImmuneImpactImposeImproveImpulseInchIncludeIncomeIncreaseIndexIndicateIndoorIndustryInfantInflictInformInhaleInheritInitialInjectInjuryInmateInnerInnocentInputInquiryInsaneInsectInsideInspireInstallIntactInterestIntoInvestInviteInvolveIronIslandIsolateIssueItemIvoryJacketJaguarJarJazzJealousJeansJellyJewelJobJoinJokeJourneyJoyJudgeJuiceJumpJungleJuniorJunkJustKangarooKeenKeepKetchupKeyKickKidKidneyKindKingdomKissKitKitchenKiteKittenKiwiKneeKnifeKnockKnowLabLabelLaborLadderLadyLakeLampLanguageLaptopLargeLaterLatinLaughLaundryLavaLawLawnLawsuitLayerLazyLeaderLeafLearnLeaveLectureLeftLegLegalLegendLeisureLemonLendLengthLensLeopardLessonLetterLevelLiarLibertyLibraryLicenseLifeLiftLightLikeLimbLimitLinkLionLiquidListLittleLiveLizardLoadLoanLobsterLocalLockLogicLonelyLongLoopLotteryLoudLoungeLoveLoyalLuckyLuggageLumberLunarLunchLuxuryLyricsMachineMadMagicMagnetMaidMailMainMajorMakeMammalManManageMandateMangoMansionManualMapleMarbleMarchMarginMarineMarketMarriageMaskMassMasterMatchMaterialMathMatrixMatterMaximumMazeMeadowMeanMeasureMeatMechanicMedalMediaMelodyMeltMemberMemoryMentionMenuMercyMergeMeritMerryMeshMessageMetalMethodMiddleMidnightMilkMillionMimicMindMinimumMinorMinuteMiracleMirrorMiseryMissMistakeMixMixedMixtureMobileModelModifyMomMomentMonitorMonkeyMonsterMonthMoonMoralMoreMorningMosquitoMotherMotionMotorMountainMouseMoveMovieMuchMuffinMuleMultiplyMuscleMuseumMushroomMusicMustMutualMyselfMysteryMythNaiveNameNapkinNarrowNastyNationNatureNearNeckNeedNegativeNeglectNeitherNephewNerveNestNetNetworkNeutralNeverNewsNextNiceNightNobleNoiseNomineeNoodleNormalNorthNoseNotableNoteNothingNoticeNovelNowNuclearNumberNurseNutOakObeyObjectObligeObscureObserveObtainObviousOccurOceanOctoberOdorOffOfferOfficeOftenOilOkayOldOliveOlympicOmitOnceOneOnionOnlineOnlyOpenOperaOpinionOpposeOptionOrangeOrbitOrchardOrderOrdinaryOrganOrientOriginalOrphanOstrichOtherOutdoorOuterOutputOutsideOvalOvenOverOwnOwnerOxygenOysterOzonePactPaddlePagePairPalacePalmPandaPanelPanicPantherPaperParadeParentParkParrotPartyPassPatchPathPatientPatrolPatternPausePavePaymentPeacePeanutPearPeasantPelicanPenPenaltyPencilPeoplePepperPerfectPermitPersonPetPhonePhotoPhrasePhysicalPianoPicnicPicturePiecePigPigeonPillPilotPinkPioneerPipePistolPitchPizzaPlacePlanetPlasticPlatePlayPleasePledgePluckPlugPlungePoemPoetPointPolarPolePolicePondPonyPoolPopularPortionPositionPossiblePostPotatoPotteryPovertyPowderPowerPracticePraisePredictPreferPreparePresentPrettyPreventPricePridePrimaryPrintPriorityPrisonPrivatePrizeProblemProcessProduceProfitProgramProjectPromoteProofPropertyProsperProtectProudProvidePublicPuddingPullPulpPulsePumpkinPunchPupilPuppyPurchasePurityPurposePursePushPutPuzzlePyramidQualityQuantumQuarterQuestionQuickQuitQuizQuoteRabbitRaccoonRaceRackRadarRadioRailRainRaiseRallyRampRanchRandomRangeRapidRareRateRatherRavenRawRazorReadyRealReasonRebelRebuildRecallReceiveRecipeRecordRecycleReduceReflectReformRefuseRegionRegretRegularRejectRelaxReleaseReliefRelyRemainRememberRemindRemoveRenderRenewRentReopenRepairRepeatReplaceReportRequireRescueResembleResistResourceResponseResultRetireRetreatReturnReunionRevealReviewRewardRhythmRibRibbonRiceRichRideRidgeRifleRightRigidRingRiotRippleRiskRitualRivalRiverRoadRoastRobotRobustRocketRomanceRoofRookieRoomRoseRotateRoughRoundRouteRoyalRubberRudeRugRuleRunRunwayRuralSadSaddleSadnessSafeSailSaladSalmonSalonSaltSaluteSameSampleSandSatisfySatoshiSauceSausageSaveSayScaleScanScareScatterSceneSchemeSchoolScienceScissorsScorpionScoutScrapScreenScriptScrubSeaSearchSeasonSeatSecondSecretSectionSecuritySeedSeekSegmentSelectSellSeminarSeniorSenseSentenceSeriesServiceSessionSettleSetupSevenShadowShaftShallowShareShedShellSheriffShieldShiftShineShipShiverShockShoeShootShopShortShoulderShoveShrimpShrugShuffleShySiblingSickSideSiegeSightSignSilentSilkSillySilverSimilarSimpleSinceSingSirenSisterSituateSixSizeSkateSketchSkiSkillSkinSkirtSkullSlabSlamSleepSlenderSliceSlideSlightSlimSloganSlotSlowSlushSmallSmartSmileSmokeSmoothSnackSnakeSnapSniffSnowSoapSoccerSocialSockSodaSoftSolarSoldierSolidSolutionSolveSomeoneSongSoonSorrySortSoulSoundSoupSourceSouthSpaceSpareSpatialSpawnSpeakSpecialSpeedSpellSpendSphereSpiceSpiderSpikeSpinSpiritSplitSpoilSponsorSpoonSportSpotSpraySpreadSpringSpySquareSqueezeSquirrelStableStadiumStaffStageStairsStampStandStartStateStaySteakSteelStemStepStereoStickStillStingStockStomachStoneStoolStoryStoveStrategyStreetStrikeStrongStruggleStudentStuffStumbleStyleSubjectSubmitSubwaySuccessSuchSuddenSufferSugarSuggestSuitSummerSunSunnySunsetSuperSupplySupremeSureSurfaceSurgeSurpriseSurroundSurveySuspectSustainSwallowSwampSwapSwarmSwearSweetSwiftSwimSwingSwitchSwordSymbolSymptomSyrupSystemTableTackleTagTailTalentTalkTankTapeTargetTaskTasteTattooTaxiTeachTeamTellTenTenantTennisTentTermTestTextThankThatThemeThenTheoryThereTheyThingThisThoughtThreeThriveThrowThumbThunderTicketTideTigerTiltTimberTimeTinyTipTiredTissueTitleToastTobaccoTodayToddlerToeTogetherToiletTokenTomatoTomorrowToneTongueTonightToolToothTopTopicToppleTorchTornadoTortoiseTossTotalTouristTowardTowerTownToyTrackTradeTrafficTragicTrainTransferTrapTrashTravelTrayTreatTreeTrendTrialTribeTrickTriggerTrimTripTrophyTroubleTruckTrueTrulyTrumpetTrustTruthTryTubeTuitionTumbleTunaTunnelTurkeyTurnTurtleTwelveTwentyTwiceTwinTwistTwoTypeTypicalUglyUmbrellaUnableUnawareUncleUncoverUnderUndoUnfairUnfoldUnhappyUniformUniqueUnitUniverseUnknownUnlockUntilUnusualUnveilUpdateUpgradeUpholdUponUpperUpsetUrbanUrgeUsageUseUsedUsefulUselessUsualUtilityVacantVacuumVagueValidValleyValveVanVanishVaporVariousVastVaultVehicleVelvetVendorVentureVenueVerbVerifyVersionVeryVesselVeteranViableVibrantViciousVictoryVideoViewVillageVintageViolinVirtualVirusVisaVisitVisualVitalVividVocalVoiceVoidVolcanoVolumeVoteVoyageWageWagonWaitWalkWallWalnutWantWarfareWarmWarriorWashWaspWasteWaterWaveWayWealthWeaponWearWeaselWeatherWebWeddingWeekendWeirdWelcomeWestWetWhaleWhatWheatWheelWhenWhereWhipWhisperWideWidthWifeWildWillWinWindowWineWingWinkWinnerWinterWireWisdomWiseWishWitnessWolfWomanWonderWoodWoolWordWorkWorldWorryWorthWrapWreckWrestleWristWriteWrongYardYearYellowYouYoungYouthZebraZeroZoneZoo";
-
-/***/ }),
-/* 96 */
+/* 87 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
-
-var aes = __webpack_require__(97);
-var scrypt = __webpack_require__(38);
-var uuid = __webpack_require__(98);
-
-var hmac = __webpack_require__(39);
-var pbkdf2 = __webpack_require__(40);
-var utils = __webpack_require__(24);
-
-var SigningKey = __webpack_require__(27);
-var HDNode = __webpack_require__(26);
-
-// @TODO: Maybe move this to HDNode?
-var defaultPath = "m/44'/60'/0'/0/0";
-
-function arrayify(hexString) {
-    if (typeof(hexString) === 'string' && hexString.substring(0, 2) !== '0x') {
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var aes_js_1 = __importDefault(__webpack_require__(88));
+var scrypt_js_1 = __importDefault(__webpack_require__(89));
+var uuid_1 = __importDefault(__webpack_require__(90));
+var signing_key_1 = __webpack_require__(36);
+var HDNode = __importStar(__webpack_require__(23));
+var address_1 = __webpack_require__(10);
+var bytes_1 = __webpack_require__(4);
+var pbkdf2_1 = __webpack_require__(42);
+var keccak256_1 = __webpack_require__(12);
+var utf8_1 = __webpack_require__(6);
+var random_bytes_1 = __webpack_require__(35);
+function looseArrayify(hexString) {
+    if (typeof (hexString) === 'string' && hexString.substring(0, 2) !== '0x') {
         hexString = '0x' + hexString;
     }
-    return utils.arrayify(hexString);
+    return bytes_1.arrayify(hexString);
 }
-
 function zpad(value, length) {
     value = String(value);
-    while (value.length < length) { value = '0' + value; }
+    while (value.length < length) {
+        value = '0' + value;
+    }
     return value;
 }
-
 function getPassword(password) {
-    if (typeof(password) === 'string') {
-        return utils.toUtf8Bytes(password, 'NFKC');
+    if (typeof (password) === 'string') {
+        return utf8_1.toUtf8Bytes(password, utf8_1.UnicodeNormalizationForm.NFKC);
     }
-    return utils.arrayify(password, 'password');
+    return bytes_1.arrayify(password);
 }
-
 // Search an Object and its children recursively, caselessly.
 function searchPath(object, path) {
     var currentChild = object;
-
     var comps = path.toLowerCase().split('/');
     for (var i = 0; i < comps.length; i++) {
-
         // Search for a child object with a case-insensitive matching key
         var matchingChild = null;
         for (var key in currentChild) {
-             if (key.toLowerCase() === comps[i]) {
-                 matchingChild = currentChild[key];
-                 break;
-             }
+            if (key.toLowerCase() === comps[i]) {
+                matchingChild = currentChild[key];
+                break;
+            }
         }
-
         // Didn't find one. :'(
         if (matchingChild === null) {
             return null;
         }
-
         // Now check this child...
         currentChild = matchingChild;
     }
-
     return currentChild;
 }
-
-var secretStorage = {};
-
-
-utils.defineProperty(secretStorage, 'isCrowdsaleWallet', function(json) {
-    try {
-        var data = JSON.parse(json);
-    } catch (error) { return false; }
-
-    return (data.encseed && data.ethaddr);
-});
-
-utils.defineProperty(secretStorage, 'isValidWallet', function(json) {
-    try {
-        var data = JSON.parse(json);
-    } catch (error) { return false; }
-
-    if (!data.version || parseInt(data.version) !== data.version || parseInt(data.version) !== 3) {
-        return false;
-    }
-
-    // @TODO: Put more checks to make sure it has kdf, iv and all that good stuff
-    return true;
-});
-
-
+// @TODO: Make a type for string or arrayish
 // See: https://github.com/ethereum/pyethsaletool
-utils.defineProperty(secretStorage, 'decryptCrowdsale', function(json, password) {
+function decryptCrowdsale(json, password) {
     var data = JSON.parse(json);
-
     password = getPassword(password);
-
     // Ethereum Address
-    var ethaddr = utils.getAddress(searchPath(data, 'ethaddr'));
-
+    var ethaddr = address_1.getAddress(searchPath(data, 'ethaddr'));
     // Encrypted Seed
-    var encseed = arrayify(searchPath(data, 'encseed'));
+    var encseed = looseArrayify(searchPath(data, 'encseed'));
     if (!encseed || (encseed.length % 16) !== 0) {
         throw new Error('invalid encseed');
     }
-
-    var key = pbkdf2(password, password, 2000, 32, hmac.createSha256Hmac).slice(0, 16);
-
+    var key = pbkdf2_1.pbkdf2(password, password, 2000, 32, 'sha256').slice(0, 16);
     var iv = encseed.slice(0, 16);
     var encryptedSeed = encseed.slice(16);
-
     // Decrypt the seed
-    var aesCbc = new aes.ModeOfOperation.cbc(key, iv);
-    var seed = utils.arrayify(aesCbc.decrypt(encryptedSeed));
-    seed = aes.padding.pkcs7.strip(seed);
-
+    var aesCbc = new aes_js_1.default.ModeOfOperation.cbc(key, iv);
+    var seed = bytes_1.arrayify(aesCbc.decrypt(encryptedSeed));
+    seed = aes_js_1.default.padding.pkcs7.strip(seed);
     // This wallet format is weird... Convert the binary encoded hex to a string.
     var seedHex = '';
     for (var i = 0; i < seed.length; i++) {
         seedHex += String.fromCharCode(seed[i]);
     }
-
-    var seedHexBytes = utils.toUtf8Bytes(seedHex);
-
-    var signingKey = new SigningKey(utils.keccak256(seedHexBytes));
-
+    var seedHexBytes = utf8_1.toUtf8Bytes(seedHex);
+    var signingKey = new signing_key_1.SigningKey(keccak256_1.keccak256(seedHexBytes));
     if (signingKey.address !== ethaddr) {
         throw new Error('corrupt crowdsale wallet');
     }
-
     return signingKey;
-});
-
-
-utils.defineProperty(secretStorage, 'decrypt', function(json, password, progressCallback) {
+}
+exports.decryptCrowdsale = decryptCrowdsale;
+//@TODO: string or arrayish
+function decrypt(json, password, progressCallback) {
     var data = JSON.parse(json);
-
-    password = getPassword(password);
-
-    var decrypt = function(key, ciphertext) {
+    var passwordBytes = getPassword(password);
+    var decrypt = function (key, ciphertext) {
         var cipher = searchPath(data, 'crypto/cipher');
         if (cipher === 'aes-128-ctr') {
-            var iv = arrayify(searchPath(data, 'crypto/cipherparams/iv'), 'crypto/cipherparams/iv')
-            var counter = new aes.Counter(iv);
-
-            var aesCtr = new aes.ModeOfOperation.ctr(key, counter);
-
-            return arrayify(aesCtr.decrypt(ciphertext));
+            var iv = looseArrayify(searchPath(data, 'crypto/cipherparams/iv'));
+            var counter = new aes_js_1.default.Counter(iv);
+            var aesCtr = new aes_js_1.default.ModeOfOperation.ctr(key, counter);
+            return bytes_1.arrayify(aesCtr.decrypt(ciphertext));
         }
-
         return null;
     };
-
-    var computeMAC = function(derivedHalf, ciphertext) {
-        return utils.keccak256(utils.concat([derivedHalf, ciphertext]));
-    }
-
-    var getSigningKey = function(key, reject) {
-        var ciphertext = arrayify(searchPath(data, 'crypto/ciphertext'));
-
-        var computedMAC = utils.hexlify(computeMAC(key.slice(16, 32), ciphertext)).substring(2);
+    var computeMAC = function (derivedHalf, ciphertext) {
+        return keccak256_1.keccak256(bytes_1.concat([derivedHalf, ciphertext]));
+    };
+    var getSigningKey = function (key, reject) {
+        var ciphertext = looseArrayify(searchPath(data, 'crypto/ciphertext'));
+        var computedMAC = bytes_1.hexlify(computeMAC(key.slice(16, 32), ciphertext)).substring(2);
         if (computedMAC !== searchPath(data, 'crypto/mac').toLowerCase()) {
             reject(new Error('invalid password'));
             return null;
         }
-
         var privateKey = decrypt(key.slice(0, 16), ciphertext);
         var mnemonicKey = key.slice(32, 64);
-
         if (!privateKey) {
             reject(new Error('unsupported cipher'));
             return null;
         }
-
-        var signingKey = new SigningKey(privateKey);
-        if (signingKey.address !== utils.getAddress(data.address)) {
+        var signingKey = new signing_key_1.SigningKey(privateKey);
+        if (signingKey.address !== address_1.getAddress(data.address)) {
             reject(new Error('address mismatch'));
             return null;
         }
-
         // Version 0.1 x-ethers metadata must contain an encrypted mnemonic phrase
         if (searchPath(data, 'x-ethers/version') === '0.1') {
-            var mnemonicCiphertext = arrayify(searchPath(data, 'x-ethers/mnemonicCiphertext'), 'x-ethers/mnemonicCiphertext');
-            var mnemonicIv = arrayify(searchPath(data, 'x-ethers/mnemonicCounter'), 'x-ethers/mnemonicCounter');
-
-            var mnemonicCounter = new aes.Counter(mnemonicIv);
-            var mnemonicAesCtr = new aes.ModeOfOperation.ctr(mnemonicKey, mnemonicCounter);
-
-            var path = searchPath(data, 'x-ethers/path') || defaultPath;
-
-            var entropy = arrayify(mnemonicAesCtr.decrypt(mnemonicCiphertext));
+            var mnemonicCiphertext = looseArrayify(searchPath(data, 'x-ethers/mnemonicCiphertext'));
+            var mnemonicIv = looseArrayify(searchPath(data, 'x-ethers/mnemonicCounter'));
+            var mnemonicCounter = new aes_js_1.default.Counter(mnemonicIv);
+            var mnemonicAesCtr = new aes_js_1.default.ModeOfOperation.ctr(mnemonicKey, mnemonicCounter);
+            var path = searchPath(data, 'x-ethers/path') || HDNode.defaultPath;
+            var entropy = bytes_1.arrayify(mnemonicAesCtr.decrypt(mnemonicCiphertext));
             var mnemonic = HDNode.entropyToMnemonic(entropy);
-
-            if (HDNode.fromMnemonic(mnemonic).derivePath(path).privateKey != utils.hexlify(privateKey)) {
+            var node = HDNode.fromMnemonic(mnemonic).derivePath(path);
+            if (node.privateKey != bytes_1.hexlify(privateKey)) {
                 reject(new Error('mnemonic mismatch'));
                 return null;
             }
-
-            signingKey.mnemonic = mnemonic;
-            signingKey.path = path;
+            signingKey = new signing_key_1.SigningKey(node);
         }
-
         return signingKey;
-    }
-
-
-    return new Promise(function(resolve, reject) {
+    };
+    return new Promise(function (resolve, reject) {
         var kdf = searchPath(data, 'crypto/kdf');
-        if (kdf && typeof(kdf) === 'string') {
+        if (kdf && typeof (kdf) === 'string') {
             if (kdf.toLowerCase() === 'scrypt') {
-                var salt = arrayify(searchPath(data, 'crypto/kdfparams/salt'), 'crypto/kdfparams/salt');
+                var salt = looseArrayify(searchPath(data, 'crypto/kdfparams/salt'));
                 var N = parseInt(searchPath(data, 'crypto/kdfparams/n'));
                 var r = parseInt(searchPath(data, 'crypto/kdfparams/r'));
                 var p = parseInt(searchPath(data, 'crypto/kdfparams/p'));
@@ -18227,196 +16836,205 @@ utils.defineProperty(secretStorage, 'decrypt', function(json, password, progress
                     reject(new Error('unsupported key-derivation function parameters'));
                     return;
                 }
-
                 // Make sure N is a power of 2
                 if ((N & (N - 1)) !== 0) {
                     reject(new Error('unsupported key-derivation function parameter value for N'));
                     return;
                 }
-
                 var dkLen = parseInt(searchPath(data, 'crypto/kdfparams/dklen'));
                 if (dkLen !== 32) {
-                    reject( new Error('unsupported key-derivation derived-key length'));
+                    reject(new Error('unsupported key-derivation derived-key length'));
                     return;
                 }
-
-                scrypt(password, salt, N, r, p, 64, function(error, progress, key) {
+                if (progressCallback) {
+                    progressCallback(0);
+                }
+                scrypt_js_1.default(passwordBytes, salt, N, r, p, 64, function (error, progress, key) {
                     if (error) {
                         error.progress = progress;
                         reject(error);
-
-                    } else if (key) {
-                        key = arrayify(key);
-
+                    }
+                    else if (key) {
+                        key = bytes_1.arrayify(key);
                         var signingKey = getSigningKey(key, reject);
-                        if (!signingKey) { return; }
-
-                        if (progressCallback) { progressCallback(1); }
+                        if (!signingKey) {
+                            return;
+                        }
+                        if (progressCallback) {
+                            progressCallback(1);
+                        }
                         resolve(signingKey);
-
-                    } else if (progressCallback) {
+                    }
+                    else if (progressCallback) {
                         return progressCallback(progress);
                     }
                 });
-
-            } else if (kdf.toLowerCase() === 'pbkdf2') {
-                var salt = arrayify(searchPath(data, 'crypto/kdfparams/salt'), 'crypto/kdfparams/salt');
-
+            }
+            else if (kdf.toLowerCase() === 'pbkdf2') {
+                var salt = looseArrayify(searchPath(data, 'crypto/kdfparams/salt'));
                 var prfFunc = null;
                 var prf = searchPath(data, 'crypto/kdfparams/prf');
                 if (prf === 'hmac-sha256') {
-                    prfFunc = hmac.createSha256Hmac;
-                } else if (prf === 'hmac-sha512') {
-                    prfFunc = hmac.createSha512Hmac;
-                } else {
+                    prfFunc = 'sha256';
+                }
+                else if (prf === 'hmac-sha512') {
+                    prfFunc = 'sha512';
+                }
+                else {
                     reject(new Error('unsupported prf'));
                     return;
                 }
-
                 var c = parseInt(searchPath(data, 'crypto/kdfparams/c'));
-
                 var dkLen = parseInt(searchPath(data, 'crypto/kdfparams/dklen'));
                 if (dkLen !== 32) {
-                    reject( new Error('unsupported key-derivation derived-key length'));
+                    reject(new Error('unsupported key-derivation derived-key length'));
                     return;
                 }
-
-                var key = pbkdf2(password, salt, c, dkLen, prfFunc);
-
+                var key = pbkdf2_1.pbkdf2(passwordBytes, salt, c, dkLen, prfFunc);
                 var signingKey = getSigningKey(key, reject);
-                if (!signingKey) { return; }
-
+                if (!signingKey) {
+                    return;
+                }
                 resolve(signingKey);
-
-            } else {
+            }
+            else {
                 reject(new Error('unsupported key-derivation function'));
             }
-
-        } else {
+        }
+        else {
             reject(new Error('unsupported key-derivation function'));
         }
     });
-});
-
-utils.defineProperty(secretStorage, 'encrypt', function(privateKey, password, options, progressCallback) {
-
+}
+exports.decrypt = decrypt;
+function encrypt(privateKey, password, options, progressCallback) {
     // the options are optional, so adjust the call as needed
-    if (typeof(options) === 'function' && !progressCallback) {
+    if (typeof (options) === 'function' && !progressCallback) {
         progressCallback = options;
         options = {};
     }
-    if (!options) { options = {}; }
-
-    // Check the private key
-    if (privateKey instanceof SigningKey) {
-        privateKey = privateKey.privateKey;
+    if (!options) {
+        options = {};
     }
-    privateKey = arrayify(privateKey, 'private key');
-    if (privateKey.length !== 32) { throw new Error('invalid private key'); }
-
-    password = getPassword(password);
-
-    var entropy = options.entropy;
+    // Check the private key
+    var privateKeyBytes = null;
+    if (signing_key_1.SigningKey.isSigningKey(privateKey)) {
+        privateKeyBytes = bytes_1.arrayify(privateKey.privateKey);
+    }
+    else {
+        privateKeyBytes = bytes_1.arrayify(privateKey);
+    }
+    if (privateKeyBytes.length !== 32) {
+        throw new Error('invalid private key');
+    }
+    var passwordBytes = getPassword(password);
+    var entropy = null;
+    if (options.entropy) {
+        entropy = bytes_1.arrayify(options.entropy);
+    }
     if (options.mnemonic) {
         if (entropy) {
             if (HDNode.entropyToMnemonic(entropy) !== options.mnemonic) {
                 throw new Error('entropy and mnemonic mismatch');
             }
-        } else {
-            entropy = HDNode.mnemonicToEntropy(options.mnemonic);
+        }
+        else {
+            entropy = bytes_1.arrayify(HDNode.mnemonicToEntropy(options.mnemonic));
         }
     }
-    if (entropy) {
-        entropy = arrayify(entropy, 'entropy');
-    }
-
     var path = options.path;
     if (entropy && !path) {
-        path = defaultPath;
+        path = HDNode.defaultPath;
     }
-
     var client = options.client;
-    if (!client) { client = "ethers.js"; }
-
-    // Check/generate the salt
-    var salt = options.salt;
-    if (salt) {
-        salt = arrayify(salt, 'salt');
-    } else {
-        salt = utils.randomBytes(32);;
+    if (!client) {
+        client = "ethers.js";
     }
-
+    // Check/generate the salt
+    var salt = null;
+    if (options.salt) {
+        salt = bytes_1.arrayify(options.salt);
+    }
+    else {
+        salt = random_bytes_1.randomBytes(32);
+        ;
+    }
     // Override initialization vector
     var iv = null;
     if (options.iv) {
-        iv = arrayify(options.iv, 'iv');
-        if (iv.length !== 16) { throw new Error('invalid iv'); }
-    } else {
-       iv = utils.randomBytes(16);
+        iv = bytes_1.arrayify(options.iv);
+        if (iv.length !== 16) {
+            throw new Error('invalid iv');
+        }
     }
-
+    else {
+        iv = random_bytes_1.randomBytes(16);
+    }
     // Override the uuid
-    var uuidRandom = options.uuid;
-    if (uuidRandom) {
-        uuidRandom = arrayify(uuidRandom, 'uuid');
-        if (uuidRandom.length !== 16) { throw new Error('invalid uuid'); }
-    } else {
-        uuidRandom = utils.randomBytes(16);
+    var uuidRandom = null;
+    if (options.uuid) {
+        uuidRandom = bytes_1.arrayify(options.uuid);
+        if (uuidRandom.length !== 16) {
+            throw new Error('invalid uuid');
+        }
     }
-
+    else {
+        uuidRandom = random_bytes_1.randomBytes(16);
+    }
     // Override the scrypt password-based key derivation function parameters
     var N = (1 << 17), r = 8, p = 1;
     if (options.scrypt) {
-        if (options.scrypt.N) { N = options.scrypt.N; }
-        if (options.scrypt.r) { r = options.scrypt.r; }
-        if (options.scrypt.p) { p = options.scrypt.p; }
+        if (options.scrypt.N) {
+            N = options.scrypt.N;
+        }
+        if (options.scrypt.r) {
+            r = options.scrypt.r;
+        }
+        if (options.scrypt.p) {
+            p = options.scrypt.p;
+        }
     }
-
-    return new Promise(function(resolve, reject) {
-
+    return new Promise(function (resolve, reject) {
+        if (progressCallback) {
+            progressCallback(0);
+        }
         // We take 64 bytes:
         //   - 32 bytes   As normal for the Web3 secret storage (derivedKey, macPrefix)
         //   - 32 bytes   AES key to encrypt mnemonic with (required here to be Ethers Wallet)
-        scrypt(password, salt, N, r, p, 64, function(error, progress, key) {
+        scrypt_js_1.default(passwordBytes, salt, N, r, p, 64, function (error, progress, key) {
             if (error) {
                 error.progress = progress;
                 reject(error);
-
-            } else if (key) {
-                key = arrayify(key);
-
+            }
+            else if (key) {
+                key = bytes_1.arrayify(key);
                 // This will be used to encrypt the wallet (as per Web3 secret storage)
                 var derivedKey = key.slice(0, 16);
                 var macPrefix = key.slice(16, 32);
-
                 // This will be used to encrypt the mnemonic phrase (if any)
                 var mnemonicKey = key.slice(32, 64);
-
                 // Get the address for this private key
-                var address = (new SigningKey(privateKey)).address;
-
+                var address = (new signing_key_1.SigningKey(privateKeyBytes)).address;
                 // Encrypt the private key
-                var counter = new aes.Counter(iv);
-                var aesCtr = new aes.ModeOfOperation.ctr(derivedKey, counter);
-                var ciphertext = utils.arrayify(aesCtr.encrypt(privateKey));
-
+                var counter = new aes_js_1.default.Counter(iv);
+                var aesCtr = new aes_js_1.default.ModeOfOperation.ctr(derivedKey, counter);
+                var ciphertext = bytes_1.arrayify(aesCtr.encrypt(privateKeyBytes));
                 // Compute the message authentication code, used to check the password
-                var mac = utils.keccak256(utils.concat([macPrefix, ciphertext]))
-
+                var mac = keccak256_1.keccak256(bytes_1.concat([macPrefix, ciphertext]));
                 // See: https://github.com/ethereum/wiki/wiki/Web3-Secret-Storage-Definition
                 var data = {
                     address: address.substring(2).toLowerCase(),
-                    id: uuid.v4({ random: uuidRandom }),
+                    id: uuid_1.default.v4({ random: uuidRandom }),
                     version: 3,
                     Crypto: {
                         cipher: 'aes-128-ctr',
                         cipherparams: {
-                            iv: utils.hexlify(iv).substring(2),
+                            iv: bytes_1.hexlify(iv).substring(2),
                         },
-                        ciphertext: utils.hexlify(ciphertext).substring(2),
+                        ciphertext: bytes_1.hexlify(ciphertext).substring(2),
                         kdf: 'scrypt',
                         kdfparams: {
-                            salt: utils.hexlify(salt).substring(2),
+                            salt: bytes_1.hexlify(salt).substring(2),
                             n: N,
                             dklen: 32,
                             p: p,
@@ -18425,45 +17043,44 @@ utils.defineProperty(secretStorage, 'encrypt', function(privateKey, password, op
                         mac: mac.substring(2)
                     }
                 };
-
                 // If we have a mnemonic, encrypt it into the JSON wallet
                 if (entropy) {
-                    var mnemonicIv = utils.randomBytes(16);
-                    var mnemonicCounter = new aes.Counter(mnemonicIv);
-                    var mnemonicAesCtr = new aes.ModeOfOperation.ctr(mnemonicKey, mnemonicCounter);
-                    var mnemonicCiphertext = utils.arrayify(mnemonicAesCtr.encrypt(entropy));
+                    var mnemonicIv = random_bytes_1.randomBytes(16);
+                    var mnemonicCounter = new aes_js_1.default.Counter(mnemonicIv);
+                    var mnemonicAesCtr = new aes_js_1.default.ModeOfOperation.ctr(mnemonicKey, mnemonicCounter);
+                    var mnemonicCiphertext = bytes_1.arrayify(mnemonicAesCtr.encrypt(entropy));
                     var now = new Date();
                     var timestamp = (now.getUTCFullYear() + '-' +
-                                     zpad(now.getUTCMonth() + 1, 2) + '-' +
-                                     zpad(now.getUTCDate(), 2) + 'T' +
-                                     zpad(now.getUTCHours(), 2) + '-' +
-                                     zpad(now.getUTCMinutes(), 2) + '-' +
-                                     zpad(now.getUTCSeconds(), 2) + '.0Z'
-                                    );
+                        zpad(now.getUTCMonth() + 1, 2) + '-' +
+                        zpad(now.getUTCDate(), 2) + 'T' +
+                        zpad(now.getUTCHours(), 2) + '-' +
+                        zpad(now.getUTCMinutes(), 2) + '-' +
+                        zpad(now.getUTCSeconds(), 2) + '.0Z');
                     data['x-ethers'] = {
                         client: client,
                         gethFilename: ('UTC--' + timestamp + '--' + data.address),
-                        mnemonicCounter: utils.hexlify(mnemonicIv).substring(2),
-                        mnemonicCiphertext: utils.hexlify(mnemonicCiphertext).substring(2),
+                        mnemonicCounter: bytes_1.hexlify(mnemonicIv).substring(2),
+                        mnemonicCiphertext: bytes_1.hexlify(mnemonicCiphertext).substring(2),
+                        path: path,
                         version: "0.1"
                     };
                 }
-
-                if (progressCallback) { progressCallback(1); }
+                if (progressCallback) {
+                    progressCallback(1);
+                }
                 resolve(JSON.stringify(data));
-
-            } else if (progressCallback) {
+            }
+            else if (progressCallback) {
                 return progressCallback(progress);
             }
         });
     });
-});
-
-module.exports = secretStorage;
+}
+exports.encrypt = encrypt;
 
 
 /***/ }),
-/* 97 */
+/* 88 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -19256,7 +17873,456 @@ module.exports = secretStorage;
 
 
 /***/ }),
-/* 98 */
+/* 89 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+(function(root) {
+    var MAX_VALUE = 0x7fffffff;
+
+    // The SHA256 and PBKDF2 implementation are from scrypt-async-js:
+    // See: https://github.com/dchest/scrypt-async-js
+    function SHA256(m) {
+        var K = [
+           0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b,
+           0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01,
+           0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7,
+           0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc,
+           0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152,
+           0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
+           0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
+           0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+           0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819,
+           0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08,
+           0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f,
+           0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+           0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+       ];
+
+        var h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+        var h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+        var w = new Array(64);
+
+        function blocks(p) {
+            var off = 0, len = p.length;
+            while (len >= 64) {
+                var a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7, u, i, j, t1, t2;
+
+                for (i = 0; i < 16; i++) {
+                    j = off + i*4;
+                    w[i] = ((p[j] & 0xff)<<24) | ((p[j+1] & 0xff)<<16) |
+                    ((p[j+2] & 0xff)<<8) | (p[j+3] & 0xff);
+                }
+
+                for (i = 16; i < 64; i++) {
+                    u = w[i-2];
+                    t1 = ((u>>>17) | (u<<(32-17))) ^ ((u>>>19) | (u<<(32-19))) ^ (u>>>10);
+
+                    u = w[i-15];
+                    t2 = ((u>>>7) | (u<<(32-7))) ^ ((u>>>18) | (u<<(32-18))) ^ (u>>>3);
+
+                    w[i] = (((t1 + w[i-7]) | 0) + ((t2 + w[i-16]) | 0)) | 0;
+                }
+
+                for (i = 0; i < 64; i++) {
+                    t1 = ((((((e>>>6) | (e<<(32-6))) ^ ((e>>>11) | (e<<(32-11))) ^
+                             ((e>>>25) | (e<<(32-25)))) + ((e & f) ^ (~e & g))) | 0) +
+                          ((h + ((K[i] + w[i]) | 0)) | 0)) | 0;
+
+                    t2 = ((((a>>>2) | (a<<(32-2))) ^ ((a>>>13) | (a<<(32-13))) ^
+                           ((a>>>22) | (a<<(32-22)))) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+
+                    h = g;
+                    g = f;
+                    f = e;
+                    e = (d + t1) | 0;
+                    d = c;
+                    c = b;
+                    b = a;
+                    a = (t1 + t2) | 0;
+                }
+
+                h0 = (h0 + a) | 0;
+                h1 = (h1 + b) | 0;
+                h2 = (h2 + c) | 0;
+                h3 = (h3 + d) | 0;
+                h4 = (h4 + e) | 0;
+                h5 = (h5 + f) | 0;
+                h6 = (h6 + g) | 0;
+                h7 = (h7 + h) | 0;
+
+                off += 64;
+                len -= 64;
+            }
+        }
+
+        blocks(m);
+
+        var i, bytesLeft = m.length % 64,
+        bitLenHi = (m.length / 0x20000000) | 0,
+        bitLenLo = m.length << 3,
+        numZeros = (bytesLeft < 56) ? 56 : 120,
+        p = m.slice(m.length - bytesLeft, m.length);
+
+        p.push(0x80);
+        for (i = bytesLeft + 1; i < numZeros; i++) { p.push(0); }
+        p.push((bitLenHi>>>24) & 0xff);
+        p.push((bitLenHi>>>16) & 0xff);
+        p.push((bitLenHi>>>8)  & 0xff);
+        p.push((bitLenHi>>>0)  & 0xff);
+        p.push((bitLenLo>>>24) & 0xff);
+        p.push((bitLenLo>>>16) & 0xff);
+        p.push((bitLenLo>>>8)  & 0xff);
+        p.push((bitLenLo>>>0)  & 0xff);
+
+        blocks(p);
+
+        return [
+            (h0>>>24) & 0xff, (h0>>>16) & 0xff, (h0>>>8) & 0xff, (h0>>>0) & 0xff,
+            (h1>>>24) & 0xff, (h1>>>16) & 0xff, (h1>>>8) & 0xff, (h1>>>0) & 0xff,
+            (h2>>>24) & 0xff, (h2>>>16) & 0xff, (h2>>>8) & 0xff, (h2>>>0) & 0xff,
+            (h3>>>24) & 0xff, (h3>>>16) & 0xff, (h3>>>8) & 0xff, (h3>>>0) & 0xff,
+            (h4>>>24) & 0xff, (h4>>>16) & 0xff, (h4>>>8) & 0xff, (h4>>>0) & 0xff,
+            (h5>>>24) & 0xff, (h5>>>16) & 0xff, (h5>>>8) & 0xff, (h5>>>0) & 0xff,
+            (h6>>>24) & 0xff, (h6>>>16) & 0xff, (h6>>>8) & 0xff, (h6>>>0) & 0xff,
+            (h7>>>24) & 0xff, (h7>>>16) & 0xff, (h7>>>8) & 0xff, (h7>>>0) & 0xff
+        ];
+    }
+
+    function PBKDF2_HMAC_SHA256_OneIter(password, salt, dkLen) {
+        // compress password if it's longer than hash block length
+        password = password.length <= 64 ? password : SHA256(password);
+
+        var i;
+        var innerLen = 64 + salt.length + 4;
+        var inner = new Array(innerLen);
+        var outerKey = new Array(64);
+        var dk = [];
+
+        // inner = (password ^ ipad) || salt || counter
+        for (i = 0; i < 64; i++) inner[i] = 0x36;
+        for (i = 0; i < password.length; i++) inner[i] ^= password[i];
+        for (i = 0; i < salt.length; i++) inner[64+i] = salt[i];
+        for (i = innerLen - 4; i < innerLen; i++) inner[i] = 0;
+
+        // outerKey = password ^ opad
+        for (i = 0; i < 64; i++) outerKey[i] = 0x5c;
+        for (i = 0; i < password.length; i++) outerKey[i] ^= password[i];
+
+        // increments counter inside inner
+        function incrementCounter() {
+            for (var i = innerLen-1; i >= innerLen-4; i--) {
+                inner[i]++;
+                if (inner[i] <= 0xff) return;
+                inner[i] = 0;
+            }
+        }
+
+        // output blocks = SHA256(outerKey || SHA256(inner)) ...
+        while (dkLen >= 32) {
+            incrementCounter();
+            dk = dk.concat(SHA256(outerKey.concat(SHA256(inner))));
+            dkLen -= 32;
+        }
+        if (dkLen > 0) {
+            incrementCounter();
+            dk = dk.concat(SHA256(outerKey.concat(SHA256(inner))).slice(0, dkLen));
+        }
+
+        return dk;
+    }
+
+    // The following is an adaptation of scryptsy
+    // See: https://www.npmjs.com/package/scryptsy
+    function blockmix_salsa8(BY, Yi, r, x, _X) {
+        var i;
+
+        arraycopy(BY, (2 * r - 1) * 16, _X, 0, 16);
+        for (i = 0; i < 2 * r; i++) {
+            blockxor(BY, i * 16, _X, 16);
+            salsa20_8(_X, x);
+            arraycopy(_X, 0, BY, Yi + (i * 16), 16);
+        }
+
+        for (i = 0; i < r; i++) {
+            arraycopy(BY, Yi + (i * 2) * 16, BY, (i * 16), 16);
+        }
+
+        for (i = 0; i < r; i++) {
+            arraycopy(BY, Yi + (i * 2 + 1) * 16, BY, (i + r) * 16, 16);
+        }
+    }
+
+    function R(a, b) {
+        return (a << b) | (a >>> (32 - b));
+    }
+
+    function salsa20_8(B, x) {
+        arraycopy(B, 0, x, 0, 16);
+
+        for (var i = 8; i > 0; i -= 2) {
+            x[ 4] ^= R(x[ 0] + x[12], 7);
+            x[ 8] ^= R(x[ 4] + x[ 0], 9);
+            x[12] ^= R(x[ 8] + x[ 4], 13);
+            x[ 0] ^= R(x[12] + x[ 8], 18);
+            x[ 9] ^= R(x[ 5] + x[ 1], 7);
+            x[13] ^= R(x[ 9] + x[ 5], 9);
+            x[ 1] ^= R(x[13] + x[ 9], 13);
+            x[ 5] ^= R(x[ 1] + x[13], 18);
+            x[14] ^= R(x[10] + x[ 6], 7);
+            x[ 2] ^= R(x[14] + x[10], 9);
+            x[ 6] ^= R(x[ 2] + x[14], 13);
+            x[10] ^= R(x[ 6] + x[ 2], 18);
+            x[ 3] ^= R(x[15] + x[11], 7);
+            x[ 7] ^= R(x[ 3] + x[15], 9);
+            x[11] ^= R(x[ 7] + x[ 3], 13);
+            x[15] ^= R(x[11] + x[ 7], 18);
+            x[ 1] ^= R(x[ 0] + x[ 3], 7);
+            x[ 2] ^= R(x[ 1] + x[ 0], 9);
+            x[ 3] ^= R(x[ 2] + x[ 1], 13);
+            x[ 0] ^= R(x[ 3] + x[ 2], 18);
+            x[ 6] ^= R(x[ 5] + x[ 4], 7);
+            x[ 7] ^= R(x[ 6] + x[ 5], 9);
+            x[ 4] ^= R(x[ 7] + x[ 6], 13);
+            x[ 5] ^= R(x[ 4] + x[ 7], 18);
+            x[11] ^= R(x[10] + x[ 9], 7);
+            x[ 8] ^= R(x[11] + x[10], 9);
+            x[ 9] ^= R(x[ 8] + x[11], 13);
+            x[10] ^= R(x[ 9] + x[ 8], 18);
+            x[12] ^= R(x[15] + x[14], 7);
+            x[13] ^= R(x[12] + x[15], 9);
+            x[14] ^= R(x[13] + x[12], 13);
+            x[15] ^= R(x[14] + x[13], 18);
+        }
+
+        for (i = 0; i < 16; ++i) {
+            B[i] += x[i];
+        }
+    }
+
+    // naive approach... going back to loop unrolling may yield additional performance
+    function blockxor(S, Si, D, len) {
+        for (var i = 0; i < len; i++) {
+            D[i] ^= S[Si + i]
+        }
+    }
+
+    function arraycopy(src, srcPos, dest, destPos, length) {
+        while (length--) {
+            dest[destPos++] = src[srcPos++];
+        }
+    }
+
+    function checkBufferish(o) {
+        if (!o || typeof(o.length) !== 'number') {
+            return false;
+        }
+        for (var i = 0; i < o.length; i++) {
+            if (typeof(o[i]) !== 'number') { return false; }
+
+            var v = parseInt(o[i]);
+            if (v != o[i] || v < 0 || v >= 256) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function ensureInteger(value, name) {
+        var intValue = parseInt(value);
+        if (value != intValue) { throw new Error('invalid ' + name); }
+        return intValue;
+    }
+
+    // N = Cpu cost, r = Memory cost, p = parallelization cost
+    // callback(error, progress, key)
+    function scrypt(password, salt, N, r, p, dkLen, callback) {
+
+        if (!callback) { throw new Error('missing callback'); }
+
+        N = ensureInteger(N, 'N');
+        r = ensureInteger(r, 'r');
+        p = ensureInteger(p, 'p');
+
+        dkLen = ensureInteger(dkLen, 'dkLen');
+
+        if (N === 0 || (N & (N - 1)) !== 0) { throw new Error('N must be power of 2'); }
+
+        if (N > MAX_VALUE / 128 / r) { throw new Error('N too large'); }
+        if (r > MAX_VALUE / 128 / p) { throw new Error('r too large'); }
+
+        if (!checkBufferish(password)) {
+            throw new Error('password must be an array or buffer');
+        }
+        password = Array.prototype.slice.call(password);
+
+        if (!checkBufferish(salt)) {
+            throw new Error('salt must be an array or buffer');
+        }
+        salt = Array.prototype.slice.call(salt);
+
+        var b = PBKDF2_HMAC_SHA256_OneIter(password, salt, p * 128 * r);
+        var B = new Uint32Array(p * 32 * r)
+        for (var i = 0; i < B.length; i++) {
+            var j = i * 4;
+            B[i] = ((b[j + 3] & 0xff) << 24) |
+                   ((b[j + 2] & 0xff) << 16) |
+                   ((b[j + 1] & 0xff) << 8) |
+                   ((b[j + 0] & 0xff) << 0);
+        }
+
+        var XY = new Uint32Array(64 * r);
+        var V = new Uint32Array(32 * r * N);
+
+        var Yi = 32 * r;
+
+        // scratch space
+        var x = new Uint32Array(16);       // salsa20_8
+        var _X = new Uint32Array(16);      // blockmix_salsa8
+
+        var totalOps = p * N * 2;
+        var currentOp = 0;
+        var lastPercent10 = null;
+
+        // Set this to true to abandon the scrypt on the next step
+        var stop = false;
+
+        // State information
+        var state = 0;
+        var i0 = 0, i1;
+        var Bi;
+
+        // How many blockmix_salsa8 can we do per step?
+        var limit = parseInt(1000 / r);
+
+        // Trick from scrypt-async; if there is a setImmediate shim in place, use it
+        var nextTick = (typeof(setImmediate) !== 'undefined') ? setImmediate : setTimeout;
+
+        // This is really all I changed; making scryptsy a state machine so we occasionally
+        // stop and give other evnts on the evnt loop a chance to run. ~RicMoo
+        var incrementalSMix = function() {
+            if (stop) {
+                return callback(new Error('cancelled'), currentOp / totalOps);
+            }
+
+            switch (state) {
+                case 0:
+                    // for (var i = 0; i < p; i++)...
+                    Bi = i0 * 32 * r;
+
+                    arraycopy(B, Bi, XY, 0, Yi);                       // ROMix - 1
+
+                    state = 1;                                         // Move to ROMix 2
+                    i1 = 0;
+
+                    // Fall through
+
+                case 1:
+
+                    // Run up to 1000 steps of the first inner smix loop
+                    var steps = N - i1;
+                    if (steps > limit) { steps = limit; }
+                    for (var i = 0; i < steps; i++) {                  // ROMix - 2
+                        arraycopy(XY, 0, V, (i1 + i) * Yi, Yi)         // ROMix - 3
+                        blockmix_salsa8(XY, Yi, r, x, _X);             // ROMix - 4
+                    }
+
+                    // for (var i = 0; i < N; i++)
+                    i1 += steps;
+                    currentOp += steps;
+
+                    // Call the callback with the progress (optionally stopping us)
+                    var percent10 = parseInt(1000 * currentOp / totalOps);
+                    if (percent10 !== lastPercent10) {
+                        stop = callback(null, currentOp / totalOps);
+                        if (stop) { break; }
+                        lastPercent10 = percent10;
+                    }
+
+                    if (i1 < N) {
+                        break;
+                    }
+
+                    i1 = 0;                                          // Move to ROMix 6
+                    state = 2;
+
+                    // Fall through
+
+                case 2:
+
+                    // Run up to 1000 steps of the second inner smix loop
+                    var steps = N - i1;
+                    if (steps > limit) { steps = limit; }
+                    for (var i = 0; i < steps; i++) {                // ROMix - 6
+                        var offset = (2 * r - 1) * 16;               // ROMix - 7
+                        var j = XY[offset] & (N - 1);
+                        blockxor(V, j * Yi, XY, Yi);                 // ROMix - 8 (inner)
+                        blockmix_salsa8(XY, Yi, r, x, _X);           // ROMix - 9 (outer)
+                    }
+
+                    // for (var i = 0; i < N; i++)...
+                    i1 += steps;
+                    currentOp += steps;
+
+                    // Call the callback with the progress (optionally stopping us)
+                    var percent10 = parseInt(1000 * currentOp / totalOps);
+                    if (percent10 !== lastPercent10) {
+                        stop = callback(null, currentOp / totalOps);
+                        if (stop) { break; }
+                        lastPercent10 = percent10;
+                    }
+
+                    if (i1 < N) {
+                        break;
+                    }
+
+                    arraycopy(XY, 0, B, Bi, Yi);                     // ROMix - 10
+
+                    // for (var i = 0; i < p; i++)...
+                    i0++;
+                    if (i0 < p) {
+                        state = 0;
+                        break;
+                    }
+
+                    b = [];
+                    for (var i = 0; i < B.length; i++) {
+                        b.push((B[i] >>  0) & 0xff);
+                        b.push((B[i] >>  8) & 0xff);
+                        b.push((B[i] >> 16) & 0xff);
+                        b.push((B[i] >> 24) & 0xff);
+                    }
+
+                    var derivedKey = PBKDF2_HMAC_SHA256_OneIter(password, b, dkLen);
+
+                    // Done; don't break (which would reschedule)
+                    return callback(null, 1.0, derivedKey);
+                }
+
+                // Schedule the next steps
+                nextTick(incrementalSMix);
+            }
+
+            // Bootstrap the incremental smix
+            incrementalSMix();
+    }
+
+    // node.js
+    if (true) {
+       module.exports = scrypt;
+
+    // RequireJS/AMD
+    // http://www.requirejs.org/docs/api.html
+    // https://github.com/amdjs/amdjs-api/wiki/AMD
+    } else {}
+
+})(this);
+
+
+/***/ }),
+/* 90 */
 /***/ (function(module, exports, __webpack_require__) {
 
 //     uuid.js
@@ -19267,7 +18333,7 @@ module.exports = secretStorage;
 // Unique ID creation requires a high quality random # generator.  We feature
 // detect to determine the best RNG source, normalizing to a function that
 // returns 128-bits of randomness, since that's what's usually required
-var _rng = __webpack_require__(99);
+var _rng = __webpack_require__(91);
 
 // Maps for number <-> hex string conversion
 var _byteToHex = [];
@@ -19445,198 +18511,3188 @@ module.exports = uuid;
 
 
 /***/ }),
-/* 99 */
+/* 91 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var rb = __webpack_require__(25).randomBytes;
+var rb = __webpack_require__(18).randomBytes;
 module.exports = function() {
   return rb(16);
 };
 
 
 /***/ }),
-/* 100 */
+/* 92 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var abstract_provider_1 = __webpack_require__(17);
+exports.Provider = abstract_provider_1.Provider;
+var base_provider_1 = __webpack_require__(29);
+exports.BaseProvider = base_provider_1.BaseProvider;
+var etherscan_provider_1 = __webpack_require__(99);
+exports.EtherscanProvider = etherscan_provider_1.EtherscanProvider;
+var fallback_provider_1 = __webpack_require__(100);
+exports.FallbackProvider = fallback_provider_1.FallbackProvider;
+var ipc_provider_1 = __webpack_require__(101);
+exports.IpcProvider = ipc_provider_1.IpcProvider;
+var infura_provider_1 = __webpack_require__(103);
+exports.InfuraProvider = infura_provider_1.InfuraProvider;
+var json_rpc_provider_1 = __webpack_require__(32);
+exports.JsonRpcProvider = json_rpc_provider_1.JsonRpcProvider;
+exports.JsonRpcSigner = json_rpc_provider_1.JsonRpcSigner;
+var web3_provider_1 = __webpack_require__(104);
+exports.Web3Provider = web3_provider_1.Web3Provider;
+
+
+/***/ }),
+/* 93 */
+/***/ (function(module, exports, __webpack_require__) {
+
+/**
+ * Wrapper for built-in http.js to emulate the browser XMLHttpRequest object.
+ *
+ * This can be used with JS designed for browsers to improve reuse of code and
+ * allow the use of existing libraries.
+ *
+ * Usage: include("XMLHttpRequest.js") and use XMLHttpRequest per W3C specs.
+ *
+ * @author Dan DeFelippi <dan@driverdan.com>
+ * @contributor David Ellis <d.f.ellis@ieee.org>
+ * @license MIT
+ */
+
+var Url = __webpack_require__(94);
+var spawn = __webpack_require__(95).spawn;
+var fs = __webpack_require__(96);
+
+exports.XMLHttpRequest = function() {
+  "use strict";
+
+  /**
+   * Private variables
+   */
+  var self = this;
+  var http = __webpack_require__(97);
+  var https = __webpack_require__(98);
+
+  // Holds http.js objects
+  var request;
+  var response;
+
+  // Request settings
+  var settings = {};
+
+  // Disable header blacklist.
+  // Not part of XHR specs.
+  var disableHeaderCheck = false;
+
+  // Set some default headers
+  var defaultHeaders = {
+    "User-Agent": "node-XMLHttpRequest",
+    "Accept": "*/*",
+  };
+
+  var headers = {};
+  var headersCase = {};
+
+  // These headers are not user setable.
+  // The following are allowed but banned in the spec:
+  // * user-agent
+  var forbiddenRequestHeaders = [
+    "accept-charset",
+    "accept-encoding",
+    "access-control-request-headers",
+    "access-control-request-method",
+    "connection",
+    "content-length",
+    "content-transfer-encoding",
+    "cookie",
+    "cookie2",
+    "date",
+    "expect",
+    "host",
+    "keep-alive",
+    "origin",
+    "referer",
+    "te",
+    "trailer",
+    "transfer-encoding",
+    "upgrade",
+    "via"
+  ];
+
+  // These request methods are not allowed
+  var forbiddenRequestMethods = [
+    "TRACE",
+    "TRACK",
+    "CONNECT"
+  ];
+
+  // Send flag
+  var sendFlag = false;
+  // Error flag, used when errors occur or abort is called
+  var errorFlag = false;
+
+  // Event listeners
+  var listeners = {};
+
+  /**
+   * Constants
+   */
+
+  this.UNSENT = 0;
+  this.OPENED = 1;
+  this.HEADERS_RECEIVED = 2;
+  this.LOADING = 3;
+  this.DONE = 4;
+
+  /**
+   * Public vars
+   */
+
+  // Current state
+  this.readyState = this.UNSENT;
+
+  // default ready state change handler in case one is not set or is set late
+  this.onreadystatechange = null;
+
+  // Result & response
+  this.responseText = "";
+  this.responseXML = "";
+  this.status = null;
+  this.statusText = null;
+  
+  // Whether cross-site Access-Control requests should be made using
+  // credentials such as cookies or authorization headers
+  this.withCredentials = false;
+
+  /**
+   * Private methods
+   */
+
+  /**
+   * Check if the specified header is allowed.
+   *
+   * @param string header Header to validate
+   * @return boolean False if not allowed, otherwise true
+   */
+  var isAllowedHttpHeader = function(header) {
+    return disableHeaderCheck || (header && forbiddenRequestHeaders.indexOf(header.toLowerCase()) === -1);
+  };
+
+  /**
+   * Check if the specified method is allowed.
+   *
+   * @param string method Request method to validate
+   * @return boolean False if not allowed, otherwise true
+   */
+  var isAllowedHttpMethod = function(method) {
+    return (method && forbiddenRequestMethods.indexOf(method) === -1);
+  };
+
+  /**
+   * Public methods
+   */
+
+  /**
+   * Open the connection. Currently supports local server requests.
+   *
+   * @param string method Connection method (eg GET, POST)
+   * @param string url URL for the connection.
+   * @param boolean async Asynchronous connection. Default is true.
+   * @param string user Username for basic authentication (optional)
+   * @param string password Password for basic authentication (optional)
+   */
+  this.open = function(method, url, async, user, password) {
+    this.abort();
+    errorFlag = false;
+
+    // Check for valid request method
+    if (!isAllowedHttpMethod(method)) {
+      throw new Error("SecurityError: Request method not allowed");
+    }
+
+    settings = {
+      "method": method,
+      "url": url.toString(),
+      "async": (typeof async !== "boolean" ? true : async),
+      "user": user || null,
+      "password": password || null
+    };
+
+    setState(this.OPENED);
+  };
+
+  /**
+   * Disables or enables isAllowedHttpHeader() check the request. Enabled by default.
+   * This does not conform to the W3C spec.
+   *
+   * @param boolean state Enable or disable header checking.
+   */
+  this.setDisableHeaderCheck = function(state) {
+    disableHeaderCheck = state;
+  };
+
+  /**
+   * Sets a header for the request or appends the value if one is already set.
+   *
+   * @param string header Header name
+   * @param string value Header value
+   */
+  this.setRequestHeader = function(header, value) {
+    if (this.readyState !== this.OPENED) {
+      throw new Error("INVALID_STATE_ERR: setRequestHeader can only be called when state is OPEN");
+    }
+    if (!isAllowedHttpHeader(header)) {
+      console.warn("Refused to set unsafe header \"" + header + "\"");
+      return;
+    }
+    if (sendFlag) {
+      throw new Error("INVALID_STATE_ERR: send flag is true");
+    }
+    header = headersCase[header.toLowerCase()] || header;
+    headersCase[header.toLowerCase()] = header;
+    headers[header] = headers[header] ? headers[header] + ', ' + value : value;
+  };
+
+  /**
+   * Gets a header from the server response.
+   *
+   * @param string header Name of header to get.
+   * @return string Text of the header or null if it doesn't exist.
+   */
+  this.getResponseHeader = function(header) {
+    if (typeof header === "string"
+      && this.readyState > this.OPENED
+      && response
+      && response.headers
+      && response.headers[header.toLowerCase()]
+      && !errorFlag
+    ) {
+      return response.headers[header.toLowerCase()];
+    }
+
+    return null;
+  };
+
+  /**
+   * Gets all the response headers.
+   *
+   * @return string A string with all response headers separated by CR+LF
+   */
+  this.getAllResponseHeaders = function() {
+    if (this.readyState < this.HEADERS_RECEIVED || errorFlag) {
+      return "";
+    }
+    var result = "";
+
+    for (var i in response.headers) {
+      // Cookie headers are excluded
+      if (i !== "set-cookie" && i !== "set-cookie2") {
+        result += i + ": " + response.headers[i] + "\r\n";
+      }
+    }
+    return result.substr(0, result.length - 2);
+  };
+
+  /**
+   * Gets a request header
+   *
+   * @param string name Name of header to get
+   * @return string Returns the request header or empty string if not set
+   */
+  this.getRequestHeader = function(name) {
+    if (typeof name === "string" && headersCase[name.toLowerCase()]) {
+      return headers[headersCase[name.toLowerCase()]];
+    }
+
+    return "";
+  };
+
+  /**
+   * Sends the request to the server.
+   *
+   * @param string data Optional data to send as request body.
+   */
+  this.send = function(data) {
+    if (this.readyState !== this.OPENED) {
+      throw new Error("INVALID_STATE_ERR: connection must be opened before send() is called");
+    }
+
+    if (sendFlag) {
+      throw new Error("INVALID_STATE_ERR: send has already been called");
+    }
+
+    var ssl = false, local = false;
+    var url = Url.parse(settings.url);
+    var host;
+    // Determine the server
+    switch (url.protocol) {
+      case "https:":
+        ssl = true;
+        // SSL & non-SSL both need host, no break here.
+      case "http:":
+        host = url.hostname;
+        break;
+
+      case "file:":
+        local = true;
+        break;
+
+      case undefined:
+      case null:
+      case "":
+        host = "localhost";
+        break;
+
+      default:
+        throw new Error("Protocol not supported.");
+    }
+
+    // Load files off the local filesystem (file://)
+    if (local) {
+      if (settings.method !== "GET") {
+        throw new Error("XMLHttpRequest: Only GET method is supported");
+      }
+
+      if (settings.async) {
+        fs.readFile(url.pathname, "utf8", function(error, data) {
+          if (error) {
+            self.handleError(error);
+          } else {
+            self.status = 200;
+            self.responseText = data;
+            setState(self.DONE);
+          }
+        });
+      } else {
+        try {
+          this.responseText = fs.readFileSync(url.pathname, "utf8");
+          this.status = 200;
+          setState(self.DONE);
+        } catch(e) {
+          this.handleError(e);
+        }
+      }
+
+      return;
+    }
+
+    // Default to port 80. If accessing localhost on another port be sure
+    // to use http://localhost:port/path
+    var port = url.port || (ssl ? 443 : 80);
+    // Add query string if one is used
+    var uri = url.pathname + (url.search ? url.search : "");
+
+    // Set the defaults if they haven't been set
+    for (var name in defaultHeaders) {
+      if (!headersCase[name.toLowerCase()]) {
+        headers[name] = defaultHeaders[name];
+      }
+    }
+
+    // Set the Host header or the server may reject the request
+    headers.Host = host;
+    if (!((ssl && port === 443) || port === 80)) {
+      headers.Host += ":" + url.port;
+    }
+
+    // Set Basic Auth if necessary
+    if (settings.user) {
+      if (typeof settings.password === "undefined") {
+        settings.password = "";
+      }
+      var authBuf = new Buffer(settings.user + ":" + settings.password);
+      headers.Authorization = "Basic " + authBuf.toString("base64");
+    }
+
+    // Set content length header
+    if (settings.method === "GET" || settings.method === "HEAD") {
+      data = null;
+    } else if (data) {
+      headers["Content-Length"] = Buffer.isBuffer(data) ? data.length : Buffer.byteLength(data);
+
+      if (!headers["Content-Type"]) {
+        headers["Content-Type"] = "text/plain;charset=UTF-8";
+      }
+    } else if (settings.method === "POST") {
+      // For a post with no data set Content-Length: 0.
+      // This is required by buggy servers that don't meet the specs.
+      headers["Content-Length"] = 0;
+    }
+
+    var options = {
+      host: host,
+      port: port,
+      path: uri,
+      method: settings.method,
+      headers: headers,
+      agent: false,
+      withCredentials: self.withCredentials
+    };
+
+    // Reset error flag
+    errorFlag = false;
+
+    // Handle async requests
+    if (settings.async) {
+      // Use the proper protocol
+      var doRequest = ssl ? https.request : http.request;
+
+      // Request is being sent, set send flag
+      sendFlag = true;
+
+      // As per spec, this is called here for historical reasons.
+      self.dispatchEvent("readystatechange");
+
+      // Handler for the response
+      var responseHandler = function responseHandler(resp) {
+        // Set response var to the response we got back
+        // This is so it remains accessable outside this scope
+        response = resp;
+        // Check for redirect
+        // @TODO Prevent looped redirects
+        if (response.statusCode === 301 || response.statusCode === 302 || response.statusCode === 303 || response.statusCode === 307) {
+          // Change URL to the redirect location
+          settings.url = response.headers.location;
+          var url = Url.parse(settings.url);
+          // Set host var in case it's used later
+          host = url.hostname;
+          // Options for the new request
+          var newOptions = {
+            hostname: url.hostname,
+            port: url.port,
+            path: url.path,
+            method: response.statusCode === 303 ? "GET" : settings.method,
+            headers: headers,
+            withCredentials: self.withCredentials
+          };
+
+          // Issue the new request
+          request = doRequest(newOptions, responseHandler).on("error", errorHandler);
+          request.end();
+          // @TODO Check if an XHR event needs to be fired here
+          return;
+        }
+
+        response.setEncoding("utf8");
+
+        setState(self.HEADERS_RECEIVED);
+        self.status = response.statusCode;
+
+        response.on("data", function(chunk) {
+          // Make sure there's some data
+          if (chunk) {
+            self.responseText += chunk;
+          }
+          // Don't emit state changes if the connection has been aborted.
+          if (sendFlag) {
+            setState(self.LOADING);
+          }
+        });
+
+        response.on("end", function() {
+          if (sendFlag) {
+            // Discard the end event if the connection has been aborted
+            setState(self.DONE);
+            sendFlag = false;
+          }
+        });
+
+        response.on("error", function(error) {
+          self.handleError(error);
+        });
+      };
+
+      // Error handler for the request
+      var errorHandler = function errorHandler(error) {
+        self.handleError(error);
+      };
+
+      // Create the request
+      request = doRequest(options, responseHandler).on("error", errorHandler);
+
+      // Node 0.4 and later won't accept empty data. Make sure it's needed.
+      if (data) {
+        request.write(data);
+      }
+
+      request.end();
+
+      self.dispatchEvent("loadstart");
+    } else { // Synchronous
+      // Create a temporary file for communication with the other Node process
+      var contentFile = ".node-xmlhttprequest-content-" + process.pid;
+      var syncFile = ".node-xmlhttprequest-sync-" + process.pid;
+      fs.writeFileSync(syncFile, "", "utf8");
+      // The async request the other Node process executes
+      var execString = "var http = require('http'), https = require('https'), fs = require('fs');"
+        + "var doRequest = http" + (ssl ? "s" : "") + ".request;"
+        + "var options = " + JSON.stringify(options) + ";"
+        + "var responseText = '';"
+        + "var req = doRequest(options, function(response) {"
+        + "response.setEncoding('utf8');"
+        + "response.on('data', function(chunk) {"
+        + "  responseText += chunk;"
+        + "});"
+        + "response.on('end', function() {"
+        + "fs.writeFileSync('" + contentFile + "', JSON.stringify({err: null, data: {statusCode: response.statusCode, headers: response.headers, text: responseText}}), 'utf8');"
+        + "fs.unlinkSync('" + syncFile + "');"
+        + "});"
+        + "response.on('error', function(error) {"
+        + "fs.writeFileSync('" + contentFile + "', JSON.stringify({err: error}), 'utf8');"
+        + "fs.unlinkSync('" + syncFile + "');"
+        + "});"
+        + "}).on('error', function(error) {"
+        + "fs.writeFileSync('" + contentFile + "', JSON.stringify({err: error}), 'utf8');"
+        + "fs.unlinkSync('" + syncFile + "');"
+        + "});"
+        + (data ? "req.write('" + JSON.stringify(data).slice(1,-1).replace(/'/g, "\\'") + "');":"")
+        + "req.end();";
+      // Start the other Node Process, executing this string
+      var syncProc = spawn(process.argv[0], ["-e", execString]);
+      while(fs.existsSync(syncFile)) {
+        // Wait while the sync file is empty
+      }
+      var resp = JSON.parse(fs.readFileSync(contentFile, 'utf8'));
+      // Kill the child process once the file has data
+      syncProc.stdin.end();
+      // Remove the temporary file
+      fs.unlinkSync(contentFile);
+
+      if (resp.err) {
+        self.handleError(resp.err);
+      } else {
+        response = resp.data;
+        self.status = resp.data.statusCode;
+        self.responseText = resp.data.text;
+        setState(self.DONE);
+      }
+    }
+  };
+
+  /**
+   * Called when an error is encountered to deal with it.
+   */
+  this.handleError = function(error) {
+    this.status = 0;
+    this.statusText = error;
+    this.responseText = error.stack;
+    errorFlag = true;
+    setState(this.DONE);
+    this.dispatchEvent('error');
+  };
+
+  /**
+   * Aborts a request.
+   */
+  this.abort = function() {
+    if (request) {
+      request.abort();
+      request = null;
+    }
+
+    headers = defaultHeaders;
+    this.status = 0;
+    this.responseText = "";
+    this.responseXML = "";
+
+    errorFlag = true;
+
+    if (this.readyState !== this.UNSENT
+        && (this.readyState !== this.OPENED || sendFlag)
+        && this.readyState !== this.DONE) {
+      sendFlag = false;
+      setState(this.DONE);
+    }
+    this.readyState = this.UNSENT;
+    this.dispatchEvent('abort');
+  };
+
+  /**
+   * Adds an event listener. Preferred method of binding to events.
+   */
+  this.addEventListener = function(event, callback) {
+    if (!(event in listeners)) {
+      listeners[event] = [];
+    }
+    // Currently allows duplicate callbacks. Should it?
+    listeners[event].push(callback);
+  };
+
+  /**
+   * Remove an event callback that has already been bound.
+   * Only works on the matching funciton, cannot be a copy.
+   */
+  this.removeEventListener = function(event, callback) {
+    if (event in listeners) {
+      // Filter will return a new array with the callback removed
+      listeners[event] = listeners[event].filter(function(ev) {
+        return ev !== callback;
+      });
+    }
+  };
+
+  /**
+   * Dispatch any events, including both "on" methods and events attached using addEventListener.
+   */
+  this.dispatchEvent = function(event) {
+    if (typeof self["on" + event] === "function") {
+      self["on" + event]();
+    }
+    if (event in listeners) {
+      for (var i = 0, len = listeners[event].length; i < len; i++) {
+        listeners[event][i].call(self);
+      }
+    }
+  };
+
+  /**
+   * Changes readyState and calls onreadystatechange.
+   *
+   * @param int state New state
+   */
+  var setState = function(state) {
+    if (state == self.LOADING || self.readyState !== state) {
+      self.readyState = state;
+
+      if (settings.async || self.readyState < self.OPENED || self.readyState === self.DONE) {
+        self.dispatchEvent("readystatechange");
+      }
+
+      if (self.readyState === self.DONE && !errorFlag) {
+        self.dispatchEvent("load");
+        // @TODO figure out InspectorInstrumentation::didLoadXHR(cookie)
+        self.dispatchEvent("loadend");
+      }
+    }
+  };
+};
+
+
+/***/ }),
+/* 94 */
 /***/ (function(module, exports) {
 
-(function (global, undefined) {
-    "use strict";
+module.exports = require("url");
 
-    if (global.setImmediate) {
-        return;
+/***/ }),
+/* 95 */
+/***/ (function(module, exports) {
+
+module.exports = require("child_process");
+
+/***/ }),
+/* 96 */
+/***/ (function(module, exports) {
+
+module.exports = require("fs");
+
+/***/ }),
+/* 97 */
+/***/ (function(module, exports) {
+
+module.exports = require("http");
+
+/***/ }),
+/* 98 */
+/***/ (function(module, exports) {
+
+module.exports = require("https");
+
+/***/ }),
+/* 99 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var base_provider_1 = __webpack_require__(29);
+var bytes_1 = __webpack_require__(4);
+var properties_1 = __webpack_require__(5);
+var web_1 = __webpack_require__(31);
+var errors = __importStar(__webpack_require__(3));
+///////////////////////////////
+// The transaction has already been sanitized by the calls in Provider
+function getTransactionString(transaction) {
+    var result = [];
+    for (var key in transaction) {
+        if (transaction[key] == null) {
+            continue;
+        }
+        var value = bytes_1.hexlify(transaction[key]);
+        if ({ gasLimit: true, gasPrice: true, nonce: true, value: true }[key]) {
+            value = bytes_1.hexStripZeros(value);
+        }
+        result.push(key + '=' + value);
     }
-
-    var nextHandle = 1; // Spec says greater than zero
-    var tasksByHandle = {};
-    var currentlyRunningATask = false;
-    var doc = global.document;
-    var setImmediate;
-
-    function addFromSetImmediateArguments(args) {
-        tasksByHandle[nextHandle] = partiallyApplied.apply(undefined, args);
-        return nextHandle++;
+    return result.join('&');
+}
+function getResult(result) {
+    // getLogs, getHistory have weird success responses
+    if (result.status == 0 && (result.message === 'No records found' || result.message === 'No transactions found')) {
+        return result.result;
     }
-
-    // This function accepts the same arguments as setImmediate, but
-    // returns a function that requires no arguments.
-    function partiallyApplied(handler) {
-        var args = [].slice.call(arguments, 1);
-        return function() {
-            if (typeof handler === "function") {
-                handler.apply(undefined, args);
-            } else {
-                (new Function("" + handler))();
-            }
+    if (result.status != 1 || result.message != 'OK') {
+        // @TODO: not any
+        var error = new Error('invalid response');
+        error.result = JSON.stringify(result);
+        throw error;
+    }
+    return result.result;
+}
+function getJsonResult(result) {
+    if (result.jsonrpc != '2.0') {
+        // @TODO: not any
+        var error = new Error('invalid response');
+        error.result = JSON.stringify(result);
+        throw error;
+    }
+    if (result.error) {
+        // @TODO: not any
+        var error = new Error(result.error.message || 'unknown error');
+        if (result.error.code) {
+            error.code = result.error.code;
+        }
+        if (result.error.data) {
+            error.data = result.error.data;
+        }
+        throw error;
+    }
+    return result.result;
+}
+// The blockTag was normalized as a string by the Provider pre-perform operations
+function checkLogTag(blockTag) {
+    if (blockTag === 'pending') {
+        throw new Error('pending not supported');
+    }
+    if (blockTag === 'latest') {
+        return blockTag;
+    }
+    return parseInt(blockTag.substring(2), 16);
+}
+var EtherscanProvider = /** @class */ (function (_super) {
+    __extends(EtherscanProvider, _super);
+    function EtherscanProvider(network, apiKey) {
+        var _this = _super.call(this, network) || this;
+        errors.checkNew(_this, EtherscanProvider);
+        var name = 'invalid';
+        if (_this.network) {
+            name = _this.network.name;
+        }
+        var baseUrl = null;
+        switch (name) {
+            case 'homestead':
+                baseUrl = 'https://api.etherscan.io';
+                break;
+            case 'ropsten':
+                baseUrl = 'https://api-ropsten.etherscan.io';
+                break;
+            case 'rinkeby':
+                baseUrl = 'https://api-rinkeby.etherscan.io';
+                break;
+            case 'kovan':
+                baseUrl = 'https://api-kovan.etherscan.io';
+                break;
+            case 'goerli':
+                baseUrl = 'https://api-goerli.etherscan.io';
+                break;
+            default:
+                throw new Error('unsupported network');
+        }
+        properties_1.defineReadOnly(_this, 'baseUrl', baseUrl);
+        properties_1.defineReadOnly(_this, 'apiKey', apiKey);
+        return _this;
+    }
+    EtherscanProvider.prototype.perform = function (method, params) {
+        var _this = this;
+        var url = this.baseUrl;
+        var apiKey = '';
+        if (this.apiKey) {
+            apiKey += '&apikey=' + this.apiKey;
+        }
+        var get = function (url, procFunc) {
+            return web_1.fetchJson(url, null, procFunc || getJsonResult).then(function (result) {
+                _this.emit('debug', {
+                    action: 'perform',
+                    request: url,
+                    response: result,
+                    provider: _this
+                });
+                return result;
+            });
         };
-    }
-
-    function runIfPresent(handle) {
-        // From the spec: "Wait until any invocations of this algorithm started before this one have completed."
-        // So if we're currently running a task, we'll need to delay this invocation.
-        if (currentlyRunningATask) {
-            // Delay by doing a setTimeout. setImmediate was tried instead, but in Firefox 7 it generated a
-            // "too much recursion" error.
-            setTimeout(partiallyApplied(runIfPresent, handle), 0);
-        } else {
-            var task = tasksByHandle[handle];
-            if (task) {
-                currentlyRunningATask = true;
-                try {
-                    task();
-                } finally {
-                    clearImmediate(handle);
-                    currentlyRunningATask = false;
+        switch (method) {
+            case 'getBlockNumber':
+                url += '/api?module=proxy&action=eth_blockNumber' + apiKey;
+                return get(url);
+            case 'getGasPrice':
+                url += '/api?module=proxy&action=eth_gasPrice' + apiKey;
+                return get(url);
+            case 'getBalance':
+                // Returns base-10 result
+                url += '/api?module=account&action=balance&address=' + params.address;
+                url += '&tag=' + params.blockTag + apiKey;
+                return get(url, getResult);
+            case 'getTransactionCount':
+                url += '/api?module=proxy&action=eth_getTransactionCount&address=' + params.address;
+                url += '&tag=' + params.blockTag + apiKey;
+                return get(url);
+            case 'getCode':
+                url += '/api?module=proxy&action=eth_getCode&address=' + params.address;
+                url += '&tag=' + params.blockTag + apiKey;
+                return get(url, getJsonResult);
+            case 'getStorageAt':
+                url += '/api?module=proxy&action=eth_getStorageAt&address=' + params.address;
+                url += '&position=' + params.position;
+                url += '&tag=' + params.blockTag + apiKey;
+                return get(url, getJsonResult);
+            case 'sendTransaction':
+                url += '/api?module=proxy&action=eth_sendRawTransaction&hex=' + params.signedTransaction;
+                url += apiKey;
+                return get(url).catch(function (error) {
+                    if (error.responseText) {
+                        // "Insufficient funds. The account you tried to send transaction from does not have enough funds. Required 21464000000000 and got: 0"
+                        if (error.responseText.toLowerCase().indexOf('insufficient funds') >= 0) {
+                            errors.throwError('insufficient funds', errors.INSUFFICIENT_FUNDS, {});
+                        }
+                        // "Transaction with the same hash was already imported."
+                        if (error.responseText.indexOf('same hash was already imported') >= 0) {
+                            errors.throwError('nonce has already been used', errors.NONCE_EXPIRED, {});
+                        }
+                        // "Transaction gas price is too low. There is another transaction with same nonce in the queue. Try increasing the gas price or incrementing the nonce."
+                        if (error.responseText.indexOf('another transaction with same nonce') >= 0) {
+                            errors.throwError('replacement fee too low', errors.REPLACEMENT_UNDERPRICED, {});
+                        }
+                    }
+                    throw error;
+                });
+            case 'getBlock':
+                if (params.blockTag) {
+                    url += '/api?module=proxy&action=eth_getBlockByNumber&tag=' + params.blockTag;
+                    if (params.includeTransactions) {
+                        url += '&boolean=true';
+                    }
+                    else {
+                        url += '&boolean=false';
+                    }
+                    url += apiKey;
+                    return get(url);
                 }
+                throw new Error('getBlock by blockHash not implmeneted');
+            case 'getTransaction':
+                url += '/api?module=proxy&action=eth_getTransactionByHash&txhash=' + params.transactionHash;
+                url += apiKey;
+                return get(url);
+            case 'getTransactionReceipt':
+                url += '/api?module=proxy&action=eth_getTransactionReceipt&txhash=' + params.transactionHash;
+                url += apiKey;
+                return get(url);
+            case 'call': {
+                var transaction = getTransactionString(params.transaction);
+                if (transaction) {
+                    transaction = '&' + transaction;
+                }
+                url += '/api?module=proxy&action=eth_call' + transaction;
+                //url += '&tag=' + params.blockTag + apiKey;
+                if (params.blockTag !== 'latest') {
+                    throw new Error('EtherscanProvider does not support blockTag for call');
+                }
+                url += apiKey;
+                return get(url);
             }
-        }
-    }
-
-    function clearImmediate(handle) {
-        delete tasksByHandle[handle];
-    }
-
-    function installNextTickImplementation() {
-        setImmediate = function() {
-            var handle = addFromSetImmediateArguments(arguments);
-            process.nextTick(partiallyApplied(runIfPresent, handle));
-            return handle;
-        };
-    }
-
-    function canUsePostMessage() {
-        // The test against `importScripts` prevents this implementation from being installed inside a web worker,
-        // where `global.postMessage` means something completely different and can't be used for this purpose.
-        if (global.postMessage && !global.importScripts) {
-            var postMessageIsAsynchronous = true;
-            var oldOnMessage = global.onmessage;
-            global.onmessage = function() {
-                postMessageIsAsynchronous = false;
-            };
-            global.postMessage("", "*");
-            global.onmessage = oldOnMessage;
-            return postMessageIsAsynchronous;
-        }
-    }
-
-    function installPostMessageImplementation() {
-        // Installs an event handler on `global` for the `message` event: see
-        // * https://developer.mozilla.org/en/DOM/window.postMessage
-        // * http://www.whatwg.org/specs/web-apps/current-work/multipage/comms.html#crossDocumentMessages
-
-        var messagePrefix = "setImmediate$" + Math.random() + "$";
-        var onGlobalMessage = function(event) {
-            if (event.source === global &&
-                typeof event.data === "string" &&
-                event.data.indexOf(messagePrefix) === 0) {
-                runIfPresent(+event.data.slice(messagePrefix.length));
+            case 'estimateGas': {
+                var transaction = getTransactionString(params.transaction);
+                if (transaction) {
+                    transaction = '&' + transaction;
+                }
+                url += '/api?module=proxy&action=eth_estimateGas&' + transaction;
+                url += apiKey;
+                return get(url);
             }
-        };
-
-        if (global.addEventListener) {
-            global.addEventListener("message", onGlobalMessage, false);
-        } else {
-            global.attachEvent("onmessage", onGlobalMessage);
+            case 'getLogs':
+                url += '/api?module=logs&action=getLogs';
+                try {
+                    if (params.filter.fromBlock) {
+                        url += '&fromBlock=' + checkLogTag(params.filter.fromBlock);
+                    }
+                    if (params.filter.toBlock) {
+                        url += '&toBlock=' + checkLogTag(params.filter.toBlock);
+                    }
+                    if (params.filter.blockHash) {
+                        try {
+                            errors.throwError("Etherscan does not support blockHash filters", errors.UNSUPPORTED_OPERATION, {
+                                operation: "getLogs(blockHash)"
+                            });
+                        }
+                        catch (error) {
+                            return Promise.reject(error);
+                        }
+                    }
+                    if (params.filter.address) {
+                        url += '&address=' + params.filter.address;
+                    }
+                    // @TODO: We can handle slightly more complicated logs using the logs API
+                    if (params.filter.topics && params.filter.topics.length > 0) {
+                        if (params.filter.topics.length > 1) {
+                            throw new Error('unsupported topic format');
+                        }
+                        var topic0 = params.filter.topics[0];
+                        if (typeof (topic0) !== 'string' || topic0.length !== 66) {
+                            throw new Error('unsupported topic0 format');
+                        }
+                        url += '&topic0=' + topic0;
+                    }
+                }
+                catch (error) {
+                    return Promise.reject(error);
+                }
+                url += apiKey;
+                var self = this;
+                return get(url, getResult).then(function (logs) {
+                    var txs = {};
+                    var seq = Promise.resolve();
+                    logs.forEach(function (log) {
+                        seq = seq.then(function () {
+                            if (log.blockHash != null) {
+                                return null;
+                            }
+                            log.blockHash = txs[log.transactionHash];
+                            if (log.blockHash == null) {
+                                return self.getTransaction(log.transactionHash).then(function (tx) {
+                                    txs[log.transactionHash] = tx.blockHash;
+                                    log.blockHash = tx.blockHash;
+                                    return null;
+                                });
+                            }
+                            return null;
+                        });
+                    });
+                    return seq.then(function () {
+                        return logs;
+                    });
+                });
+            case 'getEtherPrice':
+                if (this.network.name !== 'homestead') {
+                    return Promise.resolve(0.0);
+                }
+                url += '/api?module=stats&action=ethprice';
+                url += apiKey;
+                return get(url, getResult).then(function (result) {
+                    return parseFloat(result.ethusd);
+                });
+            default:
+                break;
         }
+        return _super.prototype.perform.call(this, method, params);
+    };
+    // @TODO: Allow startBlock and endBlock to be Promises
+    EtherscanProvider.prototype.getHistory = function (addressOrName, startBlock, endBlock) {
+        var _this = this;
+        var url = this.baseUrl;
+        var apiKey = '';
+        if (this.apiKey) {
+            apiKey += '&apikey=' + this.apiKey;
+        }
+        if (startBlock == null) {
+            startBlock = 0;
+        }
+        if (endBlock == null) {
+            endBlock = 99999999;
+        }
+        return this.resolveName(addressOrName).then(function (address) {
+            url += '/api?module=account&action=txlist&address=' + address;
+            url += '&startblock=' + startBlock;
+            url += '&endblock=' + endBlock;
+            url += '&sort=asc' + apiKey;
+            return web_1.fetchJson(url, null, getResult).then(function (result) {
+                _this.emit('debug', {
+                    action: 'getHistory',
+                    request: url,
+                    response: result,
+                    provider: _this
+                });
+                var output = [];
+                result.forEach(function (tx) {
+                    ['contractAddress', 'to'].forEach(function (key) {
+                        if (tx[key] == '') {
+                            delete tx[key];
+                        }
+                    });
+                    if (tx.creates == null && tx.contractAddress != null) {
+                        tx.creates = tx.contractAddress;
+                    }
+                    var item = base_provider_1.BaseProvider.checkTransactionResponse(tx);
+                    if (tx.timeStamp) {
+                        item.timestamp = parseInt(tx.timeStamp);
+                    }
+                    output.push(item);
+                });
+                return output;
+            });
+        });
+    };
+    return EtherscanProvider;
+}(base_provider_1.BaseProvider));
+exports.EtherscanProvider = EtherscanProvider;
 
-        setImmediate = function() {
-            var handle = addFromSetImmediateArguments(arguments);
-            global.postMessage(messagePrefix + handle, "*");
-            return handle;
-        };
+
+/***/ }),
+/* 100 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var base_provider_1 = __webpack_require__(29);
+var errors = __importStar(__webpack_require__(3));
+// Returns:
+//  - true is all networks match
+//  - false if any network is null
+//  - throws if any 2 networks do not match
+function checkNetworks(networks) {
+    var result = true;
+    var check = null;
+    networks.forEach(function (network) {
+        // Null
+        if (network == null) {
+            result = false;
+            return;
+        }
+        // Have nothing to compre to yet
+        if (check == null) {
+            check = network;
+            return;
+        }
+        // Matches!
+        if (check.name === network.name &&
+            check.chainId === network.chainId &&
+            ((check.ensAddress === network.ensAddress) ||
+                (check.ensAddress == null && network.ensAddress == null))) {
+            return;
+        }
+        errors.throwError('provider mismatch', errors.INVALID_ARGUMENT, { arg: 'networks', value: networks });
+    });
+    return result;
+}
+var FallbackProvider = /** @class */ (function (_super) {
+    __extends(FallbackProvider, _super);
+    function FallbackProvider(providers) {
+        var _this = this;
+        if (providers.length === 0) {
+            throw new Error('no providers');
+        }
+        // All networks are ready, we can know the network for certain
+        var ready = checkNetworks(providers.map(function (p) { return p.network; }));
+        if (ready) {
+            _this = _super.call(this, providers[0].network) || this;
+        }
+        else {
+            // The network won't be known until all child providers know
+            var ready_1 = Promise.all(providers.map(function (p) { return p.getNetwork(); })).then(function (networks) {
+                if (!checkNetworks(networks)) {
+                    errors.throwError('getNetwork returned null', errors.UNKNOWN_ERROR, {});
+                }
+                return networks[0];
+            });
+            _this = _super.call(this, ready_1) || this;
+        }
+        errors.checkNew(_this, FallbackProvider);
+        // Preserve a copy, so we don't get mutated
+        _this._providers = providers.slice(0);
+        return _this;
     }
-
-    function installMessageChannelImplementation() {
-        var channel = new MessageChannel();
-        channel.port1.onmessage = function(event) {
-            var handle = event.data;
-            runIfPresent(handle);
-        };
-
-        setImmediate = function() {
-            var handle = addFromSetImmediateArguments(arguments);
-            channel.port2.postMessage(handle);
-            return handle;
-        };
-    }
-
-    function installReadyStateChangeImplementation() {
-        var html = doc.documentElement;
-        setImmediate = function() {
-            var handle = addFromSetImmediateArguments(arguments);
-            // Create a <script> element; its readystatechange event will be fired asynchronously once it is inserted
-            // into the document. Do so, thus queuing up the task. Remember to clean up once it's been called.
-            var script = doc.createElement("script");
-            script.onreadystatechange = function () {
-                runIfPresent(handle);
-                script.onreadystatechange = null;
-                html.removeChild(script);
-                script = null;
-            };
-            html.appendChild(script);
-            return handle;
-        };
-    }
-
-    function installSetTimeoutImplementation() {
-        setImmediate = function() {
-            var handle = addFromSetImmediateArguments(arguments);
-            setTimeout(partiallyApplied(runIfPresent, handle), 0);
-            return handle;
-        };
-    }
-
-    // If supported, we should attach to the prototype of global, since that is where setTimeout et al. live.
-    var attachTo = Object.getPrototypeOf && Object.getPrototypeOf(global);
-    attachTo = attachTo && attachTo.setTimeout ? attachTo : global;
-
-    // Don't get fooled by e.g. browserify environments.
-    if ({}.toString.call(global.process) === "[object process]") {
-        // For Node.js before 0.9
-        installNextTickImplementation();
-
-    } else if (canUsePostMessage()) {
-        // For non-IE10 modern browsers
-        installPostMessageImplementation();
-
-    } else if (global.MessageChannel) {
-        // For web workers, where supported
-        installMessageChannelImplementation();
-
-    } else if (doc && "onreadystatechange" in doc.createElement("script")) {
-        // For IE 6–8
-        installReadyStateChangeImplementation();
-
-    } else {
-        // For older browsers
-        installSetTimeoutImplementation();
-    }
-
-    attachTo.setImmediate = setImmediate;
-    attachTo.clearImmediate = clearImmediate;
-}(typeof self === "undefined" ? typeof global === "undefined" ? this : global : self));
+    Object.defineProperty(FallbackProvider.prototype, "providers", {
+        get: function () {
+            // Return a copy, so we don't get mutated
+            return this._providers.slice(0);
+        },
+        enumerable: true,
+        configurable: true
+    });
+    FallbackProvider.prototype.perform = function (method, params) {
+        // Creates a copy of the providers array
+        var providers = this.providers;
+        return new Promise(function (resolve, reject) {
+            var firstError = null;
+            function next() {
+                if (!providers.length) {
+                    reject(firstError);
+                    return;
+                }
+                var provider = providers.shift();
+                provider.perform(method, params).then(function (result) {
+                    return resolve(result);
+                }).catch(function (error) {
+                    if (!firstError) {
+                        firstError = error;
+                    }
+                    setTimeout(next, 0);
+                });
+            }
+            next();
+        });
+    };
+    return FallbackProvider;
+}(base_provider_1.BaseProvider));
+exports.FallbackProvider = FallbackProvider;
 
 
 /***/ }),
 /* 101 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var net_1 = __importDefault(__webpack_require__(102));
+var json_rpc_provider_1 = __webpack_require__(32);
+var properties_1 = __webpack_require__(5);
+var errors = __importStar(__webpack_require__(3));
+var IpcProvider = /** @class */ (function (_super) {
+    __extends(IpcProvider, _super);
+    function IpcProvider(path, network) {
+        var _this = this;
+        if (path == null) {
+            errors.throwError('missing path', errors.MISSING_ARGUMENT, {
+                argument: 'path'
+            });
+        }
+        _this = _super.call(this, 'ipc://' + path, network) || this;
+        errors.checkNew(_this, IpcProvider);
+        properties_1.defineReadOnly(_this, 'path', path);
+        return _this;
+    }
+    // @TODO: Create a connection to the IPC path and use filters instead of polling for block
+    IpcProvider.prototype.send = function (method, params) {
+        // This method is very simple right now. We create a new socket
+        // connection each time, which may be slower, but the main
+        // advantage we are aiming for now is security. This simplifies
+        // multiplexing requests (since we do not need to multiplex).
+        var _this = this;
+        var payload = JSON.stringify({
+            method: method,
+            params: params,
+            id: 42,
+            jsonrpc: "2.0"
+        });
+        return new Promise(function (resolve, reject) {
+            var response = Buffer.alloc(0);
+            var stream = net_1.default.connect(_this.path);
+            stream.on('data', function (data) {
+                response = Buffer.concat([response, data]);
+            });
+            stream.on("end", function () {
+                try {
+                    resolve(JSON.parse(response.toString('utf8')).result);
+                    // @TODO: Better pull apart the error
+                    stream.destroy();
+                }
+                catch (error) {
+                    reject(error);
+                    stream.destroy();
+                }
+            });
+            stream.on('error', function (error) {
+                reject(error);
+                stream.destroy();
+            });
+            stream.write(payload);
+            stream.end();
+        });
+    };
+    return IpcProvider;
+}(json_rpc_provider_1.JsonRpcProvider));
+exports.IpcProvider = IpcProvider;
+
+
+/***/ }),
+/* 102 */
+/***/ (function(module, exports) {
+
+module.exports = require("net");
+
+/***/ }),
+/* 103 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var json_rpc_provider_1 = __webpack_require__(32);
+var bytes_1 = __webpack_require__(4);
+var networks_1 = __webpack_require__(30);
+var properties_1 = __webpack_require__(5);
+var errors = __importStar(__webpack_require__(3));
+var defaultProjectId = "7d0d81d0919f4f05b9ab6634be01ee73";
+var InfuraProvider = /** @class */ (function (_super) {
+    __extends(InfuraProvider, _super);
+    function InfuraProvider(network, projectId) {
+        var _this = this;
+        var standard = networks_1.getNetwork((network == null) ? 'homestead' : network);
+        if (projectId == null) {
+            projectId = defaultProjectId;
+        }
+        var host = null;
+        switch (standard.name) {
+            case 'homestead':
+                host = 'mainnet.infura.io';
+                break;
+            case 'ropsten':
+                host = 'ropsten.infura.io';
+                break;
+            case 'rinkeby':
+                host = 'rinkeby.infura.io';
+                break;
+            case 'goerli':
+                host = 'goerli.infura.io';
+                break;
+            case 'kovan':
+                host = 'kovan.infura.io';
+                break;
+            default:
+                errors.throwError('unsupported network', errors.INVALID_ARGUMENT, {
+                    argument: "network",
+                    value: network
+                });
+        }
+        // New-style Project ID
+        if (bytes_1.isHexString("0x" + projectId, 16)) {
+            _this = _super.call(this, 'https://' + host + '/v3/' + projectId, standard) || this;
+            properties_1.defineReadOnly(_this, 'apiAccessToken', null);
+            properties_1.defineReadOnly(_this, 'projectId', projectId);
+            // Legacy API Access Token
+        }
+        else {
+            _this = _super.call(this, 'https://' + host + '/' + projectId, standard) || this;
+            properties_1.defineReadOnly(_this, 'apiAccessToken', projectId);
+            properties_1.defineReadOnly(_this, 'projectId', null);
+        }
+        errors.checkNew(_this, InfuraProvider);
+        return _this;
+    }
+    InfuraProvider.prototype._startPending = function () {
+        errors.warn('WARNING: INFURA does not support pending filters');
+    };
+    InfuraProvider.prototype.getSigner = function (address) {
+        return errors.throwError('INFURA does not support signing', errors.UNSUPPORTED_OPERATION, { operation: 'getSigner' });
+    };
+    InfuraProvider.prototype.listAccounts = function () {
+        return Promise.resolve([]);
+    };
+    return InfuraProvider;
+}(json_rpc_provider_1.JsonRpcProvider));
+exports.InfuraProvider = InfuraProvider;
+
+
+/***/ }),
+/* 104 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var json_rpc_provider_1 = __webpack_require__(32);
+var properties_1 = __webpack_require__(5);
+var errors = __importStar(__webpack_require__(3));
+/*
+@TODO
+utils.defineProperty(Web3Signer, 'onchange', {
+
+});
+
+*/
+var Web3Provider = /** @class */ (function (_super) {
+    __extends(Web3Provider, _super);
+    function Web3Provider(web3Provider, network) {
+        var _this = 
+        // HTTP has a host; IPC has a path.
+        _super.call(this, web3Provider.host || web3Provider.path || '', network) || this;
+        errors.checkNew(_this, Web3Provider);
+        if (web3Provider) {
+            if (web3Provider.sendAsync) {
+                _this._sendAsync = web3Provider.sendAsync.bind(web3Provider);
+            }
+            else if (web3Provider.send) {
+                _this._sendAsync = web3Provider.send.bind(web3Provider);
+            }
+        }
+        if (!web3Provider || !_this._sendAsync) {
+            errors.throwError('invalid web3Provider', errors.INVALID_ARGUMENT, { arg: 'web3Provider', value: web3Provider });
+        }
+        properties_1.defineReadOnly(_this, '_web3Provider', web3Provider);
+        return _this;
+    }
+    Web3Provider.prototype.send = function (method, params) {
+        var _this = this;
+        // Metamask complains about eth_sign (and on some versions hangs)
+        if (method == 'eth_sign' && this._web3Provider.isMetaMask) {
+            // https://github.com/ethereum/go-ethereum/wiki/Management-APIs#personal_sign
+            method = 'personal_sign';
+            params = [params[1], params[0]];
+        }
+        return new Promise(function (resolve, reject) {
+            var request = {
+                method: method,
+                params: params,
+                id: 42,
+                jsonrpc: "2.0"
+            };
+            _this._sendAsync(request, function (error, result) {
+                if (error) {
+                    reject(error);
+                    return;
+                }
+                if (result.error) {
+                    // @TODO: not any
+                    var error = new Error(result.error.message);
+                    error.code = result.error.code;
+                    error.data = result.error.data;
+                    reject(error);
+                    return;
+                }
+                resolve(result.result);
+            });
+        });
+    };
+    return Web3Provider;
+}(json_rpc_provider_1.JsonRpcProvider));
+exports.Web3Provider = Web3Provider;
+
+
+/***/ }),
+/* 105 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var abi_coder_1 = __webpack_require__(33);
+exports.AbiCoder = abi_coder_1.AbiCoder;
+exports.defaultAbiCoder = abi_coder_1.defaultAbiCoder;
+exports.formatSignature = abi_coder_1.formatSignature;
+exports.formatParamType = abi_coder_1.formatParamType;
+exports.parseSignature = abi_coder_1.parseSignature;
+exports.parseParamType = abi_coder_1.parseParamType;
+var address_1 = __webpack_require__(10);
+exports.getAddress = address_1.getAddress;
+exports.getContractAddress = address_1.getContractAddress;
+exports.getIcapAddress = address_1.getIcapAddress;
+var base64 = __importStar(__webpack_require__(48));
+exports.base64 = base64;
+var bignumber_1 = __webpack_require__(9);
+exports.BigNumber = bignumber_1.BigNumber;
+exports.bigNumberify = bignumber_1.bigNumberify;
+var bytes_1 = __webpack_require__(4);
+exports.arrayify = bytes_1.arrayify;
+exports.concat = bytes_1.concat;
+exports.hexDataSlice = bytes_1.hexDataSlice;
+exports.hexDataLength = bytes_1.hexDataLength;
+exports.hexlify = bytes_1.hexlify;
+exports.hexStripZeros = bytes_1.hexStripZeros;
+exports.hexZeroPad = bytes_1.hexZeroPad;
+exports.isHexString = bytes_1.isHexString;
+exports.joinSignature = bytes_1.joinSignature;
+exports.padZeros = bytes_1.padZeros;
+exports.splitSignature = bytes_1.splitSignature;
+exports.stripZeros = bytes_1.stripZeros;
+var hash_1 = __webpack_require__(16);
+exports.hashMessage = hash_1.hashMessage;
+exports.id = hash_1.id;
+exports.namehash = hash_1.namehash;
+var HDNode = __importStar(__webpack_require__(23));
+exports.HDNode = HDNode;
+var interface_1 = __webpack_require__(40);
+exports.Interface = interface_1.Interface;
+var json_wallet_1 = __webpack_require__(47);
+exports.getJsonWalletAddress = json_wallet_1.getJsonWalletAddress;
+var keccak256_1 = __webpack_require__(12);
+exports.keccak256 = keccak256_1.keccak256;
+var sha2_1 = __webpack_require__(34);
+exports.sha256 = sha2_1.sha256;
+var solidity_1 = __webpack_require__(106);
+exports.solidityKeccak256 = solidity_1.keccak256;
+exports.solidityPack = solidity_1.pack;
+exports.soliditySha256 = solidity_1.sha256;
+var random_bytes_1 = __webpack_require__(35);
+exports.randomBytes = random_bytes_1.randomBytes;
+var networks_1 = __webpack_require__(30);
+exports.getNetwork = networks_1.getNetwork;
+var properties_1 = __webpack_require__(5);
+exports.checkProperties = properties_1.checkProperties;
+exports.deepCopy = properties_1.deepCopy;
+exports.defineReadOnly = properties_1.defineReadOnly;
+exports.resolveProperties = properties_1.resolveProperties;
+exports.shallowCopy = properties_1.shallowCopy;
+var RLP = __importStar(__webpack_require__(21));
+exports.RLP = RLP;
+var secp256k1_1 = __webpack_require__(24);
+exports.computeAddress = secp256k1_1.computeAddress;
+exports.computePublicKey = secp256k1_1.computePublicKey;
+exports.recoverAddress = secp256k1_1.recoverAddress;
+exports.recoverPublicKey = secp256k1_1.recoverPublicKey;
+exports.verifyMessage = secp256k1_1.verifyMessage;
+var signing_key_1 = __webpack_require__(36);
+exports.SigningKey = signing_key_1.SigningKey;
+var transaction_1 = __webpack_require__(28);
+exports.populateTransaction = transaction_1.populateTransaction;
+var transaction_2 = __webpack_require__(28);
+exports.parseTransaction = transaction_2.parse;
+exports.serializeTransaction = transaction_2.serialize;
+var utf8_1 = __webpack_require__(6);
+exports.formatBytes32String = utf8_1.formatBytes32String;
+exports.parseBytes32String = utf8_1.parseBytes32String;
+exports.toUtf8Bytes = utf8_1.toUtf8Bytes;
+exports.toUtf8String = utf8_1.toUtf8String;
+var units_1 = __webpack_require__(107);
+exports.commify = units_1.commify;
+exports.formatEther = units_1.formatEther;
+exports.parseEther = units_1.parseEther;
+exports.formatUnits = units_1.formatUnits;
+exports.parseUnits = units_1.parseUnits;
+var web_1 = __webpack_require__(31);
+exports.fetchJson = web_1.fetchJson;
+////////////////////////
+// Enums
+var hmac_1 = __webpack_require__(43);
+exports.SupportedAlgorithms = hmac_1.SupportedAlgorithms;
+var utf8_2 = __webpack_require__(6);
+exports.UnicodeNormalizationForm = utf8_2.UnicodeNormalizationForm;
+var wordlist_1 = __webpack_require__(13);
+exports.Wordlist = wordlist_1.Wordlist;
+
+
+/***/ }),
+/* 106 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var bignumber_1 = __webpack_require__(9);
+var bytes_1 = __webpack_require__(4);
+var utf8_1 = __webpack_require__(6);
+var keccak256_1 = __webpack_require__(12);
+var sha2_1 = __webpack_require__(34);
+var regexBytes = new RegExp("^bytes([0-9]+)$");
+var regexNumber = new RegExp("^(u?int)([0-9]*)$");
+var regexArray = new RegExp("^(.*)\\[([0-9]*)\\]$");
+var Zeros = '0000000000000000000000000000000000000000000000000000000000000000';
+function _pack(type, value, isArray) {
+    switch (type) {
+        case 'address':
+            if (isArray) {
+                return bytes_1.padZeros(value, 32);
+            }
+            return bytes_1.arrayify(value);
+        case 'string':
+            return utf8_1.toUtf8Bytes(value);
+        case 'bytes':
+            return bytes_1.arrayify(value);
+        case 'bool':
+            value = (value ? '0x01' : '0x00');
+            if (isArray) {
+                return bytes_1.padZeros(value, 32);
+            }
+            return bytes_1.arrayify(value);
+    }
+    var match = type.match(regexNumber);
+    if (match) {
+        //var signed = (match[1] === 'int')
+        var size = parseInt(match[2] || "256");
+        if ((size % 8 != 0) || size === 0 || size > 256) {
+            throw new Error('invalid number type - ' + type);
+        }
+        if (isArray) {
+            size = 256;
+        }
+        value = bignumber_1.bigNumberify(value).toTwos(size);
+        return bytes_1.padZeros(value, size / 8);
+    }
+    match = type.match(regexBytes);
+    if (match) {
+        var size = parseInt(match[1]);
+        if (String(size) != match[1] || size === 0 || size > 32) {
+            throw new Error('invalid number type - ' + type);
+        }
+        if (bytes_1.arrayify(value).byteLength !== size) {
+            throw new Error('invalid value for ' + type);
+        }
+        if (isArray) {
+            return bytes_1.arrayify((value + Zeros).substring(0, 66));
+        }
+        return value;
+    }
+    match = type.match(regexArray);
+    if (match && Array.isArray(value)) {
+        var baseType = match[1];
+        var count = parseInt(match[2] || String(value.length));
+        if (count != value.length) {
+            throw new Error('invalid value for ' + type);
+        }
+        var result = [];
+        value.forEach(function (value) {
+            result.push(_pack(baseType, value, true));
+        });
+        return bytes_1.concat(result);
+    }
+    throw new Error('unknown type - ' + type);
+}
+// @TODO: Array Enum
+function pack(types, values) {
+    if (types.length != values.length) {
+        throw new Error('type/value count mismatch');
+    }
+    var tight = [];
+    types.forEach(function (type, index) {
+        tight.push(_pack(type, values[index]));
+    });
+    return bytes_1.hexlify(bytes_1.concat(tight));
+}
+exports.pack = pack;
+function keccak256(types, values) {
+    return keccak256_1.keccak256(pack(types, values));
+}
+exports.keccak256 = keccak256;
+function sha256(types, values) {
+    return sha2_1.sha256(pack(types, values));
+}
+exports.sha256 = sha256;
+
+
+/***/ }),
+/* 107 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var constants_1 = __webpack_require__(15);
+var errors = __importStar(__webpack_require__(3));
+var bignumber_1 = __webpack_require__(9);
+var names = [
+    'wei',
+    'kwei',
+    'Mwei',
+    'Gwei',
+    'szabo',
+    'finney',
+    'ether',
+];
+var unitInfos = {};
+function _getUnitInfo(value) {
+    return {
+        decimals: value.length - 1,
+        tenPower: bignumber_1.bigNumberify(value)
+    };
+}
+// Build cache of common units
+(function () {
+    // Cache the common units
+    var value = '1';
+    names.forEach(function (name) {
+        var info = _getUnitInfo(value);
+        unitInfos[name.toLowerCase()] = info;
+        unitInfos[String(info.decimals)] = info;
+        value += '000';
+    });
+})();
+function getUnitInfo(name) {
+    // Try the cache
+    var info = unitInfos[String(name).toLowerCase()];
+    if (!info && typeof (name) === 'number' && parseInt(String(name)) == name && name >= 0 && name <= 256) {
+        var value = '1';
+        for (var i = 0; i < name; i++) {
+            value += '0';
+        }
+        info = _getUnitInfo(value);
+    }
+    // Make sure we got something
+    if (!info) {
+        errors.throwError('invalid unitType', errors.INVALID_ARGUMENT, { argument: 'name', value: name });
+    }
+    return info;
+}
+// Some environments have issues with RegEx that contain back-tracking, so we cannot
+// use them.
+function commify(value) {
+    var comps = String(value).split('.');
+    if (comps.length > 2 || !comps[0].match(/^-?[0-9]*$/) || (comps[1] && !comps[1].match(/^[0-9]*$/)) || value === '.' || value === '-.') {
+        errors.throwError('invalid value', errors.INVALID_ARGUMENT, { argument: 'value', value: value });
+    }
+    // Make sure we have at least one whole digit (0 if none)
+    var whole = comps[0];
+    var negative = '';
+    if (whole.substring(0, 1) === '-') {
+        negative = '-';
+        whole = whole.substring(1);
+    }
+    // Make sure we have at least 1 whole digit with no leading zeros
+    while (whole.substring(0, 1) === '0') {
+        whole = whole.substring(1);
+    }
+    if (whole === '') {
+        whole = '0';
+    }
+    var suffix = '';
+    if (comps.length === 2) {
+        suffix = '.' + (comps[1] || '0');
+    }
+    var formatted = [];
+    while (whole.length) {
+        if (whole.length <= 3) {
+            formatted.unshift(whole);
+            break;
+        }
+        else {
+            var index = whole.length - 3;
+            formatted.unshift(whole.substring(index));
+            whole = whole.substring(0, index);
+        }
+    }
+    return negative + formatted.join(',') + suffix;
+}
+exports.commify = commify;
+function formatUnits(value, unitType) {
+    var unitInfo = getUnitInfo(unitType);
+    // Make sure wei is a big number (convert as necessary)
+    value = bignumber_1.bigNumberify(value);
+    var negative = value.lt(constants_1.Zero);
+    if (negative) {
+        value = value.mul(constants_1.NegativeOne);
+    }
+    var fraction = value.mod(unitInfo.tenPower).toString();
+    while (fraction.length < unitInfo.decimals) {
+        fraction = '0' + fraction;
+    }
+    // Strip training 0
+    fraction = fraction.match(/^([0-9]*[1-9]|0)(0*)/)[1];
+    var whole = value.div(unitInfo.tenPower).toString();
+    value = whole + '.' + fraction;
+    if (negative) {
+        value = '-' + value;
+    }
+    return value;
+}
+exports.formatUnits = formatUnits;
+function parseUnits(value, unitType) {
+    if (unitType == null) {
+        unitType = 18;
+    }
+    var unitInfo = getUnitInfo(unitType);
+    if (typeof (value) !== 'string' || !value.match(/^-?[0-9.,]+$/)) {
+        errors.throwError('invalid decimal value', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+    }
+    if (unitInfo.decimals === 0) {
+        return bignumber_1.bigNumberify(value);
+    }
+    // Is it negative?
+    var negative = (value.substring(0, 1) === '-');
+    if (negative) {
+        value = value.substring(1);
+    }
+    if (value === '.') {
+        errors.throwError('missing value', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+    }
+    // Split it into a whole and fractional part
+    var comps = value.split('.');
+    if (comps.length > 2) {
+        errors.throwError('too many decimal points', errors.INVALID_ARGUMENT, { arg: 'value', value: value });
+    }
+    var whole = comps[0], fraction = comps[1];
+    if (!whole) {
+        whole = '0';
+    }
+    if (!fraction) {
+        fraction = '0';
+    }
+    // Prevent underflow
+    if (fraction.length > unitInfo.decimals) {
+        errors.throwError('underflow occurred', errors.NUMERIC_FAULT, { operation: 'division', fault: "underflow" });
+    }
+    // Fully pad the string with zeros to get to wei
+    while (fraction.length < unitInfo.decimals) {
+        fraction += '0';
+    }
+    var wholeValue = bignumber_1.bigNumberify(whole);
+    var fractionValue = bignumber_1.bigNumberify(fraction);
+    var wei = (wholeValue.mul(unitInfo.tenPower)).add(fractionValue);
+    if (negative) {
+        wei = wei.mul(constants_1.NegativeOne);
+    }
+    return wei;
+}
+exports.parseUnits = parseUnits;
+function formatEther(wei) {
+    return formatUnits(wei, 18);
+}
+exports.formatEther = formatEther;
+function parseEther(ether) {
+    return parseUnits(ether, 18);
+}
+exports.parseEther = parseEther;
+
+
+/***/ }),
+/* 108 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var lang_en_1 = __webpack_require__(41);
+var lang_es_1 = __webpack_require__(109);
+var lang_fr_1 = __webpack_require__(110);
+var lang_ja_1 = __webpack_require__(111);
+var lang_ko_1 = __webpack_require__(112);
+var lang_it_1 = __webpack_require__(113);
+var lang_zh_1 = __webpack_require__(114);
+var en = lang_en_1.langEn;
+exports.en = en;
+var es = lang_es_1.langEs;
+exports.es = es;
+var fr = lang_fr_1.langFr;
+exports.fr = fr;
+var it = lang_it_1.langIt;
+exports.it = it;
+var ja = lang_ja_1.langJa;
+exports.ja = ja;
+var ko = lang_ko_1.langKo;
+exports.ko = ko;
+var zh = lang_zh_1.langZhCn;
+exports.zh = zh;
+var zh_cn = lang_zh_1.langZhCn;
+exports.zh_cn = zh_cn;
+var zh_tw = lang_zh_1.langZhTw;
+exports.zh_tw = zh_tw;
+
+
+/***/ }),
+/* 109 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+var wordlist_1 = __webpack_require__(13);
+var utf8_1 = __webpack_require__(6);
+var errors_1 = __webpack_require__(3);
+var words = "A/bacoAbdomenAbejaAbiertoAbogadoAbonoAbortoAbrazoAbrirAbueloAbusoAcabarAcademiaAccesoAccio/nAceiteAcelgaAcentoAceptarA/cidoAclararAcne/AcogerAcosoActivoActoActrizActuarAcudirAcuerdoAcusarAdictoAdmitirAdoptarAdornoAduanaAdultoAe/reoAfectarAficio/nAfinarAfirmarA/gilAgitarAgoni/aAgostoAgotarAgregarAgrioAguaAgudoA/guilaAgujaAhogoAhorroAireAislarAjedrezAjenoAjusteAlacra/nAlambreAlarmaAlbaA/lbumAlcaldeAldeaAlegreAlejarAlertaAletaAlfilerAlgaAlgodo/nAliadoAlientoAlivioAlmaAlmejaAlmi/barAltarAltezaAltivoAltoAlturaAlumnoAlzarAmableAmanteAmapolaAmargoAmasarA/mbarA/mbitoAmenoAmigoAmistadAmorAmparoAmplioAnchoAncianoAnclaAndarAnde/nAnemiaA/nguloAnilloA/nimoAni/sAnotarAntenaAntiguoAntojoAnualAnularAnuncioA~adirA~ejoA~oApagarAparatoApetitoApioAplicarApodoAporteApoyoAprenderAprobarApuestaApuroAradoAra~aArarA/rbitroA/rbolArbustoArchivoArcoArderArdillaArduoA/reaA/ridoAriesArmoni/aArne/sAromaArpaArpo/nArregloArrozArrugaArteArtistaAsaAsadoAsaltoAscensoAsegurarAseoAsesorAsientoAsiloAsistirAsnoAsombroA/speroAstillaAstroAstutoAsumirAsuntoAtajoAtaqueAtarAtentoAteoA/ticoAtletaA/tomoAtraerAtrozAtu/nAudazAudioAugeAulaAumentoAusenteAutorAvalAvanceAvaroAveAvellanaAvenaAvestruzAvio/nAvisoAyerAyudaAyunoAzafra/nAzarAzoteAzu/carAzufreAzulBabaBaborBacheBahi/aBaileBajarBalanzaBalco/nBaldeBambu/BancoBandaBa~oBarbaBarcoBarnizBarroBa/sculaBasto/nBasuraBatallaBateri/aBatirBatutaBau/lBazarBebe/BebidaBelloBesarBesoBestiaBichoBienBingoBlancoBloqueBlusaBoaBobinaBoboBocaBocinaBodaBodegaBoinaBolaBoleroBolsaBombaBondadBonitoBonoBonsa/iBordeBorrarBosqueBoteBoti/nBo/vedaBozalBravoBrazoBrechaBreveBrilloBrincoBrisaBrocaBromaBronceBroteBrujaBruscoBrutoBuceoBucleBuenoBueyBufandaBufo/nBu/hoBuitreBultoBurbujaBurlaBurroBuscarButacaBuzo/nCaballoCabezaCabinaCabraCacaoCada/verCadenaCaerCafe/Cai/daCaima/nCajaCajo/nCalCalamarCalcioCaldoCalidadCalleCalmaCalorCalvoCamaCambioCamelloCaminoCampoCa/ncerCandilCanelaCanguroCanicaCantoCa~aCa~o/nCaobaCaosCapazCapita/nCapoteCaptarCapuchaCaraCarbo/nCa/rcelCaretaCargaCari~oCarneCarpetaCarroCartaCasaCascoCaseroCaspaCastorCatorceCatreCaudalCausaCazoCebollaCederCedroCeldaCe/lebreCelosoCe/lulaCementoCenizaCentroCercaCerdoCerezaCeroCerrarCertezaCe/spedCetroChacalChalecoChampu/ChanclaChapaCharlaChicoChisteChivoChoqueChozaChuletaChuparCiclo/nCiegoCieloCienCiertoCifraCigarroCimaCincoCineCintaCipre/sCircoCiruelaCisneCitaCiudadClamorClanClaroClaseClaveClienteClimaCli/nicaCobreCoccio/nCochinoCocinaCocoCo/digoCodoCofreCogerCoheteCoji/nCojoColaColchaColegioColgarColinaCollarColmoColumnaCombateComerComidaCo/modoCompraCondeConejoCongaConocerConsejoContarCopaCopiaCorazo/nCorbataCorchoCordo/nCoronaCorrerCoserCosmosCostaCra/neoCra/terCrearCrecerCrei/doCremaCri/aCrimenCriptaCrisisCromoCro/nicaCroquetaCrudoCruzCuadroCuartoCuatroCuboCubrirCucharaCuelloCuentoCuerdaCuestaCuevaCuidarCulebraCulpaCultoCumbreCumplirCunaCunetaCuotaCupo/nCu/pulaCurarCuriosoCursoCurvaCutisDamaDanzaDarDardoDa/tilDeberDe/bilDe/cadaDecirDedoDefensaDefinirDejarDelfi/nDelgadoDelitoDemoraDensoDentalDeporteDerechoDerrotaDesayunoDeseoDesfileDesnudoDestinoDesvi/oDetalleDetenerDeudaDi/aDiabloDiademaDiamanteDianaDiarioDibujoDictarDienteDietaDiezDifi/cilDignoDilemaDiluirDineroDirectoDirigirDiscoDise~oDisfrazDivaDivinoDobleDoceDolorDomingoDonDonarDoradoDormirDorsoDosDosisDrago/nDrogaDuchaDudaDueloDue~oDulceDu/oDuqueDurarDurezaDuroE/banoEbrioEcharEcoEcuadorEdadEdicio/nEdificioEditorEducarEfectoEficazEjeEjemploElefanteElegirElementoElevarElipseE/liteElixirElogioEludirEmbudoEmitirEmocio/nEmpateEmpe~oEmpleoEmpresaEnanoEncargoEnchufeEnci/aEnemigoEneroEnfadoEnfermoEnga~oEnigmaEnlaceEnormeEnredoEnsayoEnse~arEnteroEntrarEnvaseEnvi/oE/pocaEquipoErizoEscalaEscenaEscolarEscribirEscudoEsenciaEsferaEsfuerzoEspadaEspejoEspi/aEsposaEspumaEsqui/EstarEsteEstiloEstufaEtapaEternoE/ticaEtniaEvadirEvaluarEventoEvitarExactoExamenExcesoExcusaExentoExigirExilioExistirE/xitoExpertoExplicarExponerExtremoFa/bricaFa/bulaFachadaFa/cilFactorFaenaFajaFaldaFalloFalsoFaltarFamaFamiliaFamosoFarao/nFarmaciaFarolFarsaFaseFatigaFaunaFavorFaxFebreroFechaFelizFeoFeriaFerozFe/rtilFervorFesti/nFiableFianzaFiarFibraFiccio/nFichaFideoFiebreFielFieraFiestaFiguraFijarFijoFilaFileteFilialFiltroFinFincaFingirFinitoFirmaFlacoFlautaFlechaFlorFlotaFluirFlujoFlu/orFobiaFocaFogataFogo/nFolioFolletoFondoFormaForroFortunaForzarFosaFotoFracasoFra/gilFranjaFraseFraudeFrei/rFrenoFresaFri/oFritoFrutaFuegoFuenteFuerzaFugaFumarFuncio/nFundaFurgo/nFuriaFusilFu/tbolFuturoGacelaGafasGaitaGajoGalaGaleri/aGalloGambaGanarGanchoGangaGansoGarajeGarzaGasolinaGastarGatoGavila/nGemeloGemirGenGe/neroGenioGenteGeranioGerenteGermenGestoGiganteGimnasioGirarGiroGlaciarGloboGloriaGolGolfoGolosoGolpeGomaGordoGorilaGorraGotaGoteoGozarGradaGra/ficoGranoGrasaGratisGraveGrietaGrilloGripeGrisGritoGrosorGru/aGruesoGrumoGrupoGuanteGuapoGuardiaGuerraGui/aGui~oGuionGuisoGuitarraGusanoGustarHaberHa/bilHablarHacerHachaHadaHallarHamacaHarinaHazHaza~aHebillaHebraHechoHeladoHelioHembraHerirHermanoHe/roeHervirHieloHierroHi/gadoHigieneHijoHimnoHistoriaHocicoHogarHogueraHojaHombreHongoHonorHonraHoraHormigaHornoHostilHoyoHuecoHuelgaHuertaHuesoHuevoHuidaHuirHumanoHu/medoHumildeHumoHundirHuraca/nHurtoIconoIdealIdiomaI/doloIglesiaIglu/IgualIlegalIlusio/nImagenIma/nImitarImparImperioImponerImpulsoIncapazI/ndiceInerteInfielInformeIngenioInicioInmensoInmuneInnatoInsectoInstanteIntere/sI/ntimoIntuirInu/tilInviernoIraIrisIroni/aIslaIsloteJabali/Jabo/nJamo/nJarabeJardi/nJarraJaulaJazmi/nJefeJeringaJineteJornadaJorobaJovenJoyaJuergaJuevesJuezJugadorJugoJugueteJuicioJuncoJunglaJunioJuntarJu/piterJurarJustoJuvenilJuzgarKiloKoalaLabioLacioLacraLadoLadro/nLagartoLa/grimaLagunaLaicoLamerLa/minaLa/mparaLanaLanchaLangostaLanzaLa/pizLargoLarvaLa/stimaLataLa/texLatirLaurelLavarLazoLealLeccio/nLecheLectorLeerLegio/nLegumbreLejanoLenguaLentoLe~aLeo/nLeopardoLesio/nLetalLetraLeveLeyendaLibertadLibroLicorLi/derLidiarLienzoLigaLigeroLimaLi/miteLimo/nLimpioLinceLindoLi/neaLingoteLinoLinternaLi/quidoLisoListaLiteraLitioLitroLlagaLlamaLlantoLlaveLlegarLlenarLlevarLlorarLloverLluviaLoboLocio/nLocoLocuraLo/gicaLogroLombrizLomoLonjaLoteLuchaLucirLugarLujoLunaLunesLupaLustroLutoLuzMacetaMachoMaderaMadreMaduroMaestroMafiaMagiaMagoMai/zMaldadMaletaMallaMaloMama/MamboMamutMancoMandoManejarMangaManiqui/ManjarManoMansoMantaMa~anaMapaMa/quinaMarMarcoMareaMarfilMargenMaridoMa/rmolMarro/nMartesMarzoMasaMa/scaraMasivoMatarMateriaMatizMatrizMa/ximoMayorMazorcaMechaMedallaMedioMe/dulaMejillaMejorMelenaMelo/nMemoriaMenorMensajeMenteMenu/MercadoMerengueMe/ritoMesMeso/nMetaMeterMe/todoMetroMezclaMiedoMielMiembroMigaMilMilagroMilitarMillo/nMimoMinaMineroMi/nimoMinutoMiopeMirarMisaMiseriaMisilMismoMitadMitoMochilaMocio/nModaModeloMohoMojarMoldeMolerMolinoMomentoMomiaMonarcaMonedaMonjaMontoMo~oMoradaMorderMorenoMorirMorroMorsaMortalMoscaMostrarMotivoMoverMo/vilMozoMuchoMudarMuebleMuelaMuerteMuestraMugreMujerMulaMuletaMultaMundoMu~ecaMuralMuroMu/sculoMuseoMusgoMu/sicaMusloNa/carNacio/nNadarNaipeNaranjaNarizNarrarNasalNatalNativoNaturalNa/useaNavalNaveNavidadNecioNe/ctarNegarNegocioNegroNeo/nNervioNetoNeutroNevarNeveraNichoNidoNieblaNietoNi~ezNi~oNi/tidoNivelNoblezaNocheNo/minaNoriaNormaNorteNotaNoticiaNovatoNovelaNovioNubeNucaNu/cleoNudilloNudoNueraNueveNuezNuloNu/meroNutriaOasisObesoObispoObjetoObraObreroObservarObtenerObvioOcaOcasoOce/anoOchentaOchoOcioOcreOctavoOctubreOcultoOcuparOcurrirOdiarOdioOdiseaOesteOfensaOfertaOficioOfrecerOgroOi/doOi/rOjoOlaOleadaOlfatoOlivoOllaOlmoOlorOlvidoOmbligoOndaOnzaOpacoOpcio/nO/peraOpinarOponerOptarO/pticaOpuestoOracio/nOradorOralO/rbitaOrcaOrdenOrejaO/rganoOrgi/aOrgulloOrienteOrigenOrillaOroOrquestaOrugaOsadi/aOscuroOseznoOsoOstraOto~oOtroOvejaO/vuloO/xidoOxi/genoOyenteOzonoPactoPadrePaellaPa/ginaPagoPai/sPa/jaroPalabraPalcoPaletaPa/lidoPalmaPalomaPalparPanPanalPa/nicoPanteraPa~ueloPapa/PapelPapillaPaquetePararParcelaParedParirParoPa/rpadoParquePa/rrafoPartePasarPaseoPasio/nPasoPastaPataPatioPatriaPausaPautaPavoPayasoPeato/nPecadoPeceraPechoPedalPedirPegarPeinePelarPelda~oPeleaPeligroPellejoPeloPelucaPenaPensarPe~o/nPeo/nPeorPepinoPeque~oPeraPerchaPerderPerezaPerfilPericoPerlaPermisoPerroPersonaPesaPescaPe/simoPesta~aPe/taloPetro/leoPezPezu~aPicarPicho/nPiePiedraPiernaPiezaPijamaPilarPilotoPimientaPinoPintorPinzaPi~aPiojoPipaPirataPisarPiscinaPisoPistaPito/nPizcaPlacaPlanPlataPlayaPlazaPleitoPlenoPlomoPlumaPluralPobrePocoPoderPodioPoemaPoesi/aPoetaPolenPolici/aPolloPolvoPomadaPomeloPomoPompaPonerPorcio/nPortalPosadaPoseerPosiblePostePotenciaPotroPozoPradoPrecozPreguntaPremioPrensaPresoPrevioPrimoPri/ncipePrisio/nPrivarProaProbarProcesoProductoProezaProfesorProgramaProlePromesaProntoPropioPro/ximoPruebaPu/blicoPucheroPudorPuebloPuertaPuestoPulgaPulirPulmo/nPulpoPulsoPumaPuntoPu~alPu~oPupaPupilaPure/QuedarQuejaQuemarQuererQuesoQuietoQui/micaQuinceQuitarRa/banoRabiaRaboRacio/nRadicalRai/zRamaRampaRanchoRangoRapazRa/pidoRaptoRasgoRaspaRatoRayoRazaRazo/nReaccio/nRealidadReba~oReboteRecaerRecetaRechazoRecogerRecreoRectoRecursoRedRedondoReducirReflejoReformaRefra/nRefugioRegaloRegirReglaRegresoRehe/nReinoRei/rRejaRelatoRelevoRelieveRellenoRelojRemarRemedioRemoRencorRendirRentaRepartoRepetirReposoReptilResRescateResinaRespetoRestoResumenRetiroRetornoRetratoReunirReve/sRevistaReyRezarRicoRiegoRiendaRiesgoRifaRi/gidoRigorRinco/nRi~o/nRi/oRiquezaRisaRitmoRitoRizoRobleRoceRociarRodarRodeoRodillaRoerRojizoRojoRomeroRomperRonRoncoRondaRopaRoperoRosaRoscaRostroRotarRubi/RuborRudoRuedaRugirRuidoRuinaRuletaRuloRumboRumorRupturaRutaRutinaSa/badoSaberSabioSableSacarSagazSagradoSalaSaldoSaleroSalirSalmo/nSalo/nSalsaSaltoSaludSalvarSambaSancio/nSandi/aSanearSangreSanidadSanoSantoSapoSaqueSardinaSarte/nSastreSata/nSaunaSaxofo/nSeccio/nSecoSecretoSectaSedSeguirSeisSelloSelvaSemanaSemillaSendaSensorSe~alSe~orSepararSepiaSequi/aSerSerieSermo/nServirSesentaSesio/nSetaSetentaSeveroSexoSextoSidraSiestaSieteSigloSignoSi/labaSilbarSilencioSillaSi/mboloSimioSirenaSistemaSitioSituarSobreSocioSodioSolSolapaSoldadoSoledadSo/lidoSoltarSolucio/nSombraSondeoSonidoSonoroSonrisaSopaSoplarSoporteSordoSorpresaSorteoSoste/nSo/tanoSuaveSubirSucesoSudorSuegraSueloSue~oSuerteSufrirSujetoSulta/nSumarSuperarSuplirSuponerSupremoSurSurcoSure~oSurgirSustoSutilTabacoTabiqueTablaTabu/TacoTactoTajoTalarTalcoTalentoTallaTalo/nTama~oTamborTangoTanqueTapaTapeteTapiaTapo/nTaquillaTardeTareaTarifaTarjetaTarotTarroTartaTatuajeTauroTazaTazo/nTeatroTechoTeclaTe/cnicaTejadoTejerTejidoTelaTele/fonoTemaTemorTemploTenazTenderTenerTenisTensoTeori/aTerapiaTercoTe/rminoTernuraTerrorTesisTesoroTestigoTeteraTextoTezTibioTiburo/nTiempoTiendaTierraTiesoTigreTijeraTildeTimbreTi/midoTimoTintaTi/oTi/picoTipoTiraTiro/nTita/nTi/tereTi/tuloTizaToallaTobilloTocarTocinoTodoTogaToldoTomarTonoTontoToparTopeToqueTo/raxToreroTormentaTorneoToroTorpedoTorreTorsoTortugaTosToscoToserTo/xicoTrabajoTractorTraerTra/ficoTragoTrajeTramoTranceTratoTraumaTrazarTre/bolTreguaTreintaTrenTreparTresTribuTrigoTripaTristeTriunfoTrofeoTrompaTroncoTropaTroteTrozoTrucoTruenoTrufaTuberi/aTuboTuertoTumbaTumorTu/nelTu/nicaTurbinaTurismoTurnoTutorUbicarU/lceraUmbralUnidadUnirUniversoUnoUntarU~aUrbanoUrbeUrgenteUrnaUsarUsuarioU/tilUtopi/aUvaVacaVaci/oVacunaVagarVagoVainaVajillaValeVa/lidoValleValorVa/lvulaVampiroVaraVariarVaro/nVasoVecinoVectorVehi/culoVeinteVejezVelaVeleroVelozVenaVencerVendaVenenoVengarVenirVentaVenusVerVeranoVerboVerdeVeredaVerjaVersoVerterVi/aViajeVibrarVicioVi/ctimaVidaVi/deoVidrioViejoViernesVigorVilVillaVinagreVinoVi~edoVioli/nViralVirgoVirtudVisorVi/speraVistaVitaminaViudoVivazViveroVivirVivoVolca/nVolumenVolverVorazVotarVotoVozVueloVulgarYacerYateYeguaYemaYernoYesoYodoYogaYogurZafiroZanjaZapatoZarzaZonaZorroZumoZurdo";
+var lookup = {};
+var wordlist = null;
+function dropDiacritic(word) {
+    errors_1.checkNormalize();
+    return utf8_1.toUtf8String(Array.prototype.filter.call(utf8_1.toUtf8Bytes(word.normalize('NFD').toLowerCase()), function (c) {
+        return ((c >= 65 && c <= 90) || (c >= 97 && c <= 123));
+    }));
+}
+function expand(word) {
+    var output = [];
+    Array.prototype.forEach.call(utf8_1.toUtf8Bytes(word), function (c) {
+        // Acute accent
+        if (c === 47) {
+            output.push(204);
+            output.push(129);
+            // n-tilde
+        }
+        else if (c === 126) {
+            output.push(110);
+            output.push(204);
+            output.push(131);
+        }
+        else {
+            output.push(c);
+        }
+    });
+    return utf8_1.toUtf8String(output);
+}
+function loadWords(lang) {
+    if (wordlist != null) {
+        return;
+    }
+    wordlist = words.replace(/([A-Z])/g, ' $1').toLowerCase().substring(1).split(' ').map(function (w) { return expand(w); });
+    wordlist.forEach(function (word, index) {
+        lookup[dropDiacritic(word)] = index;
+    });
+    if (wordlist_1.check(lang) !== '0xf74fb7092aeacdfbf8959557de22098da512207fb9f109cb526994938cf40300') {
+        wordlist = null;
+        throw new Error('BIP39 Wordlist for es (Spanish) FAILED');
+    }
+}
+var LangEs = /** @class */ (function (_super) {
+    __extends(LangEs, _super);
+    function LangEs() {
+        return _super.call(this, 'es') || this;
+    }
+    LangEs.prototype.getWord = function (index) {
+        loadWords(this);
+        return wordlist[index];
+    };
+    LangEs.prototype.getWordIndex = function (word) {
+        loadWords(this);
+        var index = lookup[dropDiacritic(word)];
+        if (typeof (index) !== 'number') {
+            return -1;
+        }
+        return index;
+    };
+    return LangEs;
+}(wordlist_1.Wordlist));
+var langEs = new LangEs();
+exports.langEs = langEs;
+wordlist_1.register(langEs);
+
+
+/***/ }),
+/* 110 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+var wordlist_1 = __webpack_require__(13);
+var utf8_1 = __webpack_require__(6);
+var errors_1 = __webpack_require__(3);
+var words = "AbaisserAbandonAbdiquerAbeilleAbolirAborderAboutirAboyerAbrasifAbreuverAbriterAbrogerAbruptAbsenceAbsoluAbsurdeAbusifAbyssalAcade/mieAcajouAcarienAccablerAccepterAcclamerAccoladeAccrocheAccuserAcerbeAchatAcheterAcidulerAcierAcompteAcque/rirAcronymeActeurActifActuelAdepteAde/quatAdhe/sifAdjectifAdjugerAdmettreAdmirerAdopterAdorerAdoucirAdresseAdroitAdulteAdverbeAe/rerAe/ronefAffaireAffecterAfficheAffreuxAffublerAgacerAgencerAgileAgiterAgraferAgre/ableAgrumeAiderAiguilleAilierAimableAisanceAjouterAjusterAlarmerAlchimieAlerteAlge-breAlgueAlie/nerAlimentAlle/gerAlliageAllouerAllumerAlourdirAlpagaAltesseAlve/oleAmateurAmbiguAmbreAme/nagerAmertumeAmidonAmiralAmorcerAmourAmovibleAmphibieAmpleurAmusantAnalyseAnaphoreAnarchieAnatomieAncienAne/antirAngleAngoisseAnguleuxAnimalAnnexerAnnonceAnnuelAnodinAnomalieAnonymeAnormalAntenneAntidoteAnxieuxApaiserApe/ritifAplanirApologieAppareilAppelerApporterAppuyerAquariumAqueducArbitreArbusteArdeurArdoiseArgentArlequinArmatureArmementArmoireArmureArpenterArracherArriverArroserArsenicArte/rielArticleAspectAsphalteAspirerAssautAsservirAssietteAssocierAssurerAsticotAstreAstuceAtelierAtomeAtriumAtroceAttaqueAttentifAttirerAttraperAubaineAubergeAudaceAudibleAugurerAuroreAutomneAutrucheAvalerAvancerAvariceAvenirAverseAveugleAviateurAvideAvionAviserAvoineAvouerAvrilAxialAxiomeBadgeBafouerBagageBaguetteBaignadeBalancerBalconBaleineBalisageBambinBancaireBandageBanlieueBannie-reBanquierBarbierBarilBaronBarqueBarrageBassinBastionBatailleBateauBatterieBaudrierBavarderBeletteBe/lierBeloteBe/ne/ficeBerceauBergerBerlineBermudaBesaceBesogneBe/tailBeurreBiberonBicycleBiduleBijouBilanBilingueBillardBinaireBiologieBiopsieBiotypeBiscuitBisonBistouriBitumeBizarreBlafardBlagueBlanchirBlessantBlinderBlondBloquerBlousonBobardBobineBoireBoiserBolideBonbonBondirBonheurBonifierBonusBordureBorneBotteBoucleBoueuxBougieBoulonBouquinBourseBoussoleBoutiqueBoxeurBrancheBrasierBraveBrebisBre-cheBreuvageBricolerBrigadeBrillantBriocheBriqueBrochureBroderBronzerBrousseBroyeurBrumeBrusqueBrutalBruyantBuffleBuissonBulletinBureauBurinBustierButinerButoirBuvableBuvetteCabanonCabineCachetteCadeauCadreCafe/ineCaillouCaissonCalculerCalepinCalibreCalmerCalomnieCalvaireCamaradeCame/raCamionCampagneCanalCanetonCanonCantineCanularCapableCaporalCapriceCapsuleCapterCapucheCarabineCarboneCaresserCaribouCarnageCarotteCarreauCartonCascadeCasierCasqueCassureCauserCautionCavalierCaverneCaviarCe/dilleCeintureCe/lesteCelluleCendrierCensurerCentralCercleCe/re/bralCeriseCernerCerveauCesserChagrinChaiseChaleurChambreChanceChapitreCharbonChasseurChatonChaussonChavirerChemiseChenilleChe/quierChercherChevalChienChiffreChignonChime-reChiotChlorureChocolatChoisirChoseChouetteChromeChuteCigareCigogneCimenterCine/maCintrerCirculerCirerCirqueCiterneCitoyenCitronCivilClaironClameurClaquerClasseClavierClientClignerClimatClivageClocheClonageCloporteCobaltCobraCocasseCocotierCoderCodifierCoffreCognerCohe/sionCoifferCoincerCole-reColibriCollineColmaterColonelCombatCome/dieCommandeCompactConcertConduireConfierCongelerConnoterConsonneContactConvexeCopainCopieCorailCorbeauCordageCornicheCorpusCorrectCorte-geCosmiqueCostumeCotonCoudeCoupureCourageCouteauCouvrirCoyoteCrabeCrainteCravateCrayonCre/atureCre/diterCre/meuxCreuserCrevetteCriblerCrierCristalCrite-reCroireCroquerCrotaleCrucialCruelCrypterCubiqueCueillirCuille-reCuisineCuivreCulminerCultiverCumulerCupideCuratifCurseurCyanureCycleCylindreCyniqueDaignerDamierDangerDanseurDauphinDe/battreDe/biterDe/borderDe/briderDe/butantDe/calerDe/cembreDe/chirerDe/ciderDe/clarerDe/corerDe/crireDe/cuplerDe/daleDe/ductifDe/esseDe/fensifDe/filerDe/frayerDe/gagerDe/givrerDe/glutirDe/graferDe/jeunerDe/liceDe/logerDemanderDemeurerDe/molirDe/nicherDe/nouerDentelleDe/nuderDe/partDe/penserDe/phaserDe/placerDe/poserDe/rangerDe/roberDe/sastreDescenteDe/sertDe/signerDe/sobe/irDessinerDestrierDe/tacherDe/testerDe/tourerDe/tresseDevancerDevenirDevinerDevoirDiableDialogueDiamantDicterDiffe/rerDige/rerDigitalDigneDiluerDimancheDiminuerDioxydeDirectifDirigerDiscuterDisposerDissiperDistanceDivertirDiviserDocileDocteurDogmeDoigtDomaineDomicileDompterDonateurDonjonDonnerDopamineDortoirDorureDosageDoseurDossierDotationDouanierDoubleDouceurDouterDoyenDragonDraperDresserDribblerDroitureDuperieDuplexeDurableDurcirDynastieE/blouirE/carterE/charpeE/chelleE/clairerE/clipseE/cloreE/cluseE/coleE/conomieE/corceE/couterE/craserE/cre/merE/crivainE/crouE/cumeE/cureuilE/difierE/duquerEffacerEffectifEffigieEffortEffrayerEffusionE/galiserE/garerE/jecterE/laborerE/largirE/lectronE/le/gantE/le/phantE/le-veE/ligibleE/litismeE/logeE/luciderE/luderEmballerEmbellirEmbryonE/meraudeE/missionEmmenerE/motionE/mouvoirEmpereurEmployerEmporterEmpriseE/mulsionEncadrerEnche-reEnclaveEncocheEndiguerEndosserEndroitEnduireE/nergieEnfanceEnfermerEnfouirEngagerEnginEngloberE/nigmeEnjamberEnjeuEnleverEnnemiEnnuyeuxEnrichirEnrobageEnseigneEntasserEntendreEntierEntourerEntraverE/nume/rerEnvahirEnviableEnvoyerEnzymeE/olienE/paissirE/pargneE/patantE/pauleE/picerieE/pide/mieE/pierE/pilogueE/pineE/pisodeE/pitapheE/poqueE/preuveE/prouverE/puisantE/querreE/quipeE/rigerE/rosionErreurE/ruptionEscalierEspadonEspe-ceEspie-gleEspoirEspritEsquiverEssayerEssenceEssieuEssorerEstimeEstomacEstradeE/tage-reE/talerE/tancheE/tatiqueE/teindreE/tendoirE/ternelE/thanolE/thiqueEthnieE/tirerE/tofferE/toileE/tonnantE/tourdirE/trangeE/troitE/tudeEuphorieE/valuerE/vasionE/ventailE/videnceE/viterE/volutifE/voquerExactExage/rerExaucerExcellerExcitantExclusifExcuseExe/cuterExempleExercerExhalerExhorterExigenceExilerExisterExotiqueExpe/dierExplorerExposerExprimerExquisExtensifExtraireExulterFableFabuleuxFacetteFacileFactureFaiblirFalaiseFameuxFamilleFarceurFarfeluFarineFaroucheFascinerFatalFatigueFauconFautifFaveurFavoriFe/brileFe/conderFe/de/rerFe/linFemmeFe/murFendoirFe/odalFermerFe/roceFerveurFestivalFeuilleFeutreFe/vrierFiascoFicelerFictifFide-leFigureFilatureFiletageFilie-reFilleulFilmerFilouFiltrerFinancerFinirFioleFirmeFissureFixerFlairerFlammeFlasqueFlatteurFle/auFle-cheFleurFlexionFloconFloreFluctuerFluideFluvialFolieFonderieFongibleFontaineForcerForgeronFormulerFortuneFossileFoudreFouge-reFouillerFoulureFourmiFragileFraiseFranchirFrapperFrayeurFre/gateFreinerFrelonFre/mirFre/ne/sieFre-reFriableFrictionFrissonFrivoleFroidFromageFrontalFrotterFruitFugitifFuiteFureurFurieuxFurtifFusionFuturGagnerGalaxieGalerieGambaderGarantirGardienGarnirGarrigueGazelleGazonGe/antGe/latineGe/luleGendarmeGe/ne/ralGe/nieGenouGentilGe/ologieGe/ome-treGe/raniumGermeGestuelGeyserGibierGiclerGirafeGivreGlaceGlaiveGlisserGlobeGloireGlorieuxGolfeurGommeGonflerGorgeGorilleGoudronGouffreGoulotGoupilleGourmandGoutteGraduelGraffitiGraineGrandGrappinGratuitGravirGrenatGriffureGrillerGrimperGrognerGronderGrotteGroupeGrugerGrutierGruye-reGue/pardGuerrierGuideGuimauveGuitareGustatifGymnasteGyrostatHabitudeHachoirHalteHameauHangarHannetonHaricotHarmonieHarponHasardHe/liumHe/matomeHerbeHe/rissonHermineHe/ronHe/siterHeureuxHibernerHibouHilarantHistoireHiverHomardHommageHomoge-neHonneurHonorerHonteuxHordeHorizonHorlogeHormoneHorribleHouleuxHousseHublotHuileuxHumainHumbleHumideHumourHurlerHydromelHygie-neHymneHypnoseIdylleIgnorerIguaneIlliciteIllusionImageImbiberImiterImmenseImmobileImmuableImpactImpe/rialImplorerImposerImprimerImputerIncarnerIncendieIncidentInclinerIncoloreIndexerIndiceInductifIne/ditIneptieInexactInfiniInfligerInformerInfusionInge/rerInhalerInhiberInjecterInjureInnocentInoculerInonderInscrireInsecteInsigneInsoliteInspirerInstinctInsulterIntactIntenseIntimeIntrigueIntuitifInutileInvasionInventerInviterInvoquerIroniqueIrradierIrre/elIrriterIsolerIvoireIvresseJaguarJaillirJambeJanvierJardinJaugerJauneJavelotJetableJetonJeudiJeunesseJoindreJoncherJonglerJoueurJouissifJournalJovialJoyauJoyeuxJubilerJugementJuniorJuponJuristeJusticeJuteuxJuve/nileKayakKimonoKiosqueLabelLabialLabourerLace/rerLactoseLaguneLaineLaisserLaitierLambeauLamelleLampeLanceurLangageLanterneLapinLargeurLarmeLaurierLavaboLavoirLectureLe/galLe/gerLe/gumeLessiveLettreLevierLexiqueLe/zardLiasseLibe/rerLibreLicenceLicorneLie-geLie-vreLigatureLigoterLigueLimerLimiteLimonadeLimpideLine/aireLingotLionceauLiquideLisie-reListerLithiumLitigeLittoralLivreurLogiqueLointainLoisirLombricLoterieLouerLourdLoutreLouveLoyalLubieLucideLucratifLueurLugubreLuisantLumie-reLunaireLundiLuronLutterLuxueuxMachineMagasinMagentaMagiqueMaigreMaillonMaintienMairieMaisonMajorerMalaxerMale/ficeMalheurMaliceMalletteMammouthMandaterManiableManquantManteauManuelMarathonMarbreMarchandMardiMaritimeMarqueurMarronMartelerMascotteMassifMate/rielMatie-reMatraqueMaudireMaussadeMauveMaximalMe/chantMe/connuMe/dailleMe/decinMe/diterMe/duseMeilleurMe/langeMe/lodieMembreMe/moireMenacerMenerMenhirMensongeMentorMercrediMe/riteMerleMessagerMesureMe/talMe/te/oreMe/thodeMe/tierMeubleMiaulerMicrobeMietteMignonMigrerMilieuMillionMimiqueMinceMine/ralMinimalMinorerMinuteMiracleMiroiterMissileMixteMobileModerneMoelleuxMondialMoniteurMonnaieMonotoneMonstreMontagneMonumentMoqueurMorceauMorsureMortierMoteurMotifMoucheMoufleMoulinMoussonMoutonMouvantMultipleMunitionMurailleMure-neMurmureMuscleMuse/umMusicienMutationMuterMutuelMyriadeMyrtilleMyste-reMythiqueNageurNappeNarquoisNarrerNatationNationNatureNaufrageNautiqueNavireNe/buleuxNectarNe/fasteNe/gationNe/gligerNe/gocierNeigeNerveuxNettoyerNeuroneNeutronNeveuNicheNickelNitrateNiveauNobleNocifNocturneNoirceurNoisetteNomadeNombreuxNommerNormatifNotableNotifierNotoireNourrirNouveauNovateurNovembreNoviceNuageNuancerNuireNuisibleNume/roNuptialNuqueNutritifObe/irObjectifObligerObscurObserverObstacleObtenirObturerOccasionOccuperOce/anOctobreOctroyerOctuplerOculaireOdeurOdorantOffenserOfficierOffrirOgiveOiseauOisillonOlfactifOlivierOmbrageOmettreOnctueuxOndulerOne/reuxOniriqueOpaleOpaqueOpe/rerOpinionOpportunOpprimerOpterOptiqueOrageuxOrangeOrbiteOrdonnerOreilleOrganeOrgueilOrificeOrnementOrqueOrtieOscillerOsmoseOssatureOtarieOuraganOursonOutilOutragerOuvrageOvationOxydeOxyge-neOzonePaisiblePalacePalmare-sPalourdePalperPanachePandaPangolinPaniquerPanneauPanoramaPantalonPapayePapierPapoterPapyrusParadoxeParcelleParesseParfumerParlerParoleParrainParsemerPartagerParureParvenirPassionPaste-quePaternelPatiencePatronPavillonPavoiserPayerPaysagePeignePeintrePelagePe/licanPellePelousePeluchePendulePe/ne/trerPe/niblePensifPe/nuriePe/pitePe/plumPerdrixPerforerPe/riodePermuterPerplexePersilPertePeserPe/talePetitPe/trirPeuplePharaonPhobiePhoquePhotonPhrasePhysiquePianoPicturalPie-cePierrePieuvrePilotePinceauPipettePiquerPiroguePiscinePistonPivoterPixelPizzaPlacardPlafondPlaisirPlanerPlaquePlastronPlateauPleurerPlexusPliagePlombPlongerPluiePlumagePochettePoe/siePoe-tePointePoirierPoissonPoivrePolairePolicierPollenPolygonePommadePompierPonctuelPonde/rerPoneyPortiquePositionPosse/derPosturePotagerPoteauPotionPoucePoulainPoumonPourprePoussinPouvoirPrairiePratiquePre/cieuxPre/direPre/fixePre/ludePre/nomPre/sencePre/textePre/voirPrimitifPrincePrisonPriverProble-meProce/derProdigeProfondProgre-sProieProjeterProloguePromenerPropreProspe-reProte/gerProuesseProverbePrudencePruneauPsychosePublicPuceronPuiserPulpePulsarPunaisePunitifPupitrePurifierPuzzlePyramideQuasarQuerelleQuestionQuie/tudeQuitterQuotientRacineRaconterRadieuxRagondinRaideurRaisinRalentirRallongeRamasserRapideRasageRatisserRavagerRavinRayonnerRe/actifRe/agirRe/aliserRe/animerRecevoirRe/citerRe/clamerRe/colterRecruterReculerRecyclerRe/digerRedouterRefaireRe/flexeRe/formerRefrainRefugeRe/galienRe/gionRe/glageRe/gulierRe/ite/rerRejeterRejouerRelatifReleverReliefRemarqueReme-deRemiseRemonterRemplirRemuerRenardRenfortReniflerRenoncerRentrerRenvoiReplierReporterRepriseReptileRequinRe/serveRe/sineuxRe/soudreRespectResterRe/sultatRe/tablirRetenirRe/ticuleRetomberRetracerRe/unionRe/ussirRevancheRevivreRe/volteRe/vulsifRichesseRideauRieurRigideRigolerRincerRiposterRisibleRisqueRituelRivalRivie-reRocheuxRomanceRompreRonceRondinRoseauRosierRotatifRotorRotuleRougeRouilleRouleauRoutineRoyaumeRubanRubisRucheRuelleRugueuxRuinerRuisseauRuserRustiqueRythmeSablerSaboterSabreSacocheSafariSagesseSaisirSaladeSaliveSalonSaluerSamediSanctionSanglierSarcasmeSardineSaturerSaugrenuSaumonSauterSauvageSavantSavonnerScalpelScandaleSce/le/ratSce/narioSceptreSche/maScienceScinderScoreScrutinSculpterSe/anceSe/cableSe/cherSecouerSe/cre/terSe/datifSe/duireSeigneurSe/jourSe/lectifSemaineSemblerSemenceSe/minalSe/nateurSensibleSentenceSe/parerSe/quenceSereinSergentSe/rieuxSerrureSe/rumServiceSe/sameSe/virSevrageSextupleSide/ralSie-cleSie/gerSifflerSigleSignalSilenceSiliciumSimpleSince-reSinistreSiphonSiropSismiqueSituerSkierSocialSocleSodiumSoigneuxSoldatSoleilSolitudeSolubleSombreSommeilSomnolerSondeSongeurSonnetteSonoreSorcierSortirSosieSottiseSoucieuxSoudureSouffleSouleverSoupapeSourceSoutirerSouvenirSpacieuxSpatialSpe/cialSphe-reSpiralStableStationSternumStimulusStipulerStrictStudieuxStupeurStylisteSublimeSubstratSubtilSubvenirSucce-sSucreSuffixeSugge/rerSuiveurSulfateSuperbeSupplierSurfaceSuricateSurmenerSurpriseSursautSurvieSuspectSyllabeSymboleSyme/trieSynapseSyntaxeSyste-meTabacTablierTactileTaillerTalentTalismanTalonnerTambourTamiserTangibleTapisTaquinerTarderTarifTartineTasseTatamiTatouageTaupeTaureauTaxerTe/moinTemporelTenailleTendreTeneurTenirTensionTerminerTerneTerribleTe/tineTexteThe-meThe/orieThe/rapieThoraxTibiaTie-deTimideTirelireTiroirTissuTitaneTitreTituberTobogganTole/rantTomateToniqueTonneauToponymeTorcheTordreTornadeTorpilleTorrentTorseTortueTotemToucherTournageTousserToxineTractionTraficTragiqueTrahirTrainTrancherTravailTre-fleTremperTre/sorTreuilTriageTribunalTricoterTrilogieTriompheTriplerTriturerTrivialTromboneTroncTropicalTroupeauTuileTulipeTumulteTunnelTurbineTuteurTutoyerTuyauTympanTyphonTypiqueTyranUbuesqueUltimeUltrasonUnanimeUnifierUnionUniqueUnitaireUniversUraniumUrbainUrticantUsageUsineUsuelUsureUtileUtopieVacarmeVaccinVagabondVagueVaillantVaincreVaisseauValableValiseVallonValveVampireVanilleVapeurVarierVaseuxVassalVasteVecteurVedetteVe/ge/talVe/hiculeVeinardVe/loceVendrediVe/ne/rerVengerVenimeuxVentouseVerdureVe/rinVernirVerrouVerserVertuVestonVe/te/ranVe/tusteVexantVexerViaducViandeVictoireVidangeVide/oVignetteVigueurVilainVillageVinaigreViolonVipe-reVirementVirtuoseVirusVisageViseurVisionVisqueuxVisuelVitalVitesseViticoleVitrineVivaceVivipareVocationVoguerVoileVoisinVoitureVolailleVolcanVoltigerVolumeVoraceVortexVoterVouloirVoyageVoyelleWagonXe/nonYachtZe-breZe/nithZesteZoologie";
+var wordlist = null;
+var lookup = {};
+function dropDiacritic(word) {
+    errors_1.checkNormalize();
+    return utf8_1.toUtf8String(Array.prototype.filter.call(utf8_1.toUtf8Bytes(word.normalize('NFD').toLowerCase()), function (c) {
+        return ((c >= 65 && c <= 90) || (c >= 97 && c <= 123));
+    }));
+}
+function expand(word) {
+    var output = [];
+    Array.prototype.forEach.call(utf8_1.toUtf8Bytes(word), function (c) {
+        // Acute accent
+        if (c === 47) {
+            output.push(204);
+            output.push(129);
+            // Grave accent
+        }
+        else if (c === 45) {
+            output.push(204);
+            output.push(128);
+        }
+        else {
+            output.push(c);
+        }
+    });
+    return utf8_1.toUtf8String(output);
+}
+function loadWords(lang) {
+    if (wordlist != null) {
+        return;
+    }
+    wordlist = words.replace(/([A-Z])/g, ' $1').toLowerCase().substring(1).split(' ').map(function (w) { return expand(w); });
+    wordlist.forEach(function (word, index) {
+        lookup[dropDiacritic(word)] = index;
+    });
+    if (wordlist_1.check(lang) !== '0x51deb7ae009149dc61a6bd18a918eb7ac78d2775726c68e598b92d002519b045') {
+        wordlist = null;
+        throw new Error('BIP39 Wordlist for fr (French) FAILED');
+    }
+}
+var LangFr = /** @class */ (function (_super) {
+    __extends(LangFr, _super);
+    function LangFr() {
+        return _super.call(this, 'fr') || this;
+    }
+    LangFr.prototype.getWord = function (index) {
+        loadWords(this);
+        return wordlist[index];
+    };
+    LangFr.prototype.getWordIndex = function (word) {
+        loadWords(this);
+        var index = lookup[dropDiacritic(word)];
+        if (typeof (index) !== 'number') {
+            return -1;
+        }
+        return index;
+    };
+    return LangFr;
+}(wordlist_1.Wordlist));
+var langFr = new LangFr();
+exports.langFr = langFr;
+wordlist_1.register(langFr);
+
+
+/***/ }),
+/* 111 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var wordlist_1 = __webpack_require__(13);
+var bytes_1 = __webpack_require__(4);
+var utf8_1 = __webpack_require__(6);
+var errors = __importStar(__webpack_require__(3));
+var data = [
+    // 4-kana words
+    'AQRASRAGBAGUAIRAHBAghAURAdBAdcAnoAMEAFBAFCBKFBQRBSFBCXBCDBCHBGFBEQBpBBpQBIkBHNBeOBgFBVCBhBBhNBmOBmRBiHBiFBUFBZDBvFBsXBkFBlcBjYBwDBMBBTBBTRBWBBWXXaQXaRXQWXSRXCFXYBXpHXOQXHRXhRXuRXmXXbRXlXXwDXTRXrCXWQXWGaBWaKcaYgasFadQalmaMBacAKaRKKBKKXKKjKQRKDRKCYKCRKIDKeVKHcKlXKjHKrYNAHNBWNaRNKcNIBNIONmXNsXNdXNnBNMBNRBNrXNWDNWMNFOQABQAHQBrQXBQXFQaRQKXQKDQKOQKFQNBQNDQQgQCXQCDQGBQGDQGdQYXQpBQpQQpHQLXQHuQgBQhBQhCQuFQmXQiDQUFQZDQsFQdRQkHQbRQlOQlmQPDQjDQwXQMBQMDQcFQTBQTHQrDDXQDNFDGBDGQDGRDpFDhFDmXDZXDbRDMYDRdDTRDrXSAhSBCSBrSGQSEQSHBSVRShYShkSyQSuFSiBSdcSoESocSlmSMBSFBSFKSFNSFdSFcCByCaRCKcCSBCSRCCrCGbCEHCYXCpBCpQCIBCIHCeNCgBCgFCVECVcCmkCmwCZXCZFCdRClOClmClFCjDCjdCnXCwBCwXCcRCFQCFjGXhGNhGDEGDMGCDGCHGIFGgBGVXGVEGVRGmXGsXGdYGoSGbRGnXGwXGwDGWRGFNGFLGFOGFdGFkEABEBDEBFEXOEaBEKSENBENDEYXEIgEIkEgBEgQEgHEhFEudEuFEiBEiHEiFEZDEvBEsXEsFEdXEdREkFEbBEbRElFEPCEfkEFNYAEYAhYBNYQdYDXYSRYCEYYoYgQYgRYuRYmCYZTYdBYbEYlXYjQYRbYWRpKXpQopQnpSFpCXpIBpISphNpdBpdRpbRpcZpFBpFNpFDpFopFrLADLBuLXQLXcLaFLCXLEhLpBLpFLHXLeVLhILdHLdRLoDLbRLrXIABIBQIBCIBsIBoIBMIBRIXaIaRIKYIKRINBINuICDIGBIIDIIkIgRIxFIyQIiHIdRIbYIbRIlHIwRIMYIcRIRVITRIFBIFNIFQOABOAFOBQOaFONBONMOQFOSFOCDOGBOEQOpBOLXOIBOIFOgQOgFOyQOycOmXOsXOdIOkHOMEOMkOWWHBNHXNHXWHNXHDuHDRHSuHSRHHoHhkHmRHdRHkQHlcHlRHwBHWcgAEgAggAkgBNgBQgBEgXOgYcgLXgHjgyQgiBgsFgdagMYgWSgFQgFEVBTVXEVKBVKNVKDVKYVKRVNBVNYVDBVDxVSBVSRVCjVGNVLXVIFVhBVhcVsXVdRVbRVlRhBYhKYhDYhGShxWhmNhdahdkhbRhjohMXhTRxAXxXSxKBxNBxEQxeNxeQxhXxsFxdbxlHxjcxFBxFNxFQxFOxFoyNYyYoybcyMYuBQuBRuBruDMuCouHBudQukkuoBulVuMXuFEmCYmCRmpRmeDmiMmjdmTFmFQiADiBOiaRiKRiNBiNRiSFiGkiGFiERipRiLFiIFihYibHijBijEiMXiWBiFBiFCUBQUXFUaRUNDUNcUNRUNFUDBUSHUCDUGBUGFUEqULNULoUIRUeEUeYUgBUhFUuRUiFUsXUdFUkHUbBUjSUjYUwXUMDUcHURdUTBUrBUrXUrQZAFZXZZaRZKFZNBZQFZCXZGBZYdZpBZLDZIFZHXZHNZeQZVRZVFZmXZiBZvFZdFZkFZbHZbFZwXZcCZcRZRBvBQvBGvBLvBWvCovMYsAFsBDsaRsKFsNFsDrsSHsSFsCXsCRsEBsEHsEfspBsLBsLDsIgsIRseGsbRsFBsFQsFSdNBdSRdCVdGHdYDdHcdVbdySduDdsXdlRdwXdWYdWcdWRkBMkXOkaRkNIkNFkSFkCFkYBkpRkeNkgBkhVkmXksFklVkMBkWDkFNoBNoaQoaFoNBoNXoNaoNEoSRoEroYXoYCoYbopRopFomXojkowXorFbBEbEIbdBbjYlaRlDElMXlFDjKjjSRjGBjYBjYkjpRjLXjIBjOFjeVjbRjwBnXQnSHnpFnLXnINnMBnTRwXBwXNwXYwNFwQFwSBwGFwLXwLDweNwgBwuHwjDwnXMBXMpFMIBMeNMTHcaQcNBcDHcSFcCXcpBcLXcLDcgFcuFcnXcwXccDcTQcrFTQErXNrCHrpFrgFrbFrTHrFcWNYWNbWEHWMXWTR',
+    // 5-kana words
+    'ABGHABIJAEAVAYJQALZJAIaRAHNXAHdcAHbRAZJMAZJRAZTRAdVJAklmAbcNAjdRAMnRAMWYAWpRAWgRAFgBAFhBAFdcBNJBBNJDBQKBBQhcBQlmBDEJBYJkBYJTBpNBBpJFBIJBBIJDBIcABOKXBOEJBOVJBOiJBOZJBepBBeLXBeIFBegBBgGJBVJXBuocBiJRBUJQBlXVBlITBwNFBMYVBcqXBTlmBWNFBWiJBWnRBFGHBFwXXKGJXNJBXNZJXDTTXSHSXSVRXSlHXCJDXGQJXEhXXYQJXYbRXOfXXeNcXVJFXhQJXhEJXdTRXjdXXMhBXcQTXRGBXTEBXTnQXFCXXFOFXFgFaBaFaBNJaBCJaBpBaBwXaNJKaNJDaQIBaDpRaEPDaHMFamDJalEJaMZJaFaFaFNBaFQJaFLDaFVHKBCYKBEBKBHDKXaFKXGdKXEJKXpHKXIBKXZDKXwXKKwLKNacKNYJKNJoKNWcKDGdKDTRKChXKGaRKGhBKGbRKEBTKEaRKEPTKLMDKLWRKOHDKVJcKdBcKlIBKlOPKFSBKFEPKFpFNBNJNJBQNBGHNBEPNBHXNBgFNBVXNBZDNBsXNBwXNNaRNNJDNNJENNJkNDCJNDVDNGJRNJiDNZJNNsCJNJFNNFSBNFCXNFEPNFLXNFIFQJBFQCaRQJEQQLJDQLJFQIaRQOqXQHaFQHHQQVJXQVJDQhNJQmEIQZJFQsJXQJrFQWbRDJABDBYJDXNFDXCXDXLXDXZDDXsJDQqXDSJFDJCXDEPkDEqXDYmQDpSJDOCkDOGQDHEIDVJDDuDuDWEBDJFgSBNDSBSFSBGHSBIBSBTQSKVYSJQNSJQiSJCXSEqXSJYVSIiJSOMYSHAHSHaQSeCFSepQSegBSHdHSHrFShSJSJuHSJUFSkNRSrSrSWEBSFaHSJFQSFCXSFGDSFYXSFODSFgBSFVXSFhBSFxFSFkFSFbBSFMFCADdCJXBCXaFCXKFCXNFCXCXCXGBCXEJCXYBCXLDCXIBCXOPCXHXCXgBCXhBCXiBCXlDCXcHCJNBCJNFCDCJCDGBCDVXCDhBCDiDCDJdCCmNCpJFCIaRCOqXCHCHCHZJCViJCuCuCmddCJiFCdNBCdHhClEJCnUJCreSCWlgCWTRCFBFCFNBCFYBCFVFCFhFCFdSCFTBCFWDGBNBGBQFGJBCGBEqGBpBGBgQGNBEGNJYGNkOGNJRGDUFGJpQGHaBGJeNGJeEGVBlGVKjGiJDGvJHGsVJGkEBGMIJGWjNGFBFGFCXGFGBGFYXGFpBGFMFEASJEAWpEJNFECJVEIXSEIQJEOqXEOcFEeNcEHEJEHlFEJgFEhlmEmDJEmZJEiMBEUqXEoSREPBFEPXFEPKFEPSFEPEFEPpFEPLXEPIBEJPdEPcFEPTBEJnXEqlHEMpREFCXEFODEFcFYASJYJAFYBaBYBVXYXpFYDhBYCJBYJGFYYbRYeNcYJeVYiIJYZJcYvJgYvJRYJsXYsJFYMYMYreVpBNHpBEJpBwXpQxFpYEJpeNDpJeDpeSFpeCHpHUJpHbBpHcHpmUJpiiJpUJrpsJuplITpFaBpFQqpFGBpFEfpFYBpFpBpFLJpFIDpFgBpFVXpFyQpFuFpFlFpFjDpFnXpFwXpJFMpFTBLXCJLXEFLXhFLXUJLXbFLalmLNJBLSJQLCLCLGJBLLDJLHaFLeNFLeSHLeCXLepFLhaRLZsJLsJDLsJrLocaLlLlLMdbLFNBLFSBLFEHLFkFIBBFIBXFIBaQIBKXIBSFIBpHIBLXIBgBIBhBIBuHIBmXIBiFIBZXIBvFIBbFIBjQIBwXIBWFIKTRIQUJIDGFICjQIYSRIINXIJeCIVaRImEkIZJFIvJRIsJXIdCJIJoRIbBQIjYBIcqXITFVIreVIFKFIFSFIFCJIFGFIFLDIFIBIJFOIFgBIFVXIJFhIFxFIFmXIFdHIFbBIJFrIJFWOBGBOQfXOOKjOUqXOfXBOqXEOcqXORVJOFIBOFlDHBIOHXiFHNTRHCJXHIaRHHJDHHEJHVbRHZJYHbIBHRsJHRkDHWlmgBKFgBSBgBCDgBGHgBpBgBIBgBVJgBuBgBvFgKDTgQVXgDUJgGSJgOqXgmUMgZIJgTUJgWIEgFBFgFNBgFDJgFSFgFGBgFYXgJFOgFgQgFVXgFhBgFbHgJFWVJABVQKcVDgFVOfXVeDFVhaRVmGdViJYVMaRVFNHhBNDhBCXhBEqhBpFhBLXhNJBhSJRheVXhhKEhxlmhZIJhdBQhkIJhbMNhMUJhMZJxNJgxQUJxDEkxDdFxSJRxplmxeSBxeCXxeGFxeYXxepQxegBxWVcxFEQxFLXxFIBxFgBxFxDxFZtxFdcxFbBxFwXyDJXyDlcuASJuDJpuDIBuCpJuGSJuIJFueEFuZIJusJXudWEuoIBuWGJuFBcuFKEuFNFuFQFuFDJuFGJuFVJuFUtuFdHuFTBmBYJmNJYmQhkmLJDmLJomIdXmiJYmvJRmsJRmklmmMBymMuCmclmmcnQiJABiJBNiJBDiBSFiBCJiBEFiBYBiBpFiBLXiBTHiJNciDEfiCZJiECJiJEqiOkHiHKFieNDiHJQieQcieDHieSFieCXieGFieEFieIHiegFihUJixNoioNXiFaBiFKFiFNDiFEPiFYXitFOitFHiFgBiFVEiFmXiFitiFbBiFMFiFrFUCXQUIoQUIJcUHQJUeCEUHwXUUJDUUqXUdWcUcqXUrnQUFNDUFSHUFCFUFEfUFLXUtFOZBXOZXSBZXpFZXVXZEQJZEJkZpDJZOqXZeNHZeCDZUqXZFBQZFEHZFLXvBAFvBKFvBCXvBEPvBpHvBIDvBgFvBuHvQNJvFNFvFGBvFIBvJFcsXCDsXLXsXsXsXlFsXcHsQqXsJQFsEqXseIFsFEHsFjDdBxOdNpRdNJRdEJbdpJRdhZJdnSJdrjNdFNJdFQHdFhNkNJDkYaRkHNRkHSRkVbRkuMRkjSJkcqDoSJFoEiJoYZJoOfXohEBoMGQocqXbBAFbBXFbBaFbBNDbBGBbBLXbBTBbBWDbGJYbIJHbFQqbFpQlDgQlOrFlVJRjGEBjZJRnXvJnXbBnEfHnOPDngJRnxfXnUJWwXEJwNpJwDpBwEfXwrEBMDCJMDGHMDIJMLJDcQGDcQpHcqXccqNFcqCXcFCJRBSBRBGBRBEJRBpQTBNFTBQJTBpBTBVXTFABTFSBTFCFTFGBTFMDrXCJrXLDrDNJrEfHrFQJrFitWNjdWNTR',
+    // 6-kana words
+    'AKLJMANOPFASNJIAEJWXAYJNRAIIbRAIcdaAeEfDAgidRAdjNYAMYEJAMIbRAFNJBAFpJFBBIJYBDZJFBSiJhBGdEBBEJfXBEJqXBEJWRBpaUJBLXrXBIYJMBOcfXBeEfFBestXBjNJRBcDJOBFEqXXNvJRXDMBhXCJNYXOAWpXONJWXHDEBXeIaRXhYJDXZJSJXMDJOXcASJXFVJXaBQqXaBZJFasXdQaFSJQaFEfXaFpJHaFOqXKBNSRKXvJBKQJhXKEJQJKEJGFKINJBKIJjNKgJNSKVElmKVhEBKiJGFKlBgJKjnUJKwsJYKMFIJKFNJDKFIJFKFOfXNJBSFNJBCXNBpJFNJBvQNJBMBNJLJXNJOqXNJeCXNJeGFNdsJCNbTKFNwXUJQNFEPQDiJcQDMSJQSFpBQGMQJQJeOcQyCJEQUJEBQJFBrQFEJqDXDJFDJXpBDJXIMDGiJhDIJGRDJeYcDHrDJDVXgFDkAWpDkIgRDjDEqDMvJRDJFNFDJFIBSKclmSJQOFSJQVHSJQjDSJGJBSJGJFSECJoSHEJqSJHTBSJVJDSViJYSZJNBSJsJDSFSJFSFEfXSJFLXCBUJVCJXSBCJXpBCXVJXCJXsXCJXdFCJNJHCLIJgCHiJFCVNJMChCJhCUHEJCsJTRCJdYcCoQJCCFEfXCFIJgCFUJxCFstFGJBaQGJBIDGQJqXGYJNRGJHKFGeQqDGHEJFGJeLXGHIiJGHdBlGUJEBGkIJTGFQPDGJFEqEAGegEJIJBEJVJXEhQJTEiJNcEJZJFEJoEqEjDEqEPDsXEPGJBEPOqXEPeQFEfDiDEJfEFEfepQEfMiJEqXNBEqDIDEqeSFEqVJXEMvJRYXNJDYXEJHYKVJcYYJEBYJeEcYJUqXYFpJFYFstXpAZJMpBSJFpNBNFpeQPDpHLJDpHIJFpHgJFpeitFpHZJFpJFADpFSJFpJFCJpFOqXpFitBpJFZJLXIJFLIJgRLVNJWLVHJMLwNpJLFGJBLFLJDLFOqXLJFUJIBDJXIBGJBIJBYQIJBIBIBOqXIBcqDIEGJFILNJTIIJEBIOiJhIJeNBIJeIBIhiJIIWoTRIJFAHIJFpBIJFuHIFUtFIJFTHOSBYJOEcqXOHEJqOvBpFOkVJrObBVJOncqDOcNJkHhNJRHuHJuHdMhBgBUqXgBsJXgONJBgHNJDgHHJQgJeitgHsJXgJyNagyDJBgZJDrgsVJQgkEJNgkjSJgJFAHgFCJDgFZtMVJXNFVXQfXVJXDJVXoQJVQVJQVDEfXVDvJHVEqNFVeQfXVHpJFVHxfXVVJSRVVmaRVlIJOhCXVJhHjYkhxCJVhWVUJhWiJcxBNJIxeEqDxfXBFxcFEPxFSJFxFYJXyBDQJydaUJyFOPDuYCJYuLvJRuHLJXuZJLDuFOPDuFZJHuFcqXmKHJdmCQJcmOsVJiJAGFitLCFieOfXiestXiZJMEikNJQirXzFiFQqXiFIJFiFZJFiFvtFUHpJFUteIcUteOcUVCJkUhdHcUbEJEUJqXQUMNJhURjYkUFitFZDGJHZJIxDZJVJXZJFDJZJFpQvBNJBvBSJFvJxBrseQqDsVFVJdFLJDkEJNBkmNJYkFLJDoQJOPoGsJRoEAHBoEJfFbBQqDbBZJHbFVJXlFIJBjYIrXjeitcjjCEBjWMNBwXQfXwXOaFwDsJXwCJTRwrCZJMDNJQcDDJFcqDOPRYiJFTBsJXTQIJBTFEfXTFLJDrXEJFrEJXMrFZJFWEJdEWYTlm',
+    // 7-kana words
+    'ABCDEFACNJTRAMBDJdAcNJVXBLNJEBXSIdWRXErNJkXYDJMBXZJCJaXMNJaYKKVJKcKDEJqXKDcNJhKVJrNYKbgJVXKFVJSBNBYBwDNJeQfXNJeEqXNhGJWENJFiJRQlIJbEQJfXxDQqXcfXQFNDEJQFwXUJDYcnUJDJIBgQDIUJTRDJFEqDSJQSJFSJQIJFSOPeZtSJFZJHCJXQfXCTDEqFGJBSJFGJBOfXGJBcqXGJHNJDGJRLiJEJfXEqEJFEJPEFpBEJYJBZJFYBwXUJYiJMEBYJZJyTYTONJXpQMFXFpeGIDdpJFstXpJFcPDLBVSJRLHQJqXLJFZJFIJBNJDIJBUqXIBkFDJIJEJPTIYJGWRIJeQPDIJeEfHIJFsJXOqGDSFHXEJqXgJCsJCgGQJqXgdQYJEgFMFNBgJFcqDVJwXUJVJFZJchIgJCCxOEJqXxOwXUJyDJBVRuscisciJBiJBieUtqXiJFDJkiFsJXQUGEZJcUJFsJXZtXIrXZDZJDrZJFNJDZJFstXvJFQqXvJFCJEsJXQJqkhkNGBbDJdTRbYJMEBlDwXUJMEFiJFcfXNJDRcNJWMTBLJXC',
+    // 8-kana words
+    'BraFUtHBFSJFdbNBLJXVJQoYJNEBSJBEJfHSJHwXUJCJdAZJMGjaFVJXEJPNJBlEJfFiJFpFbFEJqIJBVJCrIBdHiJhOPFChvJVJZJNJWxGFNIFLueIBQJqUHEJfUFstOZJDrlXEASJRlXVJXSFwVJNJWD',
+    // 9-kana words
+    'QJEJNNJDQJEJIBSFQJEJxegBQJEJfHEPSJBmXEJFSJCDEJqXLXNJFQqXIcQsFNJFIFEJqXUJgFsJXIJBUJEJfHNFvJxEqXNJnXUJFQqD',
+    // 10-kana words
+    'IJBEJqXZJ'
+];
+// Maps each character into its kana value (the index)
+var mapping = "~~AzB~X~a~KN~Q~D~S~C~G~E~Y~p~L~I~O~eH~g~V~hxyumi~~U~~Z~~v~~s~~dkoblPjfnqwMcRTr~W~~~F~~~~~Jt";
+var wordlist = null;
+function hex(word) {
+    return bytes_1.hexlify(utf8_1.toUtf8Bytes(word));
+}
+var KiYoKu = '0xe3818de38284e3818f';
+var KyoKu = '0xe3818de38283e3818f';
+function loadWords(lang) {
+    if (wordlist !== null) {
+        return;
+    }
+    wordlist = [];
+    // Transforms for normalizing (sort is a not quite UTF-8)
+    var transform = {};
+    // Delete the diacritic marks
+    transform[utf8_1.toUtf8String([227, 130, 154])] = false;
+    transform[utf8_1.toUtf8String([227, 130, 153])] = false;
+    // Some simple transforms that sort out most of the order
+    transform[utf8_1.toUtf8String([227, 130, 133])] = utf8_1.toUtf8String([227, 130, 134]);
+    transform[utf8_1.toUtf8String([227, 129, 163])] = utf8_1.toUtf8String([227, 129, 164]);
+    transform[utf8_1.toUtf8String([227, 130, 131])] = utf8_1.toUtf8String([227, 130, 132]);
+    transform[utf8_1.toUtf8String([227, 130, 135])] = utf8_1.toUtf8String([227, 130, 136]);
+    // Normalize words using the transform
+    function normalize(word) {
+        var result = '';
+        for (var i = 0; i < word.length; i++) {
+            var kana = word[i];
+            var target = transform[kana];
+            if (target === false) {
+                continue;
+            }
+            if (target) {
+                kana = target;
+            }
+            result += kana;
+        }
+        return result;
+    }
+    // Sort how the Japanese list is sorted
+    function sortJapanese(a, b) {
+        a = normalize(a);
+        b = normalize(b);
+        if (a < b) {
+            return -1;
+        }
+        if (a > b) {
+            return 1;
+        }
+        return 0;
+    }
+    // Load all the words
+    for (var length_1 = 3; length_1 <= 9; length_1++) {
+        var d = data[length_1 - 3];
+        for (var offset = 0; offset < d.length; offset += length_1) {
+            var word = [];
+            for (var i = 0; i < length_1; i++) {
+                var k = mapping.indexOf(d[offset + i]);
+                word.push(227);
+                word.push((k & 0x40) ? 130 : 129);
+                word.push((k & 0x3f) + 128);
+            }
+            wordlist.push(utf8_1.toUtf8String(word));
+        }
+    }
+    wordlist.sort(sortJapanese);
+    // For some reason kyoku and kiyoku are flipped in node (!!).
+    // The order SHOULD be:
+    //   - kyoku
+    //   - kiyoku
+    if (hex(wordlist[442]) === KiYoKu && hex(wordlist[443]) === KyoKu) {
+        var tmp = wordlist[442];
+        wordlist[442] = wordlist[443];
+        wordlist[443] = tmp;
+    }
+    if (wordlist_1.check(lang) !== '0xcb36b09e6baa935787fd762ce65e80b0c6a8dabdfbc3a7f86ac0e2c4fd111600') {
+        wordlist = null;
+        throw new Error('BIP39 Wordlist for ja (Japanese) FAILED');
+    }
+}
+var LangJa = /** @class */ (function (_super) {
+    __extends(LangJa, _super);
+    function LangJa() {
+        return _super.call(this, 'ja') || this;
+    }
+    LangJa.prototype.getWord = function (index) {
+        loadWords(this);
+        return wordlist[index];
+    };
+    LangJa.prototype.getWordIndex = function (word) {
+        loadWords(this);
+        return wordlist.indexOf(word);
+    };
+    LangJa.prototype.split = function (mnemonic) {
+        errors.checkNormalize();
+        return mnemonic.split(/(?:\u3000| )+/g);
+    };
+    LangJa.prototype.join = function (words) {
+        return words.join('\u3000');
+    };
+    return LangJa;
+}(wordlist_1.Wordlist));
+var langJa = new LangJa();
+exports.langJa = langJa;
+wordlist_1.register(langJa);
+
+
+/***/ }),
+/* 112 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+var wordlist_1 = __webpack_require__(13);
+var utf8_1 = __webpack_require__(6);
+var data = [
+    'OYAa',
+    'ATAZoATBl3ATCTrATCl8ATDloATGg3ATHT8ATJT8ATJl3ATLlvATLn4ATMT8ATMX8ATMboATMgoAToLbAToMTATrHgATvHnAT3AnAT3JbAT3MTAT8DbAT8JTAT8LmAT8MYAT8MbAT#LnAUHT8AUHZvAUJXrAUJX8AULnrAXJnvAXLUoAXLgvAXMn6AXRg3AXrMbAX3JTAX3QbAYLn3AZLgvAZrSUAZvAcAZ8AaAZ8AbAZ8AnAZ8HnAZ8LgAZ8MYAZ8MgAZ8OnAaAboAaDTrAaFTrAaJTrAaJboAaLVoAaMXvAaOl8AaSeoAbAUoAbAg8AbAl4AbGnrAbMT8AbMXrAbMn4AbQb8AbSV8AbvRlAb8AUAb8AnAb8HgAb8JTAb8NTAb8RbAcGboAcLnvAcMT8AcMX8AcSToAcrAaAcrFnAc8AbAc8MgAfGgrAfHboAfJnvAfLV8AfLkoAfMT8AfMnoAfQb8AfScrAfSgrAgAZ8AgFl3AgGX8AgHZvAgHgrAgJXoAgJX8AgJboAgLZoAgLn4AgOX8AgoATAgoAnAgoCUAgoJgAgoLXAgoMYAgoSeAgrDUAgrJTAhrFnAhrLjAhrQgAjAgoAjJnrAkMX8AkOnoAlCTvAlCV8AlClvAlFg4AlFl6AlFn3AloSnAlrAXAlrAfAlrFUAlrFbAlrGgAlrOXAlvKnAlvMTAl3AbAl3MnAnATrAnAcrAnCZ3AnCl8AnDg8AnFboAnFl3AnHX4AnHbrAnHgrAnIl3AnJgvAnLXoAnLX4AnLbrAnLgrAnLhrAnMXoAnMgrAnOn3AnSbrAnSeoAnvLnAn3OnCTGgvCTSlvCTvAUCTvKnCTvNTCT3CZCT3GUCT3MTCT8HnCUCZrCULf8CULnvCU3HnCU3JUCY6NUCbDb8CbFZoCbLnrCboOTCboScCbrFnCbvLnCb8AgCb8HgCb$LnCkLfoClBn3CloDUDTHT8DTLl3DTSU8DTrAaDTrLXDTrLjDTrOYDTrOgDTvFXDTvFnDT3HUDT3LfDUCT9DUDT4DUFVoDUFV8DUFkoDUGgrDUJnrDULl8DUMT8DUMXrDUMX4DUMg8DUOUoDUOgvDUOg8DUSToDUSZ8DbDXoDbDgoDbGT8DbJn3DbLg3DbLn4DbMXrDbMg8DbOToDboJXGTClvGTDT8GTFZrGTLVoGTLlvGTLl3GTMg8GTOTvGTSlrGToCUGTrDgGTrJYGTrScGTtLnGTvAnGTvQgGUCZrGUDTvGUFZoGUHXrGULnvGUMT8GUoMgGXoLnGXrMXGXrMnGXvFnGYLnvGZOnvGZvOnGZ8LaGZ8LmGbAl3GbDYvGbDlrGbHX3GbJl4GbLV8GbLn3GbMn4GboJTGboRfGbvFUGb3GUGb4JnGgDX3GgFl$GgJlrGgLX6GgLZoGgLf8GgOXoGgrAgGgrJXGgrMYGgrScGgvATGgvOYGnAgoGnJgvGnLZoGnLg3GnLnrGnQn8GnSbrGnrMgHTClvHTDToHTFT3HTQT8HToJTHToJgHTrDUHTrMnHTvFYHTvRfHT8MnHT8SUHUAZ8HUBb4HUDTvHUoMYHXFl6HXJX6HXQlrHXrAUHXrMnHXrSbHXvFYHXvKXHX3LjHX3MeHYvQlHZrScHZvDbHbAcrHbFT3HbFl3HbJT8HbLTrHbMT8HbMXrHbMbrHbQb8HbSX3HboDbHboJTHbrFUHbrHgHbrJTHb8JTHb8MnHb8QgHgAlrHgDT3HgGgrHgHgrHgJTrHgJT8HgLX@HgLnrHgMT8HgMX8HgMboHgOnrHgQToHgRg3HgoHgHgrCbHgrFnHgrLVHgvAcHgvAfHnAloHnCTrHnCnvHnGTrHnGZ8HnGnvHnJT8HnLf8HnLkvHnMg8HnRTrITvFUITvFnJTAXrJTCV8JTFT3JTFT8JTFn4JTGgvJTHT8JTJT8JTJXvJTJl3JTJnvJTLX4JTLf8JTLhvJTMT8JTMXrJTMnrJTObrJTQT8JTSlvJT8DUJT8FkJT8MTJT8OXJT8OgJT8QUJT8RfJUHZoJXFT4JXFlrJXGZ8JXGnrJXLV8JXLgvJXMXoJXMX3JXNboJXPlvJXoJTJXoLkJXrAXJXrHUJXrJgJXvJTJXvOnJX4KnJYAl3JYJT8JYLhvJYQToJYrQXJY6NUJbAl3JbCZrJbDloJbGT8JbGgrJbJXvJbJboJbLf8JbLhrJbLl3JbMnvJbRg8JbSZ8JboDbJbrCZJbrSUJb3KnJb8LnJfRn8JgAXrJgCZrJgDTrJgGZrJgGZ8JgHToJgJT8JgJXoJgJgvJgLX4JgLZ3JgLZ8JgLn4JgMgrJgMn4JgOgvJgPX6JgRnvJgSToJgoCZJgoJbJgoMYJgrJXJgrJgJgrLjJg6MTJlCn3JlGgvJlJl8Jl4AnJl8FnJl8HgJnAToJnATrJnAbvJnDUoJnGnrJnJXrJnJXvJnLhvJnLnrJnLnvJnMToJnMT8JnMXvJnMX3JnMg8JnMlrJnMn4JnOX8JnST4JnSX3JnoAgJnoAnJnoJTJnoObJnrAbJnrAkJnrHnJnrJTJnrJYJnrOYJnrScJnvCUJnvFaJnvJgJnvJnJnvOYJnvQUJnvRUJn3FnJn3JTKnFl3KnLT6LTDlvLTMnoLTOn3LTRl3LTSb4LTSlrLToAnLToJgLTrAULTrAcLTrCULTrHgLTrMgLT3JnLULnrLUMX8LUoJgLVATrLVDTrLVLb8LVoJgLV8MgLV8RTLXDg3LXFlrLXrCnLXrLXLX3GTLX4GgLX4OYLZAXrLZAcrLZAgrLZAhrLZDXyLZDlrLZFbrLZFl3LZJX6LZJX8LZLc8LZLnrLZSU8LZoJTLZoJnLZrAgLZrAnLZrJYLZrLULZrMgLZrSkLZvAnLZvGULZvJeLZvOTLZ3FZLZ4JXLZ8STLZ8ScLaAT3LaAl3LaHT8LaJTrLaJT8LaJXrLaJgvLaJl4LaLVoLaMXrLaMXvLaMX8LbClvLbFToLbHlrLbJn4LbLZ3LbLhvLbMXrLbMnoLbvSULcLnrLc8HnLc8MTLdrMnLeAgoLeOgvLeOn3LfAl3LfLnvLfMl3LfOX8Lf8AnLf8JXLf8LXLgJTrLgJXrLgJl8LgMX8LgRZrLhCToLhrAbLhrFULhrJXLhvJYLjHTrLjHX4LjJX8LjLhrLjSX3LjSZ4LkFX4LkGZ8LkGgvLkJTrLkMXoLkSToLkSU8LkSZ8LkoOYLl3FfLl3MgLmAZrLmCbrLmGgrLmHboLmJnoLmJn3LmLfoLmLhrLmSToLnAX6LnAb6LnCZ3LnCb3LnDTvLnDb8LnFl3LnGnrLnHZvLnHgvLnITvLnJT8LnJX8LnJlvLnLf8LnLg6LnLhvLnLnoLnMXrLnMg8LnQlvLnSbrLnrAgLnrAnLnrDbLnrFkLnrJdLnrMULnrOYLnrSTLnvAnLnvDULnvHgLnvOYLnvOnLn3GgLn4DULn4JTLn4JnMTAZoMTAloMTDb8MTFT8MTJnoMTJnrMTLZrMTLhrMTLkvMTMX8MTRTrMToATMTrDnMTrOnMT3JnMT4MnMT8FUMT8FaMT8FlMT8GTMT8GbMT8GnMT8HnMT8JTMT8JbMT8OTMUCl8MUJTrMUJU8MUMX8MURTrMUSToMXAX6MXAb6MXCZoMXFXrMXHXrMXLgvMXOgoMXrAUMXrAnMXrHgMXrJYMXrJnMXrMTMXrMgMXrOYMXrSZMXrSgMXvDUMXvOTMX3JgMX3OTMX4JnMX8DbMX8FnMX8HbMX8HgMX8HnMX8LbMX8MnMX8OnMYAb8MYGboMYHTvMYHX4MYLTrMYLnvMYMToMYOgvMYRg3MYSTrMbAToMbAXrMbAl3MbAn8MbGZ8MbJT8MbJXrMbMXvMbMX8MbMnoMbrMUMb8AfMb8FbMb8FkMcJXoMeLnrMgFl3MgGTvMgGXoMgGgrMgGnrMgHT8MgHZrMgJnoMgLnrMgLnvMgMT8MgQUoMgrHnMgvAnMg8HgMg8JYMg8LfMloJnMl8ATMl8AXMl8JYMnAToMnAT4MnAZ8MnAl3MnAl4MnCl8MnHT8MnHg8MnJnoMnLZoMnLhrMnMXoMnMX3MnMnrMnOgvMnrFbMnrFfMnrFnMnrNTMnvJXNTMl8OTCT3OTFV8OTFn3OTHZvOTJXrOTOl3OT3ATOT3JUOT3LZOT3LeOT3MbOT8ATOT8AbOT8AgOT8MbOUCXvOUMX3OXHXvOXLl3OXrMUOXvDbOX6NUOX8JbOYFZoOYLbrOYLkoOYMg8OYSX3ObHTrObHT4ObJgrObLhrObMX3ObOX8Ob8FnOeAlrOeJT8OeJXrOeJnrOeLToOeMb8OgJXoOgLXoOgMnrOgOXrOgOloOgoAgOgoJbOgoMYOgoSTOg8AbOjLX4OjMnoOjSV8OnLVoOnrAgOn3DUPXQlrPXvFXPbvFTPdAT3PlFn3PnvFbQTLn4QToAgQToMTQULV8QURg8QUoJnQXCXvQbFbrQb8AaQb8AcQb8FbQb8MYQb8ScQeAlrQeLhrQjAn3QlFXoQloJgQloSnRTLnvRTrGURTrJTRUJZrRUoJlRUrQnRZrLmRZrMnRZrSnRZ8ATRZ8JbRZ8ScRbMT8RbST3RfGZrRfMX8RfMgrRfSZrRnAbrRnGT8RnvJgRnvLfRnvMTRn8AaSTClvSTJgrSTOXrSTRg3STRnvSToAcSToAfSToAnSToHnSToLjSToMTSTrAaSTrEUST3BYST8AgST8LmSUAZvSUAgrSUDT4SUDT8SUGgvSUJXoSUJXvSULTrSU8JTSU8LjSV8AnSV8JgSXFToSXLf8SYvAnSZrDUSZrMUSZrMnSZ8HgSZ8JTSZ8JgSZ8MYSZ8QUSaQUoSbCT3SbHToSbQYvSbSl4SboJnSbvFbSb8HbSb8JgSb8OTScGZrScHgrScJTvScMT8ScSToScoHbScrMTScvAnSeAZrSeAcrSeHboSeJUoSeLhrSeMT8SeMXrSe6JgSgHTrSkJnoSkLnvSk8CUSlFl3SlrSnSl8GnSmAboSmGT8SmJU8',
+    'ATLnDlATrAZoATrJX4ATrMT8ATrMX4ATrRTrATvDl8ATvJUoATvMl8AT3AToAT3MX8AT8CT3AT8DT8AT8HZrAT8HgoAUAgFnAUCTFnAXoMX8AXrAT8AXrGgvAXrJXvAXrOgoAXvLl3AZvAgoAZvFbrAZvJXoAZvJl8AZvJn3AZvMX8AZvSbrAZ8FZoAZ8LZ8AZ8MU8AZ8OTvAZ8SV8AZ8SX3AbAgFZAboJnoAbvGboAb8ATrAb8AZoAb8AgrAb8Al4Ab8Db8Ab8JnoAb8LX4Ab8LZrAb8LhrAb8MT8Ab8OUoAb8Qb8Ab8ST8AcrAUoAcrAc8AcrCZ3AcrFT3AcrFZrAcrJl4AcrJn3AcrMX3AcrOTvAc8AZ8Ac8MT8AfAcJXAgoFn4AgoGgvAgoGnrAgoLc8AgoMXoAgrLnrAkrSZ8AlFXCTAloHboAlrHbrAlrLhrAlrLkoAl3CZrAl3LUoAl3LZrAnrAl4AnrMT8An3HT4BT3IToBX4MnvBb!Ln$CTGXMnCToLZ4CTrHT8CT3JTrCT3RZrCT#GTvCU6GgvCU8Db8CU8GZrCU8HT8CboLl3CbrGgrCbrMU8Cb8DT3Cb8GnrCb8LX4Cb8MT8Cb8ObrCgrGgvCgrKX4Cl8FZoDTrAbvDTrDboDTrGT6DTrJgrDTrMX3DTrRZrDTrRg8DTvAVvDTvFZoDT3DT8DT3Ln3DT4HZrDT4MT8DT8AlrDT8MT8DUAkGbDUDbJnDYLnQlDbDUOYDbMTAnDbMXSnDboAT3DboFn4DboLnvDj6JTrGTCgFTGTGgFnGTJTMnGTLnPlGToJT8GTrCT3GTrLVoGTrLnvGTrMX3GTrMboGTvKl3GZClFnGZrDT3GZ8DTrGZ8FZ8GZ8MXvGZ8On8GZ8ST3GbCnQXGbMbFnGboFboGboJg3GboMXoGb3JTvGb3JboGb3Mn6Gb3Qb8GgDXLjGgMnAUGgrDloGgrHX4GgrSToGgvAXrGgvAZvGgvFbrGgvLl3GgvMnvGnDnLXGnrATrGnrMboGnuLl3HTATMnHTAgCnHTCTCTHTrGTvHTrHTvHTrJX8HTrLl8HTrMT8HTrMgoHTrOTrHTuOn3HTvAZrHTvDTvHTvGboHTvJU8HTvLl3HTvMXrHTvQb4HT4GT6HT4JT8HT4Jb#HT8Al3HT8GZrHT8GgrHT8HX4HT8Jb8HT8JnoHT8LTrHT8LgvHT8SToHT8SV8HUoJUoHUoJX8HUoLnrHXrLZoHXvAl3HX3LnrHX4FkvHX4LhrHX4MXoHX4OnoHZrAZ8HZrDb8HZrGZ8HZrJnrHZvGZ8HZvLnvHZ8JnvHZ8LhrHbCXJlHbMTAnHboJl4HbpLl3HbrJX8HbrLnrHbrMnvHbvRYrHgoSTrHgrFV8HgrGZ8HgrJXoHgrRnvHgvBb!HgvGTrHgvHX4HgvHn!HgvLTrHgvSU8HnDnLbHnFbJbHnvDn8Hn6GgvHn!BTvJTCTLnJTQgFnJTrAnvJTrLX4JTrOUoJTvFn3JTvLnrJTvNToJT3AgoJT3Jn4JT3LhvJT3ObrJT8AcrJT8Al3JT8JT8JT8JnoJT8LX4JT8LnrJT8MX3JT8Rg3JT8Sc8JUoBTvJU8AToJU8GZ8JU8GgvJU8JTrJU8JXrJU8JnrJU8LnvJU8ScvJXHnJlJXrGgvJXrJU8JXrLhrJXrMT8JXrMXrJXrQUoJXvCTvJXvGZ8JXvGgrJXvQT8JX8Ab8JX8DT8JX8GZ8JX8HZvJX8LnrJX8MT8JX8MXoJX8MnvJX8ST3JYGnCTJbAkGbJbCTAnJbLTAcJboDT3JboLb6JbrAnvJbrCn3JbrDl8JbrGboJbrIZoJbrJnvJbrMnvJbrQb4Jb8RZrJeAbAnJgJnFbJgScAnJgrATrJgvHZ8JgvMn4JlJlFbJlLiQXJlLjOnJlRbOlJlvNXoJlvRl3Jl4AcrJl8AUoJl8MnrJnFnMlJnHgGbJnoDT8JnoFV8JnoGgvJnoIT8JnoQToJnoRg3JnrCZ3JnrGgrJnrHTvJnrLf8JnrOX8JnvAT3JnvFZoJnvGT8JnvJl4JnvMT8JnvMX8JnvOXrJnvPX6JnvSX3JnvSZrJn3MT8Jn3MX8Jn3RTrLTATKnLTJnLTLTMXKnLTRTQlLToGb8LTrAZ8LTrCZ8LTrDb8LTrHT8LT3PX6LT4FZoLT$CTvLT$GgrLUvHX3LVoATrLVoAgoLVoJboLVoMX3LVoRg3LV8CZ3LV8FZoLV8GTvLXrDXoLXrFbrLXvAgvLXvFlrLXvLl3LXvRn6LX4Mb8LX8GT8LYCXMnLYrMnrLZoSTvLZrAZvLZrAloLZrFToLZrJXvLZrJboLZrJl4LZrLnrLZrMT8LZrOgvLZrRnvLZrST4LZvMX8LZvSlvLZ8AgoLZ8CT3LZ8JT8LZ8LV8LZ8LZoLZ8Lg8LZ8SV8LZ8SbrLZ$HT8LZ$Mn4La6CTvLbFbMnLbRYFTLbSnFZLboJT8LbrAT9LbrGb3LbrQb8LcrJX8LcrMXrLerHTvLerJbrLerNboLgrDb8LgrGZ8LgrHTrLgrMXrLgrSU8LgvJTrLgvLl3Lg6Ll3LhrLnrLhrMT8LhvAl4LiLnQXLkoAgrLkoJT8LkoJn4LlrSU8Ll3FZoLl3HTrLl3JX8Ll3JnoLl3LToLmLeFbLnDUFbLnLVAnLnrATrLnrAZoLnrAb8LnrAlrLnrGgvLnrJU8LnrLZrLnrLhrLnrMb8LnrOXrLnrSZ8LnvAb4LnvDTrLnvDl8LnvHTrLnvHbrLnvJT8LnvJU8LnvJbrLnvLhvLnvMX8LnvMb8LnvNnoLnvSU8Ln3Al3Ln4FZoLn4GT6Ln4JgvLn4LhrLn4MT8Ln4SToMToCZrMToJX8MToLX4MToLf8MToRg3MTrEloMTvGb6MT3BTrMT3Lb6MT8AcrMT8AgrMT8GZrMT8JnoMT8LnrMT8MX3MUOUAnMXAbFnMXoAloMXoJX8MXoLf8MXoLl8MXrAb8MXrDTvMXrGT8MXrGgrMXrHTrMXrLf8MXrMU8MXrOXvMXrQb8MXvGT8MXvHTrMXvLVoMX3AX3MX3Jn3MX3LhrMX3MX3MX4AlrMX4OboMX8GTvMX8GZrMX8GgrMX8JT8MX8JX8MX8LhrMX8MT8MYDUFbMYMgDbMbGnFfMbvLX4MbvLl3Mb8Mb8Mb8ST4MgGXCnMg8ATrMg8AgoMg8CZrMg8DTrMg8DboMg8HTrMg8JgrMg8LT8MloJXoMl8AhrMl8JT8MnLgAUMnoJXrMnoLX4MnoLhrMnoMT8MnrAl4MnrDb8MnrOTvMnrOgvMnrQb8MnrSU8MnvGgrMnvHZ8Mn3MToMn4DTrMn4LTrMn4Mg8NnBXAnOTFTFnOToAToOTrGgvOTrJX8OT3JXoOT6MTrOT8GgrOT8HTpOT8MToOUoHT8OUoJT8OUoLn3OXrAgoOXrDg8OXrMT8OXvSToOX6CTvOX8CZrOX8OgrOb6HgvOb8AToOb8MT8OcvLZ8OgvAlrOgvHTvOgvJTrOgvJnrOgvLZrOgvLn4OgvMT8OgvRTrOg8AZoOg8DbvOnrOXoOnvJn4OnvLhvOnvRTrOn3GgoOn3JnvOn6JbvOn8OTrPTGYFTPbBnFnPbGnDnPgDYQTPlrAnvPlrETvPlrLnvPlrMXvPlvFX4QTMTAnQTrJU8QYCnJlQYJlQlQbGTQbQb8JnrQb8LZoQb8LnvQb8MT8Qb8Ml8Qb8ST4QloAl4QloHZvQloJX8QloMn8QnJZOlRTrAZvRTrDTrRTvJn4RTvLhvRT4Jb8RZrAZrRZ8AkrRZ8JU8RZ8LV8RZ8LnvRbJlQXRg3GboRg3MnvRg8AZ8Rg8JboRg8Jl4RnLTCbRnvFl3RnvQb8SToAl4SToCZrSToFZoSToHXrSToJU8SToJgvSToJl4SToLhrSToMX3STrAlvSTrCT9STrCgrSTrGgrSTrHXrSTrHboSTrJnoSTrNboSTvLnrST4AZoST8Ab8ST8JT8SUoJn3SU6HZ#SU6JTvSU8Db8SU8HboSU8LgrSV8JT8SZrAcrSZrAl3SZrJT8SZrJnvSZrMT8SZvLUoSZ4FZoSZ8JnoSZ8RZrScoLnrScoMT8ScoMX8ScrAT4ScrAZ8ScrLZ8ScrLkvScvDb8ScvLf8ScvNToSgrFZrShvKnrSloHUoSloLnrSlrMXoSl8HgrSmrJUoSn3BX6',
+    'ATFlOn3ATLgrDYAT4MTAnAT8LTMnAYJnRTrAbGgJnrAbLV8LnAbvNTAnAeFbLg3AgOYMXoAlQbFboAnDboAfAnJgoJTBToDgAnBUJbAl3BboDUAnCTDlvLnCTFTrSnCYoQTLnDTwAbAnDUDTrSnDUHgHgrDX8LXFnDbJXAcrETvLTLnGTFTQbrGTMnGToGT3DUFbGUJlPX3GbQg8LnGboJbFnGb3GgAYGgAg8ScGgMbAXrGgvAbAnGnJTLnvGnvATFgHTDT6ATHTrDlJnHYLnMn8HZrSbJTHZ8LTFnHbFTJUoHgSeMT8HgrLjAnHgvAbAnHlFUrDlHnDgvAnHnHTFT3HnQTGnrJTAaMXvJTGbCn3JTOgrAnJXvAXMnJbMg8SnJbMnRg3Jb8LTMnJnAl3OnJnGYrQlJnJlQY3LTDlCn3LTJjLg3LTLgvFXLTMg3GTLV8HUOgLXFZLg3LXNXrMnLX8QXFnLX9AlMYLYLXPXrLZAbJU8LZDUJU8LZMXrSnLZ$AgFnLaPXrDULbFYrMnLbMn8LXLboJgJgLeFbLg3LgLZrSnLgOYAgoLhrRnJlLkCTrSnLkOnLhrLnFX%AYLnFZoJXLnHTvJbLnLloAbMTATLf8MTHgJn3MTMXrAXMT3MTFnMUITvFnMXFX%AYMXMXvFbMXrFTDbMYAcMX3MbLf8SnMb8JbFnMgMXrMTMgvAXFnMgvGgCmMnAloSnMnFnJTrOXvMXSnOX8HTMnObJT8ScObLZFl3ObMXCZoPTLgrQXPUFnoQXPU3RXJlPX3RkQXPbrJXQlPlrJbFnQUAhrDbQXGnCXvQYLnHlvQbLfLnvRTOgvJbRXJYrQlRYLnrQlRbLnrQlRlFT8JlRlFnrQXSTClCn3STHTrAnSTLZQlrSTMnGTrSToHgGbSTrGTDnSTvGXCnST3HgFbSU3HXAXSbAnJn3SbFT8LnScLfLnv',
+    'AT3JgJX8AT8FZoSnAT8JgFV8AT8LhrDbAZ8JT8DbAb8GgLhrAb8SkLnvAe8MT8SnAlMYJXLVAl3GYDTvAl3LfLnvBUDTvLl3CTOn3HTrCT3DUGgrCU8MT8AbCbFTrJUoCgrDb8MTDTLV8JX8DTLnLXQlDT8LZrSnDUQb8FZ8DUST4JnvDb8ScOUoDj6GbJl4GTLfCYMlGToAXvFnGboAXvLnGgAcrJn3GgvFnSToGnLf8JnvGn#HTDToHTLnFXJlHTvATFToHTvHTDToHTvMTAgoHT3STClvHT4AlFl6HT8HTDToHUoDgJTrHUoScMX3HbRZrMXoHboJg8LTHgDb8JTrHgMToLf8HgvLnLnoHnHn3HT4Hn6MgvAnJTJU8ScvJT3AaQT8JT8HTrAnJXrRg8AnJbAloMXoJbrATFToJbvMnoSnJgDb6GgvJgDb8MXoJgSX3JU8JguATFToJlPYLnQlJlQkDnLbJlQlFYJlJl8Lf8OTJnCTFnLbJnLTHXMnJnLXGXCnJnoFfRg3JnrMYRg3Jn3HgFl3KT8Dg8LnLTRlFnPTLTvPbLbvLVoSbrCZLXMY6HT3LXNU7DlrLXNXDTATLX8DX8LnLZDb8JU8LZMnoLhrLZSToJU8LZrLaLnrLZvJn3SnLZ8LhrSnLaJnoMT8LbFlrHTvLbrFTLnrLbvATLlvLb6OTFn3LcLnJZOlLeAT6Mn4LeJT3ObrLg6LXFlrLhrJg8LnLhvDlPX4LhvLfLnvLj6JTFT3LnFbrMXoLnQluCTvLnrQXCY6LnvLfLnvLnvMgLnvLnvSeLf8MTMbrJn3MT3JgST3MT8AnATrMT8LULnrMUMToCZrMUScvLf8MXoDT8SnMX6ATFToMX8AXMT8MX8FkMT8MX8HTrDUMX8ScoSnMYJT6CTvMgAcrMXoMg8SToAfMlvAXLg3MnFl3AnvOT3AnFl3OUoATHT8OU3RnLXrOXrOXrSnObPbvFn6Og8HgrSnOg8OX8DbPTvAgoJgPU3RYLnrPXrDnJZrPb8CTGgvPlrLTDlvPlvFUJnoQUvFXrQlQeMnoAl3QlrQlrSnRTFTrJUoSTDlLiLXSTFg6HT3STJgoMn4STrFTJTrSTrLZFl3ST4FnMXoSUrDlHUoScvHTvSnSfLkvMXo',
+    'AUoAcrMXoAZ8HboAg8AbOg6ATFgAg8AloMXoAl3AT8JTrAl8MX8MXoCT3SToJU8Cl8Db8MXoDT8HgrATrDboOT8MXoGTOTrATMnGT8LhrAZ8GnvFnGnQXHToGgvAcrHTvAXvLl3HbrAZoMXoHgBlFXLg3HgMnFXrSnHgrSb8JUoHn6HT8LgvITvATrJUoJUoLZrRnvJU8HT8Jb8JXvFX8QT8JXvLToJTrJYrQnGnQXJgrJnoATrJnoJU8ScvJnvMnvMXoLTCTLgrJXLTJlRTvQlLbRnJlQYvLbrMb8LnvLbvFn3RnoLdCVSTGZrLeSTvGXCnLg3MnoLn3MToLlrETvMT8SToAl3MbrDU6GTvMb8LX4LhrPlrLXGXCnSToLf8Rg3STrDb8LTrSTvLTHXMnSb3RYLnMnSgOg6ATFg',
+    'HUDlGnrQXrJTrHgLnrAcJYMb8DULc8LTvFgGnCk3Mg8JbAnLX4QYvFYHnMXrRUoJnGnvFnRlvFTJlQnoSTrBXHXrLYSUJgLfoMT8Se8DTrHbDb',
+    'AbDl8SToJU8An3RbAb8ST8DUSTrGnrAgoLbFU6Db8LTrMg8AaHT8Jb8ObDl8SToJU8Pb3RlvFYoJl'
+];
+var codes = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+function getHangul(code) {
+    if (code >= 40) {
+        code = code + 168 - 40;
+    }
+    else if (code >= 19) {
+        code = code + 97 - 19;
+    }
+    return utf8_1.toUtf8String([225, (code >> 6) + 132, (code & 0x3f) + 128]);
+}
+var wordlist = null;
+function loadWords(lang) {
+    if (wordlist != null) {
+        return;
+    }
+    wordlist = [];
+    data.forEach(function (data, length) {
+        length += 4;
+        for (var i = 0; i < data.length; i += length) {
+            var word = '';
+            for (var j = 0; j < length; j++) {
+                word += getHangul(codes.indexOf(data[i + j]));
+            }
+            wordlist.push(word);
+        }
+    });
+    wordlist.sort();
+    if (wordlist_1.check(lang) !== '0xf9eddeace9c5d3da9c93cf7d3cd38f6a13ed3affb933259ae865714e8a3ae71a') {
+        wordlist = null;
+        throw new Error('BIP39 Wordlist for ko (Korean) FAILED');
+    }
+}
+var LangKo = /** @class */ (function (_super) {
+    __extends(LangKo, _super);
+    function LangKo() {
+        return _super.call(this, 'ko') || this;
+    }
+    LangKo.prototype.getWord = function (index) {
+        loadWords(this);
+        return wordlist[index];
+    };
+    LangKo.prototype.getWordIndex = function (word) {
+        loadWords(this);
+        return wordlist.indexOf(word);
+    };
+    return LangKo;
+}(wordlist_1.Wordlist));
+var langKo = new LangKo();
+exports.langKo = langKo;
+wordlist_1.register(langKo);
+
+
+/***/ }),
+/* 113 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+var wordlist_1 = __webpack_require__(13);
+var words = "AbacoAbbaglioAbbinatoAbeteAbissoAbolireAbrasivoAbrogatoAccadereAccennoAccusatoAcetoneAchilleAcidoAcquaAcreAcrilicoAcrobataAcutoAdagioAddebitoAddomeAdeguatoAderireAdipeAdottareAdulareAffabileAffettoAffissoAffrantoAforismaAfosoAfricanoAgaveAgenteAgevoleAggancioAgireAgitareAgonismoAgricoloAgrumetoAguzzoAlabardaAlatoAlbatroAlberatoAlboAlbumeAlceAlcolicoAlettoneAlfaAlgebraAlianteAlibiAlimentoAllagatoAllegroAllievoAllodolaAllusivoAlmenoAlogenoAlpacaAlpestreAltalenaAlternoAlticcioAltroveAlunnoAlveoloAlzareAmalgamaAmanitaAmarenaAmbitoAmbratoAmebaAmericaAmetistaAmicoAmmassoAmmendaAmmirareAmmonitoAmoreAmpioAmpliareAmuletoAnacardoAnagrafeAnalistaAnarchiaAnatraAncaAncellaAncoraAndareAndreaAnelloAngeloAngolareAngustoAnimaAnnegareAnnidatoAnnoAnnuncioAnonimoAnticipoAnziApaticoAperturaApodeApparireAppetitoAppoggioApprodoAppuntoAprileArabicaArachideAragostaAraldicaArancioAraturaArazzoArbitroArchivioArditoArenileArgentoArgineArgutoAriaArmoniaArneseArredatoArringaArrostoArsenicoArsoArteficeArzilloAsciuttoAscoltoAsepsiAsetticoAsfaltoAsinoAsolaAspiratoAsproAssaggioAsseAssolutoAssurdoAstaAstenutoAsticeAstrattoAtavicoAteismoAtomicoAtonoAttesaAttivareAttornoAttritoAttualeAusilioAustriaAutistaAutonomoAutunnoAvanzatoAvereAvvenireAvvisoAvvolgereAzioneAzotoAzzimoAzzurroBabeleBaccanoBacinoBacoBadessaBadilataBagnatoBaitaBalconeBaldoBalenaBallataBalzanoBambinoBandireBaraondaBarbaroBarcaBaritonoBarlumeBaroccoBasilicoBassoBatostaBattutoBauleBavaBavosaBeccoBeffaBelgioBelvaBendaBenevoleBenignoBenzinaBereBerlinaBetaBibitaBiciBidoneBifidoBigaBilanciaBimboBinocoloBiologoBipedeBipolareBirbanteBirraBiscottoBisestoBisnonnoBisonteBisturiBizzarroBlandoBlattaBollitoBonificoBordoBoscoBotanicoBottinoBozzoloBraccioBradipoBramaBrancaBravuraBretellaBrevettoBrezzaBrigliaBrillanteBrindareBroccoloBrodoBronzinaBrulloBrunoBubboneBucaBudinoBuffoneBuioBulboBuonoBurloneBurrascaBussolaBustaCadettoCaducoCalamaroCalcoloCalesseCalibroCalmoCaloriaCambusaCamerataCamiciaCamminoCamolaCampaleCanapaCandelaCaneCaninoCanottoCantinaCapaceCapelloCapitoloCapogiroCapperoCapraCapsulaCarapaceCarcassaCardoCarismaCarovanaCarrettoCartolinaCasaccioCascataCasermaCasoCassoneCastelloCasualeCatastaCatenaCatrameCautoCavilloCedibileCedrataCefaloCelebreCellulareCenaCenoneCentesimoCeramicaCercareCertoCerumeCervelloCesoiaCespoCetoChelaChiaroChiccaChiedereChimeraChinaChirurgoChitarraCiaoCiclismoCifrareCignoCilindroCiottoloCircaCirrosiCitricoCittadinoCiuffoCivettaCivileClassicoClinicaCloroCoccoCodardoCodiceCoerenteCognomeCollareColmatoColoreColposoColtivatoColzaComaCometaCommandoComodoComputerComuneConcisoCondurreConfermaCongelareConiugeConnessoConoscereConsumoContinuoConvegnoCopertoCopioneCoppiaCopricapoCorazzaCordataCoricatoCorniceCorollaCorpoCorredoCorsiaCorteseCosmicoCostanteCotturaCovatoCratereCravattaCreatoCredereCremosoCrescitaCretaCricetoCrinaleCrisiCriticoCroceCronacaCrostataCrucialeCruscaCucireCuculoCuginoCullatoCupolaCuratoreCursoreCurvoCuscinoCustodeDadoDainoDalmataDamerinoDanielaDannosoDanzareDatatoDavantiDavveroDebuttoDecennioDecisoDeclinoDecolloDecretoDedicatoDefinitoDeformeDegnoDelegareDelfinoDelirioDeltaDemenzaDenotatoDentroDepositoDerapataDerivareDerogaDescrittoDesertoDesiderioDesumereDetersivoDevotoDiametroDicembreDiedroDifesoDiffusoDigerireDigitaleDiluvioDinamicoDinnanziDipintoDiplomaDipoloDiradareDireDirottoDirupoDisagioDiscretoDisfareDisgeloDispostoDistanzaDisumanoDitoDivanoDiveltoDividereDivoratoDobloneDocenteDoganaleDogmaDolceDomatoDomenicaDominareDondoloDonoDormireDoteDottoreDovutoDozzinaDragoDruidoDubbioDubitareDucaleDunaDuomoDupliceDuraturoEbanoEccessoEccoEclissiEconomiaEderaEdicolaEdileEditoriaEducareEgemoniaEgliEgoismoEgregioElaboratoElargireEleganteElencatoElettoElevareElficoElicaElmoElsaElusoEmanatoEmblemaEmessoEmiroEmotivoEmozioneEmpiricoEmuloEndemicoEnduroEnergiaEnfasiEnotecaEntrareEnzimaEpatiteEpilogoEpisodioEpocaleEppureEquatoreErarioErbaErbosoEredeEremitaErigereErmeticoEroeErosivoErranteEsagonoEsameEsanimeEsaudireEscaEsempioEsercitoEsibitoEsigenteEsistereEsitoEsofagoEsortatoEsosoEspansoEspressoEssenzaEssoEstesoEstimareEstoniaEstrosoEsultareEtilicoEtnicoEtruscoEttoEuclideoEuropaEvasoEvidenzaEvitatoEvolutoEvvivaFabbricaFaccendaFachiroFalcoFamigliaFanaleFanfaraFangoFantasmaFareFarfallaFarinosoFarmacoFasciaFastosoFasulloFaticareFatoFavolosoFebbreFecolaFedeFegatoFelpaFeltroFemminaFendereFenomenoFermentoFerroFertileFessuraFestivoFettaFeudoFiabaFiduciaFifaFiguratoFiloFinanzaFinestraFinireFioreFiscaleFisicoFiumeFlaconeFlamencoFleboFlemmaFloridoFluenteFluoroFobicoFocacciaFocosoFoderatoFoglioFolataFolcloreFolgoreFondenteFoneticoFoniaFontanaForbitoForchettaForestaFormicaFornaioForoFortezzaForzareFosfatoFossoFracassoFranaFrassinoFratelloFreccettaFrenataFrescoFrigoFrollinoFrondeFrugaleFruttaFucilataFucsiaFuggenteFulmineFulvoFumanteFumettoFumosoFuneFunzioneFuocoFurboFurgoneFuroreFusoFutileGabbianoGaffeGalateoGallinaGaloppoGamberoGammaGaranziaGarboGarofanoGarzoneGasdottoGasolioGastricoGattoGaudioGazeboGazzellaGecoGelatinaGelsoGemelloGemmatoGeneGenitoreGennaioGenotipoGergoGhepardoGhiaccioGhisaGialloGildaGineproGiocareGioielloGiornoGioveGiratoGironeGittataGiudizioGiuratoGiustoGlobuloGlutineGnomoGobbaGolfGomitoGommoneGonfioGonnaGovernoGracileGradoGraficoGrammoGrandeGrattareGravosoGraziaGrecaGreggeGrifoneGrigioGrinzaGrottaGruppoGuadagnoGuaioGuantoGuardareGufoGuidareIbernatoIconaIdenticoIdillioIdoloIdraIdricoIdrogenoIgieneIgnaroIgnoratoIlareIllesoIllogicoIlludereImballoImbevutoImboccoImbutoImmaneImmersoImmolatoImpaccoImpetoImpiegoImportoImprontaInalareInarcareInattivoIncantoIncendioInchinoIncisivoInclusoIncontroIncrocioIncuboIndagineIndiaIndoleIneditoInfattiInfilareInflittoIngaggioIngegnoIngleseIngordoIngrossoInnescoInodoreInoltrareInondatoInsanoInsettoInsiemeInsonniaInsulinaIntasatoInteroIntonacoIntuitoInumidireInvalidoInveceInvitoIperboleIpnoticoIpotesiIppicaIrideIrlandaIronicoIrrigatoIrrorareIsolatoIsotopoIstericoIstitutoIstriceItaliaIterareLabbroLabirintoLaccaLaceratoLacrimaLacunaLaddoveLagoLampoLancettaLanternaLardosoLargaLaringeLastraLatenzaLatinoLattugaLavagnaLavoroLegaleLeggeroLemboLentezzaLenzaLeoneLepreLesivoLessatoLestoLetteraleLevaLevigatoLiberoLidoLievitoLillaLimaturaLimitareLimpidoLineareLinguaLiquidoLiraLiricaLiscaLiteLitigioLivreaLocandaLodeLogicaLombareLondraLongevoLoquaceLorenzoLotoLotteriaLuceLucidatoLumacaLuminosoLungoLupoLuppoloLusingaLussoLuttoMacabroMacchinaMaceroMacinatoMadamaMagicoMagliaMagneteMagroMaiolicaMalafedeMalgradoMalintesoMalsanoMaltoMalumoreManaManciaMandorlaMangiareManifestoMannaroManovraMansardaMantideManubrioMappaMaratonaMarcireMarettaMarmoMarsupioMascheraMassaiaMastinoMaterassoMatricolaMattoneMaturoMazurcaMeandroMeccanicoMecenateMedesimoMeditareMegaMelassaMelisMelodiaMeningeMenoMensolaMercurioMerendaMerloMeschinoMeseMessereMestoloMetalloMetodoMettereMiagolareMicaMicelioMicheleMicroboMidolloMieleMiglioreMilanoMiliteMimosaMineraleMiniMinoreMirinoMirtilloMiscelaMissivaMistoMisurareMitezzaMitigareMitraMittenteMnemonicoModelloModificaModuloMoganoMogioMoleMolossoMonasteroMoncoMondinaMonetarioMonileMonotonoMonsoneMontatoMonvisoMoraMordereMorsicatoMostroMotivatoMotosegaMottoMovenzaMovimentoMozzoMuccaMucosaMuffaMughettoMugnaioMulattoMulinelloMultiploMummiaMuntoMuovereMuraleMusaMuscoloMusicaMutevoleMutoNababboNaftaNanometroNarcisoNariceNarratoNascereNastrareNaturaleNauticaNaviglioNebulosaNecrosiNegativoNegozioNemmenoNeofitaNerettoNervoNessunoNettunoNeutraleNeveNevroticoNicchiaNinfaNitidoNobileNocivoNodoNomeNominaNordicoNormaleNorvegeseNostranoNotareNotiziaNotturnoNovellaNucleoNullaNumeroNuovoNutrireNuvolaNuzialeOasiObbedireObbligoObeliscoOblioOboloObsoletoOccasioneOcchioOccidenteOccorrereOccultareOcraOculatoOdiernoOdorareOffertaOffrireOffuscatoOggettoOggiOgnunoOlandeseOlfattoOliatoOlivaOlogrammaOltreOmaggioOmbelicoOmbraOmegaOmissioneOndosoOnereOniceOnnivoroOnorevoleOntaOperatoOpinioneOppostoOracoloOrafoOrdineOrecchinoOreficeOrfanoOrganicoOrigineOrizzonteOrmaOrmeggioOrnativoOrologioOrrendoOrribileOrtensiaOrticaOrzataOrzoOsareOscurareOsmosiOspedaleOspiteOssaOssidareOstacoloOsteOtiteOtreOttagonoOttimoOttobreOvaleOvestOvinoOviparoOvocitoOvunqueOvviareOzioPacchettoPacePacificoPadellaPadronePaesePagaPaginaPalazzinaPalesarePallidoPaloPaludePandoroPannelloPaoloPaonazzoPapricaParabolaParcellaParerePargoloPariParlatoParolaPartireParvenzaParzialePassivoPasticcaPataccaPatologiaPattumePavonePeccatoPedalarePedonalePeggioPelosoPenarePendicePenisolaPennutoPenombraPensarePentolaPepePepitaPerbenePercorsoPerdonatoPerforarePergamenaPeriodoPermessoPernoPerplessoPersuasoPertugioPervasoPesatorePesistaPesoPestiferoPetaloPettinePetulantePezzoPiacerePiantaPiattinoPiccinoPicozzaPiegaPietraPifferoPigiamaPigolioPigroPilaPiliferoPillolaPilotaPimpantePinetaPinnaPinoloPioggiaPiomboPiramidePireticoPiritePirolisiPitonePizzicoPlaceboPlanarePlasmaPlatanoPlenarioPochezzaPoderosoPodismoPoesiaPoggiarePolentaPoligonoPollicePolmonitePolpettaPolsoPoltronaPolverePomicePomodoroPontePopolosoPorfidoPorosoPorporaPorrePortataPosaPositivoPossessoPostulatoPotassioPoterePranzoPrassiPraticaPreclusoPredicaPrefissoPregiatoPrelievoPremerePrenotarePreparatoPresenzaPretestoPrevalsoPrimaPrincipePrivatoProblemaProcuraProdurreProfumoProgettoProlungaPromessaPronomePropostaProrogaProtesoProvaPrudentePrugnaPruritoPsichePubblicoPudicaPugilatoPugnoPulcePulitoPulsantePuntarePupazzoPupillaPuroQuadroQualcosaQuasiQuerelaQuotaRaccoltoRaddoppioRadicaleRadunatoRafficaRagazzoRagioneRagnoRamarroRamingoRamoRandagioRantolareRapatoRapinaRappresoRasaturaRaschiatoRasenteRassegnaRastrelloRataRavvedutoRealeRecepireRecintoReclutaReconditoRecuperoRedditoRedimereRegalatoRegistroRegolaRegressoRelazioneRemareRemotoRennaReplicaReprimereReputareResaResidenteResponsoRestauroReteRetinaRetoricaRettificaRevocatoRiassuntoRibadireRibelleRibrezzoRicaricaRiccoRicevereRiciclatoRicordoRicredutoRidicoloRidurreRifasareRiflessoRiformaRifugioRigareRigettatoRighelloRilassatoRilevatoRimanereRimbalzoRimedioRimorchioRinascitaRincaroRinforzoRinnovoRinomatoRinsavitoRintoccoRinunciaRinvenireRiparatoRipetutoRipienoRiportareRipresaRipulireRisataRischioRiservaRisibileRisoRispettoRistoroRisultatoRisvoltoRitardoRitegnoRitmicoRitrovoRiunioneRivaRiversoRivincitaRivoltoRizomaRobaRoboticoRobustoRocciaRocoRodaggioRodereRoditoreRogitoRollioRomanticoRompereRonzioRosolareRospoRotanteRotondoRotulaRovescioRubizzoRubricaRugaRullinoRumineRumorosoRuoloRupeRussareRusticoSabatoSabbiareSabotatoSagomaSalassoSaldaturaSalgemmaSalivareSalmoneSaloneSaltareSalutoSalvoSapereSapidoSaporitoSaracenoSarcasmoSartoSassosoSatelliteSatiraSatolloSaturnoSavanaSavioSaziatoSbadiglioSbalzoSbancatoSbarraSbattereSbavareSbendareSbirciareSbloccatoSbocciatoSbrinareSbruffoneSbuffareScabrosoScadenzaScalaScambiareScandaloScapolaScarsoScatenareScavatoSceltoScenicoScettroSchedaSchienaSciarpaScienzaScindereScippoSciroppoScivoloSclerareScodellaScolpitoScompartoSconfortoScoprireScortaScossoneScozzeseScribaScrollareScrutinioScuderiaScultoreScuolaScuroScusareSdebitareSdoganareSeccaturaSecondoSedanoSeggiolaSegnalatoSegregatoSeguitoSelciatoSelettivoSellaSelvaggioSemaforoSembrareSemeSeminatoSempreSensoSentireSepoltoSequenzaSerataSerbatoSerenoSerioSerpenteSerraglioServireSestinaSetolaSettimanaSfaceloSfaldareSfamatoSfarzosoSfaticatoSferaSfidaSfilatoSfingeSfocatoSfoderareSfogoSfoltireSforzatoSfrattoSfruttatoSfuggitoSfumareSfusoSgabelloSgarbatoSgonfiareSgorbioSgrassatoSguardoSibiloSiccomeSierraSiglaSignoreSilenzioSillabaSimboloSimpaticoSimulatoSinfoniaSingoloSinistroSinoSintesiSinusoideSiparioSismaSistoleSituatoSlittaSlogaturaSlovenoSmarritoSmemoratoSmentitoSmeraldoSmilzoSmontareSmottatoSmussatoSnellireSnervatoSnodoSobbalzoSobrioSoccorsoSocialeSodaleSoffittoSognoSoldatoSolenneSolidoSollazzoSoloSolubileSolventeSomaticoSommaSondaSonettoSonniferoSopireSoppesoSopraSorgereSorpassoSorrisoSorsoSorteggioSorvolatoSospiroSostaSottileSpadaSpallaSpargereSpatolaSpaventoSpazzolaSpecieSpedireSpegnereSpelaturaSperanzaSpessoreSpettraleSpezzatoSpiaSpigolosoSpillatoSpinosoSpiraleSplendidoSportivoSposoSprangaSprecareSpronatoSpruzzoSpuntinoSquilloSradicareSrotolatoStabileStaccoStaffaStagnareStampatoStantioStarnutoStaseraStatutoSteloSteppaSterzoStilettoStimaStirpeStivaleStizzosoStonatoStoricoStrappoStregatoStriduloStrozzareStruttoStuccareStufoStupendoSubentroSuccosoSudoreSuggeritoSugoSultanoSuonareSuperboSupportoSurgelatoSurrogatoSussurroSuturaSvagareSvedeseSveglioSvelareSvenutoSveziaSviluppoSvistaSvizzeraSvoltaSvuotareTabaccoTabulatoTacciareTaciturnoTaleTalismanoTamponeTanninoTaraTardivoTargatoTariffaTarpareTartarugaTastoTatticoTavernaTavolataTazzaTecaTecnicoTelefonoTemerarioTempoTemutoTendoneTeneroTensioneTentacoloTeoremaTermeTerrazzoTerzettoTesiTesseratoTestatoTetroTettoiaTifareTigellaTimbroTintoTipicoTipografoTiraggioTiroTitanioTitoloTitubanteTizioTizzoneToccareTollerareToltoTombolaTomoTonfoTonsillaTopazioTopologiaToppaTorbaTornareTorroneTortoraToscanoTossireTostaturaTotanoTraboccoTracheaTrafilaTragediaTralcioTramontoTransitoTrapanoTrarreTraslocoTrattatoTraveTrecciaTremolioTrespoloTributoTrichecoTrifoglioTrilloTrinceaTrioTristezzaTrituratoTrivellaTrombaTronoTroppoTrottolaTrovareTruccatoTubaturaTuffatoTulipanoTumultoTunisiaTurbareTurchinoTutaTutelaUbicatoUccelloUccisoreUdireUditivoUffaUfficioUgualeUlisseUltimatoUmanoUmileUmorismoUncinettoUngereUnghereseUnicornoUnificatoUnisonoUnitarioUnteUovoUpupaUraganoUrgenzaUrloUsanzaUsatoUscitoUsignoloUsuraioUtensileUtilizzoUtopiaVacanteVaccinatoVagabondoVagliatoValangaValgoValicoVallettaValorosoValutareValvolaVampataVangareVanitosoVanoVantaggioVanveraVaporeVaranoVarcatoVarianteVascaVedettaVedovaVedutoVegetaleVeicoloVelcroVelinaVellutoVeloceVenatoVendemmiaVentoVeraceVerbaleVergognaVerificaVeroVerrucaVerticaleVescicaVessilloVestaleVeteranoVetrinaVetustoViandanteVibranteVicendaVichingoVicinanzaVidimareVigiliaVignetoVigoreVileVillanoViminiVincitoreViolaViperaVirgolaVirologoVirulentoViscosoVisioneVispoVissutoVisuraVitaVitelloVittimaVivandaVividoViziareVoceVogaVolatileVolereVolpeVoragineVulcanoZampognaZannaZappatoZatteraZavorraZefiroZelanteZeloZenzeroZerbinoZibettoZincoZirconeZittoZollaZoticoZuccheroZufoloZuluZuppa";
+var wordlist = null;
+function loadWords(lang) {
+    if (wordlist != null) {
+        return;
+    }
+    wordlist = words.replace(/([A-Z])/g, ' $1').toLowerCase().substring(1).split(' ');
+    if (wordlist_1.check(lang) !== '0x5c1362d88fd4cf614a96f3234941d29f7d37c08c5292fde03bf62c2db6ff7620') {
+        wordlist = null;
+        throw new Error('BIP39 Wordlist for it (Italian) FAILED');
+    }
+}
+var LangIt = /** @class */ (function (_super) {
+    __extends(LangIt, _super);
+    function LangIt() {
+        return _super.call(this, 'it') || this;
+    }
+    LangIt.prototype.getWord = function (index) {
+        loadWords(this);
+        return wordlist[index];
+    };
+    LangIt.prototype.getWordIndex = function (word) {
+        loadWords(this);
+        return wordlist.indexOf(word);
+    };
+    return LangIt;
+}(wordlist_1.Wordlist));
+var langIt = new LangIt();
+exports.langIt = langIt;
+wordlist_1.register(langIt);
+
+
+/***/ }),
+/* 114 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    return function (d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+var wordlist_1 = __webpack_require__(13);
+var utf8_1 = __webpack_require__(6);
+var data = "}aE#4A=Yv&co#4N#6G=cJ&SM#66|/Z#4t&kn~46#4K~4q%b9=IR#7l,mB#7W_X2*dl}Uo~7s}Uf&Iw#9c&cw~6O&H6&wx&IG%v5=IQ~8a&Pv#47$PR&50%Ko&QM&3l#5f,D9#4L|/H&tQ;v0~6n]nN<di,AM=W5%QO&ka&ua,hM^tm=zV=JA=wR&+X]7P&NB#4J#5L|/b[dA}tJ<Do&6m&u2[U1&Kb.HM&mC=w0&MW<rY,Hq#6M}QG,13&wP}Jp]Ow%ue&Kg<HP<D9~4k~9T&I2_c6$9T#9/[C5~7O~4a=cs&O7=KK=An&l9$6U$8A&uD&QI|/Y&bg}Ux&F2#6b}E2&JN&kW&kp=U/&bb=Xl<Cj}k+~5J#6L&5z&9i}b4&Fo,ho(X0_g3~4O$Fz&QE<HN=Ww]6/%GF-Vw=tj&/D&PN#9g=YO}cL&Of&PI~5I&Ip=vU=IW#9G;0o-wU}ss&QR<BT&R9=tk$PY_dh&Pq-yh]7T,nj.Xu=EP&76=cI&Fs*Xg}z7$Gb&+I=DF,AF=cA}rL#7j=Dz&3y<Aa$52=PQ}b0(iY$Fa}oL&xV#6U=ec=WZ,xh%RY<dp#9N&Fl&44=WH*A7=sh&TB&8P=07;u+&PK}uh}J5#72)V/=xC,AB$k0&f6;1E|+5=1B,3v]6n&wR%b+&xx]7f=Ol}fl;+D^wG]7E;nB;uh^Ir&l5=JL,nS=cf=g5;u6|/Q$Gc=MH%Hg#5d%M6^86=U+$Gz,l/,ir^5y&Ba&/F-IY&FI&be%IZ#77&PW_Nu$kE(Yf&NX]7Z,Jy&FJ(Xo&Nz#/d=y7&MX<Ag}Z+;nE]Dt(iG#4D=13&Pj~4c%v8&Zo%OL&/X#4W<HR&ie~6J_1O(Y2=y5=Ad*cv_eB#6k&PX:BU#7A;uk&Ft&Fx_dD=U2;vB=U5=4F}+O&GN.HH:9s=b0%NV(jO&IH=JT}Z9=VZ<Af,Kx^4m&uJ%c6,6r;9m#+L}cf%Kh&F3~4H=vP}bu,Hz|++,1w]nv}k6;uu$jw*Kl*WX&uM[x7&Fr[m7$NO&QN]hu=JN}nR^8g#/h(ps|KC;vd}xz=V0}p6&FD$G1#7K<bG_4p~8g&cf;u4=tl}+k%5/}fz;uw<cA=u1}gU}VM=LJ=eX&+L&Pr#4U}p2:nC,2K]7H:jF&9x}uX#9O=MB<fz~8X~5m&4D&kN&u5%E/(h7(ZF&VG<de(qM|/e-Wt=3x(a+,/R]f/&ND$Ro&nU}0g=KA%kH&NK$Ke<dS}cB&IX~5g$TN]6m=Uv,Is&Py=Ef%Kz#+/%bi&+A<F4$OG&4C&FL#9V<Zk=2I_eE&6c]nw&kq$HG}y+&A8$P3}OH=XP]70%IS(AJ_gH%GZ&tY&AZ=vb~6y&/r=VI=Wv<Zi=fl=xf&eL}c8}OL=MJ=g8$F7=YT}9u=0+^xC}JH&nL^N0~4T]K2,Cy%OC#6s;vG(AC^xe^cG&MF}Br#9P;wD-7h$O/&xA}Fn^PC]6i]7G&8V$Qs;vl(TB~73~4l<mW&6V=2y&uY&+3)aP}XF;LP&kx$wU=t7;uy<FN&lz)7E=Oo*Y+;wI}9q}le;J6&Ri&4t&Qr#8B=cb&vG=J5|Ql(h5<Yy~4+}QD,Lx=wn%K/&RK=dO&Pw,Q9=co%4u;9u}g0@6a^4I%b0=zo|/c&tX=dQ=OS#+b=yz_AB&wB&Pm=W9$HP_gR=62=AO=ti=hI,oA&jr&dH=tm&b6$P2(x8=zi;nG~7F;05]0n[Ix&3m}rg=Xp=cd&uz]7t;97=cN;vV<jf&FF&F1=6Q&Ik*Kk&P4,2z=fQ]7D&3u,H0=d/}Uw<ZN<7R}Kv;0f$H7,MD]7n$F0#88~9Z%da=by;+T#/u=VF&fO&kr^kf<AB]sU,I5$Ng&Pz;0i&QD&vM=Yl:BM;nJ_xJ]U7&Kf&30,3f|Z9*dC)je_jA&Q4&Kp$NH(Yz#6S&Id%Ib=KX,AD=KV%dP}tW&Pk^+E_Ni=cq,3R}VZ(Si=b+}rv;0j}rZ]uA,/w(Sx&Jv$w9&4d&wE,NJ$Gy=J/]Ls#7k<ZQ<Y/&uj]Ov$PM;v3,2F&+u:up=On&3e,Jv;90=J+&Qm]6q}bK#+d~8Y(h2]hA;99&AS=I/}qB&dQ}yJ-VM}Vl&ui,iB&G3|Dc]7d=eQ%dX%JC_1L~4d^NP;vJ&/1)ZI#7N]9X[bQ&PL=0L(UZ,Lm&kc&IR}n7(iR<AQ<dg=33=vN}ft}au]7I,Ba=x9=dR~6R&Tq=Xi,3d$Nr&Bc}DI&ku&vf]Dn,/F&iD,Ll&Nw=0y&I7=Ls=/A&tU=Qe}Ua&uk&+F=g4=gh=Vj#+1&Qn}Uy*44#5F,Pc&Rz*Xn=oh=5W;0n_Nf(iE<Y7=vr=Zu]oz#5Z%mI=kN=Bv_Jp(T2;vt_Ml<FS&uI=L/&6P]64$M7}86<bo%QX(SI%IY&VK=Al&Ux;vv;ut*E/%uh<ZE|O3,M2(yc]yu=Wk&tp:Ex}hr,Cl&WE)+Z=8U}I2_4Q,hA_si=iw=OM=tM=yZ%Ia=U7;wT}b+;uo=Za}yS!5x}HD}fb#5O_dA;Nv%uB(yB;01(Sf}Fk;v7}Pt#8v<mZ#7L,/r&Pl~4w&f5=Ph$Fw_LF&8m,bL=yJ&BH}p/*Jn}tU~5Q;wB(h6]Df]8p^+B;E4&Wc=d+;Ea&bw$8C&FN,DM=Yf}mP~5w=fT#6V=mC=Fi=AV}jB&AN}lW}aH#/D)dZ;hl;vE}/7,CJ;31&w8,hj%u9_Js=jJ&4M~8k=TN&eC}nL&uc-wi&lX}dj=Mv=e2#6u=cr$uq$6G]8W}Jb:nm=Yg<b3(UA;vX&6n&xF=KT,jC,De&R8&oY=Zv&oB]7/=Z2&Oa}bf,hh(4h^tZ&72&Nx;D2&xL~5h~40)ZG)h+=OJ&RA]Bv$yB=Oq=df,AQ%Jn}OJ;11,3z&Tl&tj;v+^Hv,Dh(id=s+]7N&N3)9Q~8f,S4=uW=w4&uX,LX&3d]CJ&yp&8x<b2_do&lP=y/<cy_dG=Oi=7R(VH(lt_1T,Iq_AA;12^6T%k6#8K[B1{oO<AU[Bt;1b$9S&Ps<8T=St{bY,jB(Zp&63&Uv$9V,PM]6v&Af}zW[bW_oq}sm}nB&Kq&gC&ff_eq_2m&5F&TI}rf}Gf;Zr_z9;ER&jk}iz_sn<BN~+n&vo=Vi%97|ZR=Wc,WE&6t]6z%85(ly#84=KY)6m_5/=aX,N3}Tm&he&6K]tR_B2-I3;u/&hU&lH<AP=iB&IA=XL;/5&Nh=wv<BH#79=vS=zl<AA=0X_RG}Bw&9p$NW,AX&kP_Lp&/Z(Tc]Mu}hs#6I}5B&cI<bq&H9#6m=K9}vH(Y1(Y0#4B&w6,/9&gG<bE,/O=zb}I4_l8<B/;wL%Qo<HO[Mq=XX}0v&BP&F4(mG}0i}nm,EC=9u{I3,xG&/9=JY*DK&hR)BX=EI=cx=b/{6k}yX%A+&wa}Xb=la;wi^lL;0t}jo&Qb=xg=XB}iO<qo{bR=NV&8f=a0&Jy;0v=uK)HK;vN#6h&jB(h/%ud&NI%wY.X7=Pt}Cu-uL&Gs_hl%mH,tm]78=Lb^Q0#7Y=1u<Bt&+Q=Co_RH,w3;1e}ux<aU;ui}U3&Q5%bt]63&UQ|0l&uL}O7&3o,AV&dm|Nj(Xt*5+(Uu&Hh(p7(UF=VR=Bp^Jl&Hd[ix)9/=Iq]C8<67]66}mB%6f}bb}JI]8T$HA}db=YM&pa=2J}tS&Y0=PS&y4=cX$6E,hX,XP&nR;04,FQ&l0&Vm_Dv#5Y~8Z=Bi%MA]6x=JO:+p,Az&9q,Hj~6/}SD=K1:EJ}nA;Qo#/E]9R,Ie&6X%W3]61&v4=xX_MC=0q;06(Xq=fs}IG}Dv=0l}o7$iZ;9v&LH&DP-7a&OY,SZ,Kz,Cv&dh=fx|Nh,F/~7q=XF&w+;9n&Gw;0h}Z7<7O&JK(S7&LS<AD<ac=wo<Dt&zw%4B=4v#8P;9o~6p*vV=Tm,Or&I6=1q}nY=P0=gq&Bl&Uu,Ch%yb}UY=zh}dh}rl(T4_xk(YA#8R*xH,IN}Jn]7V}C4&Ty}j3]7p=cL=3h&wW%Qv<Z3=f0&RI&+S(ic_zq}oN&/Y=z1;Td=LW=0e=OI(Vc,+b^ju(UL;0r:Za%8v=Rp=zw&58&73&wK}qX]6y&8E)a2}WR=wP^ur&nQ<cH}Re=Aq&wk}Q0&+q=PP,Gc|/d^k5,Fw]8Y}Pg]p3=ju=ed}r5_yf&Cs]7z$/G<Cm&Jp&54_1G_gP_Ll}JZ;0u]k8_7k(Sg]65{9i=LN&Sx&WK,iW&fD&Lk{9a}Em-9c#8N&io=sy]8d&nT&IK(lx#7/$lW(Td<s8~49,3o<7Y=MW(T+_Jr&Wd,iL}Ct=xh&5V;v4&8n%Kx=iF&l2_0B{B+,If(J0,Lv;u8=Kx-vB=HC&vS=Z6&fU&vE^xK;3D=4h=MR#45:Jw;0d}iw=LU}I5=I0]gB*im,K9}GU,1k_4U&Tt=Vs(iX&lU(TF#7y,ZO}oA&m5#5P}PN}Uz=hM<B1&FB<aG,e6~7T<tP(UQ_ZT=wu&F8)aQ]iN,1r_Lo&/g:CD}84{J1_Ki&Na&3n$jz&FE=dc;uv;va}in}ll=fv(h1&3h}fp=Cy}BM(+E~8m}lo%v7=hC(T6$cj=BQ=Bw(DR,2j=Ks,NS|F+;00=fU=70}Mb(YU;+G&m7&hr=Sk%Co]t+(X5_Jw}0r}gC(AS-IP&QK<Z2#8Q$WC]WX}T2&pG_Ka,HC=R4&/N;Z+;ch(C7,D4$3p_Mk&B2$8D=n9%Ky#5z(CT&QJ#7B]DC]gW}nf~5M;Iw#80}Tc_1F#4Z-aC}Hl=ph=fz,/3=aW}JM}nn;DG;vm}wn,4P}T3;wx&RG$u+}zK=0b;+J_Ek{re<aZ=AS}yY#5D]7q,Cp}xN=VP*2C}GZ}aG~+m_Cs=OY#6r]6g<GS}LC(UB=3A=Bo}Jy<c4}Is;1P<AG}Op<Z1}ld}nS=1Z,yM&95&98=CJ(4t:2L$Hk=Zo}Vc;+I}np&N1}9y=iv}CO*7p=jL)px]tb^zh&GS&Vl%v/;vR=14=zJ&49|/f]hF}WG;03=8P}o/&Gg&rp;DB,Kv}Ji&Pb;aA^ll(4j%yt}+K$Ht#4y&hY]7Y<F1,eN}bG(Uh%6Z]t5%G7;+F_RE;it}tL=LS&Da=Xx(S+(4f=8G=yI}cJ}WP=37=jS}pX}hd)fp<A8=Jt~+o$HJ=M6}iX=g9}CS=dv=Cj(mP%Kd,xq|+9&LD(4/=Xm&QP=Lc}LX&fL;+K=Op(lu=Qs.qC:+e&L+=Jj#8w;SL]7S(b+#4I=c1&nG_Lf&uH;+R)ZV<bV%B/,TE&0H&Jq&Ah%OF&Ss(p2,Wv&I3=Wl}Vq;1L&lJ#9b_1H=8r=b8=JH(SZ=hD=J2#7U,/U#/X~6P,FU<eL=jx,mG=hG=CE&PU=Se(qX&LY=X6=y4&tk&QQ&tf=4g&xI}W+&mZ=Dc#7w}Lg;DA;wQ_Kb(cJ=hR%yX&Yb,hw{bX_4X;EP;1W_2M}Uc=b5(YF,CM&Tp^OJ{DD]6s=vF=Yo~8q}XH}Fu%P5(SJ=Qt;MO]s8<F3&B3&8T(Ul-BS*dw&dR<87}/8]62$PZ]Lx<Au}9Q]7c=ja=KR,Go,Us&v6(qk}pG&G2=ev^GM%w4&H4]7F&dv]J6}Ew:9w=sj-ZL}Ym$+h(Ut(Um~4n=Xs(U7%eE=Qc_JR<CA#6t<Fv|/I,IS,EG<F2(Xy$/n<Fa(h9}+9_2o&N4#7X<Zq|+f_Dp=dt&na,Ca=NJ)jY=8C=YG=s6&Q+<DO}D3=xB&R1(lw;Qn<bF(Cu|/B}HV=SS&n7,10&u0]Dm%A6^4Q=WR(TD=Xo<GH,Rj(l8)bP&n/=LM&CF,F5&ml=PJ;0k=LG=tq,Rh,D6@4i=1p&+9=YC%er_Mh;nI;0q=Fw]80=xq=FM$Gv;v6&nc;wK%H2&Kj;vs,AA=YP,66}bI(qR~5U=6q~4b$Ni=K5.X3$So&Iu(p+]8G=Cf=RY(TS_O3(iH&57=fE=Dg_Do#9z#7H;FK{qd_2k%JR}en&gh_z8;Rx}9p<cN_Ne,DO;LN_7o~/p=NF=5Y}gN<ce<C1,QE]Wv=3u<BC}GK]yq}DY&u/_hj=II(pz&rC,jV&+Z}ut=NQ;Cg-SR_ZS,+o=u/;Oy_RK_QF(Fx&xP}Wr&TA,Uh&g1=yr{ax[VF$Pg(YB;Ox=Vy;+W(Sp}XV%dd&33(l/]l4#4Y}OE=6c=bw(A7&9t%wd&N/&mo,JH&Qe)fm=Ao}fu=tH";
+var deltaData = "FAZDC6BALcLZCA+GBARCW8wNCcDDZ8LVFBOqqDUiou+M42TFAyERXFb7EjhP+vmBFpFrUpfDV2F7eB+eCltCHJFWLFCED+pWTojEIHFXc3aFn4F68zqjEuKidS1QBVPDEhE7NA4mhMF7oThD49ot3FgtzHFCK0acW1x8DH1EmLoIlrWFBLE+y5+NA3Cx65wJHTaEZVaK1mWAmPGxgYCdxwOjTDIt/faOEhTl1vqNsKtJCOhJWuio2g07KLZEQsFBUpNtwEByBgxFslFheFbiEPvi61msDvApxCzB6rBCzox7joYA5UdDc+Cb4FSgIabpXFAj3bjkmFAxCZE+mD/SFf/0ELecYCt3nLoxC6WEZf2tKDB4oZvrEmqFkKk7BwILA7gtYBpsTq//D4jD0F0wEB9pyQ1BD5Ba0oYHDI+sbDFhvrHXdDHfgFEIJLi5r8qercNFBgFLC4bo5ERJtamWBDFy73KCEb6M8VpmEt330ygCTK58EIIFkYgF84gtGA9Uyh3m68iVrFbWFbcbqiCYHZ9J1jeRPbL8yswhMiDbhEhdNoSwFbZrLT740ABEqgCkO8J1BLd1VhKKR4sD1yUo0z+FF59Mvg71CFbyEhbHSFBKEIKyoQNgQppq9T0KAqePu0ZFGrXOHdKJqkoTFhYvpDNyuuznrN84thJbsCoO6Cu6Xlvntvy0QYuAExQEYtTUBf3CoCqwgGFZ4u1HJFzDVwEy3cjcpV4QvsPaBC3rCGyCF23o4K3pp2gberGgFEJEHo4nHICtyKH2ZqyxhN05KBBJIQlKh/Oujv/DH32VrlqFdIFC7Fz9Ct4kaqFME0UETLprnN9kfy+kFmtQBB0+5CFu0N9Ij8l/VvJDh2oq3hT6EzjTHKFN7ZjZwoTsAZ4Exsko6Fpa6WC+sduz8jyrLpegTv2h1EBeYpLpm2czQW0KoCcS0bCVXCmuWJDBjN1nQNLdF58SFJ0h7i3pC3oEOKy/FjBklL70XvBEEIWp2yZ04xObzAWDDJG7f+DbqBEA7LyiR95j7MDVdDViz2RE5vWlBMv5e4+VfhP3aXNPhvLSynb9O2x4uFBV+3jqu6d5pCG28/sETByvmu/+IJ0L3wb4rj9DNOLBF6XPIODr4L19U9RRofAG6Nxydi8Bki8BhGJbBAJKzbJxkZSlF9Q2Cu8oKqggB9hBArwLLqEBWEtFowy8XK8bEyw9snT+BeyFk1ZCSrdmgfEwFePTgCjELBEnIbjaDDPJm36rG9pztcEzT8dGk23SBhXBB1H4z+OWze0ooFzz8pDBYFvp9j9tvFByf9y4EFdVnz026CGR5qMr7fxMHN8UUdlyJAzlTBDRC28k+L4FB8078ljyD91tUj1ocnTs8vdEf7znbzm+GIjEZnoZE5rnLL700Xc7yHfz05nWxy03vBB9YGHYOWxgMQGBCR24CVYNE1hpfKxN0zKnfJDmmMgMmBWqNbjfSyFCBWSCGCgR8yFXiHyEj+VtD1FB3FpC1zI0kFbzifiKTLm9yq5zFmur+q8FHqjoOBWsBPiDbnCC2ErunV6cJ6TygXFYHYp7MKN9RUlSIS8/xBAGYLzeqUnBF4QbsTuUkUqGs6CaiDWKWjQK9EJkjpkTmNCPYXL";
+// @TODO: Load lazily
+var wordlist = {
+    zh_cn: null,
+    zh_tw: null
+};
+var Checks = {
+    zh_cn: '0x17bcc4d8547e5a7135e365d1ab443aaae95e76d8230c2782c67305d4f21497a1',
+    zh_tw: '0x51e720e90c7b87bec1d70eb6e74a21a449bd3ec9c020b01d3a40ed991b60ce5d'
+};
+var codes = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+var style = "~!@#$%^&*_-=[]{}|;:,.()<>?";
+function loadWords(lang) {
+    if (wordlist[lang.locale] !== null) {
+        return;
+    }
+    wordlist[lang.locale] = [];
+    var deltaOffset = 0;
+    for (var i = 0; i < 2048; i++) {
+        var s = style.indexOf(data[i * 3]);
+        var bytes = [
+            228 + (s >> 2),
+            128 + codes.indexOf(data[i * 3 + 1]),
+            128 + codes.indexOf(data[i * 3 + 2]),
+        ];
+        if (lang.locale === 'zh_tw') {
+            var common = s % 4;
+            for (var i_1 = common; i_1 < 3; i_1++) {
+                bytes[i_1] = codes.indexOf(deltaData[deltaOffset++]) + ((i_1 == 0) ? 228 : 128);
+            }
+        }
+        wordlist[lang.locale].push(utf8_1.toUtf8String(bytes));
+    }
+    if (wordlist_1.check(lang) !== Checks[lang.locale]) {
+        wordlist[lang.locale] = null;
+        throw new Error('BIP39 Wordlist for ' + lang.locale + ' (Chinese) FAILED');
+    }
+}
+var LangZh = /** @class */ (function (_super) {
+    __extends(LangZh, _super);
+    function LangZh(country) {
+        return _super.call(this, 'zh_' + country) || this;
+    }
+    LangZh.prototype.getWord = function (index) {
+        loadWords(this);
+        return wordlist[this.locale][index];
+    };
+    LangZh.prototype.getWordIndex = function (word) {
+        loadWords(this);
+        return wordlist[this.locale].indexOf(word);
+    };
+    LangZh.prototype.split = function (mnemonic) {
+        mnemonic = mnemonic.replace(/(?:\u3000| )+/g, '');
+        return mnemonic.split('');
+    };
+    return LangZh;
+}(wordlist_1.Wordlist));
+var langZhCn = new LangZh('cn');
+exports.langZhCn = langZhCn;
+wordlist_1.register(langZhCn);
+wordlist_1.register(langZhCn, 'zh');
+var langZhTw = new LangZh('tw');
+exports.langZhTw = langZhTw;
+wordlist_1.register(langZhTw);
+
+
+/***/ }),
+/* 115 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/* no shims for node */
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.platform = 'node';
+
+
+/***/ }),
+/* 116 */
+/***/ (function(module, exports, __webpack_require__) {
+
+/**
+ * Copyright (c) 2014-present, Facebook, Inc.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+// This method of obtaining a reference to the global object needs to be
+// kept identical to the way it is obtained in runtime.js
+var g = (function() {
+  return this || (typeof self === "object" && self);
+})() || Function("return this")();
+
+// Use `getOwnPropertyNames` because not all browsers support calling
+// `hasOwnProperty` on the global `self` object in a worker. See #183.
+var hadRuntime = g.regeneratorRuntime &&
+  Object.getOwnPropertyNames(g).indexOf("regeneratorRuntime") >= 0;
+
+// Save the old regeneratorRuntime in case it needs to be restored later.
+var oldRuntime = hadRuntime && g.regeneratorRuntime;
+
+// Force reevalutation of runtime.js.
+g.regeneratorRuntime = undefined;
+
+module.exports = __webpack_require__(117);
+
+if (hadRuntime) {
+  // Restore the original runtime.
+  g.regeneratorRuntime = oldRuntime;
+} else {
+  // Remove the global property added by runtime.js.
+  try {
+    delete g.regeneratorRuntime;
+  } catch(e) {
+    g.regeneratorRuntime = undefined;
+  }
+}
+
+
+/***/ }),
+/* 117 */
+/***/ (function(module, exports) {
+
+/**
+ * Copyright (c) 2014-present, Facebook, Inc.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+!(function(global) {
+  "use strict";
+
+  var Op = Object.prototype;
+  var hasOwn = Op.hasOwnProperty;
+  var undefined; // More compressible than void 0.
+  var $Symbol = typeof Symbol === "function" ? Symbol : {};
+  var iteratorSymbol = $Symbol.iterator || "@@iterator";
+  var asyncIteratorSymbol = $Symbol.asyncIterator || "@@asyncIterator";
+  var toStringTagSymbol = $Symbol.toStringTag || "@@toStringTag";
+
+  var inModule = typeof module === "object";
+  var runtime = global.regeneratorRuntime;
+  if (runtime) {
+    if (inModule) {
+      // If regeneratorRuntime is defined globally and we're in a module,
+      // make the exports object identical to regeneratorRuntime.
+      module.exports = runtime;
+    }
+    // Don't bother evaluating the rest of this file if the runtime was
+    // already defined globally.
+    return;
+  }
+
+  // Define the runtime globally (as expected by generated code) as either
+  // module.exports (if we're in a module) or a new, empty object.
+  runtime = global.regeneratorRuntime = inModule ? module.exports : {};
+
+  function wrap(innerFn, outerFn, self, tryLocsList) {
+    // If outerFn provided and outerFn.prototype is a Generator, then outerFn.prototype instanceof Generator.
+    var protoGenerator = outerFn && outerFn.prototype instanceof Generator ? outerFn : Generator;
+    var generator = Object.create(protoGenerator.prototype);
+    var context = new Context(tryLocsList || []);
+
+    // The ._invoke method unifies the implementations of the .next,
+    // .throw, and .return methods.
+    generator._invoke = makeInvokeMethod(innerFn, self, context);
+
+    return generator;
+  }
+  runtime.wrap = wrap;
+
+  // Try/catch helper to minimize deoptimizations. Returns a completion
+  // record like context.tryEntries[i].completion. This interface could
+  // have been (and was previously) designed to take a closure to be
+  // invoked without arguments, but in all the cases we care about we
+  // already have an existing method we want to call, so there's no need
+  // to create a new function object. We can even get away with assuming
+  // the method takes exactly one argument, since that happens to be true
+  // in every case, so we don't have to touch the arguments object. The
+  // only additional allocation required is the completion record, which
+  // has a stable shape and so hopefully should be cheap to allocate.
+  function tryCatch(fn, obj, arg) {
+    try {
+      return { type: "normal", arg: fn.call(obj, arg) };
+    } catch (err) {
+      return { type: "throw", arg: err };
+    }
+  }
+
+  var GenStateSuspendedStart = "suspendedStart";
+  var GenStateSuspendedYield = "suspendedYield";
+  var GenStateExecuting = "executing";
+  var GenStateCompleted = "completed";
+
+  // Returning this object from the innerFn has the same effect as
+  // breaking out of the dispatch switch statement.
+  var ContinueSentinel = {};
+
+  // Dummy constructor functions that we use as the .constructor and
+  // .constructor.prototype properties for functions that return Generator
+  // objects. For full spec compliance, you may wish to configure your
+  // minifier not to mangle the names of these two functions.
+  function Generator() {}
+  function GeneratorFunction() {}
+  function GeneratorFunctionPrototype() {}
+
+  // This is a polyfill for %IteratorPrototype% for environments that
+  // don't natively support it.
+  var IteratorPrototype = {};
+  IteratorPrototype[iteratorSymbol] = function () {
+    return this;
+  };
+
+  var getProto = Object.getPrototypeOf;
+  var NativeIteratorPrototype = getProto && getProto(getProto(values([])));
+  if (NativeIteratorPrototype &&
+      NativeIteratorPrototype !== Op &&
+      hasOwn.call(NativeIteratorPrototype, iteratorSymbol)) {
+    // This environment has a native %IteratorPrototype%; use it instead
+    // of the polyfill.
+    IteratorPrototype = NativeIteratorPrototype;
+  }
+
+  var Gp = GeneratorFunctionPrototype.prototype =
+    Generator.prototype = Object.create(IteratorPrototype);
+  GeneratorFunction.prototype = Gp.constructor = GeneratorFunctionPrototype;
+  GeneratorFunctionPrototype.constructor = GeneratorFunction;
+  GeneratorFunctionPrototype[toStringTagSymbol] =
+    GeneratorFunction.displayName = "GeneratorFunction";
+
+  // Helper for defining the .next, .throw, and .return methods of the
+  // Iterator interface in terms of a single ._invoke method.
+  function defineIteratorMethods(prototype) {
+    ["next", "throw", "return"].forEach(function(method) {
+      prototype[method] = function(arg) {
+        return this._invoke(method, arg);
+      };
+    });
+  }
+
+  runtime.isGeneratorFunction = function(genFun) {
+    var ctor = typeof genFun === "function" && genFun.constructor;
+    return ctor
+      ? ctor === GeneratorFunction ||
+        // For the native GeneratorFunction constructor, the best we can
+        // do is to check its .name property.
+        (ctor.displayName || ctor.name) === "GeneratorFunction"
+      : false;
+  };
+
+  runtime.mark = function(genFun) {
+    if (Object.setPrototypeOf) {
+      Object.setPrototypeOf(genFun, GeneratorFunctionPrototype);
+    } else {
+      genFun.__proto__ = GeneratorFunctionPrototype;
+      if (!(toStringTagSymbol in genFun)) {
+        genFun[toStringTagSymbol] = "GeneratorFunction";
+      }
+    }
+    genFun.prototype = Object.create(Gp);
+    return genFun;
+  };
+
+  // Within the body of any async function, `await x` is transformed to
+  // `yield regeneratorRuntime.awrap(x)`, so that the runtime can test
+  // `hasOwn.call(value, "__await")` to determine if the yielded value is
+  // meant to be awaited.
+  runtime.awrap = function(arg) {
+    return { __await: arg };
+  };
+
+  function AsyncIterator(generator) {
+    function invoke(method, arg, resolve, reject) {
+      var record = tryCatch(generator[method], generator, arg);
+      if (record.type === "throw") {
+        reject(record.arg);
+      } else {
+        var result = record.arg;
+        var value = result.value;
+        if (value &&
+            typeof value === "object" &&
+            hasOwn.call(value, "__await")) {
+          return Promise.resolve(value.__await).then(function(value) {
+            invoke("next", value, resolve, reject);
+          }, function(err) {
+            invoke("throw", err, resolve, reject);
+          });
+        }
+
+        return Promise.resolve(value).then(function(unwrapped) {
+          // When a yielded Promise is resolved, its final value becomes
+          // the .value of the Promise<{value,done}> result for the
+          // current iteration.
+          result.value = unwrapped;
+          resolve(result);
+        }, function(error) {
+          // If a rejected Promise was yielded, throw the rejection back
+          // into the async generator function so it can be handled there.
+          return invoke("throw", error, resolve, reject);
+        });
+      }
+    }
+
+    var previousPromise;
+
+    function enqueue(method, arg) {
+      function callInvokeWithMethodAndArg() {
+        return new Promise(function(resolve, reject) {
+          invoke(method, arg, resolve, reject);
+        });
+      }
+
+      return previousPromise =
+        // If enqueue has been called before, then we want to wait until
+        // all previous Promises have been resolved before calling invoke,
+        // so that results are always delivered in the correct order. If
+        // enqueue has not been called before, then it is important to
+        // call invoke immediately, without waiting on a callback to fire,
+        // so that the async generator function has the opportunity to do
+        // any necessary setup in a predictable way. This predictability
+        // is why the Promise constructor synchronously invokes its
+        // executor callback, and why async functions synchronously
+        // execute code before the first await. Since we implement simple
+        // async functions in terms of async generators, it is especially
+        // important to get this right, even though it requires care.
+        previousPromise ? previousPromise.then(
+          callInvokeWithMethodAndArg,
+          // Avoid propagating failures to Promises returned by later
+          // invocations of the iterator.
+          callInvokeWithMethodAndArg
+        ) : callInvokeWithMethodAndArg();
+    }
+
+    // Define the unified helper method that is used to implement .next,
+    // .throw, and .return (see defineIteratorMethods).
+    this._invoke = enqueue;
+  }
+
+  defineIteratorMethods(AsyncIterator.prototype);
+  AsyncIterator.prototype[asyncIteratorSymbol] = function () {
+    return this;
+  };
+  runtime.AsyncIterator = AsyncIterator;
+
+  // Note that simple async functions are implemented on top of
+  // AsyncIterator objects; they just return a Promise for the value of
+  // the final result produced by the iterator.
+  runtime.async = function(innerFn, outerFn, self, tryLocsList) {
+    var iter = new AsyncIterator(
+      wrap(innerFn, outerFn, self, tryLocsList)
+    );
+
+    return runtime.isGeneratorFunction(outerFn)
+      ? iter // If outerFn is a generator, return the full iterator.
+      : iter.next().then(function(result) {
+          return result.done ? result.value : iter.next();
+        });
+  };
+
+  function makeInvokeMethod(innerFn, self, context) {
+    var state = GenStateSuspendedStart;
+
+    return function invoke(method, arg) {
+      if (state === GenStateExecuting) {
+        throw new Error("Generator is already running");
+      }
+
+      if (state === GenStateCompleted) {
+        if (method === "throw") {
+          throw arg;
+        }
+
+        // Be forgiving, per 25.3.3.3.3 of the spec:
+        // https://people.mozilla.org/~jorendorff/es6-draft.html#sec-generatorresume
+        return doneResult();
+      }
+
+      context.method = method;
+      context.arg = arg;
+
+      while (true) {
+        var delegate = context.delegate;
+        if (delegate) {
+          var delegateResult = maybeInvokeDelegate(delegate, context);
+          if (delegateResult) {
+            if (delegateResult === ContinueSentinel) continue;
+            return delegateResult;
+          }
+        }
+
+        if (context.method === "next") {
+          // Setting context._sent for legacy support of Babel's
+          // function.sent implementation.
+          context.sent = context._sent = context.arg;
+
+        } else if (context.method === "throw") {
+          if (state === GenStateSuspendedStart) {
+            state = GenStateCompleted;
+            throw context.arg;
+          }
+
+          context.dispatchException(context.arg);
+
+        } else if (context.method === "return") {
+          context.abrupt("return", context.arg);
+        }
+
+        state = GenStateExecuting;
+
+        var record = tryCatch(innerFn, self, context);
+        if (record.type === "normal") {
+          // If an exception is thrown from innerFn, we leave state ===
+          // GenStateExecuting and loop back for another invocation.
+          state = context.done
+            ? GenStateCompleted
+            : GenStateSuspendedYield;
+
+          if (record.arg === ContinueSentinel) {
+            continue;
+          }
+
+          return {
+            value: record.arg,
+            done: context.done
+          };
+
+        } else if (record.type === "throw") {
+          state = GenStateCompleted;
+          // Dispatch the exception by looping back around to the
+          // context.dispatchException(context.arg) call above.
+          context.method = "throw";
+          context.arg = record.arg;
+        }
+      }
+    };
+  }
+
+  // Call delegate.iterator[context.method](context.arg) and handle the
+  // result, either by returning a { value, done } result from the
+  // delegate iterator, or by modifying context.method and context.arg,
+  // setting context.delegate to null, and returning the ContinueSentinel.
+  function maybeInvokeDelegate(delegate, context) {
+    var method = delegate.iterator[context.method];
+    if (method === undefined) {
+      // A .throw or .return when the delegate iterator has no .throw
+      // method always terminates the yield* loop.
+      context.delegate = null;
+
+      if (context.method === "throw") {
+        if (delegate.iterator.return) {
+          // If the delegate iterator has a return method, give it a
+          // chance to clean up.
+          context.method = "return";
+          context.arg = undefined;
+          maybeInvokeDelegate(delegate, context);
+
+          if (context.method === "throw") {
+            // If maybeInvokeDelegate(context) changed context.method from
+            // "return" to "throw", let that override the TypeError below.
+            return ContinueSentinel;
+          }
+        }
+
+        context.method = "throw";
+        context.arg = new TypeError(
+          "The iterator does not provide a 'throw' method");
+      }
+
+      return ContinueSentinel;
+    }
+
+    var record = tryCatch(method, delegate.iterator, context.arg);
+
+    if (record.type === "throw") {
+      context.method = "throw";
+      context.arg = record.arg;
+      context.delegate = null;
+      return ContinueSentinel;
+    }
+
+    var info = record.arg;
+
+    if (! info) {
+      context.method = "throw";
+      context.arg = new TypeError("iterator result is not an object");
+      context.delegate = null;
+      return ContinueSentinel;
+    }
+
+    if (info.done) {
+      // Assign the result of the finished delegate to the temporary
+      // variable specified by delegate.resultName (see delegateYield).
+      context[delegate.resultName] = info.value;
+
+      // Resume execution at the desired location (see delegateYield).
+      context.next = delegate.nextLoc;
+
+      // If context.method was "throw" but the delegate handled the
+      // exception, let the outer generator proceed normally. If
+      // context.method was "next", forget context.arg since it has been
+      // "consumed" by the delegate iterator. If context.method was
+      // "return", allow the original .return call to continue in the
+      // outer generator.
+      if (context.method !== "return") {
+        context.method = "next";
+        context.arg = undefined;
+      }
+
+    } else {
+      // Re-yield the result returned by the delegate method.
+      return info;
+    }
+
+    // The delegate iterator is finished, so forget it and continue with
+    // the outer generator.
+    context.delegate = null;
+    return ContinueSentinel;
+  }
+
+  // Define Generator.prototype.{next,throw,return} in terms of the
+  // unified ._invoke helper method.
+  defineIteratorMethods(Gp);
+
+  Gp[toStringTagSymbol] = "Generator";
+
+  // A Generator should always return itself as the iterator object when the
+  // @@iterator function is called on it. Some browsers' implementations of the
+  // iterator prototype chain incorrectly implement this, causing the Generator
+  // object to not be returned from this call. This ensures that doesn't happen.
+  // See https://github.com/facebook/regenerator/issues/274 for more details.
+  Gp[iteratorSymbol] = function() {
+    return this;
+  };
+
+  Gp.toString = function() {
+    return "[object Generator]";
+  };
+
+  function pushTryEntry(locs) {
+    var entry = { tryLoc: locs[0] };
+
+    if (1 in locs) {
+      entry.catchLoc = locs[1];
+    }
+
+    if (2 in locs) {
+      entry.finallyLoc = locs[2];
+      entry.afterLoc = locs[3];
+    }
+
+    this.tryEntries.push(entry);
+  }
+
+  function resetTryEntry(entry) {
+    var record = entry.completion || {};
+    record.type = "normal";
+    delete record.arg;
+    entry.completion = record;
+  }
+
+  function Context(tryLocsList) {
+    // The root entry object (effectively a try statement without a catch
+    // or a finally block) gives us a place to store values thrown from
+    // locations where there is no enclosing try statement.
+    this.tryEntries = [{ tryLoc: "root" }];
+    tryLocsList.forEach(pushTryEntry, this);
+    this.reset(true);
+  }
+
+  runtime.keys = function(object) {
+    var keys = [];
+    for (var key in object) {
+      keys.push(key);
+    }
+    keys.reverse();
+
+    // Rather than returning an object with a next method, we keep
+    // things simple and return the next function itself.
+    return function next() {
+      while (keys.length) {
+        var key = keys.pop();
+        if (key in object) {
+          next.value = key;
+          next.done = false;
+          return next;
+        }
+      }
+
+      // To avoid creating an additional object, we just hang the .value
+      // and .done properties off the next function object itself. This
+      // also ensures that the minifier will not anonymize the function.
+      next.done = true;
+      return next;
+    };
+  };
+
+  function values(iterable) {
+    if (iterable) {
+      var iteratorMethod = iterable[iteratorSymbol];
+      if (iteratorMethod) {
+        return iteratorMethod.call(iterable);
+      }
+
+      if (typeof iterable.next === "function") {
+        return iterable;
+      }
+
+      if (!isNaN(iterable.length)) {
+        var i = -1, next = function next() {
+          while (++i < iterable.length) {
+            if (hasOwn.call(iterable, i)) {
+              next.value = iterable[i];
+              next.done = false;
+              return next;
+            }
+          }
+
+          next.value = undefined;
+          next.done = true;
+
+          return next;
+        };
+
+        return next.next = next;
+      }
+    }
+
+    // Return an iterator with no values.
+    return { next: doneResult };
+  }
+  runtime.values = values;
+
+  function doneResult() {
+    return { value: undefined, done: true };
+  }
+
+  Context.prototype = {
+    constructor: Context,
+
+    reset: function(skipTempReset) {
+      this.prev = 0;
+      this.next = 0;
+      // Resetting context._sent for legacy support of Babel's
+      // function.sent implementation.
+      this.sent = this._sent = undefined;
+      this.done = false;
+      this.delegate = null;
+
+      this.method = "next";
+      this.arg = undefined;
+
+      this.tryEntries.forEach(resetTryEntry);
+
+      if (!skipTempReset) {
+        for (var name in this) {
+          // Not sure about the optimal order of these conditions:
+          if (name.charAt(0) === "t" &&
+              hasOwn.call(this, name) &&
+              !isNaN(+name.slice(1))) {
+            this[name] = undefined;
+          }
+        }
+      }
+    },
+
+    stop: function() {
+      this.done = true;
+
+      var rootEntry = this.tryEntries[0];
+      var rootRecord = rootEntry.completion;
+      if (rootRecord.type === "throw") {
+        throw rootRecord.arg;
+      }
+
+      return this.rval;
+    },
+
+    dispatchException: function(exception) {
+      if (this.done) {
+        throw exception;
+      }
+
+      var context = this;
+      function handle(loc, caught) {
+        record.type = "throw";
+        record.arg = exception;
+        context.next = loc;
+
+        if (caught) {
+          // If the dispatched exception was caught by a catch block,
+          // then let that catch block handle the exception normally.
+          context.method = "next";
+          context.arg = undefined;
+        }
+
+        return !! caught;
+      }
+
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+        var record = entry.completion;
+
+        if (entry.tryLoc === "root") {
+          // Exception thrown outside of any try block that could handle
+          // it, so set the completion value of the entire function to
+          // throw the exception.
+          return handle("end");
+        }
+
+        if (entry.tryLoc <= this.prev) {
+          var hasCatch = hasOwn.call(entry, "catchLoc");
+          var hasFinally = hasOwn.call(entry, "finallyLoc");
+
+          if (hasCatch && hasFinally) {
+            if (this.prev < entry.catchLoc) {
+              return handle(entry.catchLoc, true);
+            } else if (this.prev < entry.finallyLoc) {
+              return handle(entry.finallyLoc);
+            }
+
+          } else if (hasCatch) {
+            if (this.prev < entry.catchLoc) {
+              return handle(entry.catchLoc, true);
+            }
+
+          } else if (hasFinally) {
+            if (this.prev < entry.finallyLoc) {
+              return handle(entry.finallyLoc);
+            }
+
+          } else {
+            throw new Error("try statement without catch or finally");
+          }
+        }
+      }
+    },
+
+    abrupt: function(type, arg) {
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+        if (entry.tryLoc <= this.prev &&
+            hasOwn.call(entry, "finallyLoc") &&
+            this.prev < entry.finallyLoc) {
+          var finallyEntry = entry;
+          break;
+        }
+      }
+
+      if (finallyEntry &&
+          (type === "break" ||
+           type === "continue") &&
+          finallyEntry.tryLoc <= arg &&
+          arg <= finallyEntry.finallyLoc) {
+        // Ignore the finally entry if control is not jumping to a
+        // location outside the try/catch block.
+        finallyEntry = null;
+      }
+
+      var record = finallyEntry ? finallyEntry.completion : {};
+      record.type = type;
+      record.arg = arg;
+
+      if (finallyEntry) {
+        this.method = "next";
+        this.next = finallyEntry.finallyLoc;
+        return ContinueSentinel;
+      }
+
+      return this.complete(record);
+    },
+
+    complete: function(record, afterLoc) {
+      if (record.type === "throw") {
+        throw record.arg;
+      }
+
+      if (record.type === "break" ||
+          record.type === "continue") {
+        this.next = record.arg;
+      } else if (record.type === "return") {
+        this.rval = this.arg = record.arg;
+        this.method = "return";
+        this.next = "end";
+      } else if (record.type === "normal" && afterLoc) {
+        this.next = afterLoc;
+      }
+
+      return ContinueSentinel;
+    },
+
+    finish: function(finallyLoc) {
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+        if (entry.finallyLoc === finallyLoc) {
+          this.complete(entry.completion, entry.afterLoc);
+          resetTryEntry(entry);
+          return ContinueSentinel;
+        }
+      }
+    },
+
+    "catch": function(tryLoc) {
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+        if (entry.tryLoc === tryLoc) {
+          var record = entry.completion;
+          if (record.type === "throw") {
+            var thrown = record.arg;
+            resetTryEntry(entry);
+          }
+          return thrown;
+        }
+      }
+
+      // The context.catch method must only be called with a location
+      // argument that corresponds to a known catch block.
+      throw new Error("illegal catch attempt");
+    },
+
+    delegateYield: function(iterable, resultName, nextLoc) {
+      this.delegate = {
+        iterator: values(iterable),
+        resultName: resultName,
+        nextLoc: nextLoc
+      };
+
+      if (this.method === "next") {
+        // Deliberately forget the last sent value so that we don't
+        // accidentally pass it on to the delegate.
+        this.arg = undefined;
+      }
+
+      return ContinueSentinel;
+    }
+  };
+})(
+  // In sloppy mode, unbound `this` refers to the global object, fallback to
+  // Function constructor if we're in global strict mode. That is sadly a form
+  // of indirect eval which violates Content Security Policy.
+  (function() {
+    return this || (typeof self === "object" && self);
+  })() || Function("return this")()
+);
+
+
+/***/ }),
+/* 118 */
 /***/ (function(module, exports) {
 
 function _arrayWithHoles(arr) {
@@ -19646,7 +21702,7 @@ function _arrayWithHoles(arr) {
 module.exports = _arrayWithHoles;
 
 /***/ }),
-/* 102 */
+/* 119 */
 /***/ (function(module, exports) {
 
 function _iterableToArrayLimit(arr, i) {
@@ -19678,7 +21734,7 @@ function _iterableToArrayLimit(arr, i) {
 module.exports = _iterableToArrayLimit;
 
 /***/ }),
-/* 103 */
+/* 120 */
 /***/ (function(module, exports) {
 
 function _nonIterableRest() {
@@ -19688,7 +21744,7 @@ function _nonIterableRest() {
 module.exports = _nonIterableRest;
 
 /***/ }),
-/* 104 */
+/* 121 */
 /***/ (function(module, exports) {
 
 function _defineProperty(obj, key, value) {
@@ -19709,27 +21765,38 @@ function _defineProperty(obj, key, value) {
 module.exports = _defineProperty;
 
 /***/ }),
-/* 105 */
+/* 122 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/classCallCheck.js
+// EXTERNAL MODULE: /Users/jmoses/working/docs/com/.github/havven/havven-js/node_modules/@babel/runtime/helpers/classCallCheck.js
 var classCallCheck = __webpack_require__(14);
 var classCallCheck_default = /*#__PURE__*/__webpack_require__.n(classCallCheck);
 
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/regenerator/index.js
+// EXTERNAL MODULE: /Users/jmoses/working/docs/com/.github/havven/havven-js/node_modules/@babel/runtime/helpers/possibleConstructorReturn.js
+var possibleConstructorReturn = __webpack_require__(49);
+var possibleConstructorReturn_default = /*#__PURE__*/__webpack_require__.n(possibleConstructorReturn);
+
+// EXTERNAL MODULE: /Users/jmoses/working/docs/com/.github/havven/havven-js/node_modules/@babel/runtime/helpers/getPrototypeOf.js
+var getPrototypeOf = __webpack_require__(50);
+var getPrototypeOf_default = /*#__PURE__*/__webpack_require__.n(getPrototypeOf);
+
+// EXTERNAL MODULE: /Users/jmoses/working/docs/com/.github/havven/havven-js/node_modules/@babel/runtime/helpers/inherits.js
+var inherits = __webpack_require__(51);
+var inherits_default = /*#__PURE__*/__webpack_require__.n(inherits);
+
+// EXTERNAL MODULE: /Users/jmoses/working/docs/com/.github/havven/havven-js/node_modules/ethers/index.js
+var ethers = __webpack_require__(2);
+
+// EXTERNAL MODULE: /Users/jmoses/working/docs/com/.github/havven/havven-js/node_modules/@babel/runtime/regenerator/index.js
 var regenerator = __webpack_require__(0);
 var regenerator_default = /*#__PURE__*/__webpack_require__.n(regenerator);
 
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/asyncToGenerator.js
+// EXTERNAL MODULE: /Users/jmoses/working/docs/com/.github/havven/havven-js/node_modules/@babel/runtime/helpers/asyncToGenerator.js
 var asyncToGenerator = __webpack_require__(1);
 var asyncToGenerator_default = /*#__PURE__*/__webpack_require__.n(asyncToGenerator);
-
-// EXTERNAL MODULE: ./node_modules/ethers/index.js
-var ethers = __webpack_require__(2);
-var ethers_default = /*#__PURE__*/__webpack_require__.n(ethers);
 
 // CONCATENATED MODULE: ./lib/addresses.js
 var MAINNET_ADDRESSES = {
@@ -30205,10 +32272,10 @@ function ContractSettings(contractSettings) {
       networkId = _contractSettings.networkId;
   this.networkId = networkId || 1;
   this.network = SUPPORTED_NETWORKS[Number(this.networkId)];
-  this.provider = provider || ethers["providers"].getDefaultProvider();
+  this.provider = provider || Object(ethers["getDefaultProvider"])();
 
   if (!provider && networkId) {
-    this.provider = ethers["providers"].getDefaultProvider(this.network);
+    this.provider = Object(ethers["getDefaultProvider"])(this.network);
   }
 
   this.signer = signer;
@@ -207233,16 +209300,16 @@ function kovan_iBNB_iBNB(contractSettings) {
   rinkeby: contracts_rinkeby,
   kovan: contracts_kovan
 });
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/slicedToArray.js
-var slicedToArray = __webpack_require__(28);
+// EXTERNAL MODULE: /Users/jmoses/working/docs/com/.github/havven/havven-js/node_modules/@babel/runtime/helpers/slicedToArray.js
+var slicedToArray = __webpack_require__(37);
 var slicedToArray_default = /*#__PURE__*/__webpack_require__.n(slicedToArray);
 
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/objectSpread.js
-var objectSpread = __webpack_require__(41);
+// EXTERNAL MODULE: /Users/jmoses/working/docs/com/.github/havven/havven-js/node_modules/@babel/runtime/helpers/objectSpread.js
+var objectSpread = __webpack_require__(52);
 var objectSpread_default = /*#__PURE__*/__webpack_require__.n(objectSpread);
 
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/createClass.js
-var createClass = __webpack_require__(42);
+// EXTERNAL MODULE: /Users/jmoses/working/docs/com/.github/havven/havven-js/node_modules/@babel/runtime/helpers/createClass.js
+var createClass = __webpack_require__(53);
 var createClass_default = /*#__PURE__*/__webpack_require__.n(createClass);
 
 // CONCATENATED MODULE: ./src/util/index.js
@@ -207254,6 +209321,7 @@ var createClass_default = /*#__PURE__*/__webpack_require__.n(createClass);
 
 
 
+var Interface = ethers["utils"].Interface;
 var GWEI = 1000000000;
 var DEFAULT_GAS_LIMIT = 200000;
 
@@ -207275,8 +209343,8 @@ function () {
     this.depot = new Depot(contractSettings);
     this.synth = new Synth(contractSettings);
     this.synthetix = new Synthetix(contractSettings);
-    this.depotInterface = new ethers["Interface"](contractSettings.ABIS.Depot);
-    this.synthInterface = new ethers["Interface"](contractSettings.ABIS.Synth);
+    this.depotInterface = new Interface(contractSettings.ABIS.Depot);
+    this.synthInterface = new Interface(contractSettings.ABIS.Synth);
     this.signAndSendTransaction = this.signAndSendTransaction.bind(this);
     this.getEventLogs = this.getEventLogs.bind(this);
     this.getLatestConversions = this.getLatestConversions.bind(this);
@@ -207836,37 +209904,34 @@ function () {
 
 var privateKeySigner_PrivateKeySigner = function PrivateKeySigner(provider, networkId, privateKey) {
   if (networkId && !provider) {
-    provider = ethers["providers"].getDefaultProvider(src_contractSettings.SUPPORTED_NETWORKS[networkId]);
+    provider = Object(ethers["getDefaultProvider"])(src_contractSettings.SUPPORTED_NETWORKS[networkId]);
   }
 
-  return new ethers["Wallet"](privateKey, provider || ethers["providers"].getDefaultProvider());
+  return new ethers["Wallet"](privateKey, provider || Object(ethers["getDefaultProvider"])());
 };
 
 /* harmony default export */ var privateKeySigner = (privateKeySigner_PrivateKeySigner);
-// CONCATENATED MODULE: ./src/index.node.js
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SynthetixJs", function() { return index_node_SynthetixJs; });
+// CONCATENATED MODULE: ./src/SynthetixJsBase.js
 
 
 
 
 
 
-var index_node_SynthetixJs =
-/**
- * Creates instances of Synthetix contracts based on ContractSettings.
- * Usage example:
- * const {SynthetixJs} = require('SynthetixJs');
- * const snxjs = new SynthetixJs(); //uses default ContractSettings - ethers.js default provider, mainnet
- * const totalSupply = await snxjs.Synthetix.totalSupply();
- * @constructor
- * @param contractSettings {ContractSettings}
- */
-function SynthetixJs(contractSettings) {
+
+var SynthetixJsBase_SynthetixJsBase = function SynthetixJsBase(contractSettings) {
   var _this = this;
 
-  classCallCheck_default()(this, SynthetixJs);
+  var signers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {
+    PrivateKey: privateKeySigner
+  };
 
+  classCallCheck_default()(this, SynthetixJsBase);
+
+  // prevent warnings about "Multiple definitions" for transfer* function from Synth contract
+  ethers["errors"].setLogLevel('error');
   contractSettings = new src_contractSettings(contractSettings);
+  this.signers = signers;
   this.contractSettings = contractSettings;
   var _contractSettings = contractSettings,
       network = _contractSettings.network;
@@ -207878,23 +209943,47 @@ function SynthetixJs(contractSettings) {
   });
   this.util = new util(contractSettings);
   this.utils = this.util;
-  this.ethers = ethers_default.a;
+  this.ethers = ethers;
   this.SUPPORTED_NETWORKS = src_contractSettings.SUPPORTED_NETWORKS;
 };
-/**
- * Available transaction signers for node.js
- * @type {{ PrivateKey}|*}
- */
 
-index_node_SynthetixJs.signers = {
+/* harmony default export */ var src_SynthetixJsBase = (SynthetixJsBase_SynthetixJsBase);
+// CONCATENATED MODULE: ./src/index.node.js
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SynthetixJs", function() { return index_node_SynthetixJs; });
+
+
+
+
+
+
+
+var index_node_signers = {
   PrivateKey: privateKeySigner
 };
-/**
- *
- * @type {ContractSettings}
- */
+var index_node_SynthetixJs =
+/*#__PURE__*/
+function (_SynthetixJsBase) {
+  inherits_default()(SynthetixJs, _SynthetixJsBase);
 
-index_node_SynthetixJs.ContractSettings = src_contractSettings;
+  /**
+   * Creates instances of Synthetix contracts based on ContractSettings.
+   * Usage example:
+   * const {SynthetixJs} = require('SynthetixJs');
+   * const snxjs = new SynthetixJs(); //uses default ContractSettings - ethers.js default provider, mainnet
+   * const totalSupply = await snxjs.Synthetix.totalSupply();
+   * @constructor
+   * @param contractSettings {ContractSettings}
+   */
+  function SynthetixJs(contractSettings) {
+    classCallCheck_default()(this, SynthetixJs);
+
+    return possibleConstructorReturn_default()(this, getPrototypeOf_default()(SynthetixJs).call(this, contractSettings, index_node_signers));
+  }
+
+  return SynthetixJs;
+}(src_SynthetixJsBase);
+index_node_SynthetixJs.signers = index_node_signers;
+index_node_SynthetixJs.utils = ethers["utils"]; // shortcut to ethers utils without having to create instance
 
 /***/ })
 /******/ ]);
