@@ -21960,59 +21960,59 @@ var RINKEBY_ADDRESSES = {
   SafeDecimalMath: '0xFe9C9FDa0dD1a07356e7bB236f9224fa3AB5a587',
   ExchangeRates: '0x30A46E656CdcA6B401Ff043e1aBb151490a07ab0',
   ProxyFeePool: '0x09797E9E75999b9Cf2619E3397795800ce5E3E25',
-  FeePool: '0x424C0AeFc4212379836f5aecab2A6962a28725DD',
-  SynthetixState: '0x3E73f9152B02B398F87780D7a4F9058Ae122a0aC',
+  FeePool: '0x0d18E41bB76e5b6C72489CFA058E971AEE405906',
+  SynthetixState: '0x244eD0655838f2f645fa4D80DBD0d445C7b06EB0',
   ProxySynthetix: '0x322A3346bf24363f451164d96A5b5cd5A7F4c337',
   TokenStateSynthetix: '0x8281E2edBbb6F430a80a5d0D745586bC35539995',
-  Synthetix: '0xf258F97481fC1023feDFD098d3dF457987925435',
+  Synthetix: '0x73B47906C4A87305816c77F8713a06696E6fE8c8',
   SynthetixEscrow: '0xAAE0b3F1D46E60ff80245a0d35d7e63AD1B13c52',
   TokenStateXDR: '0x30BD17c6f3F3023a726cacc14DA5237494cc9262',
   ProxyXDR: '0xfAf32D3Cbd053722eef019A148Fa5CE662743ad1',
-  SynthXDR: '0x909BAF97d9B8bb73ea96181dE1C3be1C6f5498e5',
+  SynthXDR: '0x48D7f315feDcaD332F68aafa017c7C158BC54760',
   TokenStatesUSD: '0x53A08534fe82210BBa8e07Cd0273396779116cbc',
   ProxysUSD: '0xe109da5361299eD96D91146B8Cc12F682D21964e',
-  SynthsUSD: '0x548c18a49a66Ad1238e17824C18B0b9Be35fB604',
+  SynthsUSD: '0x23Bf838AF72Ee8F43870A73947d8F4Edb63adAe3',
   TokenStatesEUR: '0xCa0117137095ccEEeE516c003E7542F19bC2b8be',
   ProxysEUR: '0x6bCd1caE4A3c099c696B51f889bE2120DF62b7c0',
-  SynthsEUR: '0x72D1342775d090B3F6Faef23999ddf9f06c16Eb8',
+  SynthsEUR: '0xFbB6526ed92DA8915d4843a86166020d0B7bAAd0',
   TokenStatesJPY: '0x68fb193EFc0eeC45E0887C648757f6d023de9fF5',
   ProxysJPY: '0x07e6869DeA314DF2e51fEf474d0FcaC5C2910190',
-  SynthsJPY: '0x84965DCa28c4Eb9dE61d80f80e811eA12BE1c819',
+  SynthsJPY: '0x923D55ac3c7827C26eCc38f06fefba5b560713f0',
   TokenStatesAUD: '0x6884DecD00682c83fEA24125DA3807ed55b284EC',
   ProxysAUD: '0x6Bc4e20EEBb433A8f25854b602ed7a9b18be4337',
-  SynthsAUD: '0x088256945480c884C067a8Bc98A72A1C984f826B',
+  SynthsAUD: '0x04CFbc89F161EE33f4984490B1B73A2D1548fA3D',
   TokenStatesGBP: '0xE90B0f0425b86E61633134466a8C97966C7D687c',
   ProxysGBP: '0x46824bFAaFd049fB0Af9a45159A88e595Bbbb9f7',
-  SynthsGBP: '0xEF8673f2A5ec125Ab993932cad269561a15C2C74',
+  SynthsGBP: '0xF413258c12750dC3CeFE73d126068FefBA803f81',
   TokenStatesCHF: '0x1A5799664D8c1E0296CB2ce1c080Bd68E35e9BA7',
   ProxysCHF: '0x41b60d5E660102EB83f179D67c45901c74594F50',
-  SynthsCHF: '0xF778Ec504245EfE1eA010C5C3E50b6F5f5E117da',
+  SynthsCHF: '0x4Ee0bF17978ca328dF569b3013B8CD2136A4e6F9',
   TokenStatesXAU: '0x5D5D431159Ca065846DC38aeA5d146A541a8Ec27',
   ProxysXAU: '0x83266A95429b903cC5e954bF61c7eddf8a52b971',
-  SynthsXAU: '0xE00F85613eDdB11328e8922710C4cF2e0c7E5D88',
+  SynthsXAU: '0x546df3DF51979Fdf3eeb2ED2A5bB2d6883B01000',
   TokenStatesXAG: '0x9F4F4e82e6D600090BE65446F7033e71c68be458',
   ProxysXAG: '0x919b0d375F741122BB74aacC821E27fb48745107',
-  SynthsXAG: '0x09400Ec683F70174E1217d6dcdBf42448E8De5d6',
+  SynthsXAG: '0xFa46FcA4e3c742f5Df9b983B89B07d6d95542a3b',
   TokenStatesBTC: '0x12F5Abf7326309a063840Bb4223e4f67aD393871',
   ProxysBTC: '0x27861E4776D162743ccD78379aDe6A876caf2203',
-  SynthsBTC: '0x095503392798d9746cD9c0FDdA5792cC13F0D981',
+  SynthsBTC: '0xCb6731edB04207b052C1A3043eA1BBAa019cf2De',
   Depot: '0xDFd3CAde426Fc6A014fd2e0E1Cb3158F972A1A0D',
   EscrowChecker: '0xa6C4299Ebe970AE5887FaEDc9357BF1F0c096170',
   TokenStatesETH: '0x70bF68E5dBdD2f2e30d8DDB382B7B3Ee76e5ed2c',
   ProxysETH: '0xA83AbFdC9E8Ee990C3C6C0f56a4B06e0faAd583C',
-  SynthsETH: '0x2a27a3113368836b2BE598a4BB9a0d4D7A734305',
+  SynthsETH: '0xFF1Fbc2989827A459A87175d5d4Bb021420dEca3',
   TokenStatesBNB: '0x9052262434101E4a660B1600b0D87280EC4a4BE4',
   ProxysBNB: '0x9aF5763Dc180f388A5fd20Dd7BA4B2790566f2eF',
-  SynthsBNB: '0x406555dbF02e9E4df9AdeAeC9DA76ABeED8C1BC3',
+  SynthsBNB: '0x6490C038D1298A3a2FcE6F9784859950Fe3C4F46',
   TokenStateiBTC: '0x33bEB088dAdd6673aeB2B51Af3850D74793370c9',
   ProxyiBTC: '0x89E21ed2EBd6c55C28aAC0aA856483E74682FE15',
-  SynthiBTC: '0xf92b129ae126e2Fdb7a5812C9533eDE23f8AA36D',
+  SynthiBTC: '0x08Ff5939a97052CEeE674A9D5cA166d617783310',
   TokenStateiETH: '0x2458CB4FaD36203962616455091BA5ca6bD74cC8',
   ProxyiETH: '0xec98BB42C8F03485bf659378da694512a16f3482',
-  SynthiETH: '0xF37EbCDCBd5eD96fc66027069b570db9f9Dd185d',
+  SynthiETH: '0x46ea6AF94f24c0641b59743B433035A4cB2A932D',
   TokenStateiBNB: '0x9A4EA8f68E3bb806071505ADF771BEADA0033A76',
   ProxyiBNB: '0x148892d08C25C0AbF824C458Be9fc8C0D506Eb6b',
-  SynthiBNB: '0xC1701AbD559FC263829CA3917d03045F95b5224A',
+  SynthiBNB: '0x302A11ef22A2485D15a3A9b460Fa4d87988b1D7E',
   RewardEscrow: '0x61E47229C3d0445d3Dd00359F1D4C14A67511c36',
   FeePoolState: '0x1B36b06119c43a54C74Cf52eA7C9d80f11ab7fD6',
   SupplySchedule: '0xe6529d9A50b1C16B946ca0C928Be9D41e047788a',
@@ -22020,29 +22020,29 @@ var RINKEBY_ADDRESSES = {
   FeePoolEternalStorage: '0x95fC3d4EDC923a79E10b52F957c1F3Dc637D8941',
   TokenStatesMKR: '0x40B3a914a63d096214Ce4C48d87E5864d67BCA3F',
   ProxysMKR: '0x77275F2773950C715bcd9bA2a475C462919eD45D',
-  SynthsMKR: '0xDDEfe42790f2dEC7b0C37D4399884eFceA5361b1',
+  SynthsMKR: '0x76baaa95D3630c38b6acAa55E9682394F6Be7A34',
   TokenStatesTRX: '0x8F46D0f882027f36c04F3571B4F521689DD1BE63',
   ProxysTRX: '0xAD7258d0054c03112a4f5489A4B24eC34a2fc787',
-  SynthsTRX: '0x06eb70653FDf56E5A0dc5D48602A11C175515Cb5',
+  SynthsTRX: '0x335C816f00aeFe38f651CCeCcED2E63ac01236A8',
   TokenStatesXTZ: '0x7f523c2CaDB679fc13b2557eAA8cAe526c4ADf1A',
   ProxysXTZ: '0xaD85C5B4273b73AE1514cC0569a6A783B3cB30aD',
-  SynthsXTZ: '0x55A91C51Db13420A28E8A29239D4Dd1E4e4D1EdF',
+  SynthsXTZ: '0xc87Ec92363711f18e10B1EaaC8fc7351e9cef235',
   TokenStateiMKR: '0x8c27bB4f177a9B03324882f2a219B6b7B1DE45D3',
   ProxyiMKR: '0xB200f7b1391e336Fd334D1ae90Ab7bE32b7DeABb',
-  SynthiMKR: '0x0Df1B6d92feBCA3B2793AfA3649868991CC4901D',
+  SynthiMKR: '0x93962784C651a46E7a9f0f75ca97CB5887B43383',
   TokenStateiTRX: '0x43408c8B64a242B2F364e80E6085aff9795B085D',
   ProxyiTRX: '0xA46b98474F9D0458E3adE89e3482c04D280AF06e',
-  SynthiTRX: '0x5fF1b87fBfDE943568C533f2a5f78F8d9C00539b',
+  SynthiTRX: '0x2E82c68c50012a1fF440d9cC71Fbc78981279eeD',
   TokenStateiXTZ: '0x60DCbf661a8cA09AC806c5fFA40014Ed87a7F9CA',
   ProxyiXTZ: '0xE5A2286Fd6dAd65d74CC10910f967415B1A0E2bE',
-  SynthiXTZ: '0x93516bE2862946798ee6a8a3a95350D3280B7B03',
+  SynthiXTZ: '0xA50142739C3D365B5348602E7d976dEF9369D5Fc',
   ProxyERC20: '0xcBBb17D9767bD57FBF4Bbf8842E916bCb3826ec1',
   TokenStatesCEX: '0xf86795273A01bdf926037baf864EE3448951d11E',
   ProxysCEX: '0x9bD2c9677492558c0eF2F30BB7c7aC694F8F62dC',
-  SynthsCEX: '0x7DBC8715595cbca834928F64d05a0Af8a8ade528',
+  SynthsCEX: '0xE14228E0d71548BD6bC9357adF97e415F49dE875',
   TokenStateiCEX: '0x9DB386a9b9934Fee56A776E5c93d6a826F37Bc8d',
   ProxyiCEX: '0x9972F7bF1e260E978B957fe54881E4E8a6798350',
-  SynthiCEX: '0xd528D731dc0C3763A9064c9A5d56c6569bb65923',
+  SynthiCEX: '0xDA7Fb74EeD235834Ba1B940eB9ede1A972698edb',
   RewardsDistribution: '0xA8CB0B163cEfB21f22c72f6a7d243184bD688A5A'
 };
 var KOVAN_ADDRESSES = {
@@ -31380,8 +31380,1032 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var rinkeby_ExchangeRates = (ropsten_ExchangeRates);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/FeePool.js
-
-/* harmony default export */ var rinkeby_FeePool = (ropsten_FeePool);
+/* harmony default export */ var rinkeby_FeePool = ([{
+  constant: false,
+  inputs: [{
+    name: '_feePeriodDuration',
+    type: 'uint256'
+  }],
+  name: 'setFeePeriodDuration',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x04c49f2c'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_feePoolState',
+    type: 'address'
+  }],
+  name: 'setFeePoolState',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x075d2c41'
+}, {
+  constant: true,
+  inputs: [{
+    name: '_claimingAddress',
+    type: 'address'
+  }],
+  name: 'getLastFeeWithdrawal',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x07ea50cd'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'account',
+    type: 'address'
+  }, {
+    name: 'period',
+    type: 'uint256'
+  }],
+  name: 'effectiveDebtRatioForPeriod',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x0813071c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'exchangeFeeRate',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x0f9b4955'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_integrationProxy',
+    type: 'address'
+  }],
+  name: 'setIntegrationProxy',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x131b0ae7'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_owner',
+    type: 'address'
+  }],
+  name: 'nominateNewOwner',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1627540c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'initiationTime',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x17c70de4'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_rewardsAuthority',
+    type: 'address'
+  }],
+  name: 'setRewardsAuthority',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1c6346ec'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_beneficiary',
+    type: 'address'
+  }],
+  name: 'setSelfDestructBeneficiary',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x20714f88'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'feePeriodDuration',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x22425fa4'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'recoverTransferFees',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x242696f6'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_percent',
+    type: 'uint256'
+  }],
+  name: 'setTargetThreshold',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x2cce0e54'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'terminateSelfDestruct',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x3278c960'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'feesByPeriod',
+  outputs: [{
+    name: 'results',
+    type: 'uint256[2][3]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x33140016'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'closeCurrentFeePeriod',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x3ebc457a'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'recentFeePeriods',
+  outputs: [{
+    name: 'feePeriodId',
+    type: 'uint256'
+  }, {
+    name: 'startingDebtIndex',
+    type: 'uint256'
+  }, {
+    name: 'startTime',
+    type: 'uint256'
+  }, {
+    name: 'feesToDistribute',
+    type: 'uint256'
+  }, {
+    name: 'feesClaimed',
+    type: 'uint256'
+  }, {
+    name: 'rewardsToDistribute',
+    type: 'uint256'
+  }, {
+    name: 'rewardsClaimed',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x3fcd2240'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'approveClaimOnBehalf',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x4180e5b5'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'claimFees',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x4effae80'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'feePoolEternalStorage',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x52b9f8a2'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'nominatedOwner',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x53a47bb7'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_exchangeFeeRate',
+    type: 'uint256'
+  }],
+  name: 'setExchangeFeeRate',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x578a791d'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'feesClaimable',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x58aab84a'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_delegates',
+    type: 'address'
+  }],
+  name: 'setDelegateApprovals',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x5b292e94'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'delegates',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x6138b19e'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'claimingForAddress',
+    type: 'address'
+  }, {
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'claimOnBehalf',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x682b9c16'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'removeClaimOnBehalf',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x6c8bc9fe'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'totalRewardsAvailable',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x6de813f1'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'synthetix',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x759b5225'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'acceptOwnership',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x79ba5097'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'account',
+    type: 'address'
+  }, {
+    name: 'debtRatio',
+    type: 'uint256'
+  }, {
+    name: 'debtEntryIndex',
+    type: 'uint256'
+  }],
+  name: 'appendAccountIssuanceRecord',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x86645274'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'owner',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8da5cb5b'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_proxy',
+    type: 'address'
+  }],
+  name: 'setProxy',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x97107d6d'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'account',
+    type: 'address'
+  }, {
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'feesAvailable',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }, {
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x9a87239a'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'selfDestruct',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x9cb8a26a'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'integrationProxy',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x9cbdaeb6'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'rewardEscrow',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa430be6c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'SELFDESTRUCT_DELAY',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa461fc82'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }, {
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'feePaid',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xa5fdab80'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'TARGET_THRESHOLD',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa6d5bb14'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'getPenaltyThresholdRatio',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xac834193'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'feePeriodIndex',
+    type: 'uint256'
+  }, {
+    name: 'feePeriodId',
+    type: 'uint256'
+  }, {
+    name: 'startingDebtIndex',
+    type: 'uint256'
+  }, {
+    name: 'startTime',
+    type: 'uint256'
+  }, {
+    name: 'feesToDistribute',
+    type: 'uint256'
+  }, {
+    name: 'feesClaimed',
+    type: 'uint256'
+  }, {
+    name: 'rewardsToDistribute',
+    type: 'uint256'
+  }, {
+    name: 'rewardsClaimed',
+    type: 'uint256'
+  }],
+  name: 'importFeePeriod',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xb10090b8'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'account',
+    type: 'address'
+  }, {
+    name: 'quantity',
+    type: 'uint256'
+  }],
+  name: 'appendVestingEntry',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xb5ddb9c7'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'value',
+    type: 'uint256'
+  }],
+  name: 'amountReceivedFromTransfer',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xb7fcfa69'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'selfDestructInitiated',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xb8225dec'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'sender',
+    type: 'address'
+  }],
+  name: 'setMessageSender',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xbc67f832'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'initiateSelfDestruct',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xbd32aa44'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'selfDestructBeneficiary',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xc58aaae6'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'value',
+    type: 'uint256'
+  }],
+  name: 'exchangeFeeIncurred',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xcc9b31c9'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'FEE_PERIOD_LENGTH',
+  outputs: [{
+    name: '',
+    type: 'uint8'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xcff2ddad'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'rewardsAuthority',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xd028a3f7'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'MIN_FEE_PERIOD_DURATION',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xd62ae399'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'synthetixState',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xdbd4a422'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'value',
+    type: 'uint256'
+  }],
+  name: 'amountReceivedFromExchange',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xe05bac82'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'feePoolState',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xe3082f6a'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'totalFeesAvailable',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xe99bc2d8'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'FEE_ADDRESS',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xeb1edd61'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'proxy',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xec556889'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'MAX_FEE_PERIOD_DURATION',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xf344da67'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'MAX_EXCHANGE_FEE_RATE',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xfb1b4c7e'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'setRewardsToDistribute',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xfd1f498d'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_synthetix',
+    type: 'address'
+  }],
+  name: 'setSynthetix',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xfec9f9da'
+}, {
+  inputs: [{
+    name: '_proxy',
+    type: 'address'
+  }, {
+    name: '_owner',
+    type: 'address'
+  }, {
+    name: '_synthetix',
+    type: 'address'
+  }, {
+    name: '_feePoolState',
+    type: 'address'
+  }, {
+    name: '_feePoolEternalStorage',
+    type: 'address'
+  }, {
+    name: '_synthetixState',
+    type: 'address'
+  }, {
+    name: '_rewardEscrow',
+    type: 'address'
+  }, {
+    name: '_rewardsAuthority',
+    type: 'address'
+  }, {
+    name: '_exchangeFeeRate',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'constructor'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'name',
+    type: 'string'
+  }, {
+    indexed: false,
+    name: 'value',
+    type: 'uint256'
+  }],
+  name: 'LogInt',
+  type: 'event',
+  signature: '0x3b53f2745f01e9cc7d8317d92cca0b2e25a1e0f710c5b65c2da4002d794e399f'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'name',
+    type: 'string'
+  }, {
+    indexed: false,
+    name: 'value',
+    type: 'address'
+  }],
+  name: 'LogAddress',
+  type: 'event',
+  signature: '0x62ddffe5b5108385f7a590f100e1ee414ad9551a31f089e64e82998440785e1e'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    name: 'debtRatio',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    name: 'debtEntryIndex',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    name: 'feePeriodStartingDebtIndex',
+    type: 'uint256'
+  }],
+  name: 'IssuanceDebtRatioEntry',
+  type: 'event',
+  signature: '0x28dcdf40e6b6196065d54760038ab1a8c0c1d9cfa58a99e6b0cb6022f7e24775'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'newFeeRate',
+    type: 'uint256'
+  }],
+  name: 'ExchangeFeeUpdated',
+  type: 'event',
+  signature: '0xca0fe312a812d26dafe5eeab8fb96d69fbf83e7e5c71b4bb1e6d3f12fa0864d5'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'newFeePeriodDuration',
+    type: 'uint256'
+  }],
+  name: 'FeePeriodDurationUpdated',
+  type: 'event',
+  signature: '0x791bd58dd9719b5eb5ccdd6ec4d5c459b0ab8efcf59b723cf477693c0889eacd'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'feePeriodId',
+    type: 'uint256'
+  }],
+  name: 'FeePeriodClosed',
+  type: 'event',
+  signature: '0xe2ca356e01eb0a4bb7caaf07d472b7d687db156713ffc3111c758e9fe0a17ea7'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    name: 'xdrAmount',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    name: 'snxRewards',
+    type: 'uint256'
+  }],
+  name: 'FeesClaimed',
+  type: 'event',
+  signature: '0x1ac537f0ad67b64ac68a04587ff3a4cb6977de22eb2c37ee560897a92c6d07c7'
+}, {
+  anonymous: false,
+  inputs: [],
+  name: 'SelfDestructTerminated',
+  type: 'event',
+  signature: '0x6adcc7125002935e0aa31697538ebbd65cfddf20431eb6ecdcfc3e238bfd082c'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'beneficiary',
+    type: 'address'
+  }],
+  name: 'SelfDestructed',
+  type: 'event',
+  signature: '0x8a09e1677ced846cb537dc2b172043bd05a1a81ad7e0033a7ef8ba762df990b7'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'selfDestructDelay',
+    type: 'uint256'
+  }],
+  name: 'SelfDestructInitiated',
+  type: 'event',
+  signature: '0xcbd94ca75b8dc45c9d80c77e851670e78843c0d75180cb81db3e2158228fa9a6'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'newBeneficiary',
+    type: 'address'
+  }],
+  name: 'SelfDestructBeneficiaryUpdated',
+  type: 'event',
+  signature: '0xd5da63a0b864b315bc04128dedbc93888c8529ee6cf47ce664dc204339228c53'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'proxyAddress',
+    type: 'address'
+  }],
+  name: 'ProxyUpdated',
+  type: 'event',
+  signature: '0xfc80377ca9c49cc11ae6982f390a42db976d5530af7c43889264b13fbbd7c57e'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerNominated',
+  type: 'event',
+  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'oldOwner',
+    type: 'address'
+  }, {
+    indexed: false,
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerChanged',
+  type: 'event',
+  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
+}]);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/Synth.js
 /* harmony default export */ var rinkeby_Synth = ([{
   constant: true,
@@ -31927,11 +32951,13 @@ var KOVAN_ADDRESSES = {
   }, {
     name: '_currencyKey',
     type: 'bytes32'
+  }, {
+    name: '_totalSupply',
+    type: 'uint256'
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor',
-  signature: 'constructor'
+  type: 'constructor'
 }, {
   anonymous: false,
   inputs: [{
@@ -33185,1032 +34211,8 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var kovan_ExchangeRates = (ropsten_ExchangeRates);
 // CONCATENATED MODULE: ./lib/abis/kovan/FeePool.js
-/* harmony default export */ var kovan_FeePool = ([{
-  constant: false,
-  inputs: [{
-    name: '_feePeriodDuration',
-    type: 'uint256'
-  }],
-  name: 'setFeePeriodDuration',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x04c49f2c'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_feePoolState',
-    type: 'address'
-  }],
-  name: 'setFeePoolState',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x075d2c41'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_claimingAddress',
-    type: 'address'
-  }],
-  name: 'getLastFeeWithdrawal',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x07ea50cd'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }, {
-    name: 'period',
-    type: 'uint256'
-  }],
-  name: 'effectiveDebtRatioForPeriod',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x0813071c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'exchangeFeeRate',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x0f9b4955'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_integrationProxy',
-    type: 'address'
-  }],
-  name: 'setIntegrationProxy',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x131b0ae7'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_owner',
-    type: 'address'
-  }],
-  name: 'nominateNewOwner',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1627540c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'initiationTime',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x17c70de4'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_rewardsAuthority',
-    type: 'address'
-  }],
-  name: 'setRewardsAuthority',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1c6346ec'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_beneficiary',
-    type: 'address'
-  }],
-  name: 'setSelfDestructBeneficiary',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x20714f88'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'feePeriodDuration',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x22425fa4'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'recoverTransferFees',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x242696f6'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_percent',
-    type: 'uint256'
-  }],
-  name: 'setTargetThreshold',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x2cce0e54'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'terminateSelfDestruct',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x3278c960'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }],
-  name: 'feesByPeriod',
-  outputs: [{
-    name: 'results',
-    type: 'uint256[2][3]'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x33140016'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'closeCurrentFeePeriod',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x3ebc457a'
-}, {
-  constant: true,
-  inputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  name: 'recentFeePeriods',
-  outputs: [{
-    name: 'feePeriodId',
-    type: 'uint256'
-  }, {
-    name: 'startingDebtIndex',
-    type: 'uint256'
-  }, {
-    name: 'startTime',
-    type: 'uint256'
-  }, {
-    name: 'feesToDistribute',
-    type: 'uint256'
-  }, {
-    name: 'feesClaimed',
-    type: 'uint256'
-  }, {
-    name: 'rewardsToDistribute',
-    type: 'uint256'
-  }, {
-    name: 'rewardsClaimed',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x3fcd2240'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }],
-  name: 'approveClaimOnBehalf',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x4180e5b5'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'claimFees',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x4effae80'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'feePoolEternalStorage',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x52b9f8a2'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'nominatedOwner',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x53a47bb7'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_exchangeFeeRate',
-    type: 'uint256'
-  }],
-  name: 'setExchangeFeeRate',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x578a791d'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }],
-  name: 'feesClaimable',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x58aab84a'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_delegates',
-    type: 'address'
-  }],
-  name: 'setDelegateApprovals',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x5b292e94'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'delegates',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x6138b19e'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'claimingForAddress',
-    type: 'address'
-  }, {
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'claimOnBehalf',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x682b9c16'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }],
-  name: 'removeClaimOnBehalf',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x6c8bc9fe'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'totalRewardsAvailable',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x6de813f1'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'synthetix',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x759b5225'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'acceptOwnership',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x79ba5097'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }, {
-    name: 'debtRatio',
-    type: 'uint256'
-  }, {
-    name: 'debtEntryIndex',
-    type: 'uint256'
-  }],
-  name: 'appendAccountIssuanceRecord',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x86645274'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'owner',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8da5cb5b'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_proxy',
-    type: 'address'
-  }],
-  name: 'setProxy',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x97107d6d'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }, {
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'feesAvailable',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }, {
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x9a87239a'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'selfDestruct',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x9cb8a26a'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'integrationProxy',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x9cbdaeb6'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'rewardEscrow',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa430be6c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'SELFDESTRUCT_DELAY',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa461fc82'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'currencyKey',
-    type: 'bytes32'
-  }, {
-    name: 'amount',
-    type: 'uint256'
-  }],
-  name: 'feePaid',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xa5fdab80'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'TARGET_THRESHOLD',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa6d5bb14'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'getPenaltyThresholdRatio',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xac834193'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'feePeriodIndex',
-    type: 'uint256'
-  }, {
-    name: 'feePeriodId',
-    type: 'uint256'
-  }, {
-    name: 'startingDebtIndex',
-    type: 'uint256'
-  }, {
-    name: 'startTime',
-    type: 'uint256'
-  }, {
-    name: 'feesToDistribute',
-    type: 'uint256'
-  }, {
-    name: 'feesClaimed',
-    type: 'uint256'
-  }, {
-    name: 'rewardsToDistribute',
-    type: 'uint256'
-  }, {
-    name: 'rewardsClaimed',
-    type: 'uint256'
-  }],
-  name: 'importFeePeriod',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xb10090b8'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }, {
-    name: 'quantity',
-    type: 'uint256'
-  }],
-  name: 'appendVestingEntry',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xb5ddb9c7'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'value',
-    type: 'uint256'
-  }],
-  name: 'amountReceivedFromTransfer',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xb7fcfa69'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'selfDestructInitiated',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xb8225dec'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'sender',
-    type: 'address'
-  }],
-  name: 'setMessageSender',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xbc67f832'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'initiateSelfDestruct',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xbd32aa44'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'selfDestructBeneficiary',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xc58aaae6'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'value',
-    type: 'uint256'
-  }],
-  name: 'exchangeFeeIncurred',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xcc9b31c9'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'FEE_PERIOD_LENGTH',
-  outputs: [{
-    name: '',
-    type: 'uint8'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xcff2ddad'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'rewardsAuthority',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xd028a3f7'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'MIN_FEE_PERIOD_DURATION',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xd62ae399'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'synthetixState',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xdbd4a422'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'value',
-    type: 'uint256'
-  }],
-  name: 'amountReceivedFromExchange',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe05bac82'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'feePoolState',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe3082f6a'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'totalFeesAvailable',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe99bc2d8'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'FEE_ADDRESS',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xeb1edd61'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'proxy',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xec556889'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'MAX_FEE_PERIOD_DURATION',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xf344da67'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'MAX_EXCHANGE_FEE_RATE',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xfb1b4c7e'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'amount',
-    type: 'uint256'
-  }],
-  name: 'setRewardsToDistribute',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xfd1f498d'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_synthetix',
-    type: 'address'
-  }],
-  name: 'setSynthetix',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xfec9f9da'
-}, {
-  inputs: [{
-    name: '_proxy',
-    type: 'address'
-  }, {
-    name: '_owner',
-    type: 'address'
-  }, {
-    name: '_synthetix',
-    type: 'address'
-  }, {
-    name: '_feePoolState',
-    type: 'address'
-  }, {
-    name: '_feePoolEternalStorage',
-    type: 'address'
-  }, {
-    name: '_synthetixState',
-    type: 'address'
-  }, {
-    name: '_rewardEscrow',
-    type: 'address'
-  }, {
-    name: '_rewardsAuthority',
-    type: 'address'
-  }, {
-    name: '_exchangeFeeRate',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'constructor'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'name',
-    type: 'string'
-  }, {
-    indexed: false,
-    name: 'value',
-    type: 'uint256'
-  }],
-  name: 'LogInt',
-  type: 'event',
-  signature: '0x3b53f2745f01e9cc7d8317d92cca0b2e25a1e0f710c5b65c2da4002d794e399f'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'name',
-    type: 'string'
-  }, {
-    indexed: false,
-    name: 'value',
-    type: 'address'
-  }],
-  name: 'LogAddress',
-  type: 'event',
-  signature: '0x62ddffe5b5108385f7a590f100e1ee414ad9551a31f089e64e82998440785e1e'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'debtRatio',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'debtEntryIndex',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'feePeriodStartingDebtIndex',
-    type: 'uint256'
-  }],
-  name: 'IssuanceDebtRatioEntry',
-  type: 'event',
-  signature: '0x28dcdf40e6b6196065d54760038ab1a8c0c1d9cfa58a99e6b0cb6022f7e24775'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newFeeRate',
-    type: 'uint256'
-  }],
-  name: 'ExchangeFeeUpdated',
-  type: 'event',
-  signature: '0xca0fe312a812d26dafe5eeab8fb96d69fbf83e7e5c71b4bb1e6d3f12fa0864d5'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newFeePeriodDuration',
-    type: 'uint256'
-  }],
-  name: 'FeePeriodDurationUpdated',
-  type: 'event',
-  signature: '0x791bd58dd9719b5eb5ccdd6ec4d5c459b0ab8efcf59b723cf477693c0889eacd'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'feePeriodId',
-    type: 'uint256'
-  }],
-  name: 'FeePeriodClosed',
-  type: 'event',
-  signature: '0xe2ca356e01eb0a4bb7caaf07d472b7d687db156713ffc3111c758e9fe0a17ea7'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'xdrAmount',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'snxRewards',
-    type: 'uint256'
-  }],
-  name: 'FeesClaimed',
-  type: 'event',
-  signature: '0x1ac537f0ad67b64ac68a04587ff3a4cb6977de22eb2c37ee560897a92c6d07c7'
-}, {
-  anonymous: false,
-  inputs: [],
-  name: 'SelfDestructTerminated',
-  type: 'event',
-  signature: '0x6adcc7125002935e0aa31697538ebbd65cfddf20431eb6ecdcfc3e238bfd082c'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'beneficiary',
-    type: 'address'
-  }],
-  name: 'SelfDestructed',
-  type: 'event',
-  signature: '0x8a09e1677ced846cb537dc2b172043bd05a1a81ad7e0033a7ef8ba762df990b7'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'selfDestructDelay',
-    type: 'uint256'
-  }],
-  name: 'SelfDestructInitiated',
-  type: 'event',
-  signature: '0xcbd94ca75b8dc45c9d80c77e851670e78843c0d75180cb81db3e2158228fa9a6'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newBeneficiary',
-    type: 'address'
-  }],
-  name: 'SelfDestructBeneficiaryUpdated',
-  type: 'event',
-  signature: '0xd5da63a0b864b315bc04128dedbc93888c8529ee6cf47ce664dc204339228c53'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'proxyAddress',
-    type: 'address'
-  }],
-  name: 'ProxyUpdated',
-  type: 'event',
-  signature: '0xfc80377ca9c49cc11ae6982f390a42db976d5530af7c43889264b13fbbd7c57e'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerNominated',
-  type: 'event',
-  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'oldOwner',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerChanged',
-  type: 'event',
-  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
-}]);
+
+/* harmony default export */ var kovan_FeePool = (rinkeby_FeePool);
 // CONCATENATED MODULE: ./lib/abis/kovan/Synth.js
 /* harmony default export */ var kovan_Synth = ([{
   constant: true,
@@ -125476,24 +125478,23 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   }));
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _percent {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
-  this.setTargetThreshold =
+  this.recoverTransferFees =
   /*#__PURE__*/
   function () {
     var _ref12 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee12(_percent, txParams) {
+    regenerator_default.a.mark(function _callee12(txParams) {
       return regenerator_default.a.wrap(function _callee12$(_context12) {
         while (1) {
           switch (_context12.prev = _context12.next) {
             case 0:
               txParams = txParams || {};
               _context12.next = 3;
-              return _this.contract.setTargetThreshold(_percent, txParams);
+              return _this.contract.recoverTransferFees(txParams);
 
             case 3:
               return _context12.abrupt("return", _context12.sent);
@@ -125506,30 +125507,31 @@ function rinkeby_FeePool_FeePool(contractSettings) {
       }, _callee12);
     }));
 
-    return function (_x16, _x17) {
+    return function (_x16) {
       return _ref12.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
+   * @param _percent {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.terminateSelfDestruct =
+  this.setTargetThreshold =
   /*#__PURE__*/
   function () {
     var _ref13 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee13(txParams) {
+    regenerator_default.a.mark(function _callee13(_percent, txParams) {
       return regenerator_default.a.wrap(function _callee13$(_context13) {
         while (1) {
           switch (_context13.prev = _context13.next) {
             case 0:
               txParams = txParams || {};
               _context13.next = 3;
-              return _this.contract.terminateSelfDestruct(txParams);
+              return _this.contract.setTargetThreshold(_percent, txParams);
 
             case 3:
               return _context13.abrupt("return", _context13.sent);
@@ -125542,34 +125544,35 @@ function rinkeby_FeePool_FeePool(contractSettings) {
       }, _callee13);
     }));
 
-    return function (_x18) {
+    return function (_x17, _x18) {
       return _ref13.apply(this, arguments);
     };
   }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param account {String<EthAddress>}
-   * @returns uint256[2][3]
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
    **/
 
 
-  this.feesByPeriod =
+  this.terminateSelfDestruct =
   /*#__PURE__*/
   function () {
     var _ref14 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee14(account) {
+    regenerator_default.a.mark(function _callee14(txParams) {
       return regenerator_default.a.wrap(function _callee14$(_context14) {
         while (1) {
           switch (_context14.prev = _context14.next) {
             case 0:
-              _context14.next = 2;
-              return _this.contract.feesByPeriod(account);
-
-            case 2:
-              return _context14.abrupt("return", _context14.sent);
+              txParams = txParams || {};
+              _context14.next = 3;
+              return _this.contract.terminateSelfDestruct(txParams);
 
             case 3:
+              return _context14.abrupt("return", _context14.sent);
+
+            case 4:
             case "end":
               return _context14.stop();
           }
@@ -125582,30 +125585,29 @@ function rinkeby_FeePool_FeePool(contractSettings) {
     };
   }();
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @returns uint256[2][3]
    **/
 
 
-  this.closeCurrentFeePeriod =
+  this.feesByPeriod =
   /*#__PURE__*/
   function () {
     var _ref15 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee15(txParams) {
+    regenerator_default.a.mark(function _callee15(account) {
       return regenerator_default.a.wrap(function _callee15$(_context15) {
         while (1) {
           switch (_context15.prev = _context15.next) {
             case 0:
-              txParams = txParams || {};
-              _context15.next = 3;
-              return _this.contract.closeCurrentFeePeriod(txParams);
+              _context15.next = 2;
+              return _this.contract.feesByPeriod(account);
 
-            case 3:
+            case 2:
               return _context15.abrupt("return", _context15.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context15.stop();
           }
@@ -125618,29 +125620,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
     };
   }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param  {BigNumber}
-   * @returns Object
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
    **/
 
 
-  this.recentFeePeriods =
+  this.closeCurrentFeePeriod =
   /*#__PURE__*/
   function () {
     var _ref16 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee16(uint256_1) {
+    regenerator_default.a.mark(function _callee16(txParams) {
       return regenerator_default.a.wrap(function _callee16$(_context16) {
         while (1) {
           switch (_context16.prev = _context16.next) {
             case 0:
-              _context16.next = 2;
-              return _this.contract.recentFeePeriods(uint256_1);
-
-            case 2:
-              return _context16.abrupt("return", _context16.sent);
+              txParams = txParams || {};
+              _context16.next = 3;
+              return _this.contract.closeCurrentFeePeriod(txParams);
 
             case 3:
+              return _context16.abrupt("return", _context16.sent);
+
+            case 4:
             case "end":
               return _context16.stop();
           }
@@ -125650,6 +125653,41 @@ function rinkeby_FeePool_FeePool(contractSettings) {
 
     return function (_x21) {
       return _ref16.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {BigNumber}
+   * @returns Object
+   **/
+
+
+  this.recentFeePeriods =
+  /*#__PURE__*/
+  function () {
+    var _ref17 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee17(uint256_1) {
+      return regenerator_default.a.wrap(function _callee17$(_context17) {
+        while (1) {
+          switch (_context17.prev = _context17.next) {
+            case 0:
+              _context17.next = 2;
+              return _this.contract.recentFeePeriods(uint256_1);
+
+            case 2:
+              return _context17.abrupt("return", _context17.sent);
+
+            case 3:
+            case "end":
+              return _context17.stop();
+          }
+        }
+      }, _callee17);
+    }));
+
+    return function (_x22) {
+      return _ref17.apply(this, arguments);
     };
   }();
   /**
@@ -125663,30 +125701,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.approveClaimOnBehalf =
   /*#__PURE__*/
   function () {
-    var _ref17 = asyncToGenerator_default()(
+    var _ref18 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee17(account, txParams) {
-      return regenerator_default.a.wrap(function _callee17$(_context17) {
+    regenerator_default.a.mark(function _callee18(account, txParams) {
+      return regenerator_default.a.wrap(function _callee18$(_context18) {
         while (1) {
-          switch (_context17.prev = _context17.next) {
+          switch (_context18.prev = _context18.next) {
             case 0:
               txParams = txParams || {};
-              _context17.next = 3;
+              _context18.next = 3;
               return _this.contract.approveClaimOnBehalf(account, txParams);
 
             case 3:
-              return _context17.abrupt("return", _context17.sent);
+              return _context18.abrupt("return", _context18.sent);
 
             case 4:
             case "end":
-              return _context17.stop();
+              return _context18.stop();
           }
         }
-      }, _callee17);
+      }, _callee18);
     }));
 
-    return function (_x22, _x23) {
-      return _ref17.apply(this, arguments);
+    return function (_x23, _x24) {
+      return _ref18.apply(this, arguments);
     };
   }();
   /**
@@ -125700,30 +125738,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.claimFees =
   /*#__PURE__*/
   function () {
-    var _ref18 = asyncToGenerator_default()(
+    var _ref19 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee18(currencyKey, txParams) {
-      return regenerator_default.a.wrap(function _callee18$(_context18) {
+    regenerator_default.a.mark(function _callee19(currencyKey, txParams) {
+      return regenerator_default.a.wrap(function _callee19$(_context19) {
         while (1) {
-          switch (_context18.prev = _context18.next) {
+          switch (_context19.prev = _context19.next) {
             case 0:
               txParams = txParams || {};
-              _context18.next = 3;
+              _context19.next = 3;
               return _this.contract.claimFees(currencyKey, txParams);
 
             case 3:
-              return _context18.abrupt("return", _context18.sent);
+              return _context19.abrupt("return", _context19.sent);
 
             case 4:
             case "end":
-              return _context18.stop();
+              return _context19.stop();
           }
         }
-      }, _callee18);
+      }, _callee19);
     }));
 
-    return function (_x24, _x25) {
-      return _ref18.apply(this, arguments);
+    return function (_x25, _x26) {
+      return _ref19.apply(this, arguments);
     };
   }();
   /**
@@ -125736,40 +125774,13 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee19() {
-    return regenerator_default.a.wrap(function _callee19$(_context19) {
-      while (1) {
-        switch (_context19.prev = _context19.next) {
-          case 0:
-            _context19.next = 2;
-            return _this.contract.feePoolEternalStorage();
-
-          case 2:
-            return _context19.abrupt("return", _context19.sent);
-
-          case 3:
-          case "end":
-            return _context19.stop();
-        }
-      }
-    }, _callee19);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.nominatedOwner =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee20() {
     return regenerator_default.a.wrap(function _callee20$(_context20) {
       while (1) {
         switch (_context20.prev = _context20.next) {
           case 0:
             _context20.next = 2;
-            return _this.contract.nominatedOwner();
+            return _this.contract.feePoolEternalStorage();
 
           case 2:
             return _context20.abrupt("return", _context20.sent);
@@ -125782,6 +125793,33 @@ function rinkeby_FeePool_FeePool(contractSettings) {
     }, _callee20);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.nominatedOwner =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee21() {
+    return regenerator_default.a.wrap(function _callee21$(_context21) {
+      while (1) {
+        switch (_context21.prev = _context21.next) {
+          case 0:
+            _context21.next = 2;
+            return _this.contract.nominatedOwner();
+
+          case 2:
+            return _context21.abrupt("return", _context21.sent);
+
+          case 3:
+          case "end":
+            return _context21.stop();
+        }
+      }
+    }, _callee21);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param _exchangeFeeRate {BigNumber}
    * @param txParams {TxParams}
@@ -125791,30 +125829,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.setExchangeFeeRate =
   /*#__PURE__*/
   function () {
-    var _ref21 = asyncToGenerator_default()(
+    var _ref22 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee21(_exchangeFeeRate, txParams) {
-      return regenerator_default.a.wrap(function _callee21$(_context21) {
+    regenerator_default.a.mark(function _callee22(_exchangeFeeRate, txParams) {
+      return regenerator_default.a.wrap(function _callee22$(_context22) {
         while (1) {
-          switch (_context21.prev = _context21.next) {
+          switch (_context22.prev = _context22.next) {
             case 0:
               txParams = txParams || {};
-              _context21.next = 3;
+              _context22.next = 3;
               return _this.contract.setExchangeFeeRate(_exchangeFeeRate, txParams);
 
             case 3:
-              return _context21.abrupt("return", _context21.sent);
+              return _context22.abrupt("return", _context22.sent);
 
             case 4:
             case "end":
-              return _context21.stop();
+              return _context22.stop();
           }
         }
-      }, _callee21);
+      }, _callee22);
     }));
 
-    return function (_x26, _x27) {
-      return _ref21.apply(this, arguments);
+    return function (_x27, _x28) {
+      return _ref22.apply(this, arguments);
     };
   }();
   /**
@@ -125827,29 +125865,29 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.feesClaimable =
   /*#__PURE__*/
   function () {
-    var _ref22 = asyncToGenerator_default()(
+    var _ref23 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee22(account) {
-      return regenerator_default.a.wrap(function _callee22$(_context22) {
+    regenerator_default.a.mark(function _callee23(account) {
+      return regenerator_default.a.wrap(function _callee23$(_context23) {
         while (1) {
-          switch (_context22.prev = _context22.next) {
+          switch (_context23.prev = _context23.next) {
             case 0:
-              _context22.next = 2;
+              _context23.next = 2;
               return _this.contract.feesClaimable(account);
 
             case 2:
-              return _context22.abrupt("return", _context22.sent);
+              return _context23.abrupt("return", _context23.sent);
 
             case 3:
             case "end":
-              return _context22.stop();
+              return _context23.stop();
           }
         }
-      }, _callee22);
+      }, _callee23);
     }));
 
-    return function (_x28) {
-      return _ref22.apply(this, arguments);
+    return function (_x29) {
+      return _ref23.apply(this, arguments);
     };
   }();
   /**
@@ -125863,30 +125901,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.setDelegateApprovals =
   /*#__PURE__*/
   function () {
-    var _ref23 = asyncToGenerator_default()(
+    var _ref24 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee23(_delegates, txParams) {
-      return regenerator_default.a.wrap(function _callee23$(_context23) {
+    regenerator_default.a.mark(function _callee24(_delegates, txParams) {
+      return regenerator_default.a.wrap(function _callee24$(_context24) {
         while (1) {
-          switch (_context23.prev = _context23.next) {
+          switch (_context24.prev = _context24.next) {
             case 0:
               txParams = txParams || {};
-              _context23.next = 3;
+              _context24.next = 3;
               return _this.contract.setDelegateApprovals(_delegates, txParams);
 
             case 3:
-              return _context23.abrupt("return", _context23.sent);
+              return _context24.abrupt("return", _context24.sent);
 
             case 4:
             case "end":
-              return _context23.stop();
+              return _context24.stop();
           }
         }
-      }, _callee23);
+      }, _callee24);
     }));
 
-    return function (_x29, _x30) {
-      return _ref23.apply(this, arguments);
+    return function (_x30, _x31) {
+      return _ref24.apply(this, arguments);
     };
   }();
   /**
@@ -125899,23 +125937,23 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee24() {
-    return regenerator_default.a.wrap(function _callee24$(_context24) {
+  regenerator_default.a.mark(function _callee25() {
+    return regenerator_default.a.wrap(function _callee25$(_context25) {
       while (1) {
-        switch (_context24.prev = _context24.next) {
+        switch (_context25.prev = _context25.next) {
           case 0:
-            _context24.next = 2;
+            _context25.next = 2;
             return _this.contract.delegates();
 
           case 2:
-            return _context24.abrupt("return", _context24.sent);
+            return _context25.abrupt("return", _context25.sent);
 
           case 3:
           case "end":
-            return _context24.stop();
+            return _context25.stop();
         }
       }
-    }, _callee24);
+    }, _callee25);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -125928,30 +125966,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.claimOnBehalf =
   /*#__PURE__*/
   function () {
-    var _ref25 = asyncToGenerator_default()(
+    var _ref26 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee25(claimingForAddress, currencyKey, txParams) {
-      return regenerator_default.a.wrap(function _callee25$(_context25) {
+    regenerator_default.a.mark(function _callee26(claimingForAddress, currencyKey, txParams) {
+      return regenerator_default.a.wrap(function _callee26$(_context26) {
         while (1) {
-          switch (_context25.prev = _context25.next) {
+          switch (_context26.prev = _context26.next) {
             case 0:
               txParams = txParams || {};
-              _context25.next = 3;
+              _context26.next = 3;
               return _this.contract.claimOnBehalf(claimingForAddress, currencyKey, txParams);
 
             case 3:
-              return _context25.abrupt("return", _context25.sent);
+              return _context26.abrupt("return", _context26.sent);
 
             case 4:
             case "end":
-              return _context25.stop();
+              return _context26.stop();
           }
         }
-      }, _callee25);
+      }, _callee26);
     }));
 
-    return function (_x31, _x32, _x33) {
-      return _ref25.apply(this, arguments);
+    return function (_x32, _x33, _x34) {
+      return _ref26.apply(this, arguments);
     };
   }();
   /**
@@ -125965,30 +126003,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.removeClaimOnBehalf =
   /*#__PURE__*/
   function () {
-    var _ref26 = asyncToGenerator_default()(
+    var _ref27 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee26(account, txParams) {
-      return regenerator_default.a.wrap(function _callee26$(_context26) {
+    regenerator_default.a.mark(function _callee27(account, txParams) {
+      return regenerator_default.a.wrap(function _callee27$(_context27) {
         while (1) {
-          switch (_context26.prev = _context26.next) {
+          switch (_context27.prev = _context27.next) {
             case 0:
               txParams = txParams || {};
-              _context26.next = 3;
+              _context27.next = 3;
               return _this.contract.removeClaimOnBehalf(account, txParams);
 
             case 3:
-              return _context26.abrupt("return", _context26.sent);
+              return _context27.abrupt("return", _context27.sent);
 
             case 4:
             case "end":
-              return _context26.stop();
+              return _context27.stop();
           }
         }
-      }, _callee26);
+      }, _callee27);
     }));
 
-    return function (_x34, _x35) {
-      return _ref26.apply(this, arguments);
+    return function (_x35, _x36) {
+      return _ref27.apply(this, arguments);
     };
   }();
   /**
@@ -126001,40 +126039,13 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee27() {
-    return regenerator_default.a.wrap(function _callee27$(_context27) {
-      while (1) {
-        switch (_context27.prev = _context27.next) {
-          case 0:
-            _context27.next = 2;
-            return _this.contract.totalRewardsAvailable();
-
-          case 2:
-            return _context27.abrupt("return", _context27.sent);
-
-          case 3:
-          case "end":
-            return _context27.stop();
-        }
-      }
-    }, _callee27);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.synthetix =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee28() {
     return regenerator_default.a.wrap(function _callee28$(_context28) {
       while (1) {
         switch (_context28.prev = _context28.next) {
           case 0:
             _context28.next = 2;
-            return _this.contract.synthetix();
+            return _this.contract.totalRewardsAvailable();
 
           case 2:
             return _context28.abrupt("return", _context28.sent);
@@ -126047,6 +126058,33 @@ function rinkeby_FeePool_FeePool(contractSettings) {
     }, _callee28);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.synthetix =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee29() {
+    return regenerator_default.a.wrap(function _callee29$(_context29) {
+      while (1) {
+        switch (_context29.prev = _context29.next) {
+          case 0:
+            _context29.next = 2;
+            return _this.contract.synthetix();
+
+          case 2:
+            return _context29.abrupt("return", _context29.sent);
+
+          case 3:
+          case "end":
+            return _context29.stop();
+        }
+      }
+    }, _callee29);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param txParams {TxParams}
   
@@ -126055,30 +126093,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.acceptOwnership =
   /*#__PURE__*/
   function () {
-    var _ref29 = asyncToGenerator_default()(
+    var _ref30 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee29(txParams) {
-      return regenerator_default.a.wrap(function _callee29$(_context29) {
+    regenerator_default.a.mark(function _callee30(txParams) {
+      return regenerator_default.a.wrap(function _callee30$(_context30) {
         while (1) {
-          switch (_context29.prev = _context29.next) {
+          switch (_context30.prev = _context30.next) {
             case 0:
               txParams = txParams || {};
-              _context29.next = 3;
+              _context30.next = 3;
               return _this.contract.acceptOwnership(txParams);
 
             case 3:
-              return _context29.abrupt("return", _context29.sent);
+              return _context30.abrupt("return", _context30.sent);
 
             case 4:
             case "end":
-              return _context29.stop();
+              return _context30.stop();
           }
         }
-      }, _callee29);
+      }, _callee30);
     }));
 
-    return function (_x36) {
-      return _ref29.apply(this, arguments);
+    return function (_x37) {
+      return _ref30.apply(this, arguments);
     };
   }();
   /**
@@ -126094,30 +126132,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.appendAccountIssuanceRecord =
   /*#__PURE__*/
   function () {
-    var _ref30 = asyncToGenerator_default()(
+    var _ref31 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee30(account, debtRatio, debtEntryIndex, txParams) {
-      return regenerator_default.a.wrap(function _callee30$(_context30) {
+    regenerator_default.a.mark(function _callee31(account, debtRatio, debtEntryIndex, txParams) {
+      return regenerator_default.a.wrap(function _callee31$(_context31) {
         while (1) {
-          switch (_context30.prev = _context30.next) {
+          switch (_context31.prev = _context31.next) {
             case 0:
               txParams = txParams || {};
-              _context30.next = 3;
+              _context31.next = 3;
               return _this.contract.appendAccountIssuanceRecord(account, debtRatio, debtEntryIndex, txParams);
 
             case 3:
-              return _context30.abrupt("return", _context30.sent);
+              return _context31.abrupt("return", _context31.sent);
 
             case 4:
             case "end":
-              return _context30.stop();
+              return _context31.stop();
           }
         }
-      }, _callee30);
+      }, _callee31);
     }));
 
-    return function (_x37, _x38, _x39, _x40) {
-      return _ref30.apply(this, arguments);
+    return function (_x38, _x39, _x40, _x41) {
+      return _ref31.apply(this, arguments);
     };
   }();
   /**
@@ -126130,23 +126168,23 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee31() {
-    return regenerator_default.a.wrap(function _callee31$(_context31) {
+  regenerator_default.a.mark(function _callee32() {
+    return regenerator_default.a.wrap(function _callee32$(_context32) {
       while (1) {
-        switch (_context31.prev = _context31.next) {
+        switch (_context32.prev = _context32.next) {
           case 0:
-            _context31.next = 2;
+            _context32.next = 2;
             return _this.contract.owner();
 
           case 2:
-            return _context31.abrupt("return", _context31.sent);
+            return _context32.abrupt("return", _context32.sent);
 
           case 3:
           case "end":
-            return _context31.stop();
+            return _context32.stop();
         }
       }
-    }, _callee31);
+    }, _callee32);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -126158,30 +126196,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.setProxy =
   /*#__PURE__*/
   function () {
-    var _ref32 = asyncToGenerator_default()(
+    var _ref33 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee32(_proxy, txParams) {
-      return regenerator_default.a.wrap(function _callee32$(_context32) {
+    regenerator_default.a.mark(function _callee33(_proxy, txParams) {
+      return regenerator_default.a.wrap(function _callee33$(_context33) {
         while (1) {
-          switch (_context32.prev = _context32.next) {
+          switch (_context33.prev = _context33.next) {
             case 0:
               txParams = txParams || {};
-              _context32.next = 3;
+              _context33.next = 3;
               return _this.contract.setProxy(_proxy, txParams);
 
             case 3:
-              return _context32.abrupt("return", _context32.sent);
+              return _context33.abrupt("return", _context33.sent);
 
             case 4:
             case "end":
-              return _context32.stop();
+              return _context33.stop();
           }
         }
-      }, _callee32);
+      }, _callee33);
     }));
 
-    return function (_x41, _x42) {
-      return _ref32.apply(this, arguments);
+    return function (_x42, _x43) {
+      return _ref33.apply(this, arguments);
     };
   }();
   /**
@@ -126195,29 +126233,29 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.feesAvailable =
   /*#__PURE__*/
   function () {
-    var _ref33 = asyncToGenerator_default()(
+    var _ref34 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee33(account, currencyKey) {
-      return regenerator_default.a.wrap(function _callee33$(_context33) {
+    regenerator_default.a.mark(function _callee34(account, currencyKey) {
+      return regenerator_default.a.wrap(function _callee34$(_context34) {
         while (1) {
-          switch (_context33.prev = _context33.next) {
+          switch (_context34.prev = _context34.next) {
             case 0:
-              _context33.next = 2;
+              _context34.next = 2;
               return _this.contract.feesAvailable(account, currencyKey);
 
             case 2:
-              return _context33.abrupt("return", _context33.sent);
+              return _context34.abrupt("return", _context34.sent);
 
             case 3:
             case "end":
-              return _context33.stop();
+              return _context34.stop();
           }
         }
-      }, _callee33);
+      }, _callee34);
     }));
 
-    return function (_x43, _x44) {
-      return _ref33.apply(this, arguments);
+    return function (_x44, _x45) {
+      return _ref34.apply(this, arguments);
     };
   }();
   /**
@@ -126230,30 +126268,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.selfDestruct =
   /*#__PURE__*/
   function () {
-    var _ref34 = asyncToGenerator_default()(
+    var _ref35 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee34(txParams) {
-      return regenerator_default.a.wrap(function _callee34$(_context34) {
+    regenerator_default.a.mark(function _callee35(txParams) {
+      return regenerator_default.a.wrap(function _callee35$(_context35) {
         while (1) {
-          switch (_context34.prev = _context34.next) {
+          switch (_context35.prev = _context35.next) {
             case 0:
               txParams = txParams || {};
-              _context34.next = 3;
+              _context35.next = 3;
               return _this.contract.selfDestruct(txParams);
 
             case 3:
-              return _context34.abrupt("return", _context34.sent);
+              return _context35.abrupt("return", _context35.sent);
 
             case 4:
             case "end":
-              return _context34.stop();
+              return _context35.stop();
           }
         }
-      }, _callee34);
+      }, _callee35);
     }));
 
-    return function (_x45) {
-      return _ref34.apply(this, arguments);
+    return function (_x46) {
+      return _ref35.apply(this, arguments);
     };
   }();
   /**
@@ -126266,40 +126304,13 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee35() {
-    return regenerator_default.a.wrap(function _callee35$(_context35) {
-      while (1) {
-        switch (_context35.prev = _context35.next) {
-          case 0:
-            _context35.next = 2;
-            return _this.contract.integrationProxy();
-
-          case 2:
-            return _context35.abrupt("return", _context35.sent);
-
-          case 3:
-          case "end":
-            return _context35.stop();
-        }
-      }
-    }, _callee35);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.rewardEscrow =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee36() {
     return regenerator_default.a.wrap(function _callee36$(_context36) {
       while (1) {
         switch (_context36.prev = _context36.next) {
           case 0:
             _context36.next = 2;
-            return _this.contract.rewardEscrow();
+            return _this.contract.integrationProxy();
 
           case 2:
             return _context36.abrupt("return", _context36.sent);
@@ -126313,10 +126324,10 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @returns String<EthAddress>
    **/
 
-  this.SELFDESTRUCT_DELAY =
+  this.rewardEscrow =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -126326,7 +126337,7 @@ function rinkeby_FeePool_FeePool(contractSettings) {
         switch (_context37.prev = _context37.next) {
           case 0:
             _context37.next = 2;
-            return _this.contract.SELFDESTRUCT_DELAY();
+            return _this.contract.rewardEscrow();
 
           case 2:
             return _context37.abrupt("return", _context37.sent);
@@ -126339,6 +126350,33 @@ function rinkeby_FeePool_FeePool(contractSettings) {
     }, _callee37);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.SELFDESTRUCT_DELAY =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee38() {
+    return regenerator_default.a.wrap(function _callee38$(_context38) {
+      while (1) {
+        switch (_context38.prev = _context38.next) {
+          case 0:
+            _context38.next = 2;
+            return _this.contract.SELFDESTRUCT_DELAY();
+
+          case 2:
+            return _context38.abrupt("return", _context38.sent);
+
+          case 3:
+          case "end":
+            return _context38.stop();
+        }
+      }
+    }, _callee38);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param currencyKey {bytes32}
    * @param amount {BigNumber}
@@ -126349,30 +126387,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.feePaid =
   /*#__PURE__*/
   function () {
-    var _ref38 = asyncToGenerator_default()(
+    var _ref39 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee38(currencyKey, amount, txParams) {
-      return regenerator_default.a.wrap(function _callee38$(_context38) {
+    regenerator_default.a.mark(function _callee39(currencyKey, amount, txParams) {
+      return regenerator_default.a.wrap(function _callee39$(_context39) {
         while (1) {
-          switch (_context38.prev = _context38.next) {
+          switch (_context39.prev = _context39.next) {
             case 0:
               txParams = txParams || {};
-              _context38.next = 3;
+              _context39.next = 3;
               return _this.contract.feePaid(currencyKey, amount, txParams);
 
             case 3:
-              return _context38.abrupt("return", _context38.sent);
+              return _context39.abrupt("return", _context39.sent);
 
             case 4:
             case "end":
-              return _context38.stop();
+              return _context39.stop();
           }
         }
-      }, _callee38);
+      }, _callee39);
     }));
 
-    return function (_x46, _x47, _x48) {
-      return _ref38.apply(this, arguments);
+    return function (_x47, _x48, _x49) {
+      return _ref39.apply(this, arguments);
     };
   }();
   /**
@@ -126385,40 +126423,13 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee39() {
-    return regenerator_default.a.wrap(function _callee39$(_context39) {
-      while (1) {
-        switch (_context39.prev = _context39.next) {
-          case 0:
-            _context39.next = 2;
-            return _this.contract.TARGET_THRESHOLD();
-
-          case 2:
-            return _context39.abrupt("return", _context39.sent);
-
-          case 3:
-          case "end":
-            return _context39.stop();
-        }
-      }
-    }, _callee39);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.getPenaltyThresholdRatio =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee40() {
     return regenerator_default.a.wrap(function _callee40$(_context40) {
       while (1) {
         switch (_context40.prev = _context40.next) {
           case 0:
             _context40.next = 2;
-            return _this.contract.getPenaltyThresholdRatio();
+            return _this.contract.TARGET_THRESHOLD();
 
           case 2:
             return _context40.abrupt("return", _context40.sent);
@@ -126429,6 +126440,33 @@ function rinkeby_FeePool_FeePool(contractSettings) {
         }
       }
     }, _callee40);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.getPenaltyThresholdRatio =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee41() {
+    return regenerator_default.a.wrap(function _callee41$(_context41) {
+      while (1) {
+        switch (_context41.prev = _context41.next) {
+          case 0:
+            _context41.next = 2;
+            return _this.contract.getPenaltyThresholdRatio();
+
+          case 2:
+            return _context41.abrupt("return", _context41.sent);
+
+          case 3:
+          case "end":
+            return _context41.stop();
+        }
+      }
+    }, _callee41);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -126447,30 +126485,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.importFeePeriod =
   /*#__PURE__*/
   function () {
-    var _ref41 = asyncToGenerator_default()(
+    var _ref42 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee41(feePeriodIndex, feePeriodId, startingDebtIndex, startTime, feesToDistribute, feesClaimed, rewardsToDistribute, rewardsClaimed, txParams) {
-      return regenerator_default.a.wrap(function _callee41$(_context41) {
+    regenerator_default.a.mark(function _callee42(feePeriodIndex, feePeriodId, startingDebtIndex, startTime, feesToDistribute, feesClaimed, rewardsToDistribute, rewardsClaimed, txParams) {
+      return regenerator_default.a.wrap(function _callee42$(_context42) {
         while (1) {
-          switch (_context41.prev = _context41.next) {
+          switch (_context42.prev = _context42.next) {
             case 0:
               txParams = txParams || {};
-              _context41.next = 3;
+              _context42.next = 3;
               return _this.contract.importFeePeriod(feePeriodIndex, feePeriodId, startingDebtIndex, startTime, feesToDistribute, feesClaimed, rewardsToDistribute, rewardsClaimed, txParams);
 
             case 3:
-              return _context41.abrupt("return", _context41.sent);
+              return _context42.abrupt("return", _context42.sent);
 
             case 4:
             case "end":
-              return _context41.stop();
+              return _context42.stop();
           }
         }
-      }, _callee41);
+      }, _callee42);
     }));
 
-    return function (_x49, _x50, _x51, _x52, _x53, _x54, _x55, _x56, _x57) {
-      return _ref41.apply(this, arguments);
+    return function (_x50, _x51, _x52, _x53, _x54, _x55, _x56, _x57, _x58) {
+      return _ref42.apply(this, arguments);
     };
   }();
   /**
@@ -126485,30 +126523,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.appendVestingEntry =
   /*#__PURE__*/
   function () {
-    var _ref42 = asyncToGenerator_default()(
+    var _ref43 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee42(account, quantity, txParams) {
-      return regenerator_default.a.wrap(function _callee42$(_context42) {
+    regenerator_default.a.mark(function _callee43(account, quantity, txParams) {
+      return regenerator_default.a.wrap(function _callee43$(_context43) {
         while (1) {
-          switch (_context42.prev = _context42.next) {
+          switch (_context43.prev = _context43.next) {
             case 0:
               txParams = txParams || {};
-              _context42.next = 3;
+              _context43.next = 3;
               return _this.contract.appendVestingEntry(account, quantity, txParams);
 
             case 3:
-              return _context42.abrupt("return", _context42.sent);
+              return _context43.abrupt("return", _context43.sent);
 
             case 4:
             case "end":
-              return _context42.stop();
+              return _context43.stop();
           }
         }
-      }, _callee42);
+      }, _callee43);
     }));
 
-    return function (_x58, _x59, _x60) {
-      return _ref42.apply(this, arguments);
+    return function (_x59, _x60, _x61) {
+      return _ref43.apply(this, arguments);
     };
   }();
   /**
@@ -126521,29 +126559,29 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.amountReceivedFromTransfer =
   /*#__PURE__*/
   function () {
-    var _ref43 = asyncToGenerator_default()(
+    var _ref44 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee43(value) {
-      return regenerator_default.a.wrap(function _callee43$(_context43) {
+    regenerator_default.a.mark(function _callee44(value) {
+      return regenerator_default.a.wrap(function _callee44$(_context44) {
         while (1) {
-          switch (_context43.prev = _context43.next) {
+          switch (_context44.prev = _context44.next) {
             case 0:
-              _context43.next = 2;
+              _context44.next = 2;
               return _this.contract.amountReceivedFromTransfer(value);
 
             case 2:
-              return _context43.abrupt("return", _context43.sent);
+              return _context44.abrupt("return", _context44.sent);
 
             case 3:
             case "end":
-              return _context43.stop();
+              return _context44.stop();
           }
         }
-      }, _callee43);
+      }, _callee44);
     }));
 
-    return function (_x61) {
-      return _ref43.apply(this, arguments);
+    return function (_x62) {
+      return _ref44.apply(this, arguments);
     };
   }();
   /**
@@ -126556,23 +126594,23 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee44() {
-    return regenerator_default.a.wrap(function _callee44$(_context44) {
+  regenerator_default.a.mark(function _callee45() {
+    return regenerator_default.a.wrap(function _callee45$(_context45) {
       while (1) {
-        switch (_context44.prev = _context44.next) {
+        switch (_context45.prev = _context45.next) {
           case 0:
-            _context44.next = 2;
+            _context45.next = 2;
             return _this.contract.selfDestructInitiated();
 
           case 2:
-            return _context44.abrupt("return", _context44.sent);
+            return _context45.abrupt("return", _context45.sent);
 
           case 3:
           case "end":
-            return _context44.stop();
+            return _context45.stop();
         }
       }
-    }, _callee44);
+    }, _callee45);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -126584,52 +126622,16 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.setMessageSender =
   /*#__PURE__*/
   function () {
-    var _ref45 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee45(sender, txParams) {
-      return regenerator_default.a.wrap(function _callee45$(_context45) {
-        while (1) {
-          switch (_context45.prev = _context45.next) {
-            case 0:
-              txParams = txParams || {};
-              _context45.next = 3;
-              return _this.contract.setMessageSender(sender, txParams);
-
-            case 3:
-              return _context45.abrupt("return", _context45.sent);
-
-            case 4:
-            case "end":
-              return _context45.stop();
-          }
-        }
-      }, _callee45);
-    }));
-
-    return function (_x62, _x63) {
-      return _ref45.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.initiateSelfDestruct =
-  /*#__PURE__*/
-  function () {
     var _ref46 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee46(txParams) {
+    regenerator_default.a.mark(function _callee46(sender, txParams) {
       return regenerator_default.a.wrap(function _callee46$(_context46) {
         while (1) {
           switch (_context46.prev = _context46.next) {
             case 0:
               txParams = txParams || {};
               _context46.next = 3;
-              return _this.contract.initiateSelfDestruct(txParams);
+              return _this.contract.setMessageSender(sender, txParams);
 
             case 3:
               return _context46.abrupt("return", _context46.sent);
@@ -126642,8 +126644,44 @@ function rinkeby_FeePool_FeePool(contractSettings) {
       }, _callee46);
     }));
 
-    return function (_x64) {
+    return function (_x63, _x64) {
       return _ref46.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.initiateSelfDestruct =
+  /*#__PURE__*/
+  function () {
+    var _ref47 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee47(txParams) {
+      return regenerator_default.a.wrap(function _callee47$(_context47) {
+        while (1) {
+          switch (_context47.prev = _context47.next) {
+            case 0:
+              txParams = txParams || {};
+              _context47.next = 3;
+              return _this.contract.initiateSelfDestruct(txParams);
+
+            case 3:
+              return _context47.abrupt("return", _context47.sent);
+
+            case 4:
+            case "end":
+              return _context47.stop();
+          }
+        }
+      }, _callee47);
+    }));
+
+    return function (_x65) {
+      return _ref47.apply(this, arguments);
     };
   }();
   /**
@@ -126656,23 +126694,23 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee47() {
-    return regenerator_default.a.wrap(function _callee47$(_context47) {
+  regenerator_default.a.mark(function _callee48() {
+    return regenerator_default.a.wrap(function _callee48$(_context48) {
       while (1) {
-        switch (_context47.prev = _context47.next) {
+        switch (_context48.prev = _context48.next) {
           case 0:
-            _context47.next = 2;
+            _context48.next = 2;
             return _this.contract.selfDestructBeneficiary();
 
           case 2:
-            return _context47.abrupt("return", _context47.sent);
+            return _context48.abrupt("return", _context48.sent);
 
           case 3:
           case "end":
-            return _context47.stop();
+            return _context48.stop();
         }
       }
-    }, _callee47);
+    }, _callee48);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -126683,29 +126721,29 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.exchangeFeeIncurred =
   /*#__PURE__*/
   function () {
-    var _ref48 = asyncToGenerator_default()(
+    var _ref49 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee48(value) {
-      return regenerator_default.a.wrap(function _callee48$(_context48) {
+    regenerator_default.a.mark(function _callee49(value) {
+      return regenerator_default.a.wrap(function _callee49$(_context49) {
         while (1) {
-          switch (_context48.prev = _context48.next) {
+          switch (_context49.prev = _context49.next) {
             case 0:
-              _context48.next = 2;
+              _context49.next = 2;
               return _this.contract.exchangeFeeIncurred(value);
 
             case 2:
-              return _context48.abrupt("return", _context48.sent);
+              return _context49.abrupt("return", _context49.sent);
 
             case 3:
             case "end":
-              return _context48.stop();
+              return _context49.stop();
           }
         }
-      }, _callee48);
+      }, _callee49);
     }));
 
-    return function (_x65) {
-      return _ref48.apply(this, arguments);
+    return function (_x66) {
+      return _ref49.apply(this, arguments);
     };
   }();
   /**
@@ -126718,40 +126756,13 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee49() {
-    return regenerator_default.a.wrap(function _callee49$(_context49) {
-      while (1) {
-        switch (_context49.prev = _context49.next) {
-          case 0:
-            _context49.next = 2;
-            return _this.contract.FEE_PERIOD_LENGTH();
-
-          case 2:
-            return _context49.abrupt("return", _context49.sent);
-
-          case 3:
-          case "end":
-            return _context49.stop();
-        }
-      }
-    }, _callee49);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.rewardsAuthority =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee50() {
     return regenerator_default.a.wrap(function _callee50$(_context50) {
       while (1) {
         switch (_context50.prev = _context50.next) {
           case 0:
             _context50.next = 2;
-            return _this.contract.rewardsAuthority();
+            return _this.contract.FEE_PERIOD_LENGTH();
 
           case 2:
             return _context50.abrupt("return", _context50.sent);
@@ -126765,10 +126776,10 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @returns String<EthAddress>
    **/
 
-  this.MIN_FEE_PERIOD_DURATION =
+  this.rewardsAuthority =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -126778,7 +126789,7 @@ function rinkeby_FeePool_FeePool(contractSettings) {
         switch (_context51.prev = _context51.next) {
           case 0:
             _context51.next = 2;
-            return _this.contract.MIN_FEE_PERIOD_DURATION();
+            return _this.contract.rewardsAuthority();
 
           case 2:
             return _context51.abrupt("return", _context51.sent);
@@ -126792,10 +126803,10 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
+   * @returns BigNumber
    **/
 
-  this.synthetixState =
+  this.MIN_FEE_PERIOD_DURATION =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -126805,7 +126816,7 @@ function rinkeby_FeePool_FeePool(contractSettings) {
         switch (_context52.prev = _context52.next) {
           case 0:
             _context52.next = 2;
-            return _this.contract.synthetixState();
+            return _this.contract.MIN_FEE_PERIOD_DURATION();
 
           case 2:
             return _context52.abrupt("return", _context52.sent);
@@ -126819,6 +126830,33 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.synthetixState =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee53() {
+    return regenerator_default.a.wrap(function _callee53$(_context53) {
+      while (1) {
+        switch (_context53.prev = _context53.next) {
+          case 0:
+            _context53.next = 2;
+            return _this.contract.synthetixState();
+
+          case 2:
+            return _context53.abrupt("return", _context53.sent);
+
+          case 3:
+          case "end":
+            return _context53.stop();
+        }
+      }
+    }, _callee53);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
    * @param value {BigNumber}
    * @returns BigNumber
    **/
@@ -126826,29 +126864,29 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.amountReceivedFromExchange =
   /*#__PURE__*/
   function () {
-    var _ref53 = asyncToGenerator_default()(
+    var _ref54 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee53(value) {
-      return regenerator_default.a.wrap(function _callee53$(_context53) {
+    regenerator_default.a.mark(function _callee54(value) {
+      return regenerator_default.a.wrap(function _callee54$(_context54) {
         while (1) {
-          switch (_context53.prev = _context53.next) {
+          switch (_context54.prev = _context54.next) {
             case 0:
-              _context53.next = 2;
+              _context54.next = 2;
               return _this.contract.amountReceivedFromExchange(value);
 
             case 2:
-              return _context53.abrupt("return", _context53.sent);
+              return _context54.abrupt("return", _context54.sent);
 
             case 3:
             case "end":
-              return _context53.stop();
+              return _context54.stop();
           }
         }
-      }, _callee53);
+      }, _callee54);
     }));
 
-    return function (_x66) {
-      return _ref53.apply(this, arguments);
+    return function (_x67) {
+      return _ref54.apply(this, arguments);
     };
   }();
   /**
@@ -126861,23 +126899,23 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee54() {
-    return regenerator_default.a.wrap(function _callee54$(_context54) {
+  regenerator_default.a.mark(function _callee55() {
+    return regenerator_default.a.wrap(function _callee55$(_context55) {
       while (1) {
-        switch (_context54.prev = _context54.next) {
+        switch (_context55.prev = _context55.next) {
           case 0:
-            _context54.next = 2;
+            _context55.next = 2;
             return _this.contract.feePoolState();
 
           case 2:
-            return _context54.abrupt("return", _context54.sent);
+            return _context55.abrupt("return", _context55.sent);
 
           case 3:
           case "end":
-            return _context54.stop();
+            return _context55.stop();
         }
       }
-    }, _callee54);
+    }, _callee55);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -126888,29 +126926,29 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.totalFeesAvailable =
   /*#__PURE__*/
   function () {
-    var _ref55 = asyncToGenerator_default()(
+    var _ref56 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee55(currencyKey) {
-      return regenerator_default.a.wrap(function _callee55$(_context55) {
+    regenerator_default.a.mark(function _callee56(currencyKey) {
+      return regenerator_default.a.wrap(function _callee56$(_context56) {
         while (1) {
-          switch (_context55.prev = _context55.next) {
+          switch (_context56.prev = _context56.next) {
             case 0:
-              _context55.next = 2;
+              _context56.next = 2;
               return _this.contract.totalFeesAvailable(currencyKey);
 
             case 2:
-              return _context55.abrupt("return", _context55.sent);
+              return _context56.abrupt("return", _context56.sent);
 
             case 3:
             case "end":
-              return _context55.stop();
+              return _context56.stop();
           }
         }
-      }, _callee55);
+      }, _callee56);
     }));
 
-    return function (_x67) {
-      return _ref55.apply(this, arguments);
+    return function (_x68) {
+      return _ref56.apply(this, arguments);
     };
   }();
   /**
@@ -126923,40 +126961,13 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee56() {
-    return regenerator_default.a.wrap(function _callee56$(_context56) {
-      while (1) {
-        switch (_context56.prev = _context56.next) {
-          case 0:
-            _context56.next = 2;
-            return _this.contract.FEE_ADDRESS();
-
-          case 2:
-            return _context56.abrupt("return", _context56.sent);
-
-          case 3:
-          case "end":
-            return _context56.stop();
-        }
-      }
-    }, _callee56);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.proxy =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee57() {
     return regenerator_default.a.wrap(function _callee57$(_context57) {
       while (1) {
         switch (_context57.prev = _context57.next) {
           case 0:
             _context57.next = 2;
-            return _this.contract.proxy();
+            return _this.contract.FEE_ADDRESS();
 
           case 2:
             return _context57.abrupt("return", _context57.sent);
@@ -126970,10 +126981,10 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @returns String<EthAddress>
    **/
 
-  this.MAX_FEE_PERIOD_DURATION =
+  this.proxy =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -126983,7 +126994,7 @@ function rinkeby_FeePool_FeePool(contractSettings) {
         switch (_context58.prev = _context58.next) {
           case 0:
             _context58.next = 2;
-            return _this.contract.MAX_FEE_PERIOD_DURATION();
+            return _this.contract.proxy();
 
           case 2:
             return _context58.abrupt("return", _context58.sent);
@@ -127000,7 +127011,7 @@ function rinkeby_FeePool_FeePool(contractSettings) {
    * @returns BigNumber
    **/
 
-  this.MAX_EXCHANGE_FEE_RATE =
+  this.MAX_FEE_PERIOD_DURATION =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -127010,7 +127021,7 @@ function rinkeby_FeePool_FeePool(contractSettings) {
         switch (_context59.prev = _context59.next) {
           case 0:
             _context59.next = 2;
-            return _this.contract.MAX_EXCHANGE_FEE_RATE();
+            return _this.contract.MAX_FEE_PERIOD_DURATION();
 
           case 2:
             return _context59.abrupt("return", _context59.sent);
@@ -127023,6 +127034,33 @@ function rinkeby_FeePool_FeePool(contractSettings) {
     }, _callee59);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.MAX_EXCHANGE_FEE_RATE =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee60() {
+    return regenerator_default.a.wrap(function _callee60$(_context60) {
+      while (1) {
+        switch (_context60.prev = _context60.next) {
+          case 0:
+            _context60.next = 2;
+            return _this.contract.MAX_EXCHANGE_FEE_RATE();
+
+          case 2:
+            return _context60.abrupt("return", _context60.sent);
+
+          case 3:
+          case "end":
+            return _context60.stop();
+        }
+      }
+    }, _callee60);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param amount {BigNumber}
    * @param txParams {TxParams}
@@ -127032,30 +127070,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.setRewardsToDistribute =
   /*#__PURE__*/
   function () {
-    var _ref60 = asyncToGenerator_default()(
+    var _ref61 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee60(amount, txParams) {
-      return regenerator_default.a.wrap(function _callee60$(_context60) {
+    regenerator_default.a.mark(function _callee61(amount, txParams) {
+      return regenerator_default.a.wrap(function _callee61$(_context61) {
         while (1) {
-          switch (_context60.prev = _context60.next) {
+          switch (_context61.prev = _context61.next) {
             case 0:
               txParams = txParams || {};
-              _context60.next = 3;
+              _context61.next = 3;
               return _this.contract.setRewardsToDistribute(amount, txParams);
 
             case 3:
-              return _context60.abrupt("return", _context60.sent);
+              return _context61.abrupt("return", _context61.sent);
 
             case 4:
             case "end":
-              return _context60.stop();
+              return _context61.stop();
           }
         }
-      }, _callee60);
+      }, _callee61);
     }));
 
-    return function (_x68, _x69) {
-      return _ref60.apply(this, arguments);
+    return function (_x69, _x70) {
+      return _ref61.apply(this, arguments);
     };
   }();
   /**
@@ -127069,30 +127107,30 @@ function rinkeby_FeePool_FeePool(contractSettings) {
   this.setSynthetix =
   /*#__PURE__*/
   function () {
-    var _ref61 = asyncToGenerator_default()(
+    var _ref62 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee61(_synthetix, txParams) {
-      return regenerator_default.a.wrap(function _callee61$(_context61) {
+    regenerator_default.a.mark(function _callee62(_synthetix, txParams) {
+      return regenerator_default.a.wrap(function _callee62$(_context62) {
         while (1) {
-          switch (_context61.prev = _context61.next) {
+          switch (_context62.prev = _context62.next) {
             case 0:
               txParams = txParams || {};
-              _context61.next = 3;
+              _context62.next = 3;
               return _this.contract.setSynthetix(_synthetix, txParams);
 
             case 3:
-              return _context61.abrupt("return", _context61.sent);
+              return _context62.abrupt("return", _context62.sent);
 
             case 4:
             case "end":
-              return _context61.stop();
+              return _context62.stop();
           }
         }
-      }, _callee61);
+      }, _callee62);
     }));
 
-    return function (_x70, _x71) {
-      return _ref61.apply(this, arguments);
+    return function (_x71, _x72) {
+      return _ref62.apply(this, arguments);
     };
   }();
 }
