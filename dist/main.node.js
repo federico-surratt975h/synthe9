@@ -22092,7 +22092,7 @@ var KOVAN_ADDRESSES = {
   ProxySynthetix: '0x22f1ba6dB6ca0A065e1b7EAe6FC22b7E675310EF',
   ProxyXDR: '0x2506711aEB3A2aa998D3EBD3Dd949e12395A0EF3',
   SafeDecimalMath: '0x1A60E2E2A8BE0BC2B6381dd31Fd3fD5F9A28dE4c',
-  Synthetix: '0x712C4fa35DD4B19c9879af9D374315beb936e1c0',
+  Synthetix: '0x0D56A27b37e46C4EE01dA6BE9B44fEaffF61AB89',
   SynthetixEscrow: '0x548c18a49a66Ad1238e17824C18B0b9Be35fB604',
   SynthetixState: '0xAfcBC491B67c01B40f6c077EF53488876a0a0D6E',
   SynthsAUD: '0x2f449B8e7178368cf5Ea44Ff792dB4a39ee95e9B',
@@ -30410,8 +30410,7 @@ var KOVAN_ADDRESSES = {
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor',
-  signature: 'constructor'
+  type: 'constructor'
 }, {
   anonymous: false,
   inputs: [{
@@ -31409,8 +31408,7 @@ var KOVAN_ADDRESSES = {
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor',
-  signature: 'constructor'
+  type: 'constructor'
 }, {
   anonymous: false,
   inputs: [{
@@ -31554,7 +31552,7 @@ var KOVAN_ADDRESSES = {
 }]);
 // CONCATENATED MODULE: ./lib/abis/kovan/Synth.js
 
-/* harmony default export */ var kovan_Synth = (mainnet_Synth);
+/* harmony default export */ var kovan_Synth = (ropsten_Synth);
 // CONCATENATED MODULE: ./lib/abis/kovan/Synthetix.js
 /* harmony default export */ var kovan_Synthetix = ([{
   constant: true,
@@ -31661,6 +31659,21 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'nonpayable',
   type: 'function',
   signature: '0x1627540c'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'address'
+  }],
+  name: 'synthsByAddress',
+  outputs: [{
+    name: '',
+    type: 'bytes32'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x16b2213f'
 }, {
   constant: true,
   inputs: [],
@@ -31952,21 +31965,6 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'nonpayable',
   type: 'function',
   signature: '0x79ba5097'
-}, {
-  constant: true,
-  inputs: [{
-    name: '',
-    type: 'address'
-  }],
-  name: 'reverseSynths',
-  outputs: [{
-    name: '',
-    type: 'bytes32'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x82fc0f02'
 }, {
   constant: true,
   inputs: [{
@@ -169608,38 +169606,46 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @param  {String<EthAddress>}
+   * @returns bytes32
    **/
 
 
-  this.initiationTime =
+  this.synthsByAddress =
   /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee9() {
-    return regenerator_default.a.wrap(function _callee9$(_context9) {
-      while (1) {
-        switch (_context9.prev = _context9.next) {
-          case 0:
-            _context9.next = 2;
-            return _this.contract.initiationTime();
+  function () {
+    var _ref9 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee9(address_1) {
+      return regenerator_default.a.wrap(function _callee9$(_context9) {
+        while (1) {
+          switch (_context9.prev = _context9.next) {
+            case 0:
+              _context9.next = 2;
+              return _this.contract.synthsByAddress(address_1);
 
-          case 2:
-            return _context9.abrupt("return", _context9.sent);
+            case 2:
+              return _context9.abrupt("return", _context9.sent);
 
-          case 3:
-          case "end":
-            return _context9.stop();
+            case 3:
+            case "end":
+              return _context9.stop();
+          }
         }
-      }
-    }, _callee9);
-  }));
+      }, _callee9);
+    }));
+
+    return function (_x16) {
+      return _ref9.apply(this, arguments);
+    };
+  }();
   /**
    * Call (no gas consumed, doesn't require signer)
    * @returns BigNumber
    **/
 
-  this.totalSupply =
+
+  this.initiationTime =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -169649,7 +169655,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
         switch (_context10.prev = _context10.next) {
           case 0:
             _context10.next = 2;
-            return _this.contract.totalSupply();
+            return _this.contract.initiationTime();
 
           case 2:
             return _context10.abrupt("return", _context10.sent);
@@ -169662,6 +169668,33 @@ function kovan_Synthetix_Synthetix(contractSettings) {
     }, _callee10);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.totalSupply =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee11() {
+    return regenerator_default.a.wrap(function _callee11$(_context11) {
+      while (1) {
+        switch (_context11.prev = _context11.next) {
+          case 0:
+            _context11.next = 2;
+            return _this.contract.totalSupply();
+
+          case 2:
+            return _context11.abrupt("return", _context11.sent);
+
+          case 3:
+          case "end":
+            return _context11.stop();
+        }
+      }
+    }, _callee11);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param _feePool {String<EthAddress>}
    * @param txParams {TxParams}
@@ -169671,30 +169704,30 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.setFeePool =
   /*#__PURE__*/
   function () {
-    var _ref11 = asyncToGenerator_default()(
+    var _ref12 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee11(_feePool, txParams) {
-      return regenerator_default.a.wrap(function _callee11$(_context11) {
+    regenerator_default.a.mark(function _callee12(_feePool, txParams) {
+      return regenerator_default.a.wrap(function _callee12$(_context12) {
         while (1) {
-          switch (_context11.prev = _context11.next) {
+          switch (_context12.prev = _context12.next) {
             case 0:
               txParams = txParams || {};
-              _context11.next = 3;
+              _context12.next = 3;
               return _this.contract.setFeePool(_feePool, txParams);
 
             case 3:
-              return _context11.abrupt("return", _context11.sent);
+              return _context12.abrupt("return", _context12.sent);
 
             case 4:
             case "end":
-              return _context11.stop();
+              return _context12.stop();
           }
         }
-      }, _callee11);
+      }, _callee12);
     }));
 
-    return function (_x16, _x17) {
-      return _ref11.apply(this, arguments);
+    return function (_x17, _x18) {
+      return _ref12.apply(this, arguments);
     };
   }();
   /**
@@ -169708,29 +169741,29 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.feeRateForExchange =
   /*#__PURE__*/
   function () {
-    var _ref12 = asyncToGenerator_default()(
+    var _ref13 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee12(sourceCurrencyKey, destinationCurrencyKey) {
-      return regenerator_default.a.wrap(function _callee12$(_context12) {
+    regenerator_default.a.mark(function _callee13(sourceCurrencyKey, destinationCurrencyKey) {
+      return regenerator_default.a.wrap(function _callee13$(_context13) {
         while (1) {
-          switch (_context12.prev = _context12.next) {
+          switch (_context13.prev = _context13.next) {
             case 0:
-              _context12.next = 2;
+              _context13.next = 2;
               return _this.contract.feeRateForExchange(sourceCurrencyKey, destinationCurrencyKey);
 
             case 2:
-              return _context12.abrupt("return", _context12.sent);
+              return _context13.abrupt("return", _context13.sent);
 
             case 3:
             case "end":
-              return _context12.stop();
+              return _context13.stop();
           }
         }
-      }, _callee12);
+      }, _callee13);
     }));
 
-    return function (_x18, _x19) {
-      return _ref12.apply(this, arguments);
+    return function (_x19, _x20) {
+      return _ref13.apply(this, arguments);
     };
   }();
   /**
@@ -169748,30 +169781,30 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.exchange =
   /*#__PURE__*/
   function () {
-    var _ref13 = asyncToGenerator_default()(
+    var _ref14 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee13(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, destinationAddress, txParams) {
-      return regenerator_default.a.wrap(function _callee13$(_context13) {
+    regenerator_default.a.mark(function _callee14(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, destinationAddress, txParams) {
+      return regenerator_default.a.wrap(function _callee14$(_context14) {
         while (1) {
-          switch (_context13.prev = _context13.next) {
+          switch (_context14.prev = _context14.next) {
             case 0:
               txParams = txParams || {};
-              _context13.next = 3;
+              _context14.next = 3;
               return _this.contract.exchange(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, destinationAddress, txParams);
 
             case 3:
-              return _context13.abrupt("return", _context13.sent);
+              return _context14.abrupt("return", _context14.sent);
 
             case 4:
             case "end":
-              return _context13.stop();
+              return _context14.stop();
           }
         }
-      }, _callee13);
+      }, _callee14);
     }));
 
-    return function (_x20, _x21, _x22, _x23, _x24) {
-      return _ref13.apply(this, arguments);
+    return function (_x21, _x22, _x23, _x24, _x25) {
+      return _ref14.apply(this, arguments);
     };
   }();
   /**
@@ -169785,30 +169818,30 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.setGasLimitOracle =
   /*#__PURE__*/
   function () {
-    var _ref14 = asyncToGenerator_default()(
+    var _ref15 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee14(_gasLimitOracle, txParams) {
-      return regenerator_default.a.wrap(function _callee14$(_context14) {
+    regenerator_default.a.mark(function _callee15(_gasLimitOracle, txParams) {
+      return regenerator_default.a.wrap(function _callee15$(_context15) {
         while (1) {
-          switch (_context14.prev = _context14.next) {
+          switch (_context15.prev = _context15.next) {
             case 0:
               txParams = txParams || {};
-              _context14.next = 3;
+              _context15.next = 3;
               return _this.contract.setGasLimitOracle(_gasLimitOracle, txParams);
 
             case 3:
-              return _context14.abrupt("return", _context14.sent);
+              return _context15.abrupt("return", _context15.sent);
 
             case 4:
             case "end":
-              return _context14.stop();
+              return _context15.stop();
           }
         }
-      }, _callee14);
+      }, _callee15);
     }));
 
-    return function (_x25, _x26) {
-      return _ref14.apply(this, arguments);
+    return function (_x26, _x27) {
+      return _ref15.apply(this, arguments);
     };
   }();
   /**
@@ -169822,30 +169855,30 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.setSelfDestructBeneficiary =
   /*#__PURE__*/
   function () {
-    var _ref15 = asyncToGenerator_default()(
+    var _ref16 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee15(_beneficiary, txParams) {
-      return regenerator_default.a.wrap(function _callee15$(_context15) {
+    regenerator_default.a.mark(function _callee16(_beneficiary, txParams) {
+      return regenerator_default.a.wrap(function _callee16$(_context16) {
         while (1) {
-          switch (_context15.prev = _context15.next) {
+          switch (_context16.prev = _context16.next) {
             case 0:
               txParams = txParams || {};
-              _context15.next = 3;
+              _context16.next = 3;
               return _this.contract.setSelfDestructBeneficiary(_beneficiary, txParams);
 
             case 3:
-              return _context15.abrupt("return", _context15.sent);
+              return _context16.abrupt("return", _context16.sent);
 
             case 4:
             case "end":
-              return _context15.stop();
+              return _context16.stop();
           }
         }
-      }, _callee15);
+      }, _callee16);
     }));
 
-    return function (_x27, _x28) {
-      return _ref15.apply(this, arguments);
+    return function (_x28, _x29) {
+      return _ref16.apply(this, arguments);
     };
   }();
   /**
@@ -169862,30 +169895,30 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.transferFrom =
   /*#__PURE__*/
   function () {
-    var _ref16 = asyncToGenerator_default()(
+    var _ref17 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee16(from, to, value, txParams) {
-      return regenerator_default.a.wrap(function _callee16$(_context16) {
+    regenerator_default.a.mark(function _callee17(from, to, value, txParams) {
+      return regenerator_default.a.wrap(function _callee17$(_context17) {
         while (1) {
-          switch (_context16.prev = _context16.next) {
+          switch (_context17.prev = _context17.next) {
             case 0:
               txParams = txParams || {};
-              _context16.next = 3;
+              _context17.next = 3;
               return _this.contract.transferFrom(from, to, value, txParams);
 
             case 3:
-              return _context16.abrupt("return", _context16.sent);
+              return _context17.abrupt("return", _context17.sent);
 
             case 4:
             case "end":
-              return _context16.stop();
+              return _context17.stop();
           }
         }
-      }, _callee16);
+      }, _callee17);
     }));
 
-    return function (_x29, _x30, _x31, _x32) {
-      return _ref16.apply(this, arguments);
+    return function (_x30, _x31, _x32, _x33) {
+      return _ref17.apply(this, arguments);
     };
   }();
   /**
@@ -169898,23 +169931,23 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee17() {
-    return regenerator_default.a.wrap(function _callee17$(_context17) {
+  regenerator_default.a.mark(function _callee18() {
+    return regenerator_default.a.wrap(function _callee18$(_context18) {
       while (1) {
-        switch (_context17.prev = _context17.next) {
+        switch (_context18.prev = _context18.next) {
           case 0:
-            _context17.next = 2;
+            _context18.next = 2;
             return _this.contract.decimals();
 
           case 2:
-            return _context17.abrupt("return", _context17.sent);
+            return _context18.abrupt("return", _context18.sent);
 
           case 3:
           case "end":
-            return _context17.stop();
+            return _context18.stop();
         }
       }
-    }, _callee17);
+    }, _callee18);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -169925,56 +169958,20 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.synths =
   /*#__PURE__*/
   function () {
-    var _ref18 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee18(bytes32_1) {
-      return regenerator_default.a.wrap(function _callee18$(_context18) {
-        while (1) {
-          switch (_context18.prev = _context18.next) {
-            case 0:
-              _context18.next = 2;
-              return _this.contract.synths(bytes32_1);
-
-            case 2:
-              return _context18.abrupt("return", _context18.sent);
-
-            case 3:
-            case "end":
-              return _context18.stop();
-          }
-        }
-      }, _callee18);
-    }));
-
-    return function (_x33) {
-      return _ref18.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.terminateSelfDestruct =
-  /*#__PURE__*/
-  function () {
     var _ref19 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee19(txParams) {
+    regenerator_default.a.mark(function _callee19(bytes32_1) {
       return regenerator_default.a.wrap(function _callee19$(_context19) {
         while (1) {
           switch (_context19.prev = _context19.next) {
             case 0:
-              txParams = txParams || {};
-              _context19.next = 3;
-              return _this.contract.terminateSelfDestruct(txParams);
+              _context19.next = 2;
+              return _this.contract.synths(bytes32_1);
 
-            case 3:
+            case 2:
               return _context19.abrupt("return", _context19.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context19.stop();
           }
@@ -169987,6 +169984,42 @@ function kovan_Synthetix_Synthetix(contractSettings) {
     };
   }();
   /**
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.terminateSelfDestruct =
+  /*#__PURE__*/
+  function () {
+    var _ref20 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee20(txParams) {
+      return regenerator_default.a.wrap(function _callee20$(_context20) {
+        while (1) {
+          switch (_context20.prev = _context20.next) {
+            case 0:
+              txParams = txParams || {};
+              _context20.next = 3;
+              return _this.contract.terminateSelfDestruct(txParams);
+
+            case 3:
+              return _context20.abrupt("return", _context20.sent);
+
+            case 4:
+            case "end":
+              return _context20.stop();
+          }
+        }
+      }, _callee20);
+    }));
+
+    return function (_x35) {
+      return _ref20.apply(this, arguments);
+    };
+  }();
+  /**
    * Call (no gas consumed, doesn't require signer)
    * @returns String<EthAddress>
    **/
@@ -169996,40 +170029,13 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee20() {
-    return regenerator_default.a.wrap(function _callee20$(_context20) {
-      while (1) {
-        switch (_context20.prev = _context20.next) {
-          case 0:
-            _context20.next = 2;
-            return _this.contract.rewardsDistribution();
-
-          case 2:
-            return _context20.abrupt("return", _context20.sent);
-
-          case 3:
-          case "end":
-            return _context20.stop();
-        }
-      }
-    }, _callee20);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.exchangeRates =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee21() {
     return regenerator_default.a.wrap(function _callee21$(_context21) {
       while (1) {
         switch (_context21.prev = _context21.next) {
           case 0:
             _context21.next = 2;
-            return _this.contract.exchangeRates();
+            return _this.contract.rewardsDistribution();
 
           case 2:
             return _context21.abrupt("return", _context21.sent);
@@ -170046,7 +170052,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
    * @returns String<EthAddress>
    **/
 
-  this.nominatedOwner =
+  this.exchangeRates =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -170056,7 +170062,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
         switch (_context22.prev = _context22.next) {
           case 0:
             _context22.next = 2;
-            return _this.contract.nominatedOwner();
+            return _this.contract.exchangeRates();
 
           case 2:
             return _context22.abrupt("return", _context22.sent);
@@ -170069,6 +170075,33 @@ function kovan_Synthetix_Synthetix(contractSettings) {
     }, _callee22);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.nominatedOwner =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee23() {
+    return regenerator_default.a.wrap(function _callee23$(_context23) {
+      while (1) {
+        switch (_context23.prev = _context23.next) {
+          case 0:
+            _context23.next = 2;
+            return _this.contract.nominatedOwner();
+
+          case 2:
+            return _context23.abrupt("return", _context23.sent);
+
+          case 3:
+          case "end":
+            return _context23.stop();
+        }
+      }
+    }, _callee23);
+  }));
+  /**
    * Only callable by the contract owner., Set the ExchangeRates contract address where rates are held.<br>
    * Transaction (consumes gas, requires signer)
    * @param _exchangeRates {String<EthAddress>}
@@ -170079,30 +170112,30 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.setExchangeRates =
   /*#__PURE__*/
   function () {
-    var _ref23 = asyncToGenerator_default()(
+    var _ref24 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee23(_exchangeRates, txParams) {
-      return regenerator_default.a.wrap(function _callee23$(_context23) {
+    regenerator_default.a.mark(function _callee24(_exchangeRates, txParams) {
+      return regenerator_default.a.wrap(function _callee24$(_context24) {
         while (1) {
-          switch (_context23.prev = _context23.next) {
+          switch (_context24.prev = _context24.next) {
             case 0:
               txParams = txParams || {};
-              _context23.next = 3;
+              _context24.next = 3;
               return _this.contract.setExchangeRates(_exchangeRates, txParams);
 
             case 3:
-              return _context23.abrupt("return", _context23.sent);
+              return _context24.abrupt("return", _context24.sent);
 
             case 4:
             case "end":
-              return _context23.stop();
+              return _context24.stop();
           }
         }
-      }, _callee23);
+      }, _callee24);
     }));
 
-    return function (_x35, _x36) {
-      return _ref23.apply(this, arguments);
+    return function (_x36, _x37) {
+      return _ref24.apply(this, arguments);
     };
   }();
   /**
@@ -170118,29 +170151,29 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.effectiveValue =
   /*#__PURE__*/
   function () {
-    var _ref24 = asyncToGenerator_default()(
+    var _ref25 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee24(sourceCurrencyKey, sourceAmount, destinationCurrencyKey) {
-      return regenerator_default.a.wrap(function _callee24$(_context24) {
+    regenerator_default.a.mark(function _callee25(sourceCurrencyKey, sourceAmount, destinationCurrencyKey) {
+      return regenerator_default.a.wrap(function _callee25$(_context25) {
         while (1) {
-          switch (_context24.prev = _context24.next) {
+          switch (_context25.prev = _context25.next) {
             case 0:
-              _context24.next = 2;
+              _context25.next = 2;
               return _this.contract.effectiveValue(sourceCurrencyKey, sourceAmount, destinationCurrencyKey);
 
             case 2:
-              return _context24.abrupt("return", _context24.sent);
+              return _context25.abrupt("return", _context25.sent);
 
             case 3:
             case "end":
-              return _context24.stop();
+              return _context25.stop();
           }
         }
-      }, _callee24);
+      }, _callee25);
     }));
 
-    return function (_x37, _x38, _x39) {
-      return _ref24.apply(this, arguments);
+    return function (_x38, _x39, _x40) {
+      return _ref25.apply(this, arguments);
     };
   }();
   /**
@@ -170154,50 +170187,15 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.transferableSynthetix =
   /*#__PURE__*/
   function () {
-    var _ref25 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee25(account) {
-      return regenerator_default.a.wrap(function _callee25$(_context25) {
-        while (1) {
-          switch (_context25.prev = _context25.next) {
-            case 0:
-              _context25.next = 2;
-              return _this.contract.transferableSynthetix(account);
-
-            case 2:
-              return _context25.abrupt("return", _context25.sent);
-
-            case 3:
-            case "end":
-              return _context25.stop();
-          }
-        }
-      }, _callee25);
-    }));
-
-    return function (_x40) {
-      return _ref25.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param _givenGasPrice {BigNumber}
-  
-   **/
-
-
-  this.validateGasPrice =
-  /*#__PURE__*/
-  function () {
     var _ref26 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee26(_givenGasPrice) {
+    regenerator_default.a.mark(function _callee26(account) {
       return regenerator_default.a.wrap(function _callee26$(_context26) {
         while (1) {
           switch (_context26.prev = _context26.next) {
             case 0:
               _context26.next = 2;
-              return _this.contract.validateGasPrice(_givenGasPrice);
+              return _this.contract.transferableSynthetix(account);
 
             case 2:
               return _context26.abrupt("return", _context26.sent);
@@ -170216,23 +170214,23 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @param account {String<EthAddress>}
-   * @returns BigNumber
+   * @param _givenGasPrice {BigNumber}
+  
    **/
 
 
-  this.balanceOf =
+  this.validateGasPrice =
   /*#__PURE__*/
   function () {
     var _ref27 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee27(account) {
+    regenerator_default.a.mark(function _callee27(_givenGasPrice) {
       return regenerator_default.a.wrap(function _callee27$(_context27) {
         while (1) {
           switch (_context27.prev = _context27.next) {
             case 0:
               _context27.next = 2;
-              return _this.contract.balanceOf(account);
+              return _this.contract.validateGasPrice(_givenGasPrice);
 
             case 2:
               return _context27.abrupt("return", _context27.sent);
@@ -170251,6 +170249,41 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @returns BigNumber
+   **/
+
+
+  this.balanceOf =
+  /*#__PURE__*/
+  function () {
+    var _ref28 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee28(account) {
+      return regenerator_default.a.wrap(function _callee28$(_context28) {
+        while (1) {
+          switch (_context28.prev = _context28.next) {
+            case 0:
+              _context28.next = 2;
+              return _this.contract.balanceOf(account);
+
+            case 2:
+              return _context28.abrupt("return", _context28.sent);
+
+            case 3:
+            case "end":
+              return _context28.stop();
+          }
+        }
+      }, _callee28);
+    }));
+
+    return function (_x43) {
+      return _ref28.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
    * @returns bytes32[]
    **/
 
@@ -170259,23 +170292,23 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee28() {
-    return regenerator_default.a.wrap(function _callee28$(_context28) {
+  regenerator_default.a.mark(function _callee29() {
+    return regenerator_default.a.wrap(function _callee29$(_context29) {
       while (1) {
-        switch (_context28.prev = _context28.next) {
+        switch (_context29.prev = _context29.next) {
           case 0:
-            _context28.next = 2;
+            _context29.next = 2;
             return _this.contract.availableCurrencyKeys();
 
           case 2:
-            return _context28.abrupt("return", _context28.sent);
+            return _context29.abrupt("return", _context29.sent);
 
           case 3:
           case "end":
-            return _context28.stop();
+            return _context29.stop();
         }
       }
-    }, _callee28);
+    }, _callee29);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -170286,56 +170319,21 @@ function kovan_Synthetix_Synthetix(contractSettings) {
   this.acceptOwnership =
   /*#__PURE__*/
   function () {
-    var _ref29 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee29(txParams) {
-      return regenerator_default.a.wrap(function _callee29$(_context29) {
-        while (1) {
-          switch (_context29.prev = _context29.next) {
-            case 0:
-              txParams = txParams || {};
-              _context29.next = 3;
-              return _this.contract.acceptOwnership(txParams);
-
-            case 3:
-              return _context29.abrupt("return", _context29.sent);
-
-            case 4:
-            case "end":
-              return _context29.stop();
-          }
-        }
-      }, _callee29);
-    }));
-
-    return function (_x43) {
-      return _ref29.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param  {String<EthAddress>}
-   * @returns bytes32
-   **/
-
-
-  this.reverseSynths =
-  /*#__PURE__*/
-  function () {
     var _ref30 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee30(address_1) {
+    regenerator_default.a.mark(function _callee30(txParams) {
       return regenerator_default.a.wrap(function _callee30$(_context30) {
         while (1) {
           switch (_context30.prev = _context30.next) {
             case 0:
-              _context30.next = 2;
-              return _this.contract.reverseSynths(address_1);
-
-            case 2:
-              return _context30.abrupt("return", _context30.sent);
+              txParams = txParams || {};
+              _context30.next = 3;
+              return _this.contract.acceptOwnership(txParams);
 
             case 3:
+              return _context30.abrupt("return", _context30.sent);
+
+            case 4:
             case "end":
               return _context30.stop();
           }
