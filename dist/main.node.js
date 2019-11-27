@@ -21920,7 +21920,7 @@ var MAINNET_ADDRESSES = {
 var ROPSTEN_ADDRESSES = {
   Depot: '0x85a02d90B62c454d69eE1F3660BA5c2135Da0cd2',
   ExchangeRates: '0xF9a5E0cD6b6c98A42Ff14976469E8Ac535015ed1',
-  FeePool: '0xa5F5B7B7efa1f0de6E7180cCB005faFC6DE0Da58',
+  FeePool: '0x9a7a05BcaB3508B0CE6C17f796e4e6FDFa7f57ed',
   ProxyFeePool: '0x42456D7084eacF4083f1140d3229471bbA2949A8',
   ProxysAUD: '0x4BdDFda0E086983CD1fB400a62063aDDEBF2111B',
   ProxysBTC: '0xC1701AbD559FC263829CA3917d03045F95b5224A',
@@ -21934,7 +21934,7 @@ var ROPSTEN_ADDRESSES = {
   ProxySynthetix: '0x013AE307648f529aa72c5767A334DDd37aaB43c3',
   ProxyXDR: '0x27861E4776D162743ccD78379aDe6A876caf2203',
   SafeDecimalMath: '0x34A5ef81d18F3a305aE9C2d7DF42beef4c79031c',
-  Synthetix: '0x2c95717B0EFF9369586C999124F4884b2b62e014',
+  Synthetix: '0x3F36c67ac8D7F16F5BA77b17eb269aB2207d81e0',
   SynthetixEscrow: '0xd8f6B6b6782632275B2B51230654f687f5b12Cde',
   SynthetixState: '0xf9bd94C6F93c1FA5F38174c5e424721e1046af07',
   SynthsAUD: '0x76dFf6cc37387C67e4ae8312ee48617239b292Ef',
@@ -28027,55 +28027,7 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var ropsten_ExchangeRates = (ExchangeRates);
 // CONCATENATED MODULE: ./lib/abis/ropsten/FeePool.js
-
-/* harmony default export */ var ropsten_FeePool = (FeePool);
-// CONCATENATED MODULE: ./lib/abis/ropsten/Synth.js
-
-/* harmony default export */ var ropsten_Synth = (mainnet_Synth);
-// CONCATENATED MODULE: ./lib/abis/ropsten/Synthetix.js
-
-/* harmony default export */ var ropsten_Synthetix = (mainnet_Synthetix);
-// CONCATENATED MODULE: ./lib/abis/ropsten/SynthetixEscrow.js
-
-/* harmony default export */ var ropsten_SynthetixEscrow = (SynthetixEscrow);
-// CONCATENATED MODULE: ./lib/abis/ropsten/SynthetixState.js
-
-/* harmony default export */ var ropsten_SynthetixState = (SynthetixState);
-// CONCATENATED MODULE: ./lib/abis/ropsten/RewardEscrow.js
-
-/* harmony default export */ var ropsten_RewardEscrow = (RewardEscrow);
-// CONCATENATED MODULE: ./lib/abis/ropsten/index.js
-
-
-
-
-
-
-
-
-
-/* harmony default export */ var ropsten = ({
-  Depot: ropsten_Depot,
-  EscrowChecker: ropsten_EscrowChecker,
-  ExchangeRates: ropsten_ExchangeRates,
-  FeePool: ropsten_FeePool,
-  Synth: ropsten_Synth,
-  Synthetix: ropsten_Synthetix,
-  SynthetixEscrow: ropsten_SynthetixEscrow,
-  SynthetixState: ropsten_SynthetixState,
-  RewardEscrow: ropsten_RewardEscrow
-});
-// CONCATENATED MODULE: ./lib/abis/rinkeby/Depot.js
-
-/* harmony default export */ var rinkeby_Depot = (mainnet_Depot);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/EscrowChecker.js
-
-/* harmony default export */ var rinkeby_EscrowChecker = (EscrowChecker);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/ExchangeRates.js
-
-/* harmony default export */ var rinkeby_ExchangeRates = (ExchangeRates);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/FeePool.js
-/* harmony default export */ var rinkeby_FeePool = ([{
+/* harmony default export */ var ropsten_FeePool = ([{
   constant: false,
   inputs: [{
     name: '_feePeriodDuration',
@@ -29068,11 +29020,11 @@ var KOVAN_ADDRESSES = {
   type: 'event',
   signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
 }]);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/Synth.js
+// CONCATENATED MODULE: ./lib/abis/ropsten/Synth.js
 
-/* harmony default export */ var rinkeby_Synth = (mainnet_Synth);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/Synthetix.js
-/* harmony default export */ var rinkeby_Synthetix = ([{
+/* harmony default export */ var ropsten_Synth = (mainnet_Synth);
+// CONCATENATED MODULE: ./lib/abis/ropsten/Synthetix.js
+/* harmony default export */ var ropsten_Synthetix = ([{
   constant: true,
   inputs: [],
   name: 'name',
@@ -30212,6 +30164,54 @@ var KOVAN_ADDRESSES = {
   type: 'event',
   signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
 }]);
+// CONCATENATED MODULE: ./lib/abis/ropsten/SynthetixEscrow.js
+
+/* harmony default export */ var ropsten_SynthetixEscrow = (SynthetixEscrow);
+// CONCATENATED MODULE: ./lib/abis/ropsten/SynthetixState.js
+
+/* harmony default export */ var ropsten_SynthetixState = (SynthetixState);
+// CONCATENATED MODULE: ./lib/abis/ropsten/RewardEscrow.js
+
+/* harmony default export */ var ropsten_RewardEscrow = (RewardEscrow);
+// CONCATENATED MODULE: ./lib/abis/ropsten/index.js
+
+
+
+
+
+
+
+
+
+/* harmony default export */ var ropsten = ({
+  Depot: ropsten_Depot,
+  EscrowChecker: ropsten_EscrowChecker,
+  ExchangeRates: ropsten_ExchangeRates,
+  FeePool: ropsten_FeePool,
+  Synth: ropsten_Synth,
+  Synthetix: ropsten_Synthetix,
+  SynthetixEscrow: ropsten_SynthetixEscrow,
+  SynthetixState: ropsten_SynthetixState,
+  RewardEscrow: ropsten_RewardEscrow
+});
+// CONCATENATED MODULE: ./lib/abis/rinkeby/Depot.js
+
+/* harmony default export */ var rinkeby_Depot = (mainnet_Depot);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/EscrowChecker.js
+
+/* harmony default export */ var rinkeby_EscrowChecker = (EscrowChecker);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/ExchangeRates.js
+
+/* harmony default export */ var rinkeby_ExchangeRates = (ExchangeRates);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/FeePool.js
+
+/* harmony default export */ var rinkeby_FeePool = (ropsten_FeePool);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/Synth.js
+
+/* harmony default export */ var rinkeby_Synth = (mainnet_Synth);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/Synthetix.js
+
+/* harmony default export */ var rinkeby_Synthetix = (ropsten_Synthetix);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixEscrow.js
 
 /* harmony default export */ var rinkeby_SynthetixEscrow = (SynthetixEscrow);
@@ -30253,7 +30253,7 @@ var KOVAN_ADDRESSES = {
 /* harmony default export */ var kovan_ExchangeRates = (ExchangeRates);
 // CONCATENATED MODULE: ./lib/abis/kovan/FeePool.js
 
-/* harmony default export */ var kovan_FeePool = (rinkeby_FeePool);
+/* harmony default export */ var kovan_FeePool = (ropsten_FeePool);
 // CONCATENATED MODULE: ./lib/abis/kovan/Synth.js
 
 /* harmony default export */ var kovan_Synth = (mainnet_Synth);
@@ -90986,43 +90986,6 @@ function ropsten_FeePool_FeePool(contractSettings) {
     };
   }();
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param currencyKey {bytes32}
-   * @param txParams {TxParams}
-   * @returns boolean
-   **/
-
-
-  this.claimFees =
-  /*#__PURE__*/
-  function () {
-    var _ref19 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee19(currencyKey, txParams) {
-      return regenerator_default.a.wrap(function _callee19$(_context19) {
-        while (1) {
-          switch (_context19.prev = _context19.next) {
-            case 0:
-              txParams = txParams || {};
-              _context19.next = 3;
-              return _this.contract.claimFees(currencyKey, txParams);
-
-            case 3:
-              return _context19.abrupt("return", _context19.sent);
-
-            case 4:
-            case "end":
-              return _context19.stop();
-          }
-        }
-      }, _callee19);
-    }));
-
-    return function (_x26, _x27) {
-      return _ref19.apply(this, arguments);
-    };
-  }();
-  /**
    * Call (no gas consumed, doesn't require signer)
    * @returns String<EthAddress>
    **/
@@ -91032,13 +90995,40 @@ function ropsten_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
+  regenerator_default.a.mark(function _callee19() {
+    return regenerator_default.a.wrap(function _callee19$(_context19) {
+      while (1) {
+        switch (_context19.prev = _context19.next) {
+          case 0:
+            _context19.next = 2;
+            return _this.contract.feePoolEternalStorage();
+
+          case 2:
+            return _context19.abrupt("return", _context19.sent);
+
+          case 3:
+          case "end":
+            return _context19.stop();
+        }
+      }
+    }, _callee19);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.nominatedOwner =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
   regenerator_default.a.mark(function _callee20() {
     return regenerator_default.a.wrap(function _callee20$(_context20) {
       while (1) {
         switch (_context20.prev = _context20.next) {
           case 0:
             _context20.next = 2;
-            return _this.contract.feePoolEternalStorage();
+            return _this.contract.nominatedOwner();
 
           case 2:
             return _context20.abrupt("return", _context20.sent);
@@ -91051,33 +91041,6 @@ function ropsten_FeePool_FeePool(contractSettings) {
     }, _callee20);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.nominatedOwner =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee21() {
-    return regenerator_default.a.wrap(function _callee21$(_context21) {
-      while (1) {
-        switch (_context21.prev = _context21.next) {
-          case 0:
-            _context21.next = 2;
-            return _this.contract.nominatedOwner();
-
-          case 2:
-            return _context21.abrupt("return", _context21.sent);
-
-          case 3:
-          case "end":
-            return _context21.stop();
-        }
-      }
-    }, _callee21);
-  }));
-  /**
    * Transaction (consumes gas, requires signer)
    * @param _exchangeFeeRate {BigNumber}
    * @param txParams {TxParams}
@@ -91087,30 +91050,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.setExchangeFeeRate =
   /*#__PURE__*/
   function () {
-    var _ref22 = asyncToGenerator_default()(
+    var _ref21 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee22(_exchangeFeeRate, txParams) {
-      return regenerator_default.a.wrap(function _callee22$(_context22) {
+    regenerator_default.a.mark(function _callee21(_exchangeFeeRate, txParams) {
+      return regenerator_default.a.wrap(function _callee21$(_context21) {
         while (1) {
-          switch (_context22.prev = _context22.next) {
+          switch (_context21.prev = _context21.next) {
             case 0:
               txParams = txParams || {};
-              _context22.next = 3;
+              _context21.next = 3;
               return _this.contract.setExchangeFeeRate(_exchangeFeeRate, txParams);
 
             case 3:
-              return _context22.abrupt("return", _context22.sent);
+              return _context21.abrupt("return", _context21.sent);
 
             case 4:
             case "end":
-              return _context22.stop();
+              return _context21.stop();
           }
         }
-      }, _callee22);
+      }, _callee21);
     }));
 
-    return function (_x28, _x29) {
-      return _ref22.apply(this, arguments);
+    return function (_x26, _x27) {
+      return _ref21.apply(this, arguments);
     };
   }();
   /**
@@ -91123,29 +91086,29 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.isFeesClaimable =
   /*#__PURE__*/
   function () {
-    var _ref23 = asyncToGenerator_default()(
+    var _ref22 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee23(account) {
-      return regenerator_default.a.wrap(function _callee23$(_context23) {
+    regenerator_default.a.mark(function _callee22(account) {
+      return regenerator_default.a.wrap(function _callee22$(_context22) {
         while (1) {
-          switch (_context23.prev = _context23.next) {
+          switch (_context22.prev = _context22.next) {
             case 0:
-              _context23.next = 2;
+              _context22.next = 2;
               return _this.contract.isFeesClaimable(account);
 
             case 2:
-              return _context23.abrupt("return", _context23.sent);
+              return _context22.abrupt("return", _context22.sent);
 
             case 3:
             case "end":
-              return _context23.stop();
+              return _context22.stop();
           }
         }
-      }, _callee23);
+      }, _callee22);
     }));
 
-    return function (_x30) {
-      return _ref23.apply(this, arguments);
+    return function (_x28) {
+      return _ref22.apply(this, arguments);
     };
   }();
   /**
@@ -91159,30 +91122,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.setDelegateApprovals =
   /*#__PURE__*/
   function () {
-    var _ref24 = asyncToGenerator_default()(
+    var _ref23 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee24(_delegates, txParams) {
-      return regenerator_default.a.wrap(function _callee24$(_context24) {
+    regenerator_default.a.mark(function _callee23(_delegates, txParams) {
+      return regenerator_default.a.wrap(function _callee23$(_context23) {
         while (1) {
-          switch (_context24.prev = _context24.next) {
+          switch (_context23.prev = _context23.next) {
             case 0:
               txParams = txParams || {};
-              _context24.next = 3;
+              _context23.next = 3;
               return _this.contract.setDelegateApprovals(_delegates, txParams);
 
             case 3:
-              return _context24.abrupt("return", _context24.sent);
+              return _context23.abrupt("return", _context23.sent);
 
             case 4:
             case "end":
-              return _context24.stop();
+              return _context23.stop();
           }
         }
-      }, _callee24);
+      }, _callee23);
     }));
 
-    return function (_x31, _x32) {
-      return _ref24.apply(this, arguments);
+    return function (_x29, _x30) {
+      return _ref23.apply(this, arguments);
     };
   }();
   /**
@@ -91195,28 +91158,27 @@ function ropsten_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee25() {
-    return regenerator_default.a.wrap(function _callee25$(_context25) {
+  regenerator_default.a.mark(function _callee24() {
+    return regenerator_default.a.wrap(function _callee24$(_context24) {
       while (1) {
-        switch (_context25.prev = _context25.next) {
+        switch (_context24.prev = _context24.next) {
           case 0:
-            _context25.next = 2;
+            _context24.next = 2;
             return _this.contract.delegates();
 
           case 2:
-            return _context25.abrupt("return", _context25.sent);
+            return _context24.abrupt("return", _context24.sent);
 
           case 3:
           case "end":
-            return _context25.stop();
+            return _context24.stop();
         }
       }
-    }, _callee25);
+    }, _callee24);
   }));
   /**
    * Transaction (consumes gas, requires signer)
    * @param claimingForAddress {String<EthAddress>}
-   * @param currencyKey {bytes32}
    * @param txParams {TxParams}
    * @returns boolean
    **/
@@ -91224,30 +91186,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.claimOnBehalf =
   /*#__PURE__*/
   function () {
-    var _ref26 = asyncToGenerator_default()(
+    var _ref25 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee26(claimingForAddress, currencyKey, txParams) {
-      return regenerator_default.a.wrap(function _callee26$(_context26) {
+    regenerator_default.a.mark(function _callee25(claimingForAddress, txParams) {
+      return regenerator_default.a.wrap(function _callee25$(_context25) {
         while (1) {
-          switch (_context26.prev = _context26.next) {
+          switch (_context25.prev = _context25.next) {
             case 0:
               txParams = txParams || {};
-              _context26.next = 3;
-              return _this.contract.claimOnBehalf(claimingForAddress, currencyKey, txParams);
+              _context25.next = 3;
+              return _this.contract.claimOnBehalf(claimingForAddress, txParams);
 
             case 3:
-              return _context26.abrupt("return", _context26.sent);
+              return _context25.abrupt("return", _context25.sent);
 
             case 4:
             case "end":
-              return _context26.stop();
+              return _context25.stop();
           }
         }
-      }, _callee26);
+      }, _callee25);
     }));
 
-    return function (_x33, _x34, _x35) {
-      return _ref26.apply(this, arguments);
+    return function (_x31, _x32) {
+      return _ref25.apply(this, arguments);
     };
   }();
   /**
@@ -91261,30 +91223,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.removeClaimOnBehalf =
   /*#__PURE__*/
   function () {
-    var _ref27 = asyncToGenerator_default()(
+    var _ref26 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee27(account, txParams) {
-      return regenerator_default.a.wrap(function _callee27$(_context27) {
+    regenerator_default.a.mark(function _callee26(account, txParams) {
+      return regenerator_default.a.wrap(function _callee26$(_context26) {
         while (1) {
-          switch (_context27.prev = _context27.next) {
+          switch (_context26.prev = _context26.next) {
             case 0:
               txParams = txParams || {};
-              _context27.next = 3;
+              _context26.next = 3;
               return _this.contract.removeClaimOnBehalf(account, txParams);
 
             case 3:
-              return _context27.abrupt("return", _context27.sent);
+              return _context26.abrupt("return", _context26.sent);
 
             case 4:
             case "end":
-              return _context27.stop();
+              return _context26.stop();
           }
         }
-      }, _callee27);
+      }, _callee26);
     }));
 
-    return function (_x36, _x37) {
-      return _ref27.apply(this, arguments);
+    return function (_x33, _x34) {
+      return _ref26.apply(this, arguments);
     };
   }();
   /**
@@ -91297,13 +91259,40 @@ function ropsten_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
+  regenerator_default.a.mark(function _callee27() {
+    return regenerator_default.a.wrap(function _callee27$(_context27) {
+      while (1) {
+        switch (_context27.prev = _context27.next) {
+          case 0:
+            _context27.next = 2;
+            return _this.contract.totalRewardsAvailable();
+
+          case 2:
+            return _context27.abrupt("return", _context27.sent);
+
+          case 3:
+          case "end":
+            return _context27.stop();
+        }
+      }
+    }, _callee27);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.synthetix =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
   regenerator_default.a.mark(function _callee28() {
     return regenerator_default.a.wrap(function _callee28$(_context28) {
       while (1) {
         switch (_context28.prev = _context28.next) {
           case 0:
             _context28.next = 2;
-            return _this.contract.totalRewardsAvailable();
+            return _this.contract.synthetix();
 
           case 2:
             return _context28.abrupt("return", _context28.sent);
@@ -91316,33 +91305,6 @@ function ropsten_FeePool_FeePool(contractSettings) {
     }, _callee28);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.synthetix =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee29() {
-    return regenerator_default.a.wrap(function _callee29$(_context29) {
-      while (1) {
-        switch (_context29.prev = _context29.next) {
-          case 0:
-            _context29.next = 2;
-            return _this.contract.synthetix();
-
-          case 2:
-            return _context29.abrupt("return", _context29.sent);
-
-          case 3:
-          case "end":
-            return _context29.stop();
-        }
-      }
-    }, _callee29);
-  }));
-  /**
    * Transaction (consumes gas, requires signer)
    * @param txParams {TxParams}
   
@@ -91351,30 +91313,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.acceptOwnership =
   /*#__PURE__*/
   function () {
-    var _ref30 = asyncToGenerator_default()(
+    var _ref29 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee30(txParams) {
-      return regenerator_default.a.wrap(function _callee30$(_context30) {
+    regenerator_default.a.mark(function _callee29(txParams) {
+      return regenerator_default.a.wrap(function _callee29$(_context29) {
         while (1) {
-          switch (_context30.prev = _context30.next) {
+          switch (_context29.prev = _context29.next) {
             case 0:
               txParams = txParams || {};
-              _context30.next = 3;
+              _context29.next = 3;
               return _this.contract.acceptOwnership(txParams);
 
             case 3:
-              return _context30.abrupt("return", _context30.sent);
+              return _context29.abrupt("return", _context29.sent);
 
             case 4:
             case "end":
-              return _context30.stop();
+              return _context29.stop();
           }
         }
-      }, _callee30);
+      }, _callee29);
     }));
 
-    return function (_x38) {
-      return _ref30.apply(this, arguments);
+    return function (_x35) {
+      return _ref29.apply(this, arguments);
     };
   }();
   /**
@@ -91390,30 +91352,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.appendAccountIssuanceRecord =
   /*#__PURE__*/
   function () {
-    var _ref31 = asyncToGenerator_default()(
+    var _ref30 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee31(account, debtRatio, debtEntryIndex, txParams) {
-      return regenerator_default.a.wrap(function _callee31$(_context31) {
+    regenerator_default.a.mark(function _callee30(account, debtRatio, debtEntryIndex, txParams) {
+      return regenerator_default.a.wrap(function _callee30$(_context30) {
         while (1) {
-          switch (_context31.prev = _context31.next) {
+          switch (_context30.prev = _context30.next) {
             case 0:
               txParams = txParams || {};
-              _context31.next = 3;
+              _context30.next = 3;
               return _this.contract.appendAccountIssuanceRecord(account, debtRatio, debtEntryIndex, txParams);
 
             case 3:
-              return _context31.abrupt("return", _context31.sent);
+              return _context30.abrupt("return", _context30.sent);
 
             case 4:
             case "end":
-              return _context31.stop();
+              return _context30.stop();
           }
         }
-      }, _callee31);
+      }, _callee30);
     }));
 
-    return function (_x39, _x40, _x41, _x42) {
-      return _ref31.apply(this, arguments);
+    return function (_x36, _x37, _x38, _x39) {
+      return _ref30.apply(this, arguments);
     };
   }();
   /**
@@ -91426,23 +91388,23 @@ function ropsten_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee32() {
-    return regenerator_default.a.wrap(function _callee32$(_context32) {
+  regenerator_default.a.mark(function _callee31() {
+    return regenerator_default.a.wrap(function _callee31$(_context31) {
       while (1) {
-        switch (_context32.prev = _context32.next) {
+        switch (_context31.prev = _context31.next) {
           case 0:
-            _context32.next = 2;
+            _context31.next = 2;
             return _this.contract.owner();
 
           case 2:
-            return _context32.abrupt("return", _context32.sent);
+            return _context31.abrupt("return", _context31.sent);
 
           case 3:
           case "end":
-            return _context32.stop();
+            return _context31.stop();
         }
       }
-    }, _callee32);
+    }, _callee31);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -91454,30 +91416,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.setProxy =
   /*#__PURE__*/
   function () {
-    var _ref33 = asyncToGenerator_default()(
+    var _ref32 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee33(_proxy, txParams) {
-      return regenerator_default.a.wrap(function _callee33$(_context33) {
+    regenerator_default.a.mark(function _callee32(_proxy, txParams) {
+      return regenerator_default.a.wrap(function _callee32$(_context32) {
         while (1) {
-          switch (_context33.prev = _context33.next) {
+          switch (_context32.prev = _context32.next) {
             case 0:
               txParams = txParams || {};
-              _context33.next = 3;
+              _context32.next = 3;
               return _this.contract.setProxy(_proxy, txParams);
 
             case 3:
-              return _context33.abrupt("return", _context33.sent);
+              return _context32.abrupt("return", _context32.sent);
 
             case 4:
             case "end":
-              return _context33.stop();
+              return _context32.stop();
           }
         }
-      }, _callee33);
+      }, _callee32);
     }));
 
-    return function (_x43, _x44) {
-      return _ref33.apply(this, arguments);
+    return function (_x40, _x41) {
+      return _ref32.apply(this, arguments);
     };
   }();
   /**
@@ -91491,29 +91453,29 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.feesAvailable =
   /*#__PURE__*/
   function () {
-    var _ref34 = asyncToGenerator_default()(
+    var _ref33 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee34(account, currencyKey) {
-      return regenerator_default.a.wrap(function _callee34$(_context34) {
+    regenerator_default.a.mark(function _callee33(account, currencyKey) {
+      return regenerator_default.a.wrap(function _callee33$(_context33) {
         while (1) {
-          switch (_context34.prev = _context34.next) {
+          switch (_context33.prev = _context33.next) {
             case 0:
-              _context34.next = 2;
+              _context33.next = 2;
               return _this.contract.feesAvailable(account, currencyKey);
 
             case 2:
-              return _context34.abrupt("return", _context34.sent);
+              return _context33.abrupt("return", _context33.sent);
 
             case 3:
             case "end":
-              return _context34.stop();
+              return _context33.stop();
           }
         }
-      }, _callee34);
+      }, _callee33);
     }));
 
-    return function (_x45, _x46) {
-      return _ref34.apply(this, arguments);
+    return function (_x42, _x43) {
+      return _ref33.apply(this, arguments);
     };
   }();
   /**
@@ -91526,30 +91488,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.selfDestruct =
   /*#__PURE__*/
   function () {
-    var _ref35 = asyncToGenerator_default()(
+    var _ref34 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee35(txParams) {
-      return regenerator_default.a.wrap(function _callee35$(_context35) {
+    regenerator_default.a.mark(function _callee34(txParams) {
+      return regenerator_default.a.wrap(function _callee34$(_context34) {
         while (1) {
-          switch (_context35.prev = _context35.next) {
+          switch (_context34.prev = _context34.next) {
             case 0:
               txParams = txParams || {};
-              _context35.next = 3;
+              _context34.next = 3;
               return _this.contract.selfDestruct(txParams);
 
             case 3:
-              return _context35.abrupt("return", _context35.sent);
+              return _context34.abrupt("return", _context34.sent);
 
             case 4:
             case "end":
-              return _context35.stop();
+              return _context34.stop();
           }
         }
-      }, _callee35);
+      }, _callee34);
     }));
 
-    return function (_x47) {
-      return _ref35.apply(this, arguments);
+    return function (_x44) {
+      return _ref34.apply(this, arguments);
     };
   }();
   /**
@@ -91562,13 +91524,40 @@ function ropsten_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
+  regenerator_default.a.mark(function _callee35() {
+    return regenerator_default.a.wrap(function _callee35$(_context35) {
+      while (1) {
+        switch (_context35.prev = _context35.next) {
+          case 0:
+            _context35.next = 2;
+            return _this.contract.integrationProxy();
+
+          case 2:
+            return _context35.abrupt("return", _context35.sent);
+
+          case 3:
+          case "end":
+            return _context35.stop();
+        }
+      }
+    }, _callee35);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.rewardEscrow =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
   regenerator_default.a.mark(function _callee36() {
     return regenerator_default.a.wrap(function _callee36$(_context36) {
       while (1) {
         switch (_context36.prev = _context36.next) {
           case 0:
             _context36.next = 2;
-            return _this.contract.integrationProxy();
+            return _this.contract.rewardEscrow();
 
           case 2:
             return _context36.abrupt("return", _context36.sent);
@@ -91582,10 +91571,10 @@ function ropsten_FeePool_FeePool(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
+   * @returns BigNumber
    **/
 
-  this.rewardEscrow =
+  this.SELFDESTRUCT_DELAY =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -91595,7 +91584,7 @@ function ropsten_FeePool_FeePool(contractSettings) {
         switch (_context37.prev = _context37.next) {
           case 0:
             _context37.next = 2;
-            return _this.contract.rewardEscrow();
+            return _this.contract.SELFDESTRUCT_DELAY();
 
           case 2:
             return _context37.abrupt("return", _context37.sent);
@@ -91612,7 +91601,7 @@ function ropsten_FeePool_FeePool(contractSettings) {
    * @returns BigNumber
    **/
 
-  this.SELFDESTRUCT_DELAY =
+  this.getPenaltyThresholdRatio =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -91622,7 +91611,7 @@ function ropsten_FeePool_FeePool(contractSettings) {
         switch (_context38.prev = _context38.next) {
           case 0:
             _context38.next = 2;
-            return _this.contract.SELFDESTRUCT_DELAY();
+            return _this.contract.getPenaltyThresholdRatio();
 
           case 2:
             return _context38.abrupt("return", _context38.sent);
@@ -91633,33 +91622,6 @@ function ropsten_FeePool_FeePool(contractSettings) {
         }
       }
     }, _callee38);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.getPenaltyThresholdRatio =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee39() {
-    return regenerator_default.a.wrap(function _callee39$(_context39) {
-      while (1) {
-        switch (_context39.prev = _context39.next) {
-          case 0:
-            _context39.next = 2;
-            return _this.contract.getPenaltyThresholdRatio();
-
-          case 2:
-            return _context39.abrupt("return", _context39.sent);
-
-          case 3:
-          case "end":
-            return _context39.stop();
-        }
-      }
-    }, _callee39);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -91678,30 +91640,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.importFeePeriod =
   /*#__PURE__*/
   function () {
-    var _ref40 = asyncToGenerator_default()(
+    var _ref39 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee40(feePeriodIndex, feePeriodId, startingDebtIndex, startTime, feesToDistribute, feesClaimed, rewardsToDistribute, rewardsClaimed, txParams) {
-      return regenerator_default.a.wrap(function _callee40$(_context40) {
+    regenerator_default.a.mark(function _callee39(feePeriodIndex, feePeriodId, startingDebtIndex, startTime, feesToDistribute, feesClaimed, rewardsToDistribute, rewardsClaimed, txParams) {
+      return regenerator_default.a.wrap(function _callee39$(_context39) {
         while (1) {
-          switch (_context40.prev = _context40.next) {
+          switch (_context39.prev = _context39.next) {
             case 0:
               txParams = txParams || {};
-              _context40.next = 3;
+              _context39.next = 3;
               return _this.contract.importFeePeriod(feePeriodIndex, feePeriodId, startingDebtIndex, startTime, feesToDistribute, feesClaimed, rewardsToDistribute, rewardsClaimed, txParams);
 
             case 3:
-              return _context40.abrupt("return", _context40.sent);
+              return _context39.abrupt("return", _context39.sent);
 
             case 4:
             case "end":
-              return _context40.stop();
+              return _context39.stop();
           }
         }
-      }, _callee40);
+      }, _callee39);
     }));
 
-    return function (_x48, _x49, _x50, _x51, _x52, _x53, _x54, _x55, _x56) {
-      return _ref40.apply(this, arguments);
+    return function (_x45, _x46, _x47, _x48, _x49, _x50, _x51, _x52, _x53) {
+      return _ref39.apply(this, arguments);
     };
   }();
   /**
@@ -91716,30 +91678,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.appendVestingEntry =
   /*#__PURE__*/
   function () {
-    var _ref41 = asyncToGenerator_default()(
+    var _ref40 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee41(account, quantity, txParams) {
-      return regenerator_default.a.wrap(function _callee41$(_context41) {
+    regenerator_default.a.mark(function _callee40(account, quantity, txParams) {
+      return regenerator_default.a.wrap(function _callee40$(_context40) {
         while (1) {
-          switch (_context41.prev = _context41.next) {
+          switch (_context40.prev = _context40.next) {
             case 0:
               txParams = txParams || {};
-              _context41.next = 3;
+              _context40.next = 3;
               return _this.contract.appendVestingEntry(account, quantity, txParams);
 
             case 3:
-              return _context41.abrupt("return", _context41.sent);
+              return _context40.abrupt("return", _context40.sent);
 
             case 4:
             case "end":
-              return _context41.stop();
+              return _context40.stop();
           }
         }
-      }, _callee41);
+      }, _callee40);
     }));
 
-    return function (_x57, _x58, _x59) {
-      return _ref41.apply(this, arguments);
+    return function (_x54, _x55, _x56) {
+      return _ref40.apply(this, arguments);
     };
   }();
   /**
@@ -91752,29 +91714,29 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.amountReceivedFromTransfer =
   /*#__PURE__*/
   function () {
-    var _ref42 = asyncToGenerator_default()(
+    var _ref41 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee42(value) {
-      return regenerator_default.a.wrap(function _callee42$(_context42) {
+    regenerator_default.a.mark(function _callee41(value) {
+      return regenerator_default.a.wrap(function _callee41$(_context41) {
         while (1) {
-          switch (_context42.prev = _context42.next) {
+          switch (_context41.prev = _context41.next) {
             case 0:
-              _context42.next = 2;
+              _context41.next = 2;
               return _this.contract.amountReceivedFromTransfer(value);
 
             case 2:
-              return _context42.abrupt("return", _context42.sent);
+              return _context41.abrupt("return", _context41.sent);
 
             case 3:
             case "end":
-              return _context42.stop();
+              return _context41.stop();
           }
         }
-      }, _callee42);
+      }, _callee41);
     }));
 
-    return function (_x60) {
-      return _ref42.apply(this, arguments);
+    return function (_x57) {
+      return _ref41.apply(this, arguments);
     };
   }();
   /**
@@ -91787,23 +91749,23 @@ function ropsten_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee43() {
-    return regenerator_default.a.wrap(function _callee43$(_context43) {
+  regenerator_default.a.mark(function _callee42() {
+    return regenerator_default.a.wrap(function _callee42$(_context42) {
       while (1) {
-        switch (_context43.prev = _context43.next) {
+        switch (_context42.prev = _context42.next) {
           case 0:
-            _context43.next = 2;
+            _context42.next = 2;
             return _this.contract.selfDestructInitiated();
 
           case 2:
-            return _context43.abrupt("return", _context43.sent);
+            return _context42.abrupt("return", _context42.sent);
 
           case 3:
           case "end":
-            return _context43.stop();
+            return _context42.stop();
         }
       }
-    }, _callee43);
+    }, _callee42);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -91815,30 +91777,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.setMessageSender =
   /*#__PURE__*/
   function () {
-    var _ref44 = asyncToGenerator_default()(
+    var _ref43 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee44(sender, txParams) {
-      return regenerator_default.a.wrap(function _callee44$(_context44) {
+    regenerator_default.a.mark(function _callee43(sender, txParams) {
+      return regenerator_default.a.wrap(function _callee43$(_context43) {
         while (1) {
-          switch (_context44.prev = _context44.next) {
+          switch (_context43.prev = _context43.next) {
             case 0:
               txParams = txParams || {};
-              _context44.next = 3;
+              _context43.next = 3;
               return _this.contract.setMessageSender(sender, txParams);
 
             case 3:
-              return _context44.abrupt("return", _context44.sent);
+              return _context43.abrupt("return", _context43.sent);
 
             case 4:
             case "end":
-              return _context44.stop();
+              return _context43.stop();
           }
         }
-      }, _callee44);
+      }, _callee43);
     }));
 
-    return function (_x61, _x62) {
-      return _ref44.apply(this, arguments);
+    return function (_x58, _x59) {
+      return _ref43.apply(this, arguments);
     };
   }();
   /**
@@ -91851,30 +91813,30 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.initiateSelfDestruct =
   /*#__PURE__*/
   function () {
-    var _ref45 = asyncToGenerator_default()(
+    var _ref44 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee45(txParams) {
-      return regenerator_default.a.wrap(function _callee45$(_context45) {
+    regenerator_default.a.mark(function _callee44(txParams) {
+      return regenerator_default.a.wrap(function _callee44$(_context44) {
         while (1) {
-          switch (_context45.prev = _context45.next) {
+          switch (_context44.prev = _context44.next) {
             case 0:
               txParams = txParams || {};
-              _context45.next = 3;
+              _context44.next = 3;
               return _this.contract.initiateSelfDestruct(txParams);
 
             case 3:
-              return _context45.abrupt("return", _context45.sent);
+              return _context44.abrupt("return", _context44.sent);
 
             case 4:
             case "end":
-              return _context45.stop();
+              return _context44.stop();
           }
         }
-      }, _callee45);
+      }, _callee44);
     }));
 
-    return function (_x63) {
-      return _ref45.apply(this, arguments);
+    return function (_x60) {
+      return _ref44.apply(this, arguments);
     };
   }();
   /**
@@ -91887,23 +91849,23 @@ function ropsten_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee46() {
-    return regenerator_default.a.wrap(function _callee46$(_context46) {
+  regenerator_default.a.mark(function _callee45() {
+    return regenerator_default.a.wrap(function _callee45$(_context45) {
       while (1) {
-        switch (_context46.prev = _context46.next) {
+        switch (_context45.prev = _context45.next) {
           case 0:
-            _context46.next = 2;
+            _context45.next = 2;
             return _this.contract.selfDestructBeneficiary();
 
           case 2:
-            return _context46.abrupt("return", _context46.sent);
+            return _context45.abrupt("return", _context45.sent);
 
           case 3:
           case "end":
-            return _context46.stop();
+            return _context45.stop();
         }
       }
-    }, _callee46);
+    }, _callee45);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -91914,29 +91876,29 @@ function ropsten_FeePool_FeePool(contractSettings) {
   this.exchangeFeeIncurred =
   /*#__PURE__*/
   function () {
-    var _ref47 = asyncToGenerator_default()(
+    var _ref46 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee47(value) {
-      return regenerator_default.a.wrap(function _callee47$(_context47) {
+    regenerator_default.a.mark(function _callee46(value) {
+      return regenerator_default.a.wrap(function _callee46$(_context46) {
         while (1) {
-          switch (_context47.prev = _context47.next) {
+          switch (_context46.prev = _context46.next) {
             case 0:
-              _context47.next = 2;
+              _context46.next = 2;
               return _this.contract.exchangeFeeIncurred(value);
 
             case 2:
-              return _context47.abrupt("return", _context47.sent);
+              return _context46.abrupt("return", _context46.sent);
 
             case 3:
             case "end":
-              return _context47.stop();
+              return _context46.stop();
           }
         }
-      }, _callee47);
+      }, _callee46);
     }));
 
-    return function (_x64) {
-      return _ref47.apply(this, arguments);
+    return function (_x61) {
+      return _ref46.apply(this, arguments);
     };
   }();
   /**
@@ -91949,13 +91911,40 @@ function ropsten_FeePool_FeePool(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
+  regenerator_default.a.mark(function _callee47() {
+    return regenerator_default.a.wrap(function _callee47$(_context47) {
+      while (1) {
+        switch (_context47.prev = _context47.next) {
+          case 0:
+            _context47.next = 2;
+            return _this.contract.FEE_PERIOD_LENGTH();
+
+          case 2:
+            return _context47.abrupt("return", _context47.sent);
+
+          case 3:
+          case "end":
+            return _context47.stop();
+        }
+      }
+    }, _callee47);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.rewardsAuthority =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
   regenerator_default.a.mark(function _callee48() {
     return regenerator_default.a.wrap(function _callee48$(_context48) {
       while (1) {
         switch (_context48.prev = _context48.next) {
           case 0:
             _context48.next = 2;
-            return _this.contract.FEE_PERIOD_LENGTH();
+            return _this.contract.rewardsAuthority();
 
           case 2:
             return _context48.abrupt("return", _context48.sent);
@@ -91968,36 +91957,45 @@ function ropsten_FeePool_FeePool(contractSettings) {
     }, _callee48);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+   * @returns boolean
    **/
 
-  this.rewardsAuthority =
+  this.claimFees =
   /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee49() {
-    return regenerator_default.a.wrap(function _callee49$(_context49) {
-      while (1) {
-        switch (_context49.prev = _context49.next) {
-          case 0:
-            _context49.next = 2;
-            return _this.contract.rewardsAuthority();
+  function () {
+    var _ref49 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee49(txParams) {
+      return regenerator_default.a.wrap(function _callee49$(_context49) {
+        while (1) {
+          switch (_context49.prev = _context49.next) {
+            case 0:
+              txParams = txParams || {};
+              _context49.next = 3;
+              return _this.contract.claimFees(txParams);
 
-          case 2:
-            return _context49.abrupt("return", _context49.sent);
+            case 3:
+              return _context49.abrupt("return", _context49.sent);
 
-          case 3:
-          case "end":
-            return _context49.stop();
+            case 4:
+            case "end":
+              return _context49.stop();
+          }
         }
-      }
-    }, _callee49);
-  }));
+      }, _callee49);
+    }));
+
+    return function (_x62) {
+      return _ref49.apply(this, arguments);
+    };
+  }();
   /**
    * Call (no gas consumed, doesn't require signer)
    * @returns BigNumber
    **/
+
 
   this.MIN_FEE_PERIOD_DURATION =
   /*#__PURE__*/
@@ -92105,7 +92103,7 @@ function ropsten_FeePool_FeePool(contractSettings) {
       }, _callee53);
     }));
 
-    return function (_x65) {
+    return function (_x63) {
       return _ref53.apply(this, arguments);
     };
   }();
@@ -92194,7 +92192,7 @@ function ropsten_FeePool_FeePool(contractSettings) {
       }, _callee56);
     }));
 
-    return function (_x66) {
+    return function (_x64) {
       return _ref56.apply(this, arguments);
     };
   }();
@@ -92339,7 +92337,7 @@ function ropsten_FeePool_FeePool(contractSettings) {
       }, _callee61);
     }));
 
-    return function (_x67, _x68) {
+    return function (_x65, _x66) {
       return _ref61.apply(this, arguments);
     };
   }();
@@ -92376,7 +92374,7 @@ function ropsten_FeePool_FeePool(contractSettings) {
       }, _callee62);
     }));
 
-    return function (_x69, _x70) {
+    return function (_x67, _x68) {
       return _ref62.apply(this, arguments);
     };
   }();
@@ -93875,28 +93873,25 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
     };
   }();
   /**
-   * Issuance is only allowed if the synthetix price isn't stale. Amount should be larger than 0., Issue synths against the sender's SNX.<br>
    * Transaction (consumes gas, requires signer)
-   * @param currencyKey {bytes32}
-   * @param amount {BigNumber}
    * @param txParams {TxParams}
-  
+   * @returns boolean
    **/
 
 
-  this.issueSynths =
+  this.mint =
   /*#__PURE__*/
   function () {
     var _ref5 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee5(currencyKey, amount, txParams) {
+    regenerator_default.a.mark(function _callee5(txParams) {
       return regenerator_default.a.wrap(function _callee5$(_context5) {
         while (1) {
           switch (_context5.prev = _context5.next) {
             case 0:
               txParams = txParams || {};
               _context5.next = 3;
-              return _this.contract.issueSynths(currencyKey, amount, txParams);
+              return _this.contract.mint(txParams);
 
             case 3:
               return _context5.abrupt("return", _context5.sent);
@@ -93909,44 +93904,8 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee5);
     }));
 
-    return function (_x8, _x9, _x10) {
+    return function (_x8) {
       return _ref5.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-   * @returns boolean
-   **/
-
-
-  this.mint =
-  /*#__PURE__*/
-  function () {
-    var _ref6 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee6(txParams) {
-      return regenerator_default.a.wrap(function _callee6$(_context6) {
-        while (1) {
-          switch (_context6.prev = _context6.next) {
-            case 0:
-              txParams = txParams || {};
-              _context6.next = 3;
-              return _this.contract.mint(txParams);
-
-            case 3:
-              return _context6.abrupt("return", _context6.sent);
-
-            case 4:
-            case "end":
-              return _context6.stop();
-          }
-        }
-      }, _callee6);
-    }));
-
-    return function (_x11) {
-      return _ref6.apply(this, arguments);
     };
   }();
   /**
@@ -93960,30 +93919,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.setIntegrationProxy =
   /*#__PURE__*/
   function () {
-    var _ref7 = asyncToGenerator_default()(
+    var _ref6 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee7(_integrationProxy, txParams) {
-      return regenerator_default.a.wrap(function _callee7$(_context7) {
+    regenerator_default.a.mark(function _callee6(_integrationProxy, txParams) {
+      return regenerator_default.a.wrap(function _callee6$(_context6) {
         while (1) {
-          switch (_context7.prev = _context7.next) {
+          switch (_context6.prev = _context6.next) {
             case 0:
               txParams = txParams || {};
-              _context7.next = 3;
+              _context6.next = 3;
               return _this.contract.setIntegrationProxy(_integrationProxy, txParams);
 
             case 3:
-              return _context7.abrupt("return", _context7.sent);
+              return _context6.abrupt("return", _context6.sent);
 
             case 4:
             case "end":
-              return _context7.stop();
+              return _context6.stop();
           }
         }
-      }, _callee7);
+      }, _callee6);
     }));
 
-    return function (_x12, _x13) {
-      return _ref7.apply(this, arguments);
+    return function (_x9, _x10) {
+      return _ref6.apply(this, arguments);
     };
   }();
   /**
@@ -93997,30 +93956,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.nominateNewOwner =
   /*#__PURE__*/
   function () {
-    var _ref8 = asyncToGenerator_default()(
+    var _ref7 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee8(_owner, txParams) {
-      return regenerator_default.a.wrap(function _callee8$(_context8) {
+    regenerator_default.a.mark(function _callee7(_owner, txParams) {
+      return regenerator_default.a.wrap(function _callee7$(_context7) {
         while (1) {
-          switch (_context8.prev = _context8.next) {
+          switch (_context7.prev = _context7.next) {
             case 0:
               txParams = txParams || {};
-              _context8.next = 3;
+              _context7.next = 3;
               return _this.contract.nominateNewOwner(_owner, txParams);
 
             case 3:
-              return _context8.abrupt("return", _context8.sent);
+              return _context7.abrupt("return", _context7.sent);
 
             case 4:
             case "end":
-              return _context8.stop();
+              return _context7.stop();
           }
         }
-      }, _callee8);
+      }, _callee7);
     }));
 
-    return function (_x14, _x15) {
-      return _ref8.apply(this, arguments);
+    return function (_x11, _x12) {
+      return _ref7.apply(this, arguments);
     };
   }();
   /**
@@ -94033,29 +93992,29 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.synthsByAddress =
   /*#__PURE__*/
   function () {
-    var _ref9 = asyncToGenerator_default()(
+    var _ref8 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee9(address_1) {
-      return regenerator_default.a.wrap(function _callee9$(_context9) {
+    regenerator_default.a.mark(function _callee8(address_1) {
+      return regenerator_default.a.wrap(function _callee8$(_context8) {
         while (1) {
-          switch (_context9.prev = _context9.next) {
+          switch (_context8.prev = _context8.next) {
             case 0:
-              _context9.next = 2;
+              _context8.next = 2;
               return _this.contract.synthsByAddress(address_1);
 
             case 2:
-              return _context9.abrupt("return", _context9.sent);
+              return _context8.abrupt("return", _context8.sent);
 
             case 3:
             case "end":
-              return _context9.stop();
+              return _context8.stop();
           }
         }
-      }, _callee9);
+      }, _callee8);
     }));
 
-    return function (_x16) {
-      return _ref9.apply(this, arguments);
+    return function (_x13) {
+      return _ref8.apply(this, arguments);
     };
   }();
   /**
@@ -94068,13 +94027,40 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
+  regenerator_default.a.mark(function _callee9() {
+    return regenerator_default.a.wrap(function _callee9$(_context9) {
+      while (1) {
+        switch (_context9.prev = _context9.next) {
+          case 0:
+            _context9.next = 2;
+            return _this.contract.initiationTime();
+
+          case 2:
+            return _context9.abrupt("return", _context9.sent);
+
+          case 3:
+          case "end":
+            return _context9.stop();
+        }
+      }
+    }, _callee9);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.totalSupply =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
   regenerator_default.a.mark(function _callee10() {
     return regenerator_default.a.wrap(function _callee10$(_context10) {
       while (1) {
         switch (_context10.prev = _context10.next) {
           case 0:
             _context10.next = 2;
-            return _this.contract.initiationTime();
+            return _this.contract.totalSupply();
 
           case 2:
             return _context10.abrupt("return", _context10.sent);
@@ -94087,33 +94073,6 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
     }, _callee10);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.totalSupply =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee11() {
-    return regenerator_default.a.wrap(function _callee11$(_context11) {
-      while (1) {
-        switch (_context11.prev = _context11.next) {
-          case 0:
-            _context11.next = 2;
-            return _this.contract.totalSupply();
-
-          case 2:
-            return _context11.abrupt("return", _context11.sent);
-
-          case 3:
-          case "end":
-            return _context11.stop();
-        }
-      }
-    }, _callee11);
-  }));
-  /**
    * Transaction (consumes gas, requires signer)
    * @param _feePool {String<EthAddress>}
    * @param txParams {TxParams}
@@ -94123,30 +94082,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.setFeePool =
   /*#__PURE__*/
   function () {
-    var _ref12 = asyncToGenerator_default()(
+    var _ref11 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee12(_feePool, txParams) {
-      return regenerator_default.a.wrap(function _callee12$(_context12) {
+    regenerator_default.a.mark(function _callee11(_feePool, txParams) {
+      return regenerator_default.a.wrap(function _callee11$(_context11) {
         while (1) {
-          switch (_context12.prev = _context12.next) {
+          switch (_context11.prev = _context11.next) {
             case 0:
               txParams = txParams || {};
-              _context12.next = 3;
+              _context11.next = 3;
               return _this.contract.setFeePool(_feePool, txParams);
 
             case 3:
-              return _context12.abrupt("return", _context12.sent);
+              return _context11.abrupt("return", _context11.sent);
 
             case 4:
             case "end":
-              return _context12.stop();
+              return _context11.stop();
           }
         }
-      }, _callee12);
+      }, _callee11);
     }));
 
-    return function (_x17, _x18) {
-      return _ref12.apply(this, arguments);
+    return function (_x14, _x15) {
+      return _ref11.apply(this, arguments);
     };
   }();
   /**
@@ -94160,29 +94119,29 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.feeRateForExchange =
   /*#__PURE__*/
   function () {
-    var _ref13 = asyncToGenerator_default()(
+    var _ref12 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee13(sourceCurrencyKey, destinationCurrencyKey) {
-      return regenerator_default.a.wrap(function _callee13$(_context13) {
+    regenerator_default.a.mark(function _callee12(sourceCurrencyKey, destinationCurrencyKey) {
+      return regenerator_default.a.wrap(function _callee12$(_context12) {
         while (1) {
-          switch (_context13.prev = _context13.next) {
+          switch (_context12.prev = _context12.next) {
             case 0:
-              _context13.next = 2;
+              _context12.next = 2;
               return _this.contract.feeRateForExchange(sourceCurrencyKey, destinationCurrencyKey);
 
             case 2:
-              return _context13.abrupt("return", _context13.sent);
+              return _context12.abrupt("return", _context12.sent);
 
             case 3:
             case "end":
-              return _context13.stop();
+              return _context12.stop();
           }
         }
-      }, _callee13);
+      }, _callee12);
     }));
 
-    return function (_x19, _x20) {
-      return _ref13.apply(this, arguments);
+    return function (_x16, _x17) {
+      return _ref12.apply(this, arguments);
     };
   }();
   /**
@@ -94196,30 +94155,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.setGasLimitOracle =
   /*#__PURE__*/
   function () {
-    var _ref14 = asyncToGenerator_default()(
+    var _ref13 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee14(_gasLimitOracle, txParams) {
-      return regenerator_default.a.wrap(function _callee14$(_context14) {
+    regenerator_default.a.mark(function _callee13(_gasLimitOracle, txParams) {
+      return regenerator_default.a.wrap(function _callee13$(_context13) {
         while (1) {
-          switch (_context14.prev = _context14.next) {
+          switch (_context13.prev = _context13.next) {
             case 0:
               txParams = txParams || {};
-              _context14.next = 3;
+              _context13.next = 3;
               return _this.contract.setGasLimitOracle(_gasLimitOracle, txParams);
 
             case 3:
-              return _context14.abrupt("return", _context14.sent);
+              return _context13.abrupt("return", _context13.sent);
 
             case 4:
             case "end":
-              return _context14.stop();
+              return _context13.stop();
           }
         }
-      }, _callee14);
+      }, _callee13);
     }));
 
-    return function (_x21, _x22) {
-      return _ref14.apply(this, arguments);
+    return function (_x18, _x19) {
+      return _ref13.apply(this, arguments);
     };
   }();
   /**
@@ -94233,30 +94192,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.setSelfDestructBeneficiary =
   /*#__PURE__*/
   function () {
-    var _ref15 = asyncToGenerator_default()(
+    var _ref14 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee15(_beneficiary, txParams) {
-      return regenerator_default.a.wrap(function _callee15$(_context15) {
+    regenerator_default.a.mark(function _callee14(_beneficiary, txParams) {
+      return regenerator_default.a.wrap(function _callee14$(_context14) {
         while (1) {
-          switch (_context15.prev = _context15.next) {
+          switch (_context14.prev = _context14.next) {
             case 0:
               txParams = txParams || {};
-              _context15.next = 3;
+              _context14.next = 3;
               return _this.contract.setSelfDestructBeneficiary(_beneficiary, txParams);
 
             case 3:
-              return _context15.abrupt("return", _context15.sent);
+              return _context14.abrupt("return", _context14.sent);
 
             case 4:
             case "end":
-              return _context15.stop();
+              return _context14.stop();
           }
         }
-      }, _callee15);
+      }, _callee14);
     }));
 
-    return function (_x23, _x24) {
-      return _ref15.apply(this, arguments);
+    return function (_x20, _x21) {
+      return _ref14.apply(this, arguments);
     };
   }();
   /**
@@ -94273,16 +94232,54 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.transferFrom =
   /*#__PURE__*/
   function () {
+    var _ref15 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee15(from, to, value, txParams) {
+      return regenerator_default.a.wrap(function _callee15$(_context15) {
+        while (1) {
+          switch (_context15.prev = _context15.next) {
+            case 0:
+              txParams = txParams || {};
+              _context15.next = 3;
+              return _this.contract.transferFrom(from, to, value, txParams);
+
+            case 3:
+              return _context15.abrupt("return", _context15.sent);
+
+            case 4:
+            case "end":
+              return _context15.stop();
+          }
+        }
+      }, _callee15);
+    }));
+
+    return function (_x22, _x23, _x24, _x25) {
+      return _ref15.apply(this, arguments);
+    };
+  }();
+  /**
+   * Burn synths to clear issued synths/free SNX.<br>
+   * Transaction (consumes gas, requires signer)
+   * @param amount {BigNumber}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.burnSynths =
+  /*#__PURE__*/
+  function () {
     var _ref16 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee16(from, to, value, txParams) {
+    regenerator_default.a.mark(function _callee16(amount, txParams) {
       return regenerator_default.a.wrap(function _callee16$(_context16) {
         while (1) {
           switch (_context16.prev = _context16.next) {
             case 0:
               txParams = txParams || {};
               _context16.next = 3;
-              return _this.contract.transferFrom(from, to, value, txParams);
+              return _this.contract.burnSynths(amount, txParams);
 
             case 3:
               return _context16.abrupt("return", _context16.sent);
@@ -94295,7 +94292,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee16);
     }));
 
-    return function (_x25, _x26, _x27, _x28) {
+    return function (_x26, _x27) {
       return _ref16.apply(this, arguments);
     };
   }();
@@ -94357,7 +94354,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee18);
     }));
 
-    return function (_x29) {
+    return function (_x28) {
       return _ref18.apply(this, arguments);
     };
   }();
@@ -94393,7 +94390,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee19);
     }));
 
-    return function (_x30) {
+    return function (_x29) {
       return _ref19.apply(this, arguments);
     };
   }();
@@ -94512,7 +94509,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee23);
     }));
 
-    return function (_x31, _x32) {
+    return function (_x30, _x31) {
       return _ref23.apply(this, arguments);
     };
   }();
@@ -94550,7 +94547,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee24);
     }));
 
-    return function (_x33, _x34, _x35) {
+    return function (_x32, _x33, _x34) {
       return _ref24.apply(this, arguments);
     };
   }();
@@ -94586,7 +94583,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee25);
     }));
 
-    return function (_x36) {
+    return function (_x35) {
       return _ref25.apply(this, arguments);
     };
   }();
@@ -94621,7 +94618,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee26);
     }));
 
-    return function (_x37) {
+    return function (_x36) {
       return _ref26.apply(this, arguments);
     };
   }();
@@ -94656,7 +94653,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee27);
     }));
 
-    return function (_x38) {
+    return function (_x37) {
       return _ref27.apply(this, arguments);
     };
   }();
@@ -94719,7 +94716,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee29);
     }));
 
-    return function (_x39) {
+    return function (_x38) {
       return _ref29.apply(this, arguments);
     };
   }();
@@ -94756,7 +94753,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee30);
     }));
 
-    return function (_x40, _x41) {
+    return function (_x39, _x40) {
       return _ref30.apply(this, arguments);
     };
   }();
@@ -94791,7 +94788,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee31);
     }));
 
-    return function (_x42) {
+    return function (_x41) {
       return _ref31.apply(this, arguments);
     };
   }();
@@ -94827,7 +94824,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee32);
     }));
 
-    return function (_x43) {
+    return function (_x42) {
       return _ref32.apply(this, arguments);
     };
   }();
@@ -94865,8 +94862,46 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee33);
     }));
 
-    return function (_x44, _x45) {
+    return function (_x43, _x44) {
       return _ref33.apply(this, arguments);
+    };
+  }();
+  /**
+   * Issuance is only allowed if the synthetix price isn't stale. Amount should be larger than 0., Issue synths against the sender's SNX.<br>
+   * Transaction (consumes gas, requires signer)
+   * @param amount {BigNumber}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.issueSynths =
+  /*#__PURE__*/
+  function () {
+    var _ref34 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee34(amount, txParams) {
+      return regenerator_default.a.wrap(function _callee34$(_context34) {
+        while (1) {
+          switch (_context34.prev = _context34.next) {
+            case 0:
+              txParams = txParams || {};
+              _context34.next = 3;
+              return _this.contract.issueSynths(amount, txParams);
+
+            case 3:
+              return _context34.abrupt("return", _context34.sent);
+
+            case 4:
+            case "end":
+              return _context34.stop();
+          }
+        }
+      }, _callee34);
+    }));
+
+    return function (_x45, _x46) {
+      return _ref34.apply(this, arguments);
     };
   }();
   /**
@@ -94879,23 +94914,23 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee34() {
-    return regenerator_default.a.wrap(function _callee34$(_context34) {
+  regenerator_default.a.mark(function _callee35() {
+    return regenerator_default.a.wrap(function _callee35$(_context35) {
       while (1) {
-        switch (_context34.prev = _context34.next) {
+        switch (_context35.prev = _context35.next) {
           case 0:
-            _context34.next = 2;
+            _context35.next = 2;
             return _this.contract.owner();
 
           case 2:
-            return _context34.abrupt("return", _context34.sent);
+            return _context35.abrupt("return", _context35.sent);
 
           case 3:
           case "end":
-            return _context34.stop();
+            return _context35.stop();
         }
       }
-    }, _callee34);
+    }, _callee35);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -94907,30 +94942,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.setExchangeEnabled =
   /*#__PURE__*/
   function () {
-    var _ref35 = asyncToGenerator_default()(
+    var _ref36 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee35(_exchangeEnabled, txParams) {
-      return regenerator_default.a.wrap(function _callee35$(_context35) {
+    regenerator_default.a.mark(function _callee36(_exchangeEnabled, txParams) {
+      return regenerator_default.a.wrap(function _callee36$(_context36) {
         while (1) {
-          switch (_context35.prev = _context35.next) {
+          switch (_context36.prev = _context36.next) {
             case 0:
               txParams = txParams || {};
-              _context35.next = 3;
+              _context36.next = 3;
               return _this.contract.setExchangeEnabled(_exchangeEnabled, txParams);
 
             case 3:
-              return _context35.abrupt("return", _context35.sent);
+              return _context36.abrupt("return", _context36.sent);
 
             case 4:
             case "end":
-              return _context35.stop();
+              return _context36.stop();
           }
         }
-      }, _callee35);
+      }, _callee36);
     }));
 
-    return function (_x46, _x47) {
-      return _ref35.apply(this, arguments);
+    return function (_x47, _x48) {
+      return _ref36.apply(this, arguments);
     };
   }();
   /**
@@ -94943,40 +94978,13 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee36() {
-    return regenerator_default.a.wrap(function _callee36$(_context36) {
-      while (1) {
-        switch (_context36.prev = _context36.next) {
-          case 0:
-            _context36.next = 2;
-            return _this.contract.symbol();
-
-          case 2:
-            return _context36.abrupt("return", _context36.sent);
-
-          case 3:
-          case "end":
-            return _context36.stop();
-        }
-      }
-    }, _callee36);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.gasPriceLimit =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee37() {
     return regenerator_default.a.wrap(function _callee37$(_context37) {
       while (1) {
         switch (_context37.prev = _context37.next) {
           case 0:
             _context37.next = 2;
-            return _this.contract.gasPriceLimit();
+            return _this.contract.symbol();
 
           case 2:
             return _context37.abrupt("return", _context37.sent);
@@ -94989,6 +94997,33 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
     }, _callee37);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.gasPriceLimit =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee38() {
+    return regenerator_default.a.wrap(function _callee38$(_context38) {
+      while (1) {
+        switch (_context38.prev = _context38.next) {
+          case 0:
+            _context38.next = 2;
+            return _this.contract.gasPriceLimit();
+
+          case 2:
+            return _context38.abrupt("return", _context38.sent);
+
+          case 3:
+          case "end":
+            return _context38.stop();
+        }
+      }
+    }, _callee38);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param _proxy {String<EthAddress>}
    * @param txParams {TxParams}
@@ -94998,52 +95033,16 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.setProxy =
   /*#__PURE__*/
   function () {
-    var _ref38 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee38(_proxy, txParams) {
-      return regenerator_default.a.wrap(function _callee38$(_context38) {
-        while (1) {
-          switch (_context38.prev = _context38.next) {
-            case 0:
-              txParams = txParams || {};
-              _context38.next = 3;
-              return _this.contract.setProxy(_proxy, txParams);
-
-            case 3:
-              return _context38.abrupt("return", _context38.sent);
-
-            case 4:
-            case "end":
-              return _context38.stop();
-          }
-        }
-      }, _callee38);
-    }));
-
-    return function (_x48, _x49) {
-      return _ref38.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.selfDestruct =
-  /*#__PURE__*/
-  function () {
     var _ref39 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee39(txParams) {
+    regenerator_default.a.mark(function _callee39(_proxy, txParams) {
       return regenerator_default.a.wrap(function _callee39$(_context39) {
         while (1) {
           switch (_context39.prev = _context39.next) {
             case 0:
               txParams = txParams || {};
               _context39.next = 3;
-              return _this.contract.selfDestruct(txParams);
+              return _this.contract.setProxy(_proxy, txParams);
 
             case 3:
               return _context39.abrupt("return", _context39.sent);
@@ -95056,8 +95055,44 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee39);
     }));
 
-    return function (_x50) {
+    return function (_x49, _x50) {
       return _ref39.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.selfDestruct =
+  /*#__PURE__*/
+  function () {
+    var _ref40 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee40(txParams) {
+      return regenerator_default.a.wrap(function _callee40$(_context40) {
+        while (1) {
+          switch (_context40.prev = _context40.next) {
+            case 0:
+              txParams = txParams || {};
+              _context40.next = 3;
+              return _this.contract.selfDestruct(txParams);
+
+            case 3:
+              return _context40.abrupt("return", _context40.sent);
+
+            case 4:
+            case "end":
+              return _context40.stop();
+          }
+        }
+      }, _callee40);
+    }));
+
+    return function (_x51) {
+      return _ref40.apply(this, arguments);
     };
   }();
   /**
@@ -95070,23 +95105,23 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee40() {
-    return regenerator_default.a.wrap(function _callee40$(_context40) {
+  regenerator_default.a.mark(function _callee41() {
+    return regenerator_default.a.wrap(function _callee41$(_context41) {
       while (1) {
-        switch (_context40.prev = _context40.next) {
+        switch (_context41.prev = _context41.next) {
           case 0:
-            _context40.next = 2;
+            _context41.next = 2;
             return _this.contract.integrationProxy();
 
           case 2:
-            return _context40.abrupt("return", _context40.sent);
+            return _context41.abrupt("return", _context41.sent);
 
           case 3:
           case "end":
-            return _context40.stop();
+            return _context41.stop();
         }
       }
-    }, _callee40);
+    }, _callee41);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -95098,30 +95133,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.setTokenState =
   /*#__PURE__*/
   function () {
-    var _ref41 = asyncToGenerator_default()(
+    var _ref42 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee41(_tokenState, txParams) {
-      return regenerator_default.a.wrap(function _callee41$(_context41) {
+    regenerator_default.a.mark(function _callee42(_tokenState, txParams) {
+      return regenerator_default.a.wrap(function _callee42$(_context42) {
         while (1) {
-          switch (_context41.prev = _context41.next) {
+          switch (_context42.prev = _context42.next) {
             case 0:
               txParams = txParams || {};
-              _context41.next = 3;
+              _context42.next = 3;
               return _this.contract.setTokenState(_tokenState, txParams);
 
             case 3:
-              return _context41.abrupt("return", _context41.sent);
+              return _context42.abrupt("return", _context42.sent);
 
             case 4:
             case "end":
-              return _context41.stop();
+              return _context42.stop();
           }
         }
-      }, _callee41);
+      }, _callee42);
     }));
 
-    return function (_x51, _x52) {
-      return _ref41.apply(this, arguments);
+    return function (_x52, _x53) {
+      return _ref42.apply(this, arguments);
     };
   }();
   /**
@@ -95135,29 +95170,29 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.collateralisationRatio =
   /*#__PURE__*/
   function () {
-    var _ref42 = asyncToGenerator_default()(
+    var _ref43 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee42(issuer) {
-      return regenerator_default.a.wrap(function _callee42$(_context42) {
+    regenerator_default.a.mark(function _callee43(issuer) {
+      return regenerator_default.a.wrap(function _callee43$(_context43) {
         while (1) {
-          switch (_context42.prev = _context42.next) {
+          switch (_context43.prev = _context43.next) {
             case 0:
-              _context42.next = 2;
+              _context43.next = 2;
               return _this.contract.collateralisationRatio(issuer);
 
             case 2:
-              return _context42.abrupt("return", _context42.sent);
+              return _context43.abrupt("return", _context43.sent);
 
             case 3:
             case "end":
-              return _context42.stop();
+              return _context43.stop();
           }
         }
-      }, _callee42);
+      }, _callee43);
     }));
 
-    return function (_x53) {
-      return _ref42.apply(this, arguments);
+    return function (_x54) {
+      return _ref43.apply(this, arguments);
     };
   }();
   /**
@@ -95170,40 +95205,13 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee43() {
-    return regenerator_default.a.wrap(function _callee43$(_context43) {
-      while (1) {
-        switch (_context43.prev = _context43.next) {
-          case 0:
-            _context43.next = 2;
-            return _this.contract.rewardEscrow();
-
-          case 2:
-            return _context43.abrupt("return", _context43.sent);
-
-          case 3:
-          case "end":
-            return _context43.stop();
-        }
-      }
-    }, _callee43);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.SELFDESTRUCT_DELAY =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee44() {
     return regenerator_default.a.wrap(function _callee44$(_context44) {
       while (1) {
         switch (_context44.prev = _context44.next) {
           case 0:
             _context44.next = 2;
-            return _this.contract.SELFDESTRUCT_DELAY();
+            return _this.contract.rewardEscrow();
 
           case 2:
             return _context44.abrupt("return", _context44.sent);
@@ -95216,6 +95224,33 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
     }, _callee44);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.SELFDESTRUCT_DELAY =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee45() {
+    return regenerator_default.a.wrap(function _callee45$(_context45) {
+      while (1) {
+        switch (_context45.prev = _context45.next) {
+          case 0:
+            _context45.next = 2;
+            return _this.contract.SELFDESTRUCT_DELAY();
+
+          case 2:
+            return _context45.abrupt("return", _context45.sent);
+
+          case 3:
+          case "end":
+            return _context45.stop();
+        }
+      }
+    }, _callee45);
+  }));
+  /**
    * The total SNX owned by this account, both escrowed and unescrowed, against which synths can be issued. This includes those already being used as collateral (locked), and those available for further issuance (unlocked).<br>
    * Call (no gas consumed, doesn't require signer)
    * @param account {String<EthAddress>}
@@ -95225,29 +95260,29 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.collateral =
   /*#__PURE__*/
   function () {
-    var _ref45 = asyncToGenerator_default()(
+    var _ref46 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee45(account) {
-      return regenerator_default.a.wrap(function _callee45$(_context45) {
+    regenerator_default.a.mark(function _callee46(account) {
+      return regenerator_default.a.wrap(function _callee46$(_context46) {
         while (1) {
-          switch (_context45.prev = _context45.next) {
+          switch (_context46.prev = _context46.next) {
             case 0:
-              _context45.next = 2;
+              _context46.next = 2;
               return _this.contract.collateral(account);
 
             case 2:
-              return _context45.abrupt("return", _context45.sent);
+              return _context46.abrupt("return", _context46.sent);
 
             case 3:
             case "end":
-              return _context45.stop();
+              return _context46.stop();
           }
         }
-      }, _callee45);
+      }, _callee46);
     }));
 
-    return function (_x54) {
-      return _ref45.apply(this, arguments);
+    return function (_x55) {
+      return _ref46.apply(this, arguments);
     };
   }();
   /**
@@ -95262,29 +95297,29 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.maxIssuableSynths =
   /*#__PURE__*/
   function () {
-    var _ref46 = asyncToGenerator_default()(
+    var _ref47 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee46(issuer, currencyKey) {
-      return regenerator_default.a.wrap(function _callee46$(_context46) {
+    regenerator_default.a.mark(function _callee47(issuer, currencyKey) {
+      return regenerator_default.a.wrap(function _callee47$(_context47) {
         while (1) {
-          switch (_context46.prev = _context46.next) {
+          switch (_context47.prev = _context47.next) {
             case 0:
-              _context46.next = 2;
+              _context47.next = 2;
               return _this.contract.maxIssuableSynths(issuer, currencyKey);
 
             case 2:
-              return _context46.abrupt("return", _context46.sent);
+              return _context47.abrupt("return", _context47.sent);
 
             case 3:
             case "end":
-              return _context46.stop();
+              return _context47.stop();
           }
         }
-      }, _callee46);
+      }, _callee47);
     }));
 
-    return function (_x55, _x56) {
-      return _ref46.apply(this, arguments);
+    return function (_x56, _x57) {
+      return _ref47.apply(this, arguments);
     };
   }();
   /**
@@ -95300,30 +95335,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.transfer =
   /*#__PURE__*/
   function () {
-    var _ref47 = asyncToGenerator_default()(
+    var _ref48 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee47(to, value, txParams) {
-      return regenerator_default.a.wrap(function _callee47$(_context47) {
+    regenerator_default.a.mark(function _callee48(to, value, txParams) {
+      return regenerator_default.a.wrap(function _callee48$(_context48) {
         while (1) {
-          switch (_context47.prev = _context47.next) {
+          switch (_context48.prev = _context48.next) {
             case 0:
               txParams = txParams || {};
-              _context47.next = 3;
+              _context48.next = 3;
               return _this.contract.transfer(to, value, txParams);
 
             case 3:
-              return _context47.abrupt("return", _context47.sent);
+              return _context48.abrupt("return", _context48.sent);
 
             case 4:
             case "end":
-              return _context47.stop();
+              return _context48.stop();
           }
         }
-      }, _callee47);
+      }, _callee48);
     }));
 
-    return function (_x57, _x58, _x59) {
-      return _ref47.apply(this, arguments);
+    return function (_x58, _x59, _x60) {
+      return _ref48.apply(this, arguments);
     };
   }();
   /**
@@ -95342,30 +95377,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.synthInitiatedExchange =
   /*#__PURE__*/
   function () {
-    var _ref48 = asyncToGenerator_default()(
+    var _ref49 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee48(from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, destinationAddress, txParams) {
-      return regenerator_default.a.wrap(function _callee48$(_context48) {
+    regenerator_default.a.mark(function _callee49(from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, destinationAddress, txParams) {
+      return regenerator_default.a.wrap(function _callee49$(_context49) {
         while (1) {
-          switch (_context48.prev = _context48.next) {
+          switch (_context49.prev = _context49.next) {
             case 0:
               txParams = txParams || {};
-              _context48.next = 3;
+              _context49.next = 3;
               return _this.contract.synthInitiatedExchange(from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, destinationAddress, txParams);
 
             case 3:
-              return _context48.abrupt("return", _context48.sent);
+              return _context49.abrupt("return", _context49.sent);
 
             case 4:
             case "end":
-              return _context48.stop();
+              return _context49.stop();
           }
         }
-      }, _callee48);
+      }, _callee49);
     }));
 
-    return function (_x60, _x61, _x62, _x63, _x64, _x65) {
-      return _ref48.apply(this, arguments);
+    return function (_x61, _x62, _x63, _x64, _x65, _x66) {
+      return _ref49.apply(this, arguments);
     };
   }();
   /**
@@ -95383,30 +95418,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.transferFrom =
   /*#__PURE__*/
   function () {
-    var _ref49 = asyncToGenerator_default()(
+    var _ref50 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee49(from, to, value, data, txParams) {
-      return regenerator_default.a.wrap(function _callee49$(_context49) {
+    regenerator_default.a.mark(function _callee50(from, to, value, data, txParams) {
+      return regenerator_default.a.wrap(function _callee50$(_context50) {
         while (1) {
-          switch (_context49.prev = _context49.next) {
+          switch (_context50.prev = _context50.next) {
             case 0:
               txParams = txParams || {};
-              _context49.next = 3;
+              _context50.next = 3;
               return _this.contract.transferFrom(from, to, value, data, txParams);
 
             case 3:
-              return _context49.abrupt("return", _context49.sent);
+              return _context50.abrupt("return", _context50.sent);
 
             case 4:
             case "end":
-              return _context49.stop();
+              return _context50.stop();
           }
         }
-      }, _callee49);
+      }, _callee50);
     }));
 
-    return function (_x66, _x67, _x68, _x69, _x70) {
-      return _ref49.apply(this, arguments);
+    return function (_x67, _x68, _x69, _x70, _x71) {
+      return _ref50.apply(this, arguments);
     };
   }();
   /**
@@ -95419,40 +95454,13 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee50() {
-    return regenerator_default.a.wrap(function _callee50$(_context50) {
-      while (1) {
-        switch (_context50.prev = _context50.next) {
-          case 0:
-            _context50.next = 2;
-            return _this.contract.feePool();
-
-          case 2:
-            return _context50.abrupt("return", _context50.sent);
-
-          case 3:
-          case "end":
-            return _context50.stop();
-        }
-      }
-    }, _callee50);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-  this.selfDestructInitiated =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee51() {
     return regenerator_default.a.wrap(function _callee51$(_context51) {
       while (1) {
         switch (_context51.prev = _context51.next) {
           case 0:
             _context51.next = 2;
-            return _this.contract.selfDestructInitiated();
+            return _this.contract.feePool();
 
           case 2:
             return _context51.abrupt("return", _context51.sent);
@@ -95465,25 +95473,25 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
     }, _callee51);
   }));
   /**
+   * Issuance is only allowed if the synthetix price isn't stale., Issue the maximum amount of Synths possible against the sender's SNX.<br>
    * Transaction (consumes gas, requires signer)
-   * @param sender {String<EthAddress>}
    * @param txParams {TxParams}
   
    **/
 
-  this.setMessageSender =
+  this.issueMaxSynths =
   /*#__PURE__*/
   function () {
     var _ref52 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee52(sender, txParams) {
+    regenerator_default.a.mark(function _callee52(txParams) {
       return regenerator_default.a.wrap(function _callee52$(_context52) {
         while (1) {
           switch (_context52.prev = _context52.next) {
             case 0:
               txParams = txParams || {};
               _context52.next = 3;
-              return _this.contract.setMessageSender(sender, txParams);
+              return _this.contract.issueMaxSynths(txParams);
 
             case 3:
               return _context52.abrupt("return", _context52.sent);
@@ -95496,8 +95504,72 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee52);
     }));
 
-    return function (_x71, _x72) {
+    return function (_x72) {
       return _ref52.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns boolean
+   **/
+
+
+  this.selfDestructInitiated =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee53() {
+    return regenerator_default.a.wrap(function _callee53$(_context53) {
+      while (1) {
+        switch (_context53.prev = _context53.next) {
+          case 0:
+            _context53.next = 2;
+            return _this.contract.selfDestructInitiated();
+
+          case 2:
+            return _context53.abrupt("return", _context53.sent);
+
+          case 3:
+          case "end":
+            return _context53.stop();
+        }
+      }
+    }, _callee53);
+  }));
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param sender {String<EthAddress>}
+   * @param txParams {TxParams}
+  
+   **/
+
+  this.setMessageSender =
+  /*#__PURE__*/
+  function () {
+    var _ref54 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee54(sender, txParams) {
+      return regenerator_default.a.wrap(function _callee54$(_context54) {
+        while (1) {
+          switch (_context54.prev = _context54.next) {
+            case 0:
+              txParams = txParams || {};
+              _context54.next = 3;
+              return _this.contract.setMessageSender(sender, txParams);
+
+            case 3:
+              return _context54.abrupt("return", _context54.sent);
+
+            case 4:
+            case "end":
+              return _context54.stop();
+          }
+        }
+      }, _callee54);
+    }));
+
+    return function (_x73, _x74) {
+      return _ref54.apply(this, arguments);
     };
   }();
   /**
@@ -95510,30 +95582,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.initiateSelfDestruct =
   /*#__PURE__*/
   function () {
-    var _ref53 = asyncToGenerator_default()(
+    var _ref55 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee53(txParams) {
-      return regenerator_default.a.wrap(function _callee53$(_context53) {
+    regenerator_default.a.mark(function _callee55(txParams) {
+      return regenerator_default.a.wrap(function _callee55$(_context55) {
         while (1) {
-          switch (_context53.prev = _context53.next) {
+          switch (_context55.prev = _context55.next) {
             case 0:
               txParams = txParams || {};
-              _context53.next = 3;
+              _context55.next = 3;
               return _this.contract.initiateSelfDestruct(txParams);
 
             case 3:
-              return _context53.abrupt("return", _context53.sent);
+              return _context55.abrupt("return", _context55.sent);
 
             case 4:
             case "end":
-              return _context53.stop();
+              return _context55.stop();
           }
         }
-      }, _callee53);
+      }, _callee55);
     }));
 
-    return function (_x73) {
-      return _ref53.apply(this, arguments);
+    return function (_x75) {
+      return _ref55.apply(this, arguments);
     };
   }();
   /**
@@ -95550,30 +95622,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.transfer =
   /*#__PURE__*/
   function () {
-    var _ref54 = asyncToGenerator_default()(
+    var _ref56 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee54(to, value, data, txParams) {
-      return regenerator_default.a.wrap(function _callee54$(_context54) {
+    regenerator_default.a.mark(function _callee56(to, value, data, txParams) {
+      return regenerator_default.a.wrap(function _callee56$(_context56) {
         while (1) {
-          switch (_context54.prev = _context54.next) {
+          switch (_context56.prev = _context56.next) {
             case 0:
               txParams = txParams || {};
-              _context54.next = 3;
+              _context56.next = 3;
               return _this.contract.transfer(to, value, data, txParams);
 
             case 3:
-              return _context54.abrupt("return", _context54.sent);
+              return _context56.abrupt("return", _context56.sent);
 
             case 4:
             case "end":
-              return _context54.stop();
+              return _context56.stop();
           }
         }
-      }, _callee54);
+      }, _callee56);
     }));
 
-    return function (_x74, _x75, _x76, _x77) {
-      return _ref54.apply(this, arguments);
+    return function (_x76, _x77, _x78, _x79) {
+      return _ref56.apply(this, arguments);
     };
   }();
   /**
@@ -95586,23 +95658,23 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee55() {
-    return regenerator_default.a.wrap(function _callee55$(_context55) {
+  regenerator_default.a.mark(function _callee57() {
+    return regenerator_default.a.wrap(function _callee57$(_context57) {
       while (1) {
-        switch (_context55.prev = _context55.next) {
+        switch (_context57.prev = _context57.next) {
           case 0:
-            _context55.next = 2;
+            _context57.next = 2;
             return _this.contract.supplySchedule();
 
           case 2:
-            return _context55.abrupt("return", _context55.sent);
+            return _context57.abrupt("return", _context57.sent);
 
           case 3:
           case "end":
-            return _context55.stop();
+            return _context57.stop();
         }
       }
-    }, _callee55);
+    }, _callee57);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -95613,23 +95685,23 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee56() {
-    return regenerator_default.a.wrap(function _callee56$(_context56) {
+  regenerator_default.a.mark(function _callee58() {
+    return regenerator_default.a.wrap(function _callee58$(_context58) {
       while (1) {
-        switch (_context56.prev = _context56.next) {
+        switch (_context58.prev = _context58.next) {
           case 0:
-            _context56.next = 2;
+            _context58.next = 2;
             return _this.contract.selfDestructBeneficiary();
 
           case 2:
-            return _context56.abrupt("return", _context56.sent);
+            return _context58.abrupt("return", _context58.sent);
 
           case 3:
           case "end":
-            return _context56.stop();
+            return _context58.stop();
         }
       }
-    }, _callee56);
+    }, _callee58);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -95641,30 +95713,30 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.setProtectionCircuit =
   /*#__PURE__*/
   function () {
-    var _ref57 = asyncToGenerator_default()(
+    var _ref59 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee57(_protectionCircuitIsActivated, txParams) {
-      return regenerator_default.a.wrap(function _callee57$(_context57) {
+    regenerator_default.a.mark(function _callee59(_protectionCircuitIsActivated, txParams) {
+      return regenerator_default.a.wrap(function _callee59$(_context59) {
         while (1) {
-          switch (_context57.prev = _context57.next) {
+          switch (_context59.prev = _context59.next) {
             case 0:
               txParams = txParams || {};
-              _context57.next = 3;
+              _context59.next = 3;
               return _this.contract.setProtectionCircuit(_protectionCircuitIsActivated, txParams);
 
             case 3:
-              return _context57.abrupt("return", _context57.sent);
+              return _context59.abrupt("return", _context59.sent);
 
             case 4:
             case "end":
-              return _context57.stop();
+              return _context59.stop();
           }
         }
-      }, _callee57);
+      }, _callee59);
     }));
 
-    return function (_x78, _x79) {
-      return _ref57.apply(this, arguments);
+    return function (_x80, _x81) {
+      return _ref59.apply(this, arguments);
     };
   }();
   /**
@@ -95679,29 +95751,29 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.debtBalanceOf =
   /*#__PURE__*/
   function () {
-    var _ref58 = asyncToGenerator_default()(
+    var _ref60 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee58(issuer, currencyKey) {
-      return regenerator_default.a.wrap(function _callee58$(_context58) {
+    regenerator_default.a.mark(function _callee60(issuer, currencyKey) {
+      return regenerator_default.a.wrap(function _callee60$(_context60) {
         while (1) {
-          switch (_context58.prev = _context58.next) {
+          switch (_context60.prev = _context60.next) {
             case 0:
-              _context58.next = 2;
+              _context60.next = 2;
               return _this.contract.debtBalanceOf(issuer, currencyKey);
 
             case 2:
-              return _context58.abrupt("return", _context58.sent);
+              return _context60.abrupt("return", _context60.sent);
 
             case 3:
             case "end":
-              return _context58.stop();
+              return _context60.stop();
           }
         }
-      }, _callee58);
+      }, _callee60);
     }));
 
-    return function (_x80, _x81) {
-      return _ref58.apply(this, arguments);
+    return function (_x82, _x83) {
+      return _ref60.apply(this, arguments);
     };
   }();
   /**
@@ -95714,68 +95786,13 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee59() {
-    return regenerator_default.a.wrap(function _callee59$(_context59) {
-      while (1) {
-        switch (_context59.prev = _context59.next) {
-          case 0:
-            _context59.next = 2;
-            return _this.contract.messageSender();
-
-          case 2:
-            return _context59.abrupt("return", _context59.sent);
-
-          case 3:
-          case "end":
-            return _context59.stop();
-        }
-      }
-    }, _callee59);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.synthetixState =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee60() {
-    return regenerator_default.a.wrap(function _callee60$(_context60) {
-      while (1) {
-        switch (_context60.prev = _context60.next) {
-          case 0:
-            _context60.next = 2;
-            return _this.contract.synthetixState();
-
-          case 2:
-            return _context60.abrupt("return", _context60.sent);
-
-          case 3:
-          case "end":
-            return _context60.stop();
-        }
-      }
-    }, _callee60);
-  }));
-  /**
-   * Returns the count of available synths in the system, which you can use to iterate availableSynths.<br>
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.availableSynthCount =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee61() {
     return regenerator_default.a.wrap(function _callee61$(_context61) {
       while (1) {
         switch (_context61.prev = _context61.next) {
           case 0:
             _context61.next = 2;
-            return _this.contract.availableSynthCount();
+            return _this.contract.messageSender();
 
           case 2:
             return _context61.abrupt("return", _context61.sent);
@@ -95789,46 +95806,38 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @param owner {String<EthAddress>}
-   * @param spender {String<EthAddress>}
-   * @returns BigNumber
-   **/
-
-  this.allowance =
-  /*#__PURE__*/
-  function () {
-    var _ref62 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee62(owner, spender) {
-      return regenerator_default.a.wrap(function _callee62$(_context62) {
-        while (1) {
-          switch (_context62.prev = _context62.next) {
-            case 0:
-              _context62.next = 2;
-              return _this.contract.allowance(owner, spender);
-
-            case 2:
-              return _context62.abrupt("return", _context62.sent);
-
-            case 3:
-            case "end":
-              return _context62.stop();
-          }
-        }
-      }, _callee62);
-    }));
-
-    return function (_x82, _x83) {
-      return _ref62.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
    * @returns String<EthAddress>
    **/
 
+  this.synthetixState =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee62() {
+    return regenerator_default.a.wrap(function _callee62$(_context62) {
+      while (1) {
+        switch (_context62.prev = _context62.next) {
+          case 0:
+            _context62.next = 2;
+            return _this.contract.synthetixState();
 
-  this.escrow =
+          case 2:
+            return _context62.abrupt("return", _context62.sent);
+
+          case 3:
+          case "end":
+            return _context62.stop();
+        }
+      }
+    }, _callee62);
+  }));
+  /**
+   * Returns the count of available synths in the system, which you can use to iterate availableSynths.<br>
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.availableSynthCount =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -95838,7 +95847,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
         switch (_context63.prev = _context63.next) {
           case 0:
             _context63.next = 2;
-            return _this.contract.escrow();
+            return _this.contract.availableSynthCount();
 
           case 2:
             return _context63.abrupt("return", _context63.sent);
@@ -95852,67 +95861,37 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
+   * @param owner {String<EthAddress>}
+   * @param spender {String<EthAddress>}
+   * @returns BigNumber
    **/
 
-  this.tokenState =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee64() {
-    return regenerator_default.a.wrap(function _callee64$(_context64) {
-      while (1) {
-        switch (_context64.prev = _context64.next) {
-          case 0:
-            _context64.next = 2;
-            return _this.contract.tokenState();
-
-          case 2:
-            return _context64.abrupt("return", _context64.sent);
-
-          case 3:
-          case "end":
-            return _context64.stop();
-        }
-      }
-    }, _callee64);
-  }));
-  /**
-   * Burn synths to clear issued synths/free SNX.<br>
-   * Transaction (consumes gas, requires signer)
-   * @param currencyKey {bytes32}
-   * @param amount {BigNumber}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.burnSynths =
+  this.allowance =
   /*#__PURE__*/
   function () {
-    var _ref65 = asyncToGenerator_default()(
+    var _ref64 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee65(currencyKey, amount, txParams) {
-      return regenerator_default.a.wrap(function _callee65$(_context65) {
+    regenerator_default.a.mark(function _callee64(owner, spender) {
+      return regenerator_default.a.wrap(function _callee64$(_context64) {
         while (1) {
-          switch (_context65.prev = _context65.next) {
+          switch (_context64.prev = _context64.next) {
             case 0:
-              txParams = txParams || {};
-              _context65.next = 3;
-              return _this.contract.burnSynths(currencyKey, amount, txParams);
+              _context64.next = 2;
+              return _this.contract.allowance(owner, spender);
+
+            case 2:
+              return _context64.abrupt("return", _context64.sent);
 
             case 3:
-              return _context65.abrupt("return", _context65.sent);
-
-            case 4:
             case "end":
-              return _context65.stop();
+              return _context64.stop();
           }
         }
-      }, _callee65);
+      }, _callee64);
     }));
 
-    return function (_x84, _x85, _x86) {
-      return _ref65.apply(this, arguments);
+    return function (_x84, _x85) {
+      return _ref64.apply(this, arguments);
     };
   }();
   /**
@@ -95921,7 +95900,34 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
    **/
 
 
-  this.proxy =
+  this.escrow =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee65() {
+    return regenerator_default.a.wrap(function _callee65$(_context65) {
+      while (1) {
+        switch (_context65.prev = _context65.next) {
+          case 0:
+            _context65.next = 2;
+            return _this.contract.escrow();
+
+          case 2:
+            return _context65.abrupt("return", _context65.sent);
+
+          case 3:
+          case "end":
+            return _context65.stop();
+        }
+      }
+    }, _callee65);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.tokenState =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -95931,7 +95937,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
         switch (_context66.prev = _context66.next) {
           case 0:
             _context66.next = 2;
-            return _this.contract.proxy();
+            return _this.contract.tokenState();
 
           case 2:
             return _context66.abrupt("return", _context66.sent);
@@ -95942,6 +95948,33 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
         }
       }
     }, _callee66);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.proxy =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee67() {
+    return regenerator_default.a.wrap(function _callee67$(_context67) {
+      while (1) {
+        switch (_context67.prev = _context67.next) {
+          case 0:
+            _context67.next = 2;
+            return _this.contract.proxy();
+
+          case 2:
+            return _context67.abrupt("return", _context67.sent);
+
+          case 3:
+          case "end":
+            return _context67.stop();
+        }
+      }
+    }, _callee67);
   }));
   /**
    * Function that allows you to exchange synths you hold in one flavour for another.<br>
@@ -95956,54 +95989,16 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
   this.exchange =
   /*#__PURE__*/
   function () {
-    var _ref67 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee67(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams) {
-      return regenerator_default.a.wrap(function _callee67$(_context67) {
-        while (1) {
-          switch (_context67.prev = _context67.next) {
-            case 0:
-              txParams = txParams || {};
-              _context67.next = 3;
-              return _this.contract.exchange(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams);
-
-            case 3:
-              return _context67.abrupt("return", _context67.sent);
-
-            case 4:
-            case "end":
-              return _context67.stop();
-          }
-        }
-      }, _callee67);
-    }));
-
-    return function (_x87, _x88, _x89, _x90) {
-      return _ref67.apply(this, arguments);
-    };
-  }();
-  /**
-   * Issuance is only allowed if the synthetix price isn't stale., Issue the maximum amount of Synths possible against the sender's SNX.<br>
-   * Transaction (consumes gas, requires signer)
-   * @param currencyKey {bytes32}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.issueMaxSynths =
-  /*#__PURE__*/
-  function () {
     var _ref68 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee68(currencyKey, txParams) {
+    regenerator_default.a.mark(function _callee68(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams) {
       return regenerator_default.a.wrap(function _callee68$(_context68) {
         while (1) {
           switch (_context68.prev = _context68.next) {
             case 0:
               txParams = txParams || {};
               _context68.next = 3;
-              return _this.contract.issueMaxSynths(currencyKey, txParams);
+              return _this.contract.exchange(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams);
 
             case 3:
               return _context68.abrupt("return", _context68.sent);
@@ -96016,7 +96011,7 @@ function ropsten_Synthetix_Synthetix(contractSettings) {
       }, _callee68);
     }));
 
-    return function (_x91, _x92) {
+    return function (_x86, _x87, _x88, _x89) {
       return _ref68.apply(this, arguments);
     };
   }();
