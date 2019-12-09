@@ -22154,7 +22154,7 @@ var KOVAN_ADDRESSES = {
   SynthetixAirdropper: '0x0da4be37F811a2Ce3138Bdaca65b6B23Eb85f0a4',
   EscrowChecker: '0xF778Ec504245EfE1eA010C5C3E50b6F5f5E117da',
   Depot: '0x73a61f7D7401096ccB4AC883ebeb7bE7605c3955',
-  ExchangeRates: '0xeD59cE6B53B43921fcd8Bffee118fB22921E58fd',
+  ExchangeRates: '0x50984eBeD67b05273FdABAd3dc27DfdD47c51114',
   FeePool: '0x72e741fAfa6C326CBf224D6433cDcFdd485a6c1F',
   ProxyFeePool: '0xc43b833F93C3896472dED3EfF73311f571e38742',
   ProxysAUD: '0x4e5D412141145767F7db90c22bd0240a85da0B73',
@@ -28281,8 +28281,711 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var kovan_EscrowChecker = (EscrowChecker);
 // CONCATENATED MODULE: ./lib/abis/kovan/ExchangeRates.js
-
-/* harmony default export */ var kovan_ExchangeRates = (ExchangeRates);
+/* harmony default export */ var kovan_ExchangeRates = ([{
+  constant: true,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'rateIsStale',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x009919c0'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'rateStalePeriod',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x0ee4951b'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_owner',
+    type: 'address'
+  }],
+  name: 'nominateNewOwner',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1627540c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'initiationTime',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x17c70de4'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_beneficiary',
+    type: 'address'
+  }],
+  name: 'setSelfDestructBeneficiary',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x20714f88'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'removeAggregator',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x2bed9e0c'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'currencyKeys',
+    type: 'bytes32[]'
+  }],
+  name: 'anyRateIsStale',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x2d227674'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'invertedKeys',
+  outputs: [{
+    name: '',
+    type: 'bytes32'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x2ea913d4'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'terminateSelfDestruct',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x3278c960'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }, {
+    name: 'aggregatorAddress',
+    type: 'address'
+  }],
+  name: 'addAggregator',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x3f0e084f'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'deleteRate',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x45938849'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'aggregatorKeys',
+  outputs: [{
+    name: '',
+    type: 'bytes32'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x4f72def6'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'nominatedOwner',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x53a47bb7'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'sourceCurrencyKey',
+    type: 'bytes32'
+  }, {
+    name: 'sourceAmount',
+    type: 'uint256'
+  }, {
+    name: 'destinationCurrencyKey',
+    type: 'bytes32'
+  }],
+  name: 'effectiveValue',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x654a60ac'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'bytes32'
+  }],
+  name: 'aggregators',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x7103353e'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'bytes32'
+  }],
+  name: 'inversePricing',
+  outputs: [{
+    name: 'entryPoint',
+    type: 'uint256'
+  }, {
+    name: 'upperLimit',
+    type: 'uint256'
+  }, {
+    name: 'lowerLimit',
+    type: 'uint256'
+  }, {
+    name: 'frozen',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x728dec29'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'acceptOwnership',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x79ba5097'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_time',
+    type: 'uint256'
+  }],
+  name: 'setRateStalePeriod',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x79cb657a'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_oracle',
+    type: 'address'
+  }],
+  name: 'setOracle',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x7adbf973'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'oracle',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x7dc0d1d0'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'bytes32'
+  }],
+  name: 'isXDRParticipant',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8208e677'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'owner',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8da5cb5b'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'selfDestruct',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x9cb8a26a'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'SELFDESTRUCT_DELAY',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa461fc82'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'xdrParticipants',
+  outputs: [{
+    name: '',
+    type: 'bytes32'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xaa687daf'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'rateForCurrency',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xac82f608'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'rateIsFrozen',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xaf3aea86'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }, {
+    name: 'entryPoint',
+    type: 'uint256'
+  }, {
+    name: 'upperLimit',
+    type: 'uint256'
+  }, {
+    name: 'lowerLimit',
+    type: 'uint256'
+  }, {
+    name: 'freeze',
+    type: 'bool'
+  }, {
+    name: 'freezeAtUpperLimit',
+    type: 'bool'
+  }],
+  name: 'setInversePricing',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xb199c764'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'selfDestructInitiated',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xb8225dec'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'currencyKeys',
+    type: 'bytes32[]'
+  }],
+  name: 'ratesAndStaleForCurrencies',
+  outputs: [{
+    name: '',
+    type: 'uint256[]'
+  }, {
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xbabcb423'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'initiateSelfDestruct',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xbd32aa44'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'currencyKeys',
+    type: 'bytes32[]'
+  }, {
+    name: 'newRates',
+    type: 'uint256[]'
+  }, {
+    name: 'timeSent',
+    type: 'uint256'
+  }],
+  name: 'updateRates',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xbfa005ce'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'currencyKeys',
+    type: 'bytes32[]'
+  }],
+  name: 'ratesForCurrencies',
+  outputs: [{
+    name: '',
+    type: 'uint256[]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xc2c8a676'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'selfDestructBeneficiary',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xc58aaae6'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'removeInversePricing',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xc8e6f395'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'code',
+    type: 'bytes32'
+  }],
+  name: 'lastRateUpdateTimes',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xce8480ea'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'code',
+    type: 'bytes32'
+  }],
+  name: 'rates',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xdc726205'
+}, {
+  inputs: [{
+    name: '_owner',
+    type: 'address'
+  }, {
+    name: '_oracle',
+    type: 'address'
+  }, {
+    name: '_currencyKeys',
+    type: 'bytes32[]'
+  }, {
+    name: '_newRates',
+    type: 'uint256[]'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'constructor',
+  signature: 'constructor'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'newOracle',
+    type: 'address'
+  }],
+  name: 'OracleUpdated',
+  type: 'event',
+  signature: '0x3df77beb5db05fcdd70a30fc8adf3f83f9501b68579455adbd100b8180940394'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'rateStalePeriod',
+    type: 'uint256'
+  }],
+  name: 'RateStalePeriodUpdated',
+  type: 'event',
+  signature: '0x16529d8c407b08938da67de7fa4319199baffce4f5d1971f812cc770b0237e66'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'currencyKeys',
+    type: 'bytes32[]'
+  }, {
+    indexed: false,
+    name: 'newRates',
+    type: 'uint256[]'
+  }],
+  name: 'RatesUpdated',
+  type: 'event',
+  signature: '0x1bc0fc8997efa076f59b5ef02c315bc5390f7a6d24d661ce12128c01a3b0ba57'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'RateDeleted',
+  type: 'event',
+  signature: '0xe69d655565c7ff1353d8eaeea62fb7904fa9696987431ec351be288c865f1ae1'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'currencyKey',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    name: 'entryPoint',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    name: 'upperLimit',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    name: 'lowerLimit',
+    type: 'uint256'
+  }],
+  name: 'InversePriceConfigured',
+  type: 'event',
+  signature: '0x37efb38e92b0f94698f6df0c9070e2f00946862a042ac09e34ae8c547684240a'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'InversePriceFrozen',
+  type: 'event',
+  signature: '0x4b3d3f51dab37576ab4ca08ebdb81d4a4c587f25df5cc1f9a620a7faff84aba8'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'currencyKey',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    name: 'aggregator',
+    type: 'address'
+  }],
+  name: 'AggregatorAdded',
+  type: 'event',
+  signature: '0x0bcae573430f69c5361e5d76534d3f61d2d803958778680cd74be9dc6299bc63'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'currencyKey',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    name: 'aggregator',
+    type: 'address'
+  }],
+  name: 'AggregatorRemoved',
+  type: 'event',
+  signature: '0xec70e890fc7db7de4059b114c9093a1f41283d18ffcfbcac45566feea4d4f777'
+}, {
+  anonymous: false,
+  inputs: [],
+  name: 'SelfDestructTerminated',
+  type: 'event',
+  signature: '0x6adcc7125002935e0aa31697538ebbd65cfddf20431eb6ecdcfc3e238bfd082c'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'beneficiary',
+    type: 'address'
+  }],
+  name: 'SelfDestructed',
+  type: 'event',
+  signature: '0x8a09e1677ced846cb537dc2b172043bd05a1a81ad7e0033a7ef8ba762df990b7'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'selfDestructDelay',
+    type: 'uint256'
+  }],
+  name: 'SelfDestructInitiated',
+  type: 'event',
+  signature: '0xcbd94ca75b8dc45c9d80c77e851670e78843c0d75180cb81db3e2158228fa9a6'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'newBeneficiary',
+    type: 'address'
+  }],
+  name: 'SelfDestructBeneficiaryUpdated',
+  type: 'event',
+  signature: '0xd5da63a0b864b315bc04128dedbc93888c8529ee6cf47ce664dc204339228c53'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerNominated',
+  type: 'event',
+  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'oldOwner',
+    type: 'address'
+  }, {
+    indexed: false,
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerChanged',
+  type: 'event',
+  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
+}]);
 // CONCATENATED MODULE: ./lib/abis/kovan/FeePool.js
 
 /* harmony default export */ var kovan_FeePool = (FeePool);
@@ -28302,8 +29005,164 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var kovan_RewardEscrow = (RewardEscrow);
 // CONCATENATED MODULE: ./lib/abis/kovan/DappMaintenance.js
-
-/* harmony default export */ var kovan_DappMaintenance = (DappMaintenance);
+/* harmony default export */ var kovan_DappMaintenance = ([{
+  constant: false,
+  inputs: [{
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'setMaintenanceModeMintr',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x106da3c7'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_owner',
+    type: 'address'
+  }],
+  name: 'nominateNewOwner',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1627540c'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'setMaintenanceModeAll',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1d008652'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'isPausedMintr',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x23809aeb'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'nominatedOwner',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x53a47bb7'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'acceptOwnership',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x79ba5097'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'owner',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8da5cb5b'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'isPausedSX',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x93c22125'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'setMaintenanceModeSX',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xee02f27c'
+}, {
+  inputs: [{
+    name: '_owner',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'constructor'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'MintrMaintenance',
+  type: 'event',
+  signature: '0xd09598e28a7718ba82fb46218709d72c779f4db50b7190590c3051e54505b497'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'SXMaintenance',
+  type: 'event',
+  signature: '0x5c1a8bee0278c3d0a78882d64b2152ae4cacfea1789f447025658aead92331c6'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerNominated',
+  type: 'event',
+  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'oldOwner',
+    type: 'address'
+  }, {
+    indexed: false,
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerChanged',
+  type: 'event',
+  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
+}]);
 // CONCATENATED MODULE: ./lib/abis/kovan/index.js
 
 
@@ -195724,41 +196583,6 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @param currencyKeys {bytes32[]}
-   * @returns uint256[]
-   **/
-
-
-  this.lastRateUpdateTimesForCurrencies =
-  /*#__PURE__*/
-  function () {
-    var _ref2 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee2(currencyKeys) {
-      return regenerator_default.a.wrap(function _callee2$(_context2) {
-        while (1) {
-          switch (_context2.prev = _context2.next) {
-            case 0:
-              _context2.next = 2;
-              return _this.contract.lastRateUpdateTimesForCurrencies(currencyKeys);
-
-            case 2:
-              return _context2.abrupt("return", _context2.sent);
-
-            case 3:
-            case "end":
-              return _context2.stop();
-          }
-        }
-      }, _callee2);
-    }));
-
-    return function (_x2) {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
    * @returns BigNumber
    **/
 
@@ -195767,23 +196591,23 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee3() {
-    return regenerator_default.a.wrap(function _callee3$(_context3) {
+  regenerator_default.a.mark(function _callee2() {
+    return regenerator_default.a.wrap(function _callee2$(_context2) {
       while (1) {
-        switch (_context3.prev = _context3.next) {
+        switch (_context2.prev = _context2.next) {
           case 0:
-            _context3.next = 2;
+            _context2.next = 2;
             return _this.contract.rateStalePeriod();
 
           case 2:
-            return _context3.abrupt("return", _context3.sent);
+            return _context2.abrupt("return", _context2.sent);
 
           case 3:
           case "end":
-            return _context3.stop();
+            return _context2.stop();
         }
       }
-    }, _callee3);
+    }, _callee2);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -195795,30 +196619,30 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.nominateNewOwner =
   /*#__PURE__*/
   function () {
-    var _ref4 = asyncToGenerator_default()(
+    var _ref3 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee4(_owner, txParams) {
-      return regenerator_default.a.wrap(function _callee4$(_context4) {
+    regenerator_default.a.mark(function _callee3(_owner, txParams) {
+      return regenerator_default.a.wrap(function _callee3$(_context3) {
         while (1) {
-          switch (_context4.prev = _context4.next) {
+          switch (_context3.prev = _context3.next) {
             case 0:
               txParams = txParams || {};
-              _context4.next = 3;
+              _context3.next = 3;
               return _this.contract.nominateNewOwner(_owner, txParams);
 
             case 3:
-              return _context4.abrupt("return", _context4.sent);
+              return _context3.abrupt("return", _context3.sent);
 
             case 4:
             case "end":
-              return _context4.stop();
+              return _context3.stop();
           }
         }
-      }, _callee4);
+      }, _callee3);
     }));
 
-    return function (_x3, _x4) {
-      return _ref4.apply(this, arguments);
+    return function (_x2, _x3) {
+      return _ref3.apply(this, arguments);
     };
   }();
   /**
@@ -195831,23 +196655,23 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee5() {
-    return regenerator_default.a.wrap(function _callee5$(_context5) {
+  regenerator_default.a.mark(function _callee4() {
+    return regenerator_default.a.wrap(function _callee4$(_context4) {
       while (1) {
-        switch (_context5.prev = _context5.next) {
+        switch (_context4.prev = _context4.next) {
           case 0:
-            _context5.next = 2;
+            _context4.next = 2;
             return _this.contract.initiationTime();
 
           case 2:
-            return _context5.abrupt("return", _context5.sent);
+            return _context4.abrupt("return", _context4.sent);
 
           case 3:
           case "end":
-            return _context5.stop();
+            return _context4.stop();
         }
       }
-    }, _callee5);
+    }, _callee4);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -195859,16 +196683,53 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.setSelfDestructBeneficiary =
   /*#__PURE__*/
   function () {
+    var _ref5 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee5(_beneficiary, txParams) {
+      return regenerator_default.a.wrap(function _callee5$(_context5) {
+        while (1) {
+          switch (_context5.prev = _context5.next) {
+            case 0:
+              txParams = txParams || {};
+              _context5.next = 3;
+              return _this.contract.setSelfDestructBeneficiary(_beneficiary, txParams);
+
+            case 3:
+              return _context5.abrupt("return", _context5.sent);
+
+            case 4:
+            case "end":
+              return _context5.stop();
+          }
+        }
+      }, _callee5);
+    }));
+
+    return function (_x4, _x5) {
+      return _ref5.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param currencyKey {bytes32}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.removeAggregator =
+  /*#__PURE__*/
+  function () {
     var _ref6 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee6(_beneficiary, txParams) {
+    regenerator_default.a.mark(function _callee6(currencyKey, txParams) {
       return regenerator_default.a.wrap(function _callee6$(_context6) {
         while (1) {
           switch (_context6.prev = _context6.next) {
             case 0:
               txParams = txParams || {};
               _context6.next = 3;
-              return _this.contract.setSelfDestructBeneficiary(_beneficiary, txParams);
+              return _this.contract.removeAggregator(currencyKey, txParams);
 
             case 3:
               return _context6.abrupt("return", _context6.sent);
@@ -195881,7 +196742,7 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee6);
     }));
 
-    return function (_x5, _x6) {
+    return function (_x6, _x7) {
       return _ref6.apply(this, arguments);
     };
   }();
@@ -195916,7 +196777,7 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee7);
     }));
 
-    return function (_x7) {
+    return function (_x8) {
       return _ref7.apply(this, arguments);
     };
   }();
@@ -195951,7 +196812,7 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee8);
     }));
 
-    return function (_x8) {
+    return function (_x9) {
       return _ref8.apply(this, arguments);
     };
   }();
@@ -195987,34 +196848,37 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee9);
     }));
 
-    return function (_x9) {
+    return function (_x10) {
       return _ref9.apply(this, arguments);
     };
   }();
   /**
-   * Call (no gas consumed, doesn't require signer)
+   * Transaction (consumes gas, requires signer)
    * @param currencyKey {bytes32}
-   * @returns BigNumber
+   * @param aggregatorAddress {String<EthAddress>}
+   * @param txParams {TxParams}
+  
    **/
 
 
-  this.lastRateUpdateTimeForCurrency =
+  this.addAggregator =
   /*#__PURE__*/
   function () {
     var _ref10 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee10(currencyKey) {
+    regenerator_default.a.mark(function _callee10(currencyKey, aggregatorAddress, txParams) {
       return regenerator_default.a.wrap(function _callee10$(_context10) {
         while (1) {
           switch (_context10.prev = _context10.next) {
             case 0:
-              _context10.next = 2;
-              return _this.contract.lastRateUpdateTimeForCurrency(currencyKey);
-
-            case 2:
-              return _context10.abrupt("return", _context10.sent);
+              txParams = txParams || {};
+              _context10.next = 3;
+              return _this.contract.addAggregator(currencyKey, aggregatorAddress, txParams);
 
             case 3:
+              return _context10.abrupt("return", _context10.sent);
+
+            case 4:
             case "end":
               return _context10.stop();
           }
@@ -196022,7 +196886,7 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee10);
     }));
 
-    return function (_x10) {
+    return function (_x11, _x12, _x13) {
       return _ref10.apply(this, arguments);
     };
   }();
@@ -196059,8 +196923,43 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee11);
     }));
 
-    return function (_x11, _x12) {
+    return function (_x14, _x15) {
       return _ref11.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {BigNumber}
+   * @returns bytes32
+   **/
+
+
+  this.aggregatorKeys =
+  /*#__PURE__*/
+  function () {
+    var _ref12 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee12(uint256_1) {
+      return regenerator_default.a.wrap(function _callee12$(_context12) {
+        while (1) {
+          switch (_context12.prev = _context12.next) {
+            case 0:
+              _context12.next = 2;
+              return _this.contract.aggregatorKeys(uint256_1);
+
+            case 2:
+              return _context12.abrupt("return", _context12.sent);
+
+            case 3:
+            case "end":
+              return _context12.stop();
+          }
+        }
+      }, _callee12);
+    }));
+
+    return function (_x16) {
+      return _ref12.apply(this, arguments);
     };
   }();
   /**
@@ -196073,23 +196972,23 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee12() {
-    return regenerator_default.a.wrap(function _callee12$(_context12) {
+  regenerator_default.a.mark(function _callee13() {
+    return regenerator_default.a.wrap(function _callee13$(_context13) {
       while (1) {
-        switch (_context12.prev = _context12.next) {
+        switch (_context13.prev = _context13.next) {
           case 0:
-            _context12.next = 2;
+            _context13.next = 2;
             return _this.contract.nominatedOwner();
 
           case 2:
-            return _context12.abrupt("return", _context12.sent);
+            return _context13.abrupt("return", _context13.sent);
 
           case 3:
           case "end":
-            return _context12.stop();
+            return _context13.stop();
         }
       }
-    }, _callee12);
+    }, _callee13);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -196102,50 +197001,15 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.effectiveValue =
   /*#__PURE__*/
   function () {
-    var _ref13 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee13(sourceCurrencyKey, sourceAmount, destinationCurrencyKey) {
-      return regenerator_default.a.wrap(function _callee13$(_context13) {
-        while (1) {
-          switch (_context13.prev = _context13.next) {
-            case 0:
-              _context13.next = 2;
-              return _this.contract.effectiveValue(sourceCurrencyKey, sourceAmount, destinationCurrencyKey);
-
-            case 2:
-              return _context13.abrupt("return", _context13.sent);
-
-            case 3:
-            case "end":
-              return _context13.stop();
-          }
-        }
-      }, _callee13);
-    }));
-
-    return function (_x13, _x14, _x15) {
-      return _ref13.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param  {bytes32}
-   * @returns Object
-   **/
-
-
-  this.inversePricing =
-  /*#__PURE__*/
-  function () {
     var _ref14 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee14(bytes32_1) {
+    regenerator_default.a.mark(function _callee14(sourceCurrencyKey, sourceAmount, destinationCurrencyKey) {
       return regenerator_default.a.wrap(function _callee14$(_context14) {
         while (1) {
           switch (_context14.prev = _context14.next) {
             case 0:
               _context14.next = 2;
-              return _this.contract.inversePricing(bytes32_1);
+              return _this.contract.effectiveValue(sourceCurrencyKey, sourceAmount, destinationCurrencyKey);
 
             case 2:
               return _context14.abrupt("return", _context14.sent);
@@ -196158,8 +197022,78 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee14);
     }));
 
-    return function (_x16) {
+    return function (_x17, _x18, _x19) {
       return _ref14.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {bytes32}
+   * @returns String<EthAddress>
+   **/
+
+
+  this.aggregators =
+  /*#__PURE__*/
+  function () {
+    var _ref15 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee15(bytes32_1) {
+      return regenerator_default.a.wrap(function _callee15$(_context15) {
+        while (1) {
+          switch (_context15.prev = _context15.next) {
+            case 0:
+              _context15.next = 2;
+              return _this.contract.aggregators(bytes32_1);
+
+            case 2:
+              return _context15.abrupt("return", _context15.sent);
+
+            case 3:
+            case "end":
+              return _context15.stop();
+          }
+        }
+      }, _callee15);
+    }));
+
+    return function (_x20) {
+      return _ref15.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {bytes32}
+   * @returns Object
+   **/
+
+
+  this.inversePricing =
+  /*#__PURE__*/
+  function () {
+    var _ref16 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee16(bytes32_1) {
+      return regenerator_default.a.wrap(function _callee16$(_context16) {
+        while (1) {
+          switch (_context16.prev = _context16.next) {
+            case 0:
+              _context16.next = 2;
+              return _this.contract.inversePricing(bytes32_1);
+
+            case 2:
+              return _context16.abrupt("return", _context16.sent);
+
+            case 3:
+            case "end":
+              return _context16.stop();
+          }
+        }
+      }, _callee16);
+    }));
+
+    return function (_x21) {
+      return _ref16.apply(this, arguments);
     };
   }();
   /**
@@ -196172,30 +197106,30 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.acceptOwnership =
   /*#__PURE__*/
   function () {
-    var _ref15 = asyncToGenerator_default()(
+    var _ref17 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee15(txParams) {
-      return regenerator_default.a.wrap(function _callee15$(_context15) {
+    regenerator_default.a.mark(function _callee17(txParams) {
+      return regenerator_default.a.wrap(function _callee17$(_context17) {
         while (1) {
-          switch (_context15.prev = _context15.next) {
+          switch (_context17.prev = _context17.next) {
             case 0:
               txParams = txParams || {};
-              _context15.next = 3;
+              _context17.next = 3;
               return _this.contract.acceptOwnership(txParams);
 
             case 3:
-              return _context15.abrupt("return", _context15.sent);
+              return _context17.abrupt("return", _context17.sent);
 
             case 4:
             case "end":
-              return _context15.stop();
+              return _context17.stop();
           }
         }
-      }, _callee15);
+      }, _callee17);
     }));
 
-    return function (_x17) {
-      return _ref15.apply(this, arguments);
+    return function (_x22) {
+      return _ref17.apply(this, arguments);
     };
   }();
   /**
@@ -196209,30 +197143,30 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.setRateStalePeriod =
   /*#__PURE__*/
   function () {
-    var _ref16 = asyncToGenerator_default()(
+    var _ref18 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee16(_time, txParams) {
-      return regenerator_default.a.wrap(function _callee16$(_context16) {
+    regenerator_default.a.mark(function _callee18(_time, txParams) {
+      return regenerator_default.a.wrap(function _callee18$(_context18) {
         while (1) {
-          switch (_context16.prev = _context16.next) {
+          switch (_context18.prev = _context18.next) {
             case 0:
               txParams = txParams || {};
-              _context16.next = 3;
+              _context18.next = 3;
               return _this.contract.setRateStalePeriod(_time, txParams);
 
             case 3:
-              return _context16.abrupt("return", _context16.sent);
+              return _context18.abrupt("return", _context18.sent);
 
             case 4:
             case "end":
-              return _context16.stop();
+              return _context18.stop();
           }
         }
-      }, _callee16);
+      }, _callee18);
     }));
 
-    return function (_x18, _x19) {
-      return _ref16.apply(this, arguments);
+    return function (_x23, _x24) {
+      return _ref18.apply(this, arguments);
     };
   }();
   /**
@@ -196246,30 +197180,30 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.setOracle =
   /*#__PURE__*/
   function () {
-    var _ref17 = asyncToGenerator_default()(
+    var _ref19 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee17(_oracle, txParams) {
-      return regenerator_default.a.wrap(function _callee17$(_context17) {
+    regenerator_default.a.mark(function _callee19(_oracle, txParams) {
+      return regenerator_default.a.wrap(function _callee19$(_context19) {
         while (1) {
-          switch (_context17.prev = _context17.next) {
+          switch (_context19.prev = _context19.next) {
             case 0:
               txParams = txParams || {};
-              _context17.next = 3;
+              _context19.next = 3;
               return _this.contract.setOracle(_oracle, txParams);
 
             case 3:
-              return _context17.abrupt("return", _context17.sent);
+              return _context19.abrupt("return", _context19.sent);
 
             case 4:
             case "end":
-              return _context17.stop();
+              return _context19.stop();
           }
         }
-      }, _callee17);
+      }, _callee19);
     }));
 
-    return function (_x20, _x21) {
-      return _ref17.apply(this, arguments);
+    return function (_x25, _x26) {
+      return _ref19.apply(this, arguments);
     };
   }();
   /**
@@ -196282,75 +197216,13 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee18() {
-    return regenerator_default.a.wrap(function _callee18$(_context18) {
-      while (1) {
-        switch (_context18.prev = _context18.next) {
-          case 0:
-            _context18.next = 2;
-            return _this.contract.oracle();
-
-          case 2:
-            return _context18.abrupt("return", _context18.sent);
-
-          case 3:
-          case "end":
-            return _context18.stop();
-        }
-      }
-    }, _callee18);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param  {bytes32}
-   * @returns boolean
-   **/
-
-  this.isXDRParticipant =
-  /*#__PURE__*/
-  function () {
-    var _ref19 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee19(bytes32_1) {
-      return regenerator_default.a.wrap(function _callee19$(_context19) {
-        while (1) {
-          switch (_context19.prev = _context19.next) {
-            case 0:
-              _context19.next = 2;
-              return _this.contract.isXDRParticipant(bytes32_1);
-
-            case 2:
-              return _context19.abrupt("return", _context19.sent);
-
-            case 3:
-            case "end":
-              return _context19.stop();
-          }
-        }
-      }, _callee19);
-    }));
-
-    return function (_x22) {
-      return _ref19.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.owner =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee20() {
     return regenerator_default.a.wrap(function _callee20$(_context20) {
       while (1) {
         switch (_context20.prev = _context20.next) {
           case 0:
             _context20.next = 2;
-            return _this.contract.owner();
+            return _this.contract.oracle();
 
           case 2:
             return _context20.abrupt("return", _context20.sent);
@@ -196363,29 +197235,28 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
     }, _callee20);
   }));
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {bytes32}
+   * @returns boolean
    **/
 
-  this.selfDestruct =
+  this.isXDRParticipant =
   /*#__PURE__*/
   function () {
     var _ref21 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee21(txParams) {
+    regenerator_default.a.mark(function _callee21(bytes32_1) {
       return regenerator_default.a.wrap(function _callee21$(_context21) {
         while (1) {
           switch (_context21.prev = _context21.next) {
             case 0:
-              txParams = txParams || {};
-              _context21.next = 3;
-              return _this.contract.selfDestruct(txParams);
+              _context21.next = 2;
+              return _this.contract.isXDRParticipant(bytes32_1);
 
-            case 3:
+            case 2:
               return _context21.abrupt("return", _context21.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context21.stop();
           }
@@ -196393,17 +197264,17 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee21);
     }));
 
-    return function (_x23) {
+    return function (_x27) {
       return _ref21.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @returns String<EthAddress>
    **/
 
 
-  this.SELFDESTRUCT_DELAY =
+  this.owner =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -196413,7 +197284,7 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
         switch (_context22.prev = _context22.next) {
           case 0:
             _context22.next = 2;
-            return _this.contract.SELFDESTRUCT_DELAY();
+            return _this.contract.owner();
 
           case 2:
             return _context22.abrupt("return", _context22.sent);
@@ -196426,6 +197297,69 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
     }, _callee22);
   }));
   /**
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
+   **/
+
+  this.selfDestruct =
+  /*#__PURE__*/
+  function () {
+    var _ref23 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee23(txParams) {
+      return regenerator_default.a.wrap(function _callee23$(_context23) {
+        while (1) {
+          switch (_context23.prev = _context23.next) {
+            case 0:
+              txParams = txParams || {};
+              _context23.next = 3;
+              return _this.contract.selfDestruct(txParams);
+
+            case 3:
+              return _context23.abrupt("return", _context23.sent);
+
+            case 4:
+            case "end":
+              return _context23.stop();
+          }
+        }
+      }, _callee23);
+    }));
+
+    return function (_x28) {
+      return _ref23.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+
+  this.SELFDESTRUCT_DELAY =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee24() {
+    return regenerator_default.a.wrap(function _callee24$(_context24) {
+      while (1) {
+        switch (_context24.prev = _context24.next) {
+          case 0:
+            _context24.next = 2;
+            return _this.contract.SELFDESTRUCT_DELAY();
+
+          case 2:
+            return _context24.abrupt("return", _context24.sent);
+
+          case 3:
+          case "end":
+            return _context24.stop();
+        }
+      }
+    }, _callee24);
+  }));
+  /**
    * Call (no gas consumed, doesn't require signer)
    * @param  {BigNumber}
    * @returns bytes32
@@ -196434,85 +197368,15 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.xdrParticipants =
   /*#__PURE__*/
   function () {
-    var _ref23 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee23(uint256_1) {
-      return regenerator_default.a.wrap(function _callee23$(_context23) {
-        while (1) {
-          switch (_context23.prev = _context23.next) {
-            case 0:
-              _context23.next = 2;
-              return _this.contract.xdrParticipants(uint256_1);
-
-            case 2:
-              return _context23.abrupt("return", _context23.sent);
-
-            case 3:
-            case "end":
-              return _context23.stop();
-          }
-        }
-      }, _callee23);
-    }));
-
-    return function (_x24) {
-      return _ref23.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param currencyKey {bytes32}
-   * @returns BigNumber
-   **/
-
-
-  this.rateForCurrency =
-  /*#__PURE__*/
-  function () {
-    var _ref24 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee24(currencyKey) {
-      return regenerator_default.a.wrap(function _callee24$(_context24) {
-        while (1) {
-          switch (_context24.prev = _context24.next) {
-            case 0:
-              _context24.next = 2;
-              return _this.contract.rateForCurrency(currencyKey);
-
-            case 2:
-              return _context24.abrupt("return", _context24.sent);
-
-            case 3:
-            case "end":
-              return _context24.stop();
-          }
-        }
-      }, _callee24);
-    }));
-
-    return function (_x25) {
-      return _ref24.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param currencyKey {bytes32}
-   * @returns boolean
-   **/
-
-
-  this.rateIsFrozen =
-  /*#__PURE__*/
-  function () {
     var _ref25 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee25(currencyKey) {
+    regenerator_default.a.mark(function _callee25(uint256_1) {
       return regenerator_default.a.wrap(function _callee25$(_context25) {
         while (1) {
           switch (_context25.prev = _context25.next) {
             case 0:
               _context25.next = 2;
-              return _this.contract.rateIsFrozen(currencyKey);
+              return _this.contract.xdrParticipants(uint256_1);
 
             case 2:
               return _context25.abrupt("return", _context25.sent);
@@ -196525,8 +197389,78 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee25);
     }));
 
-    return function (_x26) {
+    return function (_x29) {
       return _ref25.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param currencyKey {bytes32}
+   * @returns BigNumber
+   **/
+
+
+  this.rateForCurrency =
+  /*#__PURE__*/
+  function () {
+    var _ref26 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee26(currencyKey) {
+      return regenerator_default.a.wrap(function _callee26$(_context26) {
+        while (1) {
+          switch (_context26.prev = _context26.next) {
+            case 0:
+              _context26.next = 2;
+              return _this.contract.rateForCurrency(currencyKey);
+
+            case 2:
+              return _context26.abrupt("return", _context26.sent);
+
+            case 3:
+            case "end":
+              return _context26.stop();
+          }
+        }
+      }, _callee26);
+    }));
+
+    return function (_x30) {
+      return _ref26.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param currencyKey {bytes32}
+   * @returns boolean
+   **/
+
+
+  this.rateIsFrozen =
+  /*#__PURE__*/
+  function () {
+    var _ref27 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee27(currencyKey) {
+      return regenerator_default.a.wrap(function _callee27$(_context27) {
+        while (1) {
+          switch (_context27.prev = _context27.next) {
+            case 0:
+              _context27.next = 2;
+              return _this.contract.rateIsFrozen(currencyKey);
+
+            case 2:
+              return _context27.abrupt("return", _context27.sent);
+
+            case 3:
+            case "end":
+              return _context27.stop();
+          }
+        }
+      }, _callee27);
+    }));
+
+    return function (_x31) {
+      return _ref27.apply(this, arguments);
     };
   }();
   /**
@@ -196545,30 +197479,30 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.setInversePricing =
   /*#__PURE__*/
   function () {
-    var _ref26 = asyncToGenerator_default()(
+    var _ref28 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee26(currencyKey, entryPoint, upperLimit, lowerLimit, freeze, freezeAtUpperLimit, txParams) {
-      return regenerator_default.a.wrap(function _callee26$(_context26) {
+    regenerator_default.a.mark(function _callee28(currencyKey, entryPoint, upperLimit, lowerLimit, freeze, freezeAtUpperLimit, txParams) {
+      return regenerator_default.a.wrap(function _callee28$(_context28) {
         while (1) {
-          switch (_context26.prev = _context26.next) {
+          switch (_context28.prev = _context28.next) {
             case 0:
               txParams = txParams || {};
-              _context26.next = 3;
+              _context28.next = 3;
               return _this.contract.setInversePricing(currencyKey, entryPoint, upperLimit, lowerLimit, freeze, freezeAtUpperLimit, txParams);
 
             case 3:
-              return _context26.abrupt("return", _context26.sent);
+              return _context28.abrupt("return", _context28.sent);
 
             case 4:
             case "end":
-              return _context26.stop();
+              return _context28.stop();
           }
         }
-      }, _callee26);
+      }, _callee28);
     }));
 
-    return function (_x27, _x28, _x29, _x30, _x31, _x32, _x33) {
-      return _ref26.apply(this, arguments);
+    return function (_x32, _x33, _x34, _x35, _x36, _x37, _x38) {
+      return _ref28.apply(this, arguments);
     };
   }();
   /**
@@ -196581,23 +197515,23 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee27() {
-    return regenerator_default.a.wrap(function _callee27$(_context27) {
+  regenerator_default.a.mark(function _callee29() {
+    return regenerator_default.a.wrap(function _callee29$(_context29) {
       while (1) {
-        switch (_context27.prev = _context27.next) {
+        switch (_context29.prev = _context29.next) {
           case 0:
-            _context27.next = 2;
+            _context29.next = 2;
             return _this.contract.selfDestructInitiated();
 
           case 2:
-            return _context27.abrupt("return", _context27.sent);
+            return _context29.abrupt("return", _context29.sent);
 
           case 3:
           case "end":
-            return _context27.stop();
+            return _context29.stop();
         }
       }
-    }, _callee27);
+    }, _callee29);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -196608,29 +197542,29 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.ratesAndStaleForCurrencies =
   /*#__PURE__*/
   function () {
-    var _ref28 = asyncToGenerator_default()(
+    var _ref30 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee28(currencyKeys) {
-      return regenerator_default.a.wrap(function _callee28$(_context28) {
+    regenerator_default.a.mark(function _callee30(currencyKeys) {
+      return regenerator_default.a.wrap(function _callee30$(_context30) {
         while (1) {
-          switch (_context28.prev = _context28.next) {
+          switch (_context30.prev = _context30.next) {
             case 0:
-              _context28.next = 2;
+              _context30.next = 2;
               return _this.contract.ratesAndStaleForCurrencies(currencyKeys);
 
             case 2:
-              return _context28.abrupt("return", _context28.sent);
+              return _context30.abrupt("return", _context30.sent);
 
             case 3:
             case "end":
-              return _context28.stop();
+              return _context30.stop();
           }
         }
-      }, _callee28);
+      }, _callee30);
     }));
 
-    return function (_x34) {
-      return _ref28.apply(this, arguments);
+    return function (_x39) {
+      return _ref30.apply(this, arguments);
     };
   }();
   /**
@@ -196643,30 +197577,30 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.initiateSelfDestruct =
   /*#__PURE__*/
   function () {
-    var _ref29 = asyncToGenerator_default()(
+    var _ref31 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee29(txParams) {
-      return regenerator_default.a.wrap(function _callee29$(_context29) {
+    regenerator_default.a.mark(function _callee31(txParams) {
+      return regenerator_default.a.wrap(function _callee31$(_context31) {
         while (1) {
-          switch (_context29.prev = _context29.next) {
+          switch (_context31.prev = _context31.next) {
             case 0:
               txParams = txParams || {};
-              _context29.next = 3;
+              _context31.next = 3;
               return _this.contract.initiateSelfDestruct(txParams);
 
             case 3:
-              return _context29.abrupt("return", _context29.sent);
+              return _context31.abrupt("return", _context31.sent);
 
             case 4:
             case "end":
-              return _context29.stop();
+              return _context31.stop();
           }
         }
-      }, _callee29);
+      }, _callee31);
     }));
 
-    return function (_x35) {
-      return _ref29.apply(this, arguments);
+    return function (_x40) {
+      return _ref31.apply(this, arguments);
     };
   }();
   /**
@@ -196682,30 +197616,30 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.updateRates =
   /*#__PURE__*/
   function () {
-    var _ref30 = asyncToGenerator_default()(
+    var _ref32 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee30(currencyKeys, newRates, timeSent, txParams) {
-      return regenerator_default.a.wrap(function _callee30$(_context30) {
+    regenerator_default.a.mark(function _callee32(currencyKeys, newRates, timeSent, txParams) {
+      return regenerator_default.a.wrap(function _callee32$(_context32) {
         while (1) {
-          switch (_context30.prev = _context30.next) {
+          switch (_context32.prev = _context32.next) {
             case 0:
               txParams = txParams || {};
-              _context30.next = 3;
+              _context32.next = 3;
               return _this.contract.updateRates(currencyKeys, newRates, timeSent, txParams);
 
             case 3:
-              return _context30.abrupt("return", _context30.sent);
+              return _context32.abrupt("return", _context32.sent);
 
             case 4:
             case "end":
-              return _context30.stop();
+              return _context32.stop();
           }
         }
-      }, _callee30);
+      }, _callee32);
     }));
 
-    return function (_x36, _x37, _x38, _x39) {
-      return _ref30.apply(this, arguments);
+    return function (_x41, _x42, _x43, _x44) {
+      return _ref32.apply(this, arguments);
     };
   }();
   /**
@@ -196718,29 +197652,29 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.ratesForCurrencies =
   /*#__PURE__*/
   function () {
-    var _ref31 = asyncToGenerator_default()(
+    var _ref33 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee31(currencyKeys) {
-      return regenerator_default.a.wrap(function _callee31$(_context31) {
+    regenerator_default.a.mark(function _callee33(currencyKeys) {
+      return regenerator_default.a.wrap(function _callee33$(_context33) {
         while (1) {
-          switch (_context31.prev = _context31.next) {
+          switch (_context33.prev = _context33.next) {
             case 0:
-              _context31.next = 2;
+              _context33.next = 2;
               return _this.contract.ratesForCurrencies(currencyKeys);
 
             case 2:
-              return _context31.abrupt("return", _context31.sent);
+              return _context33.abrupt("return", _context33.sent);
 
             case 3:
             case "end":
-              return _context31.stop();
+              return _context33.stop();
           }
         }
-      }, _callee31);
+      }, _callee33);
     }));
 
-    return function (_x40) {
-      return _ref31.apply(this, arguments);
+    return function (_x45) {
+      return _ref33.apply(this, arguments);
     };
   }();
   /**
@@ -196753,23 +197687,23 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee32() {
-    return regenerator_default.a.wrap(function _callee32$(_context32) {
+  regenerator_default.a.mark(function _callee34() {
+    return regenerator_default.a.wrap(function _callee34$(_context34) {
       while (1) {
-        switch (_context32.prev = _context32.next) {
+        switch (_context34.prev = _context34.next) {
           case 0:
-            _context32.next = 2;
+            _context34.next = 2;
             return _this.contract.selfDestructBeneficiary();
 
           case 2:
-            return _context32.abrupt("return", _context32.sent);
+            return _context34.abrupt("return", _context34.sent);
 
           case 3:
           case "end":
-            return _context32.stop();
+            return _context34.stop();
         }
       }
-    }, _callee32);
+    }, _callee34);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -196781,30 +197715,30 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.removeInversePricing =
   /*#__PURE__*/
   function () {
-    var _ref33 = asyncToGenerator_default()(
+    var _ref35 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee33(currencyKey, txParams) {
-      return regenerator_default.a.wrap(function _callee33$(_context33) {
+    regenerator_default.a.mark(function _callee35(currencyKey, txParams) {
+      return regenerator_default.a.wrap(function _callee35$(_context35) {
         while (1) {
-          switch (_context33.prev = _context33.next) {
+          switch (_context35.prev = _context35.next) {
             case 0:
               txParams = txParams || {};
-              _context33.next = 3;
+              _context35.next = 3;
               return _this.contract.removeInversePricing(currencyKey, txParams);
 
             case 3:
-              return _context33.abrupt("return", _context33.sent);
+              return _context35.abrupt("return", _context35.sent);
 
             case 4:
             case "end":
-              return _context33.stop();
+              return _context35.stop();
           }
         }
-      }, _callee33);
+      }, _callee35);
     }));
 
-    return function (_x41, _x42) {
-      return _ref33.apply(this, arguments);
+    return function (_x46, _x47) {
+      return _ref35.apply(this, arguments);
     };
   }();
   /**
@@ -196817,29 +197751,29 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.lastRateUpdateTimes =
   /*#__PURE__*/
   function () {
-    var _ref34 = asyncToGenerator_default()(
+    var _ref36 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee34(code) {
-      return regenerator_default.a.wrap(function _callee34$(_context34) {
+    regenerator_default.a.mark(function _callee36(code) {
+      return regenerator_default.a.wrap(function _callee36$(_context36) {
         while (1) {
-          switch (_context34.prev = _context34.next) {
+          switch (_context36.prev = _context36.next) {
             case 0:
-              _context34.next = 2;
+              _context36.next = 2;
               return _this.contract.lastRateUpdateTimes(code);
 
             case 2:
-              return _context34.abrupt("return", _context34.sent);
+              return _context36.abrupt("return", _context36.sent);
 
             case 3:
             case "end":
-              return _context34.stop();
+              return _context36.stop();
           }
         }
-      }, _callee34);
+      }, _callee36);
     }));
 
-    return function (_x43) {
-      return _ref34.apply(this, arguments);
+    return function (_x48) {
+      return _ref36.apply(this, arguments);
     };
   }();
   /**
@@ -196852,29 +197786,29 @@ function kovan_ExchangeRates_ExchangeRates(contractSettings) {
   this.rates =
   /*#__PURE__*/
   function () {
-    var _ref35 = asyncToGenerator_default()(
+    var _ref37 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee35(code) {
-      return regenerator_default.a.wrap(function _callee35$(_context35) {
+    regenerator_default.a.mark(function _callee37(code) {
+      return regenerator_default.a.wrap(function _callee37$(_context37) {
         while (1) {
-          switch (_context35.prev = _context35.next) {
+          switch (_context37.prev = _context37.next) {
             case 0:
-              _context35.next = 2;
+              _context37.next = 2;
               return _this.contract.rates(code);
 
             case 2:
-              return _context35.abrupt("return", _context35.sent);
+              return _context37.abrupt("return", _context37.sent);
 
             case 3:
             case "end":
-              return _context35.stop();
+              return _context37.stop();
           }
         }
-      }, _callee35);
+      }, _callee37);
     }));
 
-    return function (_x44) {
-      return _ref35.apply(this, arguments);
+    return function (_x49) {
+      return _ref37.apply(this, arguments);
     };
   }();
 }
