@@ -22036,7 +22036,7 @@ var ROPSTEN_ADDRESSES = {
 };
 var RINKEBY_ADDRESSES = {
   SafeDecimalMath: '0xFe9C9FDa0dD1a07356e7bB236f9224fa3AB5a587',
-  ExchangeRates: '0xA0665E68c2F8268270434Db8caC597B75D6Ae8FF',
+  ExchangeRates: '0x8b1d7ce425196425be77DbCe8c26a775D57E1223',
   ProxyFeePool: '0x09797E9E75999b9Cf2619E3397795800ce5E3E25',
   FeePool: '0x32a9aa87f5BfF48b5b4de597Fd86f103dDFA2C21',
   SynthetixState: '0x244eD0655838f2f645fa4D80DBD0d445C7b06EB0',
@@ -28228,60 +28228,7 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var rinkeby_EscrowChecker = (EscrowChecker);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/ExchangeRates.js
-
-/* harmony default export */ var rinkeby_ExchangeRates = (ExchangeRates);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/FeePool.js
-
-/* harmony default export */ var rinkeby_FeePool = (FeePool);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/Synth.js
-
-/* harmony default export */ var rinkeby_Synth = (mainnet_Synth);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/Synthetix.js
-
-/* harmony default export */ var rinkeby_Synthetix = (mainnet_Synthetix);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixEscrow.js
-
-/* harmony default export */ var rinkeby_SynthetixEscrow = (SynthetixEscrow);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixState.js
-
-/* harmony default export */ var rinkeby_SynthetixState = (SynthetixState);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/RewardEscrow.js
-
-/* harmony default export */ var rinkeby_RewardEscrow = (RewardEscrow);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/DappMaintenance.js
-
-/* harmony default export */ var rinkeby_DappMaintenance = (DappMaintenance);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/index.js
-
-
-
-
-
-
-
-
-
-
-/* harmony default export */ var rinkeby = ({
-  Depot: rinkeby_Depot,
-  EscrowChecker: rinkeby_EscrowChecker,
-  ExchangeRates: rinkeby_ExchangeRates,
-  FeePool: rinkeby_FeePool,
-  Synth: rinkeby_Synth,
-  Synthetix: rinkeby_Synthetix,
-  SynthetixEscrow: rinkeby_SynthetixEscrow,
-  SynthetixState: rinkeby_SynthetixState,
-  RewardEscrow: rinkeby_RewardEscrow,
-  DappMaintenance: rinkeby_DappMaintenance
-});
-// CONCATENATED MODULE: ./lib/abis/kovan/Depot.js
-
-/* harmony default export */ var kovan_Depot = (mainnet_Depot);
-// CONCATENATED MODULE: ./lib/abis/kovan/EscrowChecker.js
-
-/* harmony default export */ var kovan_EscrowChecker = (EscrowChecker);
-// CONCATENATED MODULE: ./lib/abis/kovan/ExchangeRates.js
-/* harmony default export */ var kovan_ExchangeRates = ([{
+/* harmony default export */ var rinkeby_ExchangeRates = ([{
   constant: true,
   inputs: [{
     name: 'currencyKey',
@@ -29001,26 +28948,26 @@ var KOVAN_ADDRESSES = {
   type: 'event',
   signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
 }]);
-// CONCATENATED MODULE: ./lib/abis/kovan/FeePool.js
+// CONCATENATED MODULE: ./lib/abis/rinkeby/FeePool.js
 
-/* harmony default export */ var kovan_FeePool = (FeePool);
-// CONCATENATED MODULE: ./lib/abis/kovan/Synth.js
+/* harmony default export */ var rinkeby_FeePool = (FeePool);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/Synth.js
 
-/* harmony default export */ var kovan_Synth = (mainnet_Synth);
-// CONCATENATED MODULE: ./lib/abis/kovan/Synthetix.js
+/* harmony default export */ var rinkeby_Synth = (mainnet_Synth);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/Synthetix.js
 
-/* harmony default export */ var kovan_Synthetix = (mainnet_Synthetix);
-// CONCATENATED MODULE: ./lib/abis/kovan/SynthetixEscrow.js
+/* harmony default export */ var rinkeby_Synthetix = (mainnet_Synthetix);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixEscrow.js
 
-/* harmony default export */ var kovan_SynthetixEscrow = (SynthetixEscrow);
-// CONCATENATED MODULE: ./lib/abis/kovan/SynthetixState.js
+/* harmony default export */ var rinkeby_SynthetixEscrow = (SynthetixEscrow);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixState.js
 
-/* harmony default export */ var kovan_SynthetixState = (SynthetixState);
-// CONCATENATED MODULE: ./lib/abis/kovan/RewardEscrow.js
+/* harmony default export */ var rinkeby_SynthetixState = (SynthetixState);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/RewardEscrow.js
 
-/* harmony default export */ var kovan_RewardEscrow = (RewardEscrow);
-// CONCATENATED MODULE: ./lib/abis/kovan/DappMaintenance.js
-/* harmony default export */ var kovan_DappMaintenance = ([{
+/* harmony default export */ var rinkeby_RewardEscrow = (RewardEscrow);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/DappMaintenance.js
+/* harmony default export */ var rinkeby_DappMaintenance = ([{
   constant: false,
   inputs: [{
     name: 'isPaused',
@@ -29178,6 +29125,59 @@ var KOVAN_ADDRESSES = {
   type: 'event',
   signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
 }]);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/index.js
+
+
+
+
+
+
+
+
+
+
+/* harmony default export */ var rinkeby = ({
+  Depot: rinkeby_Depot,
+  EscrowChecker: rinkeby_EscrowChecker,
+  ExchangeRates: rinkeby_ExchangeRates,
+  FeePool: rinkeby_FeePool,
+  Synth: rinkeby_Synth,
+  Synthetix: rinkeby_Synthetix,
+  SynthetixEscrow: rinkeby_SynthetixEscrow,
+  SynthetixState: rinkeby_SynthetixState,
+  RewardEscrow: rinkeby_RewardEscrow,
+  DappMaintenance: rinkeby_DappMaintenance
+});
+// CONCATENATED MODULE: ./lib/abis/kovan/Depot.js
+
+/* harmony default export */ var kovan_Depot = (mainnet_Depot);
+// CONCATENATED MODULE: ./lib/abis/kovan/EscrowChecker.js
+
+/* harmony default export */ var kovan_EscrowChecker = (EscrowChecker);
+// CONCATENATED MODULE: ./lib/abis/kovan/ExchangeRates.js
+
+/* harmony default export */ var kovan_ExchangeRates = (rinkeby_ExchangeRates);
+// CONCATENATED MODULE: ./lib/abis/kovan/FeePool.js
+
+/* harmony default export */ var kovan_FeePool = (FeePool);
+// CONCATENATED MODULE: ./lib/abis/kovan/Synth.js
+
+/* harmony default export */ var kovan_Synth = (mainnet_Synth);
+// CONCATENATED MODULE: ./lib/abis/kovan/Synthetix.js
+
+/* harmony default export */ var kovan_Synthetix = (mainnet_Synthetix);
+// CONCATENATED MODULE: ./lib/abis/kovan/SynthetixEscrow.js
+
+/* harmony default export */ var kovan_SynthetixEscrow = (SynthetixEscrow);
+// CONCATENATED MODULE: ./lib/abis/kovan/SynthetixState.js
+
+/* harmony default export */ var kovan_SynthetixState = (SynthetixState);
+// CONCATENATED MODULE: ./lib/abis/kovan/RewardEscrow.js
+
+/* harmony default export */ var kovan_RewardEscrow = (RewardEscrow);
+// CONCATENATED MODULE: ./lib/abis/kovan/DappMaintenance.js
+
+/* harmony default export */ var kovan_DappMaintenance = (rinkeby_DappMaintenance);
 // CONCATENATED MODULE: ./lib/abis/kovan/index.js
 
 
@@ -142095,6 +142095,43 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
     };
   }();
   /**
+   * Transaction (consumes gas, requires signer)
+   * @param currencyKey {bytes32}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.removeAggregator =
+  /*#__PURE__*/
+  function () {
+    var _ref7 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee7(currencyKey, txParams) {
+      return regenerator_default.a.wrap(function _callee7$(_context7) {
+        while (1) {
+          switch (_context7.prev = _context7.next) {
+            case 0:
+              txParams = txParams || {};
+              _context7.next = 3;
+              return _this.contract.removeAggregator(currencyKey, txParams);
+
+            case 3:
+              return _context7.abrupt("return", _context7.sent);
+
+            case 4:
+            case "end":
+              return _context7.stop();
+          }
+        }
+      }, _callee7);
+    }));
+
+    return function (_x7, _x8) {
+      return _ref7.apply(this, arguments);
+    };
+  }();
+  /**
    * Call (no gas consumed, doesn't require signer)
    * @param currencyKeys {bytes32[]}
    * @returns boolean
@@ -142104,50 +142141,15 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.anyRateIsStale =
   /*#__PURE__*/
   function () {
-    var _ref7 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee7(currencyKeys) {
-      return regenerator_default.a.wrap(function _callee7$(_context7) {
-        while (1) {
-          switch (_context7.prev = _context7.next) {
-            case 0:
-              _context7.next = 2;
-              return _this.contract.anyRateIsStale(currencyKeys);
-
-            case 2:
-              return _context7.abrupt("return", _context7.sent);
-
-            case 3:
-            case "end":
-              return _context7.stop();
-          }
-        }
-      }, _callee7);
-    }));
-
-    return function (_x7) {
-      return _ref7.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param  {BigNumber}
-   * @returns bytes32
-   **/
-
-
-  this.invertedKeys =
-  /*#__PURE__*/
-  function () {
     var _ref8 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee8(uint256_1) {
+    regenerator_default.a.mark(function _callee8(currencyKeys) {
       return regenerator_default.a.wrap(function _callee8$(_context8) {
         while (1) {
           switch (_context8.prev = _context8.next) {
             case 0:
               _context8.next = 2;
-              return _this.contract.invertedKeys(uint256_1);
+              return _this.contract.anyRateIsStale(currencyKeys);
 
             case 2:
               return _context8.abrupt("return", _context8.sent);
@@ -142160,8 +142162,43 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee8);
     }));
 
-    return function (_x8) {
+    return function (_x9) {
       return _ref8.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {BigNumber}
+   * @returns bytes32
+   **/
+
+
+  this.invertedKeys =
+  /*#__PURE__*/
+  function () {
+    var _ref9 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee9(uint256_1) {
+      return regenerator_default.a.wrap(function _callee9$(_context9) {
+        while (1) {
+          switch (_context9.prev = _context9.next) {
+            case 0:
+              _context9.next = 2;
+              return _this.contract.invertedKeys(uint256_1);
+
+            case 2:
+              return _context9.abrupt("return", _context9.sent);
+
+            case 3:
+            case "end":
+              return _context9.stop();
+          }
+        }
+      }, _callee9);
+    }));
+
+    return function (_x10) {
+      return _ref9.apply(this, arguments);
     };
   }();
   /**
@@ -142174,56 +142211,21 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.terminateSelfDestruct =
   /*#__PURE__*/
   function () {
-    var _ref9 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee9(txParams) {
-      return regenerator_default.a.wrap(function _callee9$(_context9) {
-        while (1) {
-          switch (_context9.prev = _context9.next) {
-            case 0:
-              txParams = txParams || {};
-              _context9.next = 3;
-              return _this.contract.terminateSelfDestruct(txParams);
-
-            case 3:
-              return _context9.abrupt("return", _context9.sent);
-
-            case 4:
-            case "end":
-              return _context9.stop();
-          }
-        }
-      }, _callee9);
-    }));
-
-    return function (_x9) {
-      return _ref9.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param currencyKey {bytes32}
-   * @returns BigNumber
-   **/
-
-
-  this.lastRateUpdateTimeForCurrency =
-  /*#__PURE__*/
-  function () {
     var _ref10 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee10(currencyKey) {
+    regenerator_default.a.mark(function _callee10(txParams) {
       return regenerator_default.a.wrap(function _callee10$(_context10) {
         while (1) {
           switch (_context10.prev = _context10.next) {
             case 0:
-              _context10.next = 2;
-              return _this.contract.lastRateUpdateTimeForCurrency(currencyKey);
-
-            case 2:
-              return _context10.abrupt("return", _context10.sent);
+              txParams = txParams || {};
+              _context10.next = 3;
+              return _this.contract.terminateSelfDestruct(txParams);
 
             case 3:
+              return _context10.abrupt("return", _context10.sent);
+
+            case 4:
             case "end":
               return _context10.stop();
           }
@@ -142231,8 +142233,46 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee10);
     }));
 
-    return function (_x10) {
+    return function (_x11) {
       return _ref10.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param currencyKey {bytes32}
+   * @param aggregatorAddress {String<EthAddress>}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.addAggregator =
+  /*#__PURE__*/
+  function () {
+    var _ref11 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee11(currencyKey, aggregatorAddress, txParams) {
+      return regenerator_default.a.wrap(function _callee11$(_context11) {
+        while (1) {
+          switch (_context11.prev = _context11.next) {
+            case 0:
+              txParams = txParams || {};
+              _context11.next = 3;
+              return _this.contract.addAggregator(currencyKey, aggregatorAddress, txParams);
+
+            case 3:
+              return _context11.abrupt("return", _context11.sent);
+
+            case 4:
+            case "end":
+              return _context11.stop();
+          }
+        }
+      }, _callee11);
+    }));
+
+    return function (_x12, _x13, _x14) {
+      return _ref11.apply(this, arguments);
     };
   }();
   /**
@@ -142246,80 +142286,51 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.deleteRate =
   /*#__PURE__*/
   function () {
-    var _ref11 = asyncToGenerator_default()(
+    var _ref12 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee11(currencyKey, txParams) {
-      return regenerator_default.a.wrap(function _callee11$(_context11) {
+    regenerator_default.a.mark(function _callee12(currencyKey, txParams) {
+      return regenerator_default.a.wrap(function _callee12$(_context12) {
         while (1) {
-          switch (_context11.prev = _context11.next) {
+          switch (_context12.prev = _context12.next) {
             case 0:
               txParams = txParams || {};
-              _context11.next = 3;
+              _context12.next = 3;
               return _this.contract.deleteRate(currencyKey, txParams);
 
             case 3:
-              return _context11.abrupt("return", _context11.sent);
+              return _context12.abrupt("return", _context12.sent);
 
             case 4:
             case "end":
-              return _context11.stop();
+              return _context12.stop();
           }
         }
-      }, _callee11);
+      }, _callee12);
     }));
 
-    return function (_x11, _x12) {
-      return _ref11.apply(this, arguments);
+    return function (_x15, _x16) {
+      return _ref12.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
+   * @param  {BigNumber}
+   * @returns bytes32
    **/
 
 
-  this.nominatedOwner =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee12() {
-    return regenerator_default.a.wrap(function _callee12$(_context12) {
-      while (1) {
-        switch (_context12.prev = _context12.next) {
-          case 0:
-            _context12.next = 2;
-            return _this.contract.nominatedOwner();
-
-          case 2:
-            return _context12.abrupt("return", _context12.sent);
-
-          case 3:
-          case "end":
-            return _context12.stop();
-        }
-      }
-    }, _callee12);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param sourceCurrencyKey {bytes32}
-   * @param sourceAmount {BigNumber}
-   * @param destinationCurrencyKey {bytes32}
-   * @returns BigNumber
-   **/
-
-  this.effectiveValue =
+  this.aggregatorKeys =
   /*#__PURE__*/
   function () {
     var _ref13 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee13(sourceCurrencyKey, sourceAmount, destinationCurrencyKey) {
+    regenerator_default.a.mark(function _callee13(uint256_1) {
       return regenerator_default.a.wrap(function _callee13$(_context13) {
         while (1) {
           switch (_context13.prev = _context13.next) {
             case 0:
               _context13.next = 2;
-              return _this.contract.effectiveValue(sourceCurrencyKey, sourceAmount, destinationCurrencyKey);
+              return _this.contract.aggregatorKeys(uint256_1);
 
             case 2:
               return _context13.abrupt("return", _context13.sent);
@@ -142332,8 +142343,107 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee13);
     }));
 
-    return function (_x13, _x14, _x15) {
+    return function (_x17) {
       return _ref13.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+
+  this.nominatedOwner =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee14() {
+    return regenerator_default.a.wrap(function _callee14$(_context14) {
+      while (1) {
+        switch (_context14.prev = _context14.next) {
+          case 0:
+            _context14.next = 2;
+            return _this.contract.nominatedOwner();
+
+          case 2:
+            return _context14.abrupt("return", _context14.sent);
+
+          case 3:
+          case "end":
+            return _context14.stop();
+        }
+      }
+    }, _callee14);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param sourceCurrencyKey {bytes32}
+   * @param sourceAmount {BigNumber}
+   * @param destinationCurrencyKey {bytes32}
+   * @returns BigNumber
+   **/
+
+  this.effectiveValue =
+  /*#__PURE__*/
+  function () {
+    var _ref15 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee15(sourceCurrencyKey, sourceAmount, destinationCurrencyKey) {
+      return regenerator_default.a.wrap(function _callee15$(_context15) {
+        while (1) {
+          switch (_context15.prev = _context15.next) {
+            case 0:
+              _context15.next = 2;
+              return _this.contract.effectiveValue(sourceCurrencyKey, sourceAmount, destinationCurrencyKey);
+
+            case 2:
+              return _context15.abrupt("return", _context15.sent);
+
+            case 3:
+            case "end":
+              return _context15.stop();
+          }
+        }
+      }, _callee15);
+    }));
+
+    return function (_x18, _x19, _x20) {
+      return _ref15.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {bytes32}
+   * @returns String<EthAddress>
+   **/
+
+
+  this.aggregators =
+  /*#__PURE__*/
+  function () {
+    var _ref16 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee16(bytes32_1) {
+      return regenerator_default.a.wrap(function _callee16$(_context16) {
+        while (1) {
+          switch (_context16.prev = _context16.next) {
+            case 0:
+              _context16.next = 2;
+              return _this.contract.aggregators(bytes32_1);
+
+            case 2:
+              return _context16.abrupt("return", _context16.sent);
+
+            case 3:
+            case "end":
+              return _context16.stop();
+          }
+        }
+      }, _callee16);
+    }));
+
+    return function (_x21) {
+      return _ref16.apply(this, arguments);
     };
   }();
   /**
@@ -142346,29 +142456,29 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.inversePricing =
   /*#__PURE__*/
   function () {
-    var _ref14 = asyncToGenerator_default()(
+    var _ref17 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee14(bytes32_1) {
-      return regenerator_default.a.wrap(function _callee14$(_context14) {
+    regenerator_default.a.mark(function _callee17(bytes32_1) {
+      return regenerator_default.a.wrap(function _callee17$(_context17) {
         while (1) {
-          switch (_context14.prev = _context14.next) {
+          switch (_context17.prev = _context17.next) {
             case 0:
-              _context14.next = 2;
+              _context17.next = 2;
               return _this.contract.inversePricing(bytes32_1);
 
             case 2:
-              return _context14.abrupt("return", _context14.sent);
+              return _context17.abrupt("return", _context17.sent);
 
             case 3:
             case "end":
-              return _context14.stop();
+              return _context17.stop();
           }
         }
-      }, _callee14);
+      }, _callee17);
     }));
 
-    return function (_x16) {
-      return _ref14.apply(this, arguments);
+    return function (_x22) {
+      return _ref17.apply(this, arguments);
     };
   }();
   /**
@@ -142381,30 +142491,30 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.acceptOwnership =
   /*#__PURE__*/
   function () {
-    var _ref15 = asyncToGenerator_default()(
+    var _ref18 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee15(txParams) {
-      return regenerator_default.a.wrap(function _callee15$(_context15) {
+    regenerator_default.a.mark(function _callee18(txParams) {
+      return regenerator_default.a.wrap(function _callee18$(_context18) {
         while (1) {
-          switch (_context15.prev = _context15.next) {
+          switch (_context18.prev = _context18.next) {
             case 0:
               txParams = txParams || {};
-              _context15.next = 3;
+              _context18.next = 3;
               return _this.contract.acceptOwnership(txParams);
 
             case 3:
-              return _context15.abrupt("return", _context15.sent);
+              return _context18.abrupt("return", _context18.sent);
 
             case 4:
             case "end":
-              return _context15.stop();
+              return _context18.stop();
           }
         }
-      }, _callee15);
+      }, _callee18);
     }));
 
-    return function (_x17) {
-      return _ref15.apply(this, arguments);
+    return function (_x23) {
+      return _ref18.apply(this, arguments);
     };
   }();
   /**
@@ -142418,30 +142528,30 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.setRateStalePeriod =
   /*#__PURE__*/
   function () {
-    var _ref16 = asyncToGenerator_default()(
+    var _ref19 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee16(_time, txParams) {
-      return regenerator_default.a.wrap(function _callee16$(_context16) {
+    regenerator_default.a.mark(function _callee19(_time, txParams) {
+      return regenerator_default.a.wrap(function _callee19$(_context19) {
         while (1) {
-          switch (_context16.prev = _context16.next) {
+          switch (_context19.prev = _context19.next) {
             case 0:
               txParams = txParams || {};
-              _context16.next = 3;
+              _context19.next = 3;
               return _this.contract.setRateStalePeriod(_time, txParams);
 
             case 3:
-              return _context16.abrupt("return", _context16.sent);
+              return _context19.abrupt("return", _context19.sent);
 
             case 4:
             case "end":
-              return _context16.stop();
+              return _context19.stop();
           }
         }
-      }, _callee16);
+      }, _callee19);
     }));
 
-    return function (_x18, _x19) {
-      return _ref16.apply(this, arguments);
+    return function (_x24, _x25) {
+      return _ref19.apply(this, arguments);
     };
   }();
   /**
@@ -142455,30 +142565,30 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.setOracle =
   /*#__PURE__*/
   function () {
-    var _ref17 = asyncToGenerator_default()(
+    var _ref20 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee17(_oracle, txParams) {
-      return regenerator_default.a.wrap(function _callee17$(_context17) {
+    regenerator_default.a.mark(function _callee20(_oracle, txParams) {
+      return regenerator_default.a.wrap(function _callee20$(_context20) {
         while (1) {
-          switch (_context17.prev = _context17.next) {
+          switch (_context20.prev = _context20.next) {
             case 0:
               txParams = txParams || {};
-              _context17.next = 3;
+              _context20.next = 3;
               return _this.contract.setOracle(_oracle, txParams);
 
             case 3:
-              return _context17.abrupt("return", _context17.sent);
+              return _context20.abrupt("return", _context20.sent);
 
             case 4:
             case "end":
-              return _context17.stop();
+              return _context20.stop();
           }
         }
-      }, _callee17);
+      }, _callee20);
     }));
 
-    return function (_x20, _x21) {
-      return _ref17.apply(this, arguments);
+    return function (_x26, _x27) {
+      return _ref20.apply(this, arguments);
     };
   }();
   /**
@@ -142491,23 +142601,23 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee18() {
-    return regenerator_default.a.wrap(function _callee18$(_context18) {
+  regenerator_default.a.mark(function _callee21() {
+    return regenerator_default.a.wrap(function _callee21$(_context21) {
       while (1) {
-        switch (_context18.prev = _context18.next) {
+        switch (_context21.prev = _context21.next) {
           case 0:
-            _context18.next = 2;
+            _context21.next = 2;
             return _this.contract.oracle();
 
           case 2:
-            return _context18.abrupt("return", _context18.sent);
+            return _context21.abrupt("return", _context21.sent);
 
           case 3:
           case "end":
-            return _context18.stop();
+            return _context21.stop();
         }
       }
-    }, _callee18);
+    }, _callee21);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -142518,29 +142628,29 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.isXDRParticipant =
   /*#__PURE__*/
   function () {
-    var _ref19 = asyncToGenerator_default()(
+    var _ref22 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee19(bytes32_1) {
-      return regenerator_default.a.wrap(function _callee19$(_context19) {
+    regenerator_default.a.mark(function _callee22(bytes32_1) {
+      return regenerator_default.a.wrap(function _callee22$(_context22) {
         while (1) {
-          switch (_context19.prev = _context19.next) {
+          switch (_context22.prev = _context22.next) {
             case 0:
-              _context19.next = 2;
+              _context22.next = 2;
               return _this.contract.isXDRParticipant(bytes32_1);
 
             case 2:
-              return _context19.abrupt("return", _context19.sent);
+              return _context22.abrupt("return", _context22.sent);
 
             case 3:
             case "end":
-              return _context19.stop();
+              return _context22.stop();
           }
         }
-      }, _callee19);
+      }, _callee22);
     }));
 
-    return function (_x22) {
-      return _ref19.apply(this, arguments);
+    return function (_x28) {
+      return _ref22.apply(this, arguments);
     };
   }();
   /**
@@ -142553,23 +142663,23 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee20() {
-    return regenerator_default.a.wrap(function _callee20$(_context20) {
+  regenerator_default.a.mark(function _callee23() {
+    return regenerator_default.a.wrap(function _callee23$(_context23) {
       while (1) {
-        switch (_context20.prev = _context20.next) {
+        switch (_context23.prev = _context23.next) {
           case 0:
-            _context20.next = 2;
+            _context23.next = 2;
             return _this.contract.owner();
 
           case 2:
-            return _context20.abrupt("return", _context20.sent);
+            return _context23.abrupt("return", _context23.sent);
 
           case 3:
           case "end":
-            return _context20.stop();
+            return _context23.stop();
         }
       }
-    }, _callee20);
+    }, _callee23);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -142580,30 +142690,30 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.selfDestruct =
   /*#__PURE__*/
   function () {
-    var _ref21 = asyncToGenerator_default()(
+    var _ref24 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee21(txParams) {
-      return regenerator_default.a.wrap(function _callee21$(_context21) {
+    regenerator_default.a.mark(function _callee24(txParams) {
+      return regenerator_default.a.wrap(function _callee24$(_context24) {
         while (1) {
-          switch (_context21.prev = _context21.next) {
+          switch (_context24.prev = _context24.next) {
             case 0:
               txParams = txParams || {};
-              _context21.next = 3;
+              _context24.next = 3;
               return _this.contract.selfDestruct(txParams);
 
             case 3:
-              return _context21.abrupt("return", _context21.sent);
+              return _context24.abrupt("return", _context24.sent);
 
             case 4:
             case "end":
-              return _context21.stop();
+              return _context24.stop();
           }
         }
-      }, _callee21);
+      }, _callee24);
     }));
 
-    return function (_x23) {
-      return _ref21.apply(this, arguments);
+    return function (_x29) {
+      return _ref24.apply(this, arguments);
     };
   }();
   /**
@@ -142616,23 +142726,23 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee22() {
-    return regenerator_default.a.wrap(function _callee22$(_context22) {
+  regenerator_default.a.mark(function _callee25() {
+    return regenerator_default.a.wrap(function _callee25$(_context25) {
       while (1) {
-        switch (_context22.prev = _context22.next) {
+        switch (_context25.prev = _context25.next) {
           case 0:
-            _context22.next = 2;
+            _context25.next = 2;
             return _this.contract.SELFDESTRUCT_DELAY();
 
           case 2:
-            return _context22.abrupt("return", _context22.sent);
+            return _context25.abrupt("return", _context25.sent);
 
           case 3:
           case "end":
-            return _context22.stop();
+            return _context25.stop();
         }
       }
-    }, _callee22);
+    }, _callee25);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -142643,29 +142753,29 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.xdrParticipants =
   /*#__PURE__*/
   function () {
-    var _ref23 = asyncToGenerator_default()(
+    var _ref26 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee23(uint256_1) {
-      return regenerator_default.a.wrap(function _callee23$(_context23) {
+    regenerator_default.a.mark(function _callee26(uint256_1) {
+      return regenerator_default.a.wrap(function _callee26$(_context26) {
         while (1) {
-          switch (_context23.prev = _context23.next) {
+          switch (_context26.prev = _context26.next) {
             case 0:
-              _context23.next = 2;
+              _context26.next = 2;
               return _this.contract.xdrParticipants(uint256_1);
 
             case 2:
-              return _context23.abrupt("return", _context23.sent);
+              return _context26.abrupt("return", _context26.sent);
 
             case 3:
             case "end":
-              return _context23.stop();
+              return _context26.stop();
           }
         }
-      }, _callee23);
+      }, _callee26);
     }));
 
-    return function (_x24) {
-      return _ref23.apply(this, arguments);
+    return function (_x30) {
+      return _ref26.apply(this, arguments);
     };
   }();
   /**
@@ -142678,29 +142788,29 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.rateForCurrency =
   /*#__PURE__*/
   function () {
-    var _ref24 = asyncToGenerator_default()(
+    var _ref27 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee24(currencyKey) {
-      return regenerator_default.a.wrap(function _callee24$(_context24) {
+    regenerator_default.a.mark(function _callee27(currencyKey) {
+      return regenerator_default.a.wrap(function _callee27$(_context27) {
         while (1) {
-          switch (_context24.prev = _context24.next) {
+          switch (_context27.prev = _context27.next) {
             case 0:
-              _context24.next = 2;
+              _context27.next = 2;
               return _this.contract.rateForCurrency(currencyKey);
 
             case 2:
-              return _context24.abrupt("return", _context24.sent);
+              return _context27.abrupt("return", _context27.sent);
 
             case 3:
             case "end":
-              return _context24.stop();
+              return _context27.stop();
           }
         }
-      }, _callee24);
+      }, _callee27);
     }));
 
-    return function (_x25) {
-      return _ref24.apply(this, arguments);
+    return function (_x31) {
+      return _ref27.apply(this, arguments);
     };
   }();
   /**
@@ -142713,29 +142823,29 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.rateIsFrozen =
   /*#__PURE__*/
   function () {
-    var _ref25 = asyncToGenerator_default()(
+    var _ref28 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee25(currencyKey) {
-      return regenerator_default.a.wrap(function _callee25$(_context25) {
+    regenerator_default.a.mark(function _callee28(currencyKey) {
+      return regenerator_default.a.wrap(function _callee28$(_context28) {
         while (1) {
-          switch (_context25.prev = _context25.next) {
+          switch (_context28.prev = _context28.next) {
             case 0:
-              _context25.next = 2;
+              _context28.next = 2;
               return _this.contract.rateIsFrozen(currencyKey);
 
             case 2:
-              return _context25.abrupt("return", _context25.sent);
+              return _context28.abrupt("return", _context28.sent);
 
             case 3:
             case "end":
-              return _context25.stop();
+              return _context28.stop();
           }
         }
-      }, _callee25);
+      }, _callee28);
     }));
 
-    return function (_x26) {
-      return _ref25.apply(this, arguments);
+    return function (_x32) {
+      return _ref28.apply(this, arguments);
     };
   }();
   /**
@@ -142754,114 +142864,16 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.setInversePricing =
   /*#__PURE__*/
   function () {
-    var _ref26 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee26(currencyKey, entryPoint, upperLimit, lowerLimit, freeze, freezeAtUpperLimit, txParams) {
-      return regenerator_default.a.wrap(function _callee26$(_context26) {
-        while (1) {
-          switch (_context26.prev = _context26.next) {
-            case 0:
-              txParams = txParams || {};
-              _context26.next = 3;
-              return _this.contract.setInversePricing(currencyKey, entryPoint, upperLimit, lowerLimit, freeze, freezeAtUpperLimit, txParams);
-
-            case 3:
-              return _context26.abrupt("return", _context26.sent);
-
-            case 4:
-            case "end":
-              return _context26.stop();
-          }
-        }
-      }, _callee26);
-    }));
-
-    return function (_x27, _x28, _x29, _x30, _x31, _x32, _x33) {
-      return _ref26.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-
-  this.selfDestructInitiated =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee27() {
-    return regenerator_default.a.wrap(function _callee27$(_context27) {
-      while (1) {
-        switch (_context27.prev = _context27.next) {
-          case 0:
-            _context27.next = 2;
-            return _this.contract.selfDestructInitiated();
-
-          case 2:
-            return _context27.abrupt("return", _context27.sent);
-
-          case 3:
-          case "end":
-            return _context27.stop();
-        }
-      }
-    }, _callee27);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param currencyKeys {bytes32[]}
-   * @returns Object
-   **/
-
-  this.ratesAndStaleForCurrencies =
-  /*#__PURE__*/
-  function () {
-    var _ref28 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee28(currencyKeys) {
-      return regenerator_default.a.wrap(function _callee28$(_context28) {
-        while (1) {
-          switch (_context28.prev = _context28.next) {
-            case 0:
-              _context28.next = 2;
-              return _this.contract.ratesAndStaleForCurrencies(currencyKeys);
-
-            case 2:
-              return _context28.abrupt("return", _context28.sent);
-
-            case 3:
-            case "end":
-              return _context28.stop();
-          }
-        }
-      }, _callee28);
-    }));
-
-    return function (_x34) {
-      return _ref28.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.initiateSelfDestruct =
-  /*#__PURE__*/
-  function () {
     var _ref29 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee29(txParams) {
+    regenerator_default.a.mark(function _callee29(currencyKey, entryPoint, upperLimit, lowerLimit, freeze, freezeAtUpperLimit, txParams) {
       return regenerator_default.a.wrap(function _callee29$(_context29) {
         while (1) {
           switch (_context29.prev = _context29.next) {
             case 0:
               txParams = txParams || {};
               _context29.next = 3;
-              return _this.contract.initiateSelfDestruct(txParams);
+              return _this.contract.setInversePricing(currencyKey, entryPoint, upperLimit, lowerLimit, freeze, freezeAtUpperLimit, txParams);
 
             case 3:
               return _context29.abrupt("return", _context29.sent);
@@ -142874,57 +142886,45 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee29);
     }));
 
-    return function (_x35) {
+    return function (_x33, _x34, _x35, _x36, _x37, _x38, _x39) {
       return _ref29.apply(this, arguments);
     };
   }();
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param currencyKeys {bytes32[]}
-   * @param newRates {uint256[]}
-   * @param timeSent {BigNumber}
-   * @param txParams {TxParams}
+   * Call (no gas consumed, doesn't require signer)
    * @returns boolean
    **/
 
 
-  this.updateRates =
+  this.selfDestructInitiated =
   /*#__PURE__*/
-  function () {
-    var _ref30 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee30(currencyKeys, newRates, timeSent, txParams) {
-      return regenerator_default.a.wrap(function _callee30$(_context30) {
-        while (1) {
-          switch (_context30.prev = _context30.next) {
-            case 0:
-              txParams = txParams || {};
-              _context30.next = 3;
-              return _this.contract.updateRates(currencyKeys, newRates, timeSent, txParams);
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee30() {
+    return regenerator_default.a.wrap(function _callee30$(_context30) {
+      while (1) {
+        switch (_context30.prev = _context30.next) {
+          case 0:
+            _context30.next = 2;
+            return _this.contract.selfDestructInitiated();
 
-            case 3:
-              return _context30.abrupt("return", _context30.sent);
+          case 2:
+            return _context30.abrupt("return", _context30.sent);
 
-            case 4:
-            case "end":
-              return _context30.stop();
-          }
+          case 3:
+          case "end":
+            return _context30.stop();
         }
-      }, _callee30);
-    }));
-
-    return function (_x36, _x37, _x38, _x39) {
-      return _ref30.apply(this, arguments);
-    };
-  }();
+      }
+    }, _callee30);
+  }));
   /**
    * Call (no gas consumed, doesn't require signer)
    * @param currencyKeys {bytes32[]}
-   * @returns uint256[]
+   * @returns Object
    **/
 
-
-  this.ratesForCurrencies =
+  this.ratesAndStaleForCurrencies =
   /*#__PURE__*/
   function () {
     var _ref31 = asyncToGenerator_default()(
@@ -142935,7 +142935,7 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
           switch (_context31.prev = _context31.next) {
             case 0:
               _context31.next = 2;
-              return _this.contract.ratesForCurrencies(currencyKeys);
+              return _this.contract.ratesAndStaleForCurrencies(currencyKeys);
 
             case 2:
               return _context31.abrupt("return", _context31.sent);
@@ -142953,53 +142953,64 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
     };
   }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.selfDestructBeneficiary =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee32() {
-    return regenerator_default.a.wrap(function _callee32$(_context32) {
-      while (1) {
-        switch (_context32.prev = _context32.next) {
-          case 0:
-            _context32.next = 2;
-            return _this.contract.selfDestructBeneficiary();
-
-          case 2:
-            return _context32.abrupt("return", _context32.sent);
-
-          case 3:
-          case "end":
-            return _context32.stop();
-        }
-      }
-    }, _callee32);
-  }));
-  /**
    * Transaction (consumes gas, requires signer)
-   * @param currencyKey {bytes32}
    * @param txParams {TxParams}
   
    **/
 
-  this.removeInversePricing =
+
+  this.initiateSelfDestruct =
+  /*#__PURE__*/
+  function () {
+    var _ref32 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee32(txParams) {
+      return regenerator_default.a.wrap(function _callee32$(_context32) {
+        while (1) {
+          switch (_context32.prev = _context32.next) {
+            case 0:
+              txParams = txParams || {};
+              _context32.next = 3;
+              return _this.contract.initiateSelfDestruct(txParams);
+
+            case 3:
+              return _context32.abrupt("return", _context32.sent);
+
+            case 4:
+            case "end":
+              return _context32.stop();
+          }
+        }
+      }, _callee32);
+    }));
+
+    return function (_x41) {
+      return _ref32.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param currencyKeys {bytes32[]}
+   * @param newRates {uint256[]}
+   * @param timeSent {BigNumber}
+   * @param txParams {TxParams}
+   * @returns boolean
+   **/
+
+
+  this.updateRates =
   /*#__PURE__*/
   function () {
     var _ref33 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee33(currencyKey, txParams) {
+    regenerator_default.a.mark(function _callee33(currencyKeys, newRates, timeSent, txParams) {
       return regenerator_default.a.wrap(function _callee33$(_context33) {
         while (1) {
           switch (_context33.prev = _context33.next) {
             case 0:
               txParams = txParams || {};
               _context33.next = 3;
-              return _this.contract.removeInversePricing(currencyKey, txParams);
+              return _this.contract.updateRates(currencyKeys, newRates, timeSent, txParams);
 
             case 3:
               return _context33.abrupt("return", _context33.sent);
@@ -143012,29 +143023,29 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee33);
     }));
 
-    return function (_x41, _x42) {
+    return function (_x42, _x43, _x44, _x45) {
       return _ref33.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @param code {bytes32}
-   * @returns BigNumber
+   * @param currencyKeys {bytes32[]}
+   * @returns uint256[]
    **/
 
 
-  this.lastRateUpdateTimes =
+  this.ratesForCurrencies =
   /*#__PURE__*/
   function () {
     var _ref34 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee34(code) {
+    regenerator_default.a.mark(function _callee34(currencyKeys) {
       return regenerator_default.a.wrap(function _callee34$(_context34) {
         while (1) {
           switch (_context34.prev = _context34.next) {
             case 0:
               _context34.next = 2;
-              return _this.contract.lastRateUpdateTimes(code);
+              return _this.contract.ratesForCurrencies(currencyKeys);
 
             case 2:
               return _context34.abrupt("return", _context34.sent);
@@ -143047,8 +143058,107 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
       }, _callee34);
     }));
 
-    return function (_x43) {
+    return function (_x46) {
       return _ref34.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+
+  this.selfDestructBeneficiary =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee35() {
+    return regenerator_default.a.wrap(function _callee35$(_context35) {
+      while (1) {
+        switch (_context35.prev = _context35.next) {
+          case 0:
+            _context35.next = 2;
+            return _this.contract.selfDestructBeneficiary();
+
+          case 2:
+            return _context35.abrupt("return", _context35.sent);
+
+          case 3:
+          case "end":
+            return _context35.stop();
+        }
+      }
+    }, _callee35);
+  }));
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param currencyKey {bytes32}
+   * @param txParams {TxParams}
+  
+   **/
+
+  this.removeInversePricing =
+  /*#__PURE__*/
+  function () {
+    var _ref36 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee36(currencyKey, txParams) {
+      return regenerator_default.a.wrap(function _callee36$(_context36) {
+        while (1) {
+          switch (_context36.prev = _context36.next) {
+            case 0:
+              txParams = txParams || {};
+              _context36.next = 3;
+              return _this.contract.removeInversePricing(currencyKey, txParams);
+
+            case 3:
+              return _context36.abrupt("return", _context36.sent);
+
+            case 4:
+            case "end":
+              return _context36.stop();
+          }
+        }
+      }, _callee36);
+    }));
+
+    return function (_x47, _x48) {
+      return _ref36.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param code {bytes32}
+   * @returns BigNumber
+   **/
+
+
+  this.lastRateUpdateTimes =
+  /*#__PURE__*/
+  function () {
+    var _ref37 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee37(code) {
+      return regenerator_default.a.wrap(function _callee37$(_context37) {
+        while (1) {
+          switch (_context37.prev = _context37.next) {
+            case 0:
+              _context37.next = 2;
+              return _this.contract.lastRateUpdateTimes(code);
+
+            case 2:
+              return _context37.abrupt("return", _context37.sent);
+
+            case 3:
+            case "end":
+              return _context37.stop();
+          }
+        }
+      }, _callee37);
+    }));
+
+    return function (_x49) {
+      return _ref37.apply(this, arguments);
     };
   }();
   /**
@@ -143061,29 +143171,29 @@ function rinkeby_ExchangeRates_ExchangeRates(contractSettings) {
   this.rates =
   /*#__PURE__*/
   function () {
-    var _ref35 = asyncToGenerator_default()(
+    var _ref38 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee35(code) {
-      return regenerator_default.a.wrap(function _callee35$(_context35) {
+    regenerator_default.a.mark(function _callee38(code) {
+      return regenerator_default.a.wrap(function _callee38$(_context38) {
         while (1) {
-          switch (_context35.prev = _context35.next) {
+          switch (_context38.prev = _context38.next) {
             case 0:
-              _context35.next = 2;
+              _context38.next = 2;
               return _this.contract.rates(code);
 
             case 2:
-              return _context35.abrupt("return", _context35.sent);
+              return _context38.abrupt("return", _context38.sent);
 
             case 3:
             case "end":
-              return _context35.stop();
+              return _context38.stop();
           }
         }
-      }, _callee35);
+      }, _callee38);
     }));
 
-    return function (_x44) {
-      return _ref35.apply(this, arguments);
+    return function (_x50) {
+      return _ref38.apply(this, arguments);
     };
   }();
 }
