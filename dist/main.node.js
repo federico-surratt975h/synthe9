@@ -22042,7 +22042,7 @@ var RINKEBY_ADDRESSES = {
   SynthetixState: '0x244eD0655838f2f645fa4D80DBD0d445C7b06EB0',
   ProxySynthetix: '0x322A3346bf24363f451164d96A5b5cd5A7F4c337',
   TokenStateSynthetix: '0x8281E2edBbb6F430a80a5d0D745586bC35539995',
-  Synthetix: '0xA8C9a06d5619b3Ae4C43087E2Bd68fa2451b4603',
+  Synthetix: '0x4371B22790bC83bd26CcC21d0F11145663Fb1BB0',
   SynthetixEscrow: '0xAAE0b3F1D46E60ff80245a0d35d7e63AD1B13c52',
   TokenStateXDR: '0x30BD17c6f3F3023a726cacc14DA5237494cc9262',
   ProxyXDR: '0xfAf32D3Cbd053722eef019A148Fa5CE662743ad1',
@@ -22093,7 +22093,7 @@ var RINKEBY_ADDRESSES = {
   SynthiBNB: '0x302A11ef22A2485D15a3A9b460Fa4d87988b1D7E',
   RewardEscrow: '0x61E47229C3d0445d3Dd00359F1D4C14A67511c36',
   FeePoolState: '0x1B36b06119c43a54C74Cf52eA7C9d80f11ab7fD6',
-  SupplySchedule: '0xe6529d9A50b1C16B946ca0C928Be9D41e047788a',
+  SupplySchedule: '0x2E1644C4CD362184CebB864196D139Dd91bD9eee',
   DelegateApprovals: '0x04ac7508A04AE1e35592729F80D4B35C5f4E4286',
   FeePoolEternalStorage: '0x95fC3d4EDC923a79E10b52F957c1F3Dc637D8941',
   TokenStatesMKR: '0x40B3a914a63d096214Ce4C48d87E5864d67BCA3F',
@@ -22148,7 +22148,8 @@ var RINKEBY_ADDRESSES = {
   TokenStateiDEFI: '0x124E59a207775f85ebd52693c6f4B5fD05baDf47',
   ProxyiDEFI: '0x69AD82d83c1e11D27473339B8990A6b8C7B8194C',
   SynthiDEFI: '0x2b99Bd973530679553E1124cF8559fB4535FE7ff',
-  DappMaintenance: '0xE1F613a3ECCb331C8faB1E08e366BBc5E2b1B1b8'
+  DappMaintenance: '0xE1F613a3ECCb331C8faB1E08e366BBc5E2b1B1b8',
+  Math: '0xB72e28336B5176D4be07A6ac946204c060438277'
 };
 var KOVAN_ADDRESSES = {
   SynthetixAirdropper: '0x0da4be37F811a2Ce3138Bdaca65b6B23Eb85f0a4',
@@ -29829,60 +29830,7 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var rinkeby_Synth = (mainnet_Synth);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/Synthetix.js
-
-/* harmony default export */ var rinkeby_Synthetix = (mainnet_Synthetix);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixEscrow.js
-
-/* harmony default export */ var rinkeby_SynthetixEscrow = (SynthetixEscrow);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixState.js
-
-/* harmony default export */ var rinkeby_SynthetixState = (SynthetixState);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/RewardEscrow.js
-
-/* harmony default export */ var rinkeby_RewardEscrow = (RewardEscrow);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/DappMaintenance.js
-
-/* harmony default export */ var rinkeby_DappMaintenance = (ropsten_DappMaintenance);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/index.js
-
-
-
-
-
-
-
-
-
-
-/* harmony default export */ var rinkeby = ({
-  Depot: rinkeby_Depot,
-  EscrowChecker: rinkeby_EscrowChecker,
-  ExchangeRates: rinkeby_ExchangeRates,
-  FeePool: rinkeby_FeePool,
-  Synth: rinkeby_Synth,
-  Synthetix: rinkeby_Synthetix,
-  SynthetixEscrow: rinkeby_SynthetixEscrow,
-  SynthetixState: rinkeby_SynthetixState,
-  RewardEscrow: rinkeby_RewardEscrow,
-  DappMaintenance: rinkeby_DappMaintenance
-});
-// CONCATENATED MODULE: ./lib/abis/kovan/Depot.js
-
-/* harmony default export */ var kovan_Depot = (mainnet_Depot);
-// CONCATENATED MODULE: ./lib/abis/kovan/EscrowChecker.js
-
-/* harmony default export */ var kovan_EscrowChecker = (EscrowChecker);
-// CONCATENATED MODULE: ./lib/abis/kovan/ExchangeRates.js
-
-/* harmony default export */ var kovan_ExchangeRates = (rinkeby_ExchangeRates);
-// CONCATENATED MODULE: ./lib/abis/kovan/FeePool.js
-
-/* harmony default export */ var kovan_FeePool = (FeePool);
-// CONCATENATED MODULE: ./lib/abis/kovan/Synth.js
-
-/* harmony default export */ var kovan_Synth = (mainnet_Synth);
-// CONCATENATED MODULE: ./lib/abis/kovan/Synthetix.js
-/* harmony default export */ var kovan_Synthetix = ([{
+/* harmony default export */ var rinkeby_Synthetix = ([{
   constant: true,
   inputs: [],
   name: 'name',
@@ -31022,6 +30970,59 @@ var KOVAN_ADDRESSES = {
   type: 'event',
   signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
 }]);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixEscrow.js
+
+/* harmony default export */ var rinkeby_SynthetixEscrow = (SynthetixEscrow);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixState.js
+
+/* harmony default export */ var rinkeby_SynthetixState = (SynthetixState);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/RewardEscrow.js
+
+/* harmony default export */ var rinkeby_RewardEscrow = (RewardEscrow);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/DappMaintenance.js
+
+/* harmony default export */ var rinkeby_DappMaintenance = (ropsten_DappMaintenance);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/index.js
+
+
+
+
+
+
+
+
+
+
+/* harmony default export */ var rinkeby = ({
+  Depot: rinkeby_Depot,
+  EscrowChecker: rinkeby_EscrowChecker,
+  ExchangeRates: rinkeby_ExchangeRates,
+  FeePool: rinkeby_FeePool,
+  Synth: rinkeby_Synth,
+  Synthetix: rinkeby_Synthetix,
+  SynthetixEscrow: rinkeby_SynthetixEscrow,
+  SynthetixState: rinkeby_SynthetixState,
+  RewardEscrow: rinkeby_RewardEscrow,
+  DappMaintenance: rinkeby_DappMaintenance
+});
+// CONCATENATED MODULE: ./lib/abis/kovan/Depot.js
+
+/* harmony default export */ var kovan_Depot = (mainnet_Depot);
+// CONCATENATED MODULE: ./lib/abis/kovan/EscrowChecker.js
+
+/* harmony default export */ var kovan_EscrowChecker = (EscrowChecker);
+// CONCATENATED MODULE: ./lib/abis/kovan/ExchangeRates.js
+
+/* harmony default export */ var kovan_ExchangeRates = (rinkeby_ExchangeRates);
+// CONCATENATED MODULE: ./lib/abis/kovan/FeePool.js
+
+/* harmony default export */ var kovan_FeePool = (FeePool);
+// CONCATENATED MODULE: ./lib/abis/kovan/Synth.js
+
+/* harmony default export */ var kovan_Synth = (mainnet_Synth);
+// CONCATENATED MODULE: ./lib/abis/kovan/Synthetix.js
+
+/* harmony default export */ var kovan_Synthetix = (rinkeby_Synthetix);
 // CONCATENATED MODULE: ./lib/abis/kovan/SynthetixEscrow.js
 
 /* harmony default export */ var kovan_SynthetixEscrow = (SynthetixEscrow);
