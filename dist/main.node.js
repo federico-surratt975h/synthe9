@@ -21921,7 +21921,7 @@ var MAINNET_ADDRESSES = {
 };
 var ROPSTEN_ADDRESSES = {
   Depot: '0x85a02d90B62c454d69eE1F3660BA5c2135Da0cd2',
-  ExchangeRates: '0x43A2CB5098854e0f79bb026f97D4e55ed68d9701',
+  ExchangeRates: '0x227375576FCdcA1224d6747de24247Da12deC377',
   FeePool: '0x9a7a05BcaB3508B0CE6C17f796e4e6FDFa7f57ed',
   ProxyFeePool: '0x42456D7084eacF4083f1140d3229471bbA2949A8',
   ProxysAUD: '0x4BdDFda0E086983CD1fB400a62063aDDEBF2111B',
@@ -22038,7 +22038,7 @@ var ROPSTEN_ADDRESSES = {
 };
 var RINKEBY_ADDRESSES = {
   SafeDecimalMath: '0xFe9C9FDa0dD1a07356e7bB236f9224fa3AB5a587',
-  ExchangeRates: '0x8a1B336F7408ef0C253070fB7C9258dD89581587',
+  ExchangeRates: '0xf9AcB6583E9139FE1D36e9212d820c63fd129B19',
   ProxyFeePool: '0x09797E9E75999b9Cf2619E3397795800ce5E3E25',
   FeePool: '0x32a9aa87f5BfF48b5b4de597Fd86f103dDFA2C21',
   SynthetixState: '0x244eD0655838f2f645fa4D80DBD0d445C7b06EB0',
@@ -28249,1407 +28249,7 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var ropsten_EscrowChecker = (EscrowChecker);
 // CONCATENATED MODULE: ./lib/abis/ropsten/ExchangeRates.js
-
-/* harmony default export */ var ropsten_ExchangeRates = (ExchangeRates);
-// CONCATENATED MODULE: ./lib/abis/ropsten/FeePool.js
-
-/* harmony default export */ var ropsten_FeePool = (FeePool);
-// CONCATENATED MODULE: ./lib/abis/ropsten/Synth.js
-
-/* harmony default export */ var ropsten_Synth = (mainnet_Synth);
-// CONCATENATED MODULE: ./lib/abis/ropsten/Synthetix.js
-
-/* harmony default export */ var ropsten_Synthetix = (mainnet_Synthetix);
-// CONCATENATED MODULE: ./lib/abis/ropsten/SynthetixEscrow.js
-
-/* harmony default export */ var ropsten_SynthetixEscrow = (SynthetixEscrow);
-// CONCATENATED MODULE: ./lib/abis/ropsten/SynthetixState.js
-
-/* harmony default export */ var ropsten_SynthetixState = (SynthetixState);
-// CONCATENATED MODULE: ./lib/abis/ropsten/RewardEscrow.js
-
-/* harmony default export */ var ropsten_RewardEscrow = (RewardEscrow);
-// CONCATENATED MODULE: ./lib/abis/ropsten/DappMaintenance.js
-/* harmony default export */ var ropsten_DappMaintenance = ([{
-  constant: false,
-  inputs: [{
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'setMaintenanceModeMintr',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x106da3c7'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_owner',
-    type: 'address'
-  }],
-  name: 'nominateNewOwner',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1627540c'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'setMaintenanceModeAll',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1d008652'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'isPausedMintr',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x23809aeb'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'nominatedOwner',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x53a47bb7'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'acceptOwnership',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x79ba5097'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'owner',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8da5cb5b'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'isPausedSX',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x93c22125'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'setMaintenanceModeSX',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xee02f27c'
-}, {
-  inputs: [{
-    name: '_owner',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'constructor'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'MintrMaintenance',
-  type: 'event',
-  signature: '0xd09598e28a7718ba82fb46218709d72c779f4db50b7190590c3051e54505b497'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'SXMaintenance',
-  type: 'event',
-  signature: '0x5c1a8bee0278c3d0a78882d64b2152ae4cacfea1789f447025658aead92331c6'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerNominated',
-  type: 'event',
-  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'oldOwner',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerChanged',
-  type: 'event',
-  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
-}]);
-// CONCATENATED MODULE: ./lib/abis/ropsten/index.js
-
-
-
-
-
-
-
-
-
-
-/* harmony default export */ var ropsten = ({
-  Depot: ropsten_Depot,
-  EscrowChecker: ropsten_EscrowChecker,
-  ExchangeRates: ropsten_ExchangeRates,
-  FeePool: ropsten_FeePool,
-  Synth: ropsten_Synth,
-  Synthetix: ropsten_Synthetix,
-  SynthetixEscrow: ropsten_SynthetixEscrow,
-  SynthetixState: ropsten_SynthetixState,
-  RewardEscrow: ropsten_RewardEscrow,
-  DappMaintenance: ropsten_DappMaintenance
-});
-// CONCATENATED MODULE: ./lib/abis/rinkeby/Depot.js
-
-/* harmony default export */ var rinkeby_Depot = (mainnet_Depot);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/EscrowChecker.js
-
-/* harmony default export */ var rinkeby_EscrowChecker = (EscrowChecker);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/ExchangeRates.js
-
-/* harmony default export */ var rinkeby_ExchangeRates = (ExchangeRates);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/FeePool.js
-
-/* harmony default export */ var rinkeby_FeePool = (FeePool);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/Synth.js
-
-/* harmony default export */ var rinkeby_Synth = (mainnet_Synth);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/Synthetix.js
-/* harmony default export */ var rinkeby_Synthetix = ([{
-  constant: true,
-  inputs: [],
-  name: 'name',
-  outputs: [{
-    name: '',
-    type: 'string'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x06fdde03'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_gasPriceLimit',
-    type: 'uint256'
-  }],
-  name: 'setGasPriceLimit',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x09231602'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'spender',
-    type: 'address'
-  }, {
-    name: 'value',
-    type: 'uint256'
-  }],
-  name: 'approve',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x095ea7b3'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'removeSynth',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x0b887dae'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'mint',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1249c58b'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_integrationProxy',
-    type: 'address'
-  }],
-  name: 'setIntegrationProxy',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x131b0ae7'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_owner',
-    type: 'address'
-  }],
-  name: 'nominateNewOwner',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1627540c'
-}, {
-  constant: true,
-  inputs: [{
-    name: '',
-    type: 'address'
-  }],
-  name: 'synthsByAddress',
-  outputs: [{
-    name: '',
-    type: 'bytes32'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x16b2213f'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'initiationTime',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x17c70de4'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'totalSupply',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x18160ddd'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_feePool',
-    type: 'address'
-  }],
-  name: 'setFeePool',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x19db2228'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'sourceCurrencyKey',
-    type: 'bytes32'
-  }, {
-    name: 'destinationCurrencyKey',
-    type: 'bytes32'
-  }],
-  name: 'feeRateForExchange',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x1a5c6095'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_gasLimitOracle',
-    type: 'address'
-  }],
-  name: 'setGasLimitOracle',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1c8aa5fa'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_beneficiary',
-    type: 'address'
-  }],
-  name: 'setSelfDestructBeneficiary',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x20714f88'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'from',
-    type: 'address'
-  }, {
-    name: 'to',
-    type: 'address'
-  }, {
-    name: 'value',
-    type: 'uint256'
-  }],
-  name: 'transferFrom',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x23b872dd'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'amount',
-    type: 'uint256'
-  }],
-  name: 'burnSynths',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x295da87d'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'decimals',
-  outputs: [{
-    name: '',
-    type: 'uint8'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x313ce567'
-}, {
-  constant: true,
-  inputs: [{
-    name: '',
-    type: 'bytes32'
-  }],
-  name: 'synths',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x32608039'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'terminateSelfDestruct',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x3278c960'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'rewardsDistribution',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x3fc6df6e'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'exchangeRates',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x4ffcd9df'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'nominatedOwner',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x53a47bb7'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_exchangeRates',
-    type: 'address'
-  }],
-  name: 'setExchangeRates',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x56e44954'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'sourceCurrencyKey',
-    type: 'bytes32'
-  }, {
-    name: 'sourceAmount',
-    type: 'uint256'
-  }, {
-    name: 'destinationCurrencyKey',
-    type: 'bytes32'
-  }],
-  name: 'effectiveValue',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x654a60ac'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }],
-  name: 'transferableSynthetix',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x6ac0bf9c'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_givenGasPrice',
-    type: 'uint256'
-  }],
-  name: 'validateGasPrice',
-  outputs: [],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x6b4dff1f'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }],
-  name: 'balanceOf',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x70a08231'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'availableCurrencyKeys',
-  outputs: [{
-    name: '',
-    type: 'bytes32[]'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x72cb051f'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'acceptOwnership',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x79ba5097'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'issuer',
-    type: 'address'
-  }, {
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'remainingIssuableSynths',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8357ce36'
-}, {
-  constant: true,
-  inputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  name: 'availableSynths',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x835e119c'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'totalIssuedSynths',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x83d625d4'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'synth',
-    type: 'address'
-  }],
-  name: 'addSynth',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x849cf588'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'amount',
-    type: 'uint256'
-  }],
-  name: 'issueSynths',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x8a290014'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'owner',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8da5cb5b'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_exchangeEnabled',
-    type: 'bool'
-  }],
-  name: 'setExchangeEnabled',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x94524096'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'symbol',
-  outputs: [{
-    name: '',
-    type: 'string'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x95d89b41'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'gasPriceLimit',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x961a929c'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_proxy',
-    type: 'address'
-  }],
-  name: 'setProxy',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x97107d6d'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'selfDestruct',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x9cb8a26a'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'integrationProxy',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x9cbdaeb6'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_tokenState',
-    type: 'address'
-  }],
-  name: 'setTokenState',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x9f769807'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'issuer',
-    type: 'address'
-  }],
-  name: 'collateralisationRatio',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa311c7c2'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'rewardEscrow',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa430be6c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'SELFDESTRUCT_DELAY',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa461fc82'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'account',
-    type: 'address'
-  }],
-  name: 'collateral',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa5fdc5de'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'issuer',
-    type: 'address'
-  }, {
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'maxIssuableSynths',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa8913cdb'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'to',
-    type: 'address'
-  }, {
-    name: 'value',
-    type: 'uint256'
-  }],
-  name: 'transfer',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xa9059cbb'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'from',
-    type: 'address'
-  }, {
-    name: 'sourceCurrencyKey',
-    type: 'bytes32'
-  }, {
-    name: 'sourceAmount',
-    type: 'uint256'
-  }, {
-    name: 'destinationCurrencyKey',
-    type: 'bytes32'
-  }, {
-    name: 'destinationAddress',
-    type: 'address'
-  }],
-  name: 'synthInitiatedExchange',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xab3e337d'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'from',
-    type: 'address'
-  }, {
-    name: 'to',
-    type: 'address'
-  }, {
-    name: 'value',
-    type: 'uint256'
-  }, {
-    name: 'data',
-    type: 'bytes'
-  }],
-  name: 'transferFrom',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xab67aa58'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'feePool',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xae2e933b'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'issueMaxSynths',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xaf086c7e'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'selfDestructInitiated',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xb8225dec'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'sender',
-    type: 'address'
-  }],
-  name: 'setMessageSender',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xbc67f832'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'initiateSelfDestruct',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xbd32aa44'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'to',
-    type: 'address'
-  }, {
-    name: 'value',
-    type: 'uint256'
-  }, {
-    name: 'data',
-    type: 'bytes'
-  }],
-  name: 'transfer',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xbe45fd62'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'supplySchedule',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xc40dd66f'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'selfDestructBeneficiary',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xc58aaae6'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_protectionCircuitIsActivated',
-    type: 'bool'
-  }],
-  name: 'setProtectionCircuit',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xc9df6df5'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'issuer',
-    type: 'address'
-  }, {
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'debtBalanceOf',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xd37c4d8b'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'messageSender',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xd67bdd25'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'synthetixState',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xdbd4a422'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'availableSynthCount',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xdbf63340'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'owner',
-    type: 'address'
-  }, {
-    name: 'spender',
-    type: 'address'
-  }],
-  name: 'allowance',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xdd62ed3e'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'escrow',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe2fdcc17'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'tokenState',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe90dd9e2'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'proxy',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xec556889'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'sourceCurrencyKey',
-    type: 'bytes32'
-  }, {
-    name: 'sourceAmount',
-    type: 'uint256'
-  }, {
-    name: 'destinationCurrencyKey',
-    type: 'bytes32'
-  }],
-  name: 'exchange',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xee52a2f3'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'exchangeEnabled',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xf5343752'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'gasLimitOracle',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xfe7f7bc3'
-}, {
-  inputs: [{
-    name: '_proxy',
-    type: 'address'
-  }, {
-    name: '_tokenState',
-    type: 'address'
-  }, {
-    name: '_synthetixState',
-    type: 'address'
-  }, {
-    name: '_owner',
-    type: 'address'
-  }, {
-    name: '_exchangeRates',
-    type: 'address'
-  }, {
-    name: '_feePool',
-    type: 'address'
-  }, {
-    name: '_supplySchedule',
-    type: 'address'
-  }, {
-    name: '_rewardEscrow',
-    type: 'address'
-  }, {
-    name: '_escrow',
-    type: 'address'
-  }, {
-    name: '_rewardsDistribution',
-    type: 'address'
-  }, {
-    name: '_totalSupply',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'constructor',
-  signature: 'constructor'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'fromCurrencyKey',
-    type: 'bytes32'
-  }, {
-    indexed: false,
-    name: 'fromAmount',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'toCurrencyKey',
-    type: 'bytes32'
-  }, {
-    indexed: false,
-    name: 'toAmount',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'toAddress',
-    type: 'address'
-  }],
-  name: 'SynthExchange',
-  type: 'event',
-  signature: '0x65b6972c94204d84cffd3a95615743e31270f04fdf251f3dccc705cfbad44776'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    name: 'from',
-    type: 'address'
-  }, {
-    indexed: true,
-    name: 'to',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'value',
-    type: 'uint256'
-  }],
-  name: 'Transfer',
-  type: 'event',
-  signature: '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    name: 'owner',
-    type: 'address'
-  }, {
-    indexed: true,
-    name: 'spender',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'value',
-    type: 'uint256'
-  }],
-  name: 'Approval',
-  type: 'event',
-  signature: '0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newTokenState',
-    type: 'address'
-  }],
-  name: 'TokenStateUpdated',
-  type: 'event',
-  signature: '0xa538c4dcfe9fb148efee2952bafe34982d2d07d5fbb38ae5b44abf659a46bfd8'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'proxyAddress',
-    type: 'address'
-  }],
-  name: 'ProxyUpdated',
-  type: 'event',
-  signature: '0xfc80377ca9c49cc11ae6982f390a42db976d5530af7c43889264b13fbbd7c57e'
-}, {
-  anonymous: false,
-  inputs: [],
-  name: 'SelfDestructTerminated',
-  type: 'event',
-  signature: '0x6adcc7125002935e0aa31697538ebbd65cfddf20431eb6ecdcfc3e238bfd082c'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'beneficiary',
-    type: 'address'
-  }],
-  name: 'SelfDestructed',
-  type: 'event',
-  signature: '0x8a09e1677ced846cb537dc2b172043bd05a1a81ad7e0033a7ef8ba762df990b7'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'selfDestructDelay',
-    type: 'uint256'
-  }],
-  name: 'SelfDestructInitiated',
-  type: 'event',
-  signature: '0xcbd94ca75b8dc45c9d80c77e851670e78843c0d75180cb81db3e2158228fa9a6'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newBeneficiary',
-    type: 'address'
-  }],
-  name: 'SelfDestructBeneficiaryUpdated',
-  type: 'event',
-  signature: '0xd5da63a0b864b315bc04128dedbc93888c8529ee6cf47ce664dc204339228c53'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerNominated',
-  type: 'event',
-  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'oldOwner',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerChanged',
-  type: 'event',
-  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
-}]);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixEscrow.js
-
-/* harmony default export */ var rinkeby_SynthetixEscrow = (SynthetixEscrow);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixState.js
-
-/* harmony default export */ var rinkeby_SynthetixState = (SynthetixState);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/RewardEscrow.js
-
-/* harmony default export */ var rinkeby_RewardEscrow = (RewardEscrow);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/DappMaintenance.js
-
-/* harmony default export */ var rinkeby_DappMaintenance = (ropsten_DappMaintenance);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/index.js
-
-
-
-
-
-
-
-
-
-
-/* harmony default export */ var rinkeby = ({
-  Depot: rinkeby_Depot,
-  EscrowChecker: rinkeby_EscrowChecker,
-  ExchangeRates: rinkeby_ExchangeRates,
-  FeePool: rinkeby_FeePool,
-  Synth: rinkeby_Synth,
-  Synthetix: rinkeby_Synthetix,
-  SynthetixEscrow: rinkeby_SynthetixEscrow,
-  SynthetixState: rinkeby_SynthetixState,
-  RewardEscrow: rinkeby_RewardEscrow,
-  DappMaintenance: rinkeby_DappMaintenance
-});
-// CONCATENATED MODULE: ./lib/abis/kovan/Depot.js
-
-/* harmony default export */ var kovan_Depot = (mainnet_Depot);
-// CONCATENATED MODULE: ./lib/abis/kovan/EscrowChecker.js
-
-/* harmony default export */ var kovan_EscrowChecker = (EscrowChecker);
-// CONCATENATED MODULE: ./lib/abis/kovan/ExchangeRates.js
-/* harmony default export */ var kovan_ExchangeRates = ([{
+/* harmony default export */ var ropsten_ExchangeRates = ([{
   constant: true,
   inputs: [{
     name: 'currencyKey',
@@ -30369,6 +28969,268 @@ var KOVAN_ADDRESSES = {
   type: 'event',
   signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
 }]);
+// CONCATENATED MODULE: ./lib/abis/ropsten/FeePool.js
+
+/* harmony default export */ var ropsten_FeePool = (FeePool);
+// CONCATENATED MODULE: ./lib/abis/ropsten/Synth.js
+
+/* harmony default export */ var ropsten_Synth = (mainnet_Synth);
+// CONCATENATED MODULE: ./lib/abis/ropsten/Synthetix.js
+
+/* harmony default export */ var ropsten_Synthetix = (mainnet_Synthetix);
+// CONCATENATED MODULE: ./lib/abis/ropsten/SynthetixEscrow.js
+
+/* harmony default export */ var ropsten_SynthetixEscrow = (SynthetixEscrow);
+// CONCATENATED MODULE: ./lib/abis/ropsten/SynthetixState.js
+
+/* harmony default export */ var ropsten_SynthetixState = (SynthetixState);
+// CONCATENATED MODULE: ./lib/abis/ropsten/RewardEscrow.js
+
+/* harmony default export */ var ropsten_RewardEscrow = (RewardEscrow);
+// CONCATENATED MODULE: ./lib/abis/ropsten/DappMaintenance.js
+/* harmony default export */ var ropsten_DappMaintenance = ([{
+  constant: false,
+  inputs: [{
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'setMaintenanceModeMintr',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x106da3c7'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_owner',
+    type: 'address'
+  }],
+  name: 'nominateNewOwner',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1627540c'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'setMaintenanceModeAll',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1d008652'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'isPausedMintr',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x23809aeb'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'nominatedOwner',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x53a47bb7'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'acceptOwnership',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x79ba5097'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'owner',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8da5cb5b'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'isPausedSX',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x93c22125'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'setMaintenanceModeSX',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xee02f27c'
+}, {
+  inputs: [{
+    name: '_owner',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'constructor'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'MintrMaintenance',
+  type: 'event',
+  signature: '0xd09598e28a7718ba82fb46218709d72c779f4db50b7190590c3051e54505b497'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'SXMaintenance',
+  type: 'event',
+  signature: '0x5c1a8bee0278c3d0a78882d64b2152ae4cacfea1789f447025658aead92331c6'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerNominated',
+  type: 'event',
+  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'oldOwner',
+    type: 'address'
+  }, {
+    indexed: false,
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerChanged',
+  type: 'event',
+  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
+}]);
+// CONCATENATED MODULE: ./lib/abis/ropsten/index.js
+
+
+
+
+
+
+
+
+
+
+/* harmony default export */ var ropsten = ({
+  Depot: ropsten_Depot,
+  EscrowChecker: ropsten_EscrowChecker,
+  ExchangeRates: ropsten_ExchangeRates,
+  FeePool: ropsten_FeePool,
+  Synth: ropsten_Synth,
+  Synthetix: ropsten_Synthetix,
+  SynthetixEscrow: ropsten_SynthetixEscrow,
+  SynthetixState: ropsten_SynthetixState,
+  RewardEscrow: ropsten_RewardEscrow,
+  DappMaintenance: ropsten_DappMaintenance
+});
+// CONCATENATED MODULE: ./lib/abis/rinkeby/Depot.js
+
+/* harmony default export */ var rinkeby_Depot = (mainnet_Depot);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/EscrowChecker.js
+
+/* harmony default export */ var rinkeby_EscrowChecker = (EscrowChecker);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/ExchangeRates.js
+
+/* harmony default export */ var rinkeby_ExchangeRates = (ropsten_ExchangeRates);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/FeePool.js
+
+/* harmony default export */ var rinkeby_FeePool = (FeePool);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/Synth.js
+
+/* harmony default export */ var rinkeby_Synth = (mainnet_Synth);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/Synthetix.js
+
+/* harmony default export */ var rinkeby_Synthetix = (mainnet_Synthetix);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixEscrow.js
+
+/* harmony default export */ var rinkeby_SynthetixEscrow = (SynthetixEscrow);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixState.js
+
+/* harmony default export */ var rinkeby_SynthetixState = (SynthetixState);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/RewardEscrow.js
+
+/* harmony default export */ var rinkeby_RewardEscrow = (RewardEscrow);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/DappMaintenance.js
+
+/* harmony default export */ var rinkeby_DappMaintenance = (ropsten_DappMaintenance);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/index.js
+
+
+
+
+
+
+
+
+
+
+/* harmony default export */ var rinkeby = ({
+  Depot: rinkeby_Depot,
+  EscrowChecker: rinkeby_EscrowChecker,
+  ExchangeRates: rinkeby_ExchangeRates,
+  FeePool: rinkeby_FeePool,
+  Synth: rinkeby_Synth,
+  Synthetix: rinkeby_Synthetix,
+  SynthetixEscrow: rinkeby_SynthetixEscrow,
+  SynthetixState: rinkeby_SynthetixState,
+  RewardEscrow: rinkeby_RewardEscrow,
+  DappMaintenance: rinkeby_DappMaintenance
+});
+// CONCATENATED MODULE: ./lib/abis/kovan/Depot.js
+
+/* harmony default export */ var kovan_Depot = (mainnet_Depot);
+// CONCATENATED MODULE: ./lib/abis/kovan/EscrowChecker.js
+
+/* harmony default export */ var kovan_EscrowChecker = (EscrowChecker);
+// CONCATENATED MODULE: ./lib/abis/kovan/ExchangeRates.js
+
+/* harmony default export */ var kovan_ExchangeRates = (ropsten_ExchangeRates);
 // CONCATENATED MODULE: ./lib/abis/kovan/FeePool.js
 
 /* harmony default export */ var kovan_FeePool = (FeePool);
