@@ -22162,7 +22162,7 @@ var RINKEBY_ADDRESSES = {
 var KOVAN_ADDRESSES = {
   SynthetixAirdropper: '0x0da4be37F811a2Ce3138Bdaca65b6B23Eb85f0a4',
   EscrowChecker: '0xF778Ec504245EfE1eA010C5C3E50b6F5f5E117da',
-  Depot: '0x8F058332CdE72FEb4E062aAB521C5659A36E88b2',
+  Depot: '0xF92e70301E26AaDeCCEc5016b7D0167DAF416d72',
   ExchangeRates: '0x29A74bBDFd3eBAE39BFF917AAF4dAE8D3d505cf0',
   FeePool: '0x39572Cad6090fc0D8908Ad90e186B002842Efc90',
   ProxyFeePool: '0xc43b833F93C3896472dED3EfF73311f571e38742',
@@ -22177,18 +22177,18 @@ var KOVAN_ADDRESSES = {
   ProxysXAU: '0xbc62e250AD0e6759FC104f09C4a7F8b83129346f',
   ProxySynthetix: '0x22f1ba6dB6ca0A065e1b7EAe6FC22b7E675310EF',
   SafeDecimalMath: '0x1A60E2E2A8BE0BC2B6381dd31Fd3fD5F9A28dE4c',
-  Synthetix: '0xBF67A53d64987Eab7Bc2E2eE789Ba36D34710DF0',
+  Synthetix: '0x7339019DC0C6d6B14bD66E662dbA66F3068Dea7a',
   SynthetixEscrow: '0x548c18a49a66Ad1238e17824C18B0b9Be35fB604',
   SynthetixState: '0xAfcBC491B67c01B40f6c077EF53488876a0a0D6E',
-  SynthsAUD: '0x8fF233767A9e971ADBd7f8A01B49Bade49e1df54',
-  SynthsBTC: '0x7FC11a680A2c972d00B511bdf07D54815E7C3C99',
-  SynthsCHF: '0x1BC6e2bAfA7d72404Bf584FBC763116435a74792',
-  SynthsEUR: '0x2E05c9b908b392c0db0a4a93bdEbEbc3365fBFd8',
-  SynthsGBP: '0x15d2e6F7e504e82D55BeF4D8C85bD4331151e15B',
-  SynthsJPY: '0x5830147F8dc7c0384bDA52b056C39F851CBc512D',
-  SynthsUSD: '0xC122897dc0F276da46C2824881b3D0e7d6e3bBac',
-  SynthsXAG: '0x0d102770fE3319c5c7eBa32B65fe2C2757B0713c',
-  SynthsXAU: '0x8F399067c23572444A737D1Dc9798415a9f7f2A3',
+  SynthsAUD: '0x6f11DA312c04f6EF822c8083aB51391D40734B08',
+  SynthsBTC: '0xb85BCf6B4c380433FC16227eB10b536D5D71aBdC',
+  SynthsCHF: '0x37Df8832a8aEef0cfFEDF8Fe0660C47CD720c872',
+  SynthsEUR: '0xCd64B6D8eE3eB3B9149adEB25B1067ce6e4aE228',
+  SynthsGBP: '0x0ff1B2FDA0b6eF2D16014dc01d9E52C9cDE0f010',
+  SynthsJPY: '0xCDB75d01ee35534620FCac3c09B205a612e3ac4d',
+  SynthsUSD: '0xc1EeC0fE3Ba7f7ca1620Ccb349C5537fAcbe8ccA',
+  SynthsXAG: '0x5cbA2F4Be0BD782280Ef46A8298592e63d026053',
+  SynthsXAU: '0x40495EdA979BBA6f9989620F570275032967d9F2',
   TokenStatesAUD: '0xDDEfe42790f2dEC7b0C37D4399884eFceA5361b1',
   TokenStatesBTC: '0x029E1687c7BB8ead5Ab02DB390eB82b87b2D54a2',
   TokenStatesCHF: '0xEf58E3aC7F34649B640fb04188642B5e062Fa3Be',
@@ -22201,19 +22201,19 @@ var KOVAN_ADDRESSES = {
   TokenStateSynthetix: '0x46824bFAaFd049fB0Af9a45159A88e595Bbbb9f7',
   TokenStatesETH: '0xFbB6526ed92DA8915d4843a86166020d0B7bAAd0',
   ProxysETH: '0x54c4B5cb58C880DD1734123c8b588e49eDf442Fb',
-  SynthsETH: '0xF86b65B42fE4BcCB530E817dFdA19eBfE6033757',
+  SynthsETH: '0x2106A59c56468C23DA29e69D41513911D43BaDc2',
   TokenStatesBNB: '0x6289fd70d3Dce8DE61896959cdEfcFF3cE46A108',
   ProxysBNB: '0x4D5C55a1046725a80B20296D0A98DcE02d8eAAc3',
-  SynthsBNB: '0xA4e648f0F67e1f8844b848Cb963340194b7f77d2',
+  SynthsBNB: '0x7C2f3449fAB45098886b50666cA271B6B724D2d2',
   TokenStateiBTC: '0x04CFbc89F161EE33f4984490B1B73A2D1548fA3D',
   ProxyiBTC: '0xF418D59792E4bd9ab8cC4b733Ea60edC01abc77c',
-  SynthiBTC: '0xd20f60d06b09158552A76540f0c29580995a7d6E',
+  SynthiBTC: '0x2557cf272a55aC294E6be440d0f007e68f41b230',
   TokenStateiETH: '0xe95134Cc50EADFE2C9dd950C8a86c0766a3C829F',
   ProxyiETH: '0x498df32429693fE31685Da7fb9B4b65696a5508d',
-  SynthiETH: '0xE35cd8e9A58bFaa27bBFDA48c134CD5D4Ba19E26',
+  SynthiETH: '0xDb103c923C0D38f8490b21cf0fa86cfF7D050FEE',
   TokenStateiBNB: '0x7fefB90141c56fBE2D55f36181b26B3Dc514d256',
   ProxyiBNB: '0xdbB1D3B58D7e101588a44E642F8c442165730289',
-  SynthiBNB: '0xFAa7a5316cd9fdC627eb2CF5F6A720827cb36603',
+  SynthiBNB: '0x0985975b17676B37A0456aFC5CD80791f638A9F2',
   RewardEscrow: '0x8c6680412e914932A9abC02B6c7cbf690e583aFA',
   FeePoolState: '0x78b70223d9Fa1a0abE6cD967472Fa04fEf3C7586',
   SupplySchedule: '0x3728543A1e0ca98FFC0A979cF817C95b6F8d9E7b',
@@ -22221,63 +22221,63 @@ var KOVAN_ADDRESSES = {
   FeePoolEternalStorage: '0x7bB8B3Cc191600547b9467639aD397c05AF3ce8D',
   TokenStatesMKR: '0xF4c1EF59bd05Ea557BdeeDd2Be079765e395A745',
   ProxysMKR: '0xEB644334B2Adab1b5b965e0a1aC794917f1DD712',
-  SynthsMKR: '0x3DA9819B1cF925628770574C1228e3000b1fc853',
+  SynthsMKR: '0x74e148070d54CA01554E2d329df08CD6c7B95537',
   TokenStatesTRX: '0xe34552e5E0CEBC83e742BCB11F426731EF05e34a',
   ProxysTRX: '0x0754bd514B7b41052777417217655fD7254F4528',
-  SynthsTRX: '0xC2861FfEBCC7E39bDe3588D8D38EE017F47E32a4',
+  SynthsTRX: '0x50999Dc83C6970B0A622B1a2D2DBFeCc600bA68b',
   TokenStatesXTZ: '0x76870433F648ad4FDa62111381ACe0A9FAC6F413',
   ProxysXTZ: '0xd39bBa8F8049674152B5439A631eEd691436b92a',
-  SynthsXTZ: '0x3493B1464412262d7C0b2AFE5dEc8Cd8909e4EB0',
+  SynthsXTZ: '0xBC17bfe5fC8c785924652E1dBf960eB44dbea813',
   TokenStateiMKR: '0x07EB4c1638e6b9fE56F90f3b9A99B0b5A74ac411',
   ProxyiMKR: '0xeEe13c7Df0Cd76d936E8477407b278C104DdBE43',
-  SynthiMKR: '0xA4cef1067133D325a432c1280B88F5fd471e3cDb',
+  SynthiMKR: '0xdbda401c423e74154aa0b0F64659BB3F2785F755',
   TokenStateiTRX: '0x20bf23be496fA039F5a11358DE93F9417189659b',
   ProxyiTRX: '0x4C3213Db129C528D97CBF48f451913071b094Af2',
-  SynthiTRX: '0x49e4EB6B0a4a2dE526f7198072C80D102a0e3EdB',
+  SynthiTRX: '0x1AF67BdA0B3cDB4c28919A595E4c867DfD504e6e',
   TokenStateiXTZ: '0xc81CaC605D14d3eDF6BbC8ABcc3bb04B7bD96a7D',
   ProxyiXTZ: '0x022E3dFfDeE42eE5C9d3335c1fbC1100b29Ab9ab',
-  SynthiXTZ: '0x01f50aB8381F36E908D820351800d8DF10eE48b8',
+  SynthiXTZ: '0xC904D68651EcF899B90B5d71c782F4B366118fF9',
   ProxyERC20: '0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F',
   TokenStatesCEX: '0x8F70d2d9a593e28c86Ae0f1B03600310B3491C43',
   ProxysCEX: '0xAE1101551c334Ed0f4c6238E7fD4Fc0fdB2b7C77',
-  SynthsCEX: '0x7b50153cA8DB21532eB8B1F0BB3Ea2A2564314e3',
+  SynthsCEX: '0x90714b472b32E9B051F0c8d30E84F0d20536DEC2',
   TokenStateiCEX: '0xF1B4c2A03cd37d5B9c7B908f1BE66D2f098880Ca',
   ProxyiCEX: '0x5047d4FeD0805632a6d84D16C08E9899d17ef3e2',
-  SynthiCEX: '0x783aC6Ba0DdA856a5aE48A18afC42032EF497A23',
+  SynthiCEX: '0xa079Ed64f3F287ea7c0Cf52F06a91dA4B2727028',
   RewardsDistribution: '0xD29160e4f5D2e5818041f9Cd9192853BA349c47E',
   ArbRewarder: '0x46a6123DD50eF2F82AC15E2954D7790F2edCeDc9',
   ProxyERC20sUSD: '0xC674ad732Dfd4E1359ec4B18fA5472c0747E480A',
   TokenStatesXRP: '0xd632C73752944D1d999270d4e9c33099d7C302b1',
   ProxysXRP: '0x5C59b3eFAE14Bb56c30319fbAF0413b543278382',
-  SynthsXRP: '0x1b95C95430a6B0442aE162A9915eaAcfEC91aB03',
+  SynthsXRP: '0xcCE03ce12f1C251E69577B76aCcED24858984508',
   TokenStatesLTC: '0x2E73aE701C3fd0c9856ed7fa5321938C9f753e36',
   ProxysLTC: '0xCffb601E31D4f1D967Aac24f742DEEb2459a2e18',
-  SynthsLTC: '0x930f883A19180Cb57a7276985f4fD0E7d2737ea1',
+  SynthsLTC: '0x08459d49faF3383FAc619Ea20C2A0f6A45126616',
   TokenStatesLINK: '0x89656EF0A87fD947A181189209F6525E91D91f46',
   ProxysLINK: '0x3a4A90a2D8cBA26F2e32C4a6e6d01ffBfCE8DBB4',
-  SynthsLINK: '0x4A35e83D542793E4Abff52310d2012A53257A177',
+  SynthsLINK: '0x3d89FF8c250d3819F2AB333ac5512059075D4e9C',
   TokenStatesDEFI: '0xa8eE3730031f28a4a4a3Ed28A3308d83cabd9Ce1',
   ProxysDEFI: '0xf91b2d345838922b26c8899483be3f867eeaFAb5',
-  SynthsDEFI: '0x0f3212C4006B86d3e041207997292Bb47aF9e220',
+  SynthsDEFI: '0x9E50EFc0ad210450bb49e91495298265bc4e3931',
   TokenStateiXRP: '0xF356b4Fa2ff124eff4ad4a707D740F1d22c8548a',
   ProxyiXRP: '0x141A298596a25D86D0E6D4F8cC0eC0223ebaa938',
-  SynthiXRP: '0x9e2316a9DC1D553840d5868844DDdF23a0f9621C',
+  SynthiXRP: '0x3D09beD28A21941a0188Af4b9c68E1e9289C5462',
   TokenStateiLINK: '0xC33D4644B5c6F73F34B48ABBC566BF0b62e7D647',
   ProxyiLINK: '0x21dc51Dd8BFfeCe537eFf6FbAB3D1C82340b0A40',
-  SynthiLINK: '0x21A4E1FAF3b9291847Bef93D7a342B6b3D31BAE5',
+  SynthiLINK: '0x045215aC5a526e197d38DdEF2D917FFb977A27Dd',
   TokenStateiLTC: '0xdA3D35Bd84155B01a1EccD8fa96367F90675eeDc',
   ProxyiLTC: '0xcC72c855D4d5792938611Ca44Bd3A07860f64dd0',
-  SynthiLTC: '0xDEcC683c67ad64EF9778140fE10B5807685B5a77',
+  SynthiLTC: '0x788eee207e2d94e82A4EbCF2C73757f19816CE8b',
   TokenStateiDEFI: '0xfB4B52980FbdA970fcb414CF70d412F618656d71',
   ProxyiDEFI: '0x23Db12CF9Ad1fBBdE25650D4AAA6B46AC17EAA80',
-  SynthiDEFI: '0x306ef3ae41De9a18ffFAEdB9E886c5a5CdF28AD3',
+  SynthiDEFI: '0xA51815108c881C6Dd96c78bdB286460C56Ee75a2',
   DappMaintenance: '0x5e758C95f4B6A76dafDec3771ed429aEE844e3d9',
   Math: '0x2cAaB90c2D4328E32baB3e2fAdf84cEd1DD229F6',
   AddressResolver: '0xee38902aFDA193c8d4EDA7F0216f645AD9350402',
   Exchanger: '0xec7aE76d6d90E686c4dCC7a861491D3Df8AaA626',
   ExchangeState: '0xa3F59b8E28cABC4411198dDa2e65C380BD5d6Dfe',
   Issuer: '0xfA9B377D1999E110F7FD87A1a21297Da2E4C83b8',
-  EtherCollateral: '0xc7CaaE48549dDcD94BFCC05DDBEfe97907504964'
+  EtherCollateral: '0x575D1238a011D19704f73C57eD3242fe92b5eE9a'
 };
 /* harmony default export */ var lib_addresses = ({
   1: MAINNET_ADDRESSES,
@@ -28243,6 +28243,18 @@ var KOVAN_ADDRESSES = {
 }, {
   constant: true,
   inputs: [],
+  name: 'resolver',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x04f3bcec'
+}, {
+  constant: true,
+  inputs: [],
   name: 'minimumDepositAmount',
   outputs: [{
     name: '',
@@ -28282,18 +28294,6 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'view',
   type: 'function',
   signature: '0x0c928f05'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'synth',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x115f4fee'
 }, {
   constant: false,
   inputs: [{
@@ -28367,30 +28367,6 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0x2194f3a2'
 }, {
-  constant: true,
-  inputs: [],
-  name: 'priceStalePeriod',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x21cf3514'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_time',
-    type: 'uint256'
-  }],
-  name: 'setPriceStalePeriod',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x29f3533c'
-}, {
   constant: false,
   inputs: [],
   name: 'terminateSelfDestruct',
@@ -28399,60 +28375,6 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'nonpayable',
   type: 'function',
   signature: '0x3278c960'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_synth',
-    type: 'address'
-  }],
-  name: 'setSynth',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x3b2b49b9'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'pricesAreStale',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x3d160de9'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'newEthPrice',
-    type: 'uint256'
-  }, {
-    name: 'newSynthetixPrice',
-    type: 'uint256'
-  }, {
-    name: 'timeSent',
-    type: 'uint256'
-  }],
-  name: 'updatePrices',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x3ed620a4'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'lastPriceUpdateTime',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x49b9a7af'
 }, {
   constant: true,
   inputs: [],
@@ -28466,17 +28388,17 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0x4d0387fb'
 }, {
-  constant: true,
-  inputs: [],
-  name: 'snxProxy',
-  outputs: [{
-    name: '',
+  constant: false,
+  inputs: [{
+    name: '_resolver',
     type: 'address'
   }],
+  name: 'setResolver',
+  outputs: [],
   payable: false,
-  stateMutability: 'view',
+  stateMutability: 'nonpayable',
   type: 'function',
-  signature: '0x4e8788c0'
+  signature: '0x4e543b26'
 }, {
   constant: true,
   inputs: [],
@@ -28534,30 +28456,6 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'nonpayable',
   type: 'function',
   signature: '0x79ba5097'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_oracle',
-    type: 'address'
-  }],
-  name: 'setOracle',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x7adbf973'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'oracle',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x7dc0d1d0'
 }, {
   constant: false,
   inputs: [],
@@ -28659,18 +28557,6 @@ var KOVAN_ADDRESSES = {
   signature: '0xaab483d6'
 }, {
   constant: true,
-  inputs: [],
-  name: 'feePool',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xae2e933b'
-}, {
-  constant: true,
   inputs: [{
     name: '',
     type: 'uint256'
@@ -28708,6 +28594,18 @@ var KOVAN_ADDRESSES = {
 }, {
   constant: true,
   inputs: [],
+  name: 'maxEthPurchase',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xb1338cc4'
+}, {
+  constant: true,
+  inputs: [],
   name: 'selfDestructInitiated',
   outputs: [{
     name: '',
@@ -28718,17 +28616,17 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0xb8225dec'
 }, {
-  constant: true,
-  inputs: [],
-  name: 'usdToEthPrice',
-  outputs: [{
-    name: '',
+  constant: false,
+  inputs: [{
+    name: '_maxEthPurchase',
     type: 'uint256'
   }],
+  name: 'setMaxEthPurchase',
+  outputs: [],
   payable: false,
-  stateMutability: 'view',
+  stateMutability: 'nonpayable',
   type: 'function',
-  signature: '0xba34251b'
+  signature: '0xbb7df172'
 }, {
   constant: false,
   inputs: [],
@@ -28805,30 +28703,6 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0xe6d76a76'
 }, {
-  constant: true,
-  inputs: [],
-  name: 'usdToSnxPrice',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xec1d0687'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'ORACLE_FUTURE_LIMIT',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xf782b3ef'
-}, {
   constant: false,
   inputs: [{
     name: 'synthAmount',
@@ -28856,18 +28730,6 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0xfd12167f'
 }, {
-  constant: false,
-  inputs: [{
-    name: '_snxProxy',
-    type: 'address'
-  }],
-  name: 'setSynthetix',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xfec9f9da'
-}, {
   inputs: [{
     name: '_owner',
     type: 'address'
@@ -28875,31 +28737,27 @@ var KOVAN_ADDRESSES = {
     name: '_fundsWallet',
     type: 'address'
   }, {
-    name: '_snxProxy',
+    name: '_resolver',
     type: 'address'
-  }, {
-    name: '_synth',
-    type: 'address'
-  }, {
-    name: '_feePool',
-    type: 'address'
-  }, {
-    name: '_oracle',
-    type: 'address'
-  }, {
-    name: '_usdToEthPrice',
-    type: 'uint256'
-  }, {
-    name: '_usdToSnxPrice',
-    type: 'uint256'
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor'
+  type: 'constructor',
+  signature: 'constructor'
 }, {
   payable: true,
   stateMutability: 'payable',
   type: 'fallback'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'MaxEthPurchaseUpdated',
+  type: 'event',
+  signature: '0xdc2be810a133e01cb21a41082f15b2863d96f9fe79d1f84d7e2d5b810c5c8243'
 }, {
   anonymous: false,
   inputs: [{
@@ -28910,64 +28768,6 @@ var KOVAN_ADDRESSES = {
   name: 'FundsWalletUpdated',
   type: 'event',
   signature: '0x4deb077bf9c4bc824cc2c989e01a5e53b0a4ecc44c5039d46abc9ffc88f8a050'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newOracle',
-    type: 'address'
-  }],
-  name: 'OracleUpdated',
-  type: 'event',
-  signature: '0x3df77beb5db05fcdd70a30fc8adf3f83f9501b68579455adbd100b8180940394'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newSynthContract',
-    type: 'address'
-  }],
-  name: 'SynthUpdated',
-  type: 'event',
-  signature: '0x765d601a1e833e9d1cda08533c41d3a9e68ea99952d60e479a8e8fa63c390d41'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newSNXProxy',
-    type: 'address'
-  }],
-  name: 'SynthetixUpdated',
-  type: 'event',
-  signature: '0x46e9c68bd7831071bdd478f1ae4c4a52463961a9d620383a0a121dbfc0e0f06d'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'priceStalePeriod',
-    type: 'uint256'
-  }],
-  name: 'PriceStalePeriodUpdated',
-  type: 'event',
-  signature: '0x456c8075c5b512d696c9a215b96d7146add8797e2050899ad8a97fd4a648ac93'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newEthPrice',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'newSynthetixPrice',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'timeSent',
-    type: 'uint256'
-  }],
-  name: 'PricesUpdated',
-  type: 'event',
-  signature: '0xa6b830b74e52d7d1140e76252f225dc7bed28782519845600bbd3182341dc115'
 }, {
   anonymous: false,
   inputs: [{
@@ -29778,8 +29578,7 @@ var KOVAN_ADDRESSES = {
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor',
-  signature: 'constructor'
+  type: 'constructor'
 }, {
   anonymous: false,
   inputs: [{
@@ -30679,8 +30478,7 @@ var KOVAN_ADDRESSES = {
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor',
-  signature: 'constructor'
+  type: 'constructor'
 }, {
   anonymous: false,
   inputs: [{
@@ -32765,8 +32563,7 @@ var KOVAN_ADDRESSES = {
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor',
-  signature: 'constructor'
+  type: 'constructor'
 }, {
   anonymous: false,
   inputs: [{
@@ -32820,6 +32617,18 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'view',
   type: 'function',
   signature: '0x089f7fb4'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'accountLoanLimit',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x1474b279'
 }, {
   constant: false,
   inputs: [{
@@ -32976,6 +32785,18 @@ var KOVAN_ADDRESSES = {
 }, {
   constant: false,
   inputs: [{
+    name: '_loanLimit',
+    type: 'uint256'
+  }],
+  name: 'setAccountLoanLimit',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x5d1a2229'
+}, {
+  constant: false,
+  inputs: [{
     name: '_interestRate',
     type: 'uint256'
   }],
@@ -33026,7 +32847,13 @@ var KOVAN_ADDRESSES = {
     name: '_collateralizationRatio',
     type: 'uint256'
   }, {
+    name: '_issuanceRatio',
+    type: 'uint256'
+  }, {
     name: '_interestRate',
+    type: 'uint256'
+  }, {
+    name: '_interestPerSecond',
     type: 'uint256'
   }, {
     name: '_issueFeeRate',
@@ -33205,18 +33032,6 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0xa2e17342'
 }, {
-  constant: true,
-  inputs: [],
-  name: 'getAccountsWithOpenLoans',
-  outputs: [{
-    name: '',
-    type: 'address[]'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa7081a82'
-}, {
   constant: false,
   inputs: [{
     name: '_issueFeeRate',
@@ -33261,21 +33076,6 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'view',
   type: 'function',
   signature: '0xaa754a2a'
-}, {
-  constant: true,
-  inputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  name: 'accountsWithOpenLoans',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xafd7e1cd'
 }, {
   constant: true,
   inputs: [],
@@ -33472,7 +33272,7 @@ var KOVAN_ADDRESSES = {
   anonymous: false,
   inputs: [{
     indexed: false,
-    name: 'issueFeeRate',
+    name: 'issueLimit',
     type: 'uint256'
   }],
   name: 'IssueLimitUpdated',
@@ -33482,12 +33282,22 @@ var KOVAN_ADDRESSES = {
   anonymous: false,
   inputs: [{
     indexed: false,
-    name: 'interestRate',
+    name: 'minLoanSize',
     type: 'uint256'
   }],
-  name: 'MinLoanSize',
+  name: 'MinLoanSizeUpdated',
   type: 'event',
-  signature: '0x6a30c52891aa24421295b6f5672741d310e5edb76bcfcf112b4c91071f06699c'
+  signature: '0x8640e538c9503bd8d11554fc26280efe867c12195c0eee0aeede5f4a8d528839'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'loanLimit',
+    type: 'uint256'
+  }],
+  name: 'AccountLoanLimitUpdated',
+  type: 'event',
+  signature: '0x59822dc2d999f6f0618e8b0db5cfc8496084574c769b09609d9b5f4394a310b6'
 }, {
   anonymous: false,
   inputs: [{
@@ -187756,11 +187566,11 @@ function kovan_Depot_Depot(contractSettings) {
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @returns String<EthAddress>
    **/
 
 
-  this.minimumDepositAmount =
+  this.resolver =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -187770,7 +187580,7 @@ function kovan_Depot_Depot(contractSettings) {
         switch (_context2.prev = _context2.next) {
           case 0:
             _context2.next = 2;
-            return _this.contract.minimumDepositAmount();
+            return _this.contract.resolver();
 
           case 2:
             return _context2.abrupt("return", _context2.sent);
@@ -187781,6 +187591,33 @@ function kovan_Depot_Depot(contractSettings) {
         }
       }
     }, _callee2);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.minimumDepositAmount =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee3() {
+    return regenerator_default.a.wrap(function _callee3$(_context3) {
+      while (1) {
+        switch (_context3.prev = _context3.next) {
+          case 0:
+            _context3.next = 2;
+            return _this.contract.minimumDepositAmount();
+
+          case 2:
+            return _context3.abrupt("return", _context3.sent);
+
+          case 3:
+          case "end":
+            return _context3.stop();
+        }
+      }
+    }, _callee3);
   }));
   /**
    * Exchange ETH to sUSD while insisting on a particular rate. This allows a user to exchange while protecting against frontrunning by the contract owner on the exchange rate.<br>
@@ -187794,30 +187631,30 @@ function kovan_Depot_Depot(contractSettings) {
   this.exchangeEtherForSynthsAtRate =
   /*#__PURE__*/
   function () {
-    var _ref3 = asyncToGenerator_default()(
+    var _ref4 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee3(guaranteedRate, txParams) {
-      return regenerator_default.a.wrap(function _callee3$(_context3) {
+    regenerator_default.a.mark(function _callee4(guaranteedRate, txParams) {
+      return regenerator_default.a.wrap(function _callee4$(_context4) {
         while (1) {
-          switch (_context3.prev = _context3.next) {
+          switch (_context4.prev = _context4.next) {
             case 0:
               txParams = txParams || {};
-              _context3.next = 3;
+              _context4.next = 3;
               return _this.contract.exchangeEtherForSynthsAtRate(guaranteedRate, txParams);
 
             case 3:
-              return _context3.abrupt("return", _context3.sent);
+              return _context4.abrupt("return", _context4.sent);
 
             case 4:
             case "end":
-              return _context3.stop();
+              return _context4.stop();
           }
         }
-      }, _callee3);
+      }, _callee4);
     }));
 
     return function (_x2, _x3) {
-      return _ref3.apply(this, arguments);
+      return _ref4.apply(this, arguments);
     };
   }();
   /**
@@ -187831,65 +187668,38 @@ function kovan_Depot_Depot(contractSettings) {
   this.synthsReceivedForEther =
   /*#__PURE__*/
   function () {
-    var _ref4 = asyncToGenerator_default()(
+    var _ref5 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee4(amount) {
-      return regenerator_default.a.wrap(function _callee4$(_context4) {
+    regenerator_default.a.mark(function _callee5(amount) {
+      return regenerator_default.a.wrap(function _callee5$(_context5) {
         while (1) {
-          switch (_context4.prev = _context4.next) {
+          switch (_context5.prev = _context5.next) {
             case 0:
-              _context4.next = 2;
+              _context5.next = 2;
               return _this.contract.synthsReceivedForEther(amount);
 
             case 2:
-              return _context4.abrupt("return", _context4.sent);
+              return _context5.abrupt("return", _context5.sent);
 
             case 3:
             case "end":
-              return _context4.stop();
+              return _context5.stop();
           }
         }
-      }, _callee4);
+      }, _callee5);
     }));
 
     return function (_x4) {
-      return _ref4.apply(this, arguments);
+      return _ref5.apply(this, arguments);
     };
   }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.synth =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee5() {
-    return regenerator_default.a.wrap(function _callee5$(_context5) {
-      while (1) {
-        switch (_context5.prev = _context5.next) {
-          case 0:
-            _context5.next = 2;
-            return _this.contract.synth();
-
-          case 2:
-            return _context5.abrupt("return", _context5.sent);
-
-          case 3:
-          case "end":
-            return _context5.stop();
-        }
-      }
-    }, _callee5);
-  }));
   /**
    * Transaction (consumes gas, requires signer)
    * @param _owner {String<EthAddress>}
    * @param txParams {TxParams}
   
    **/
+
 
   this.nominateNewOwner =
   /*#__PURE__*/
@@ -188088,89 +187898,88 @@ function kovan_Depot_Depot(contractSettings) {
     }, _callee11);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.priceStalePeriod =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee12() {
-    return regenerator_default.a.wrap(function _callee12$(_context12) {
-      while (1) {
-        switch (_context12.prev = _context12.next) {
-          case 0:
-            _context12.next = 2;
-            return _this.contract.priceStalePeriod();
-
-          case 2:
-            return _context12.abrupt("return", _context12.sent);
-
-          case 3:
-          case "end":
-            return _context12.stop();
-        }
-      }
-    }, _callee12);
-  }));
-  /**
-   * Set the stale period on the updated price variables.<br>
-   * Transaction (consumes gas, requires signer)
-   * @param _time {BigNumber}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setPriceStalePeriod =
-  /*#__PURE__*/
-  function () {
-    var _ref13 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee13(_time, txParams) {
-      return regenerator_default.a.wrap(function _callee13$(_context13) {
-        while (1) {
-          switch (_context13.prev = _context13.next) {
-            case 0:
-              txParams = txParams || {};
-              _context13.next = 3;
-              return _this.contract.setPriceStalePeriod(_time, txParams);
-
-            case 3:
-              return _context13.abrupt("return", _context13.sent);
-
-            case 4:
-            case "end":
-              return _context13.stop();
-          }
-        }
-      }, _callee13);
-    }));
-
-    return function (_x12, _x13) {
-      return _ref13.apply(this, arguments);
-    };
-  }();
-  /**
    * Transaction (consumes gas, requires signer)
    * @param txParams {TxParams}
   
    **/
-
 
   this.terminateSelfDestruct =
   /*#__PURE__*/
   function () {
+    var _ref12 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee12(txParams) {
+      return regenerator_default.a.wrap(function _callee12$(_context12) {
+        while (1) {
+          switch (_context12.prev = _context12.next) {
+            case 0:
+              txParams = txParams || {};
+              _context12.next = 3;
+              return _this.contract.terminateSelfDestruct(txParams);
+
+            case 3:
+              return _context12.abrupt("return", _context12.sent);
+
+            case 4:
+            case "end":
+              return _context12.stop();
+          }
+        }
+      }, _callee12);
+    }));
+
+    return function (_x12) {
+      return _ref12.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+
+  this.totalSellableDeposits =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee13() {
+    return regenerator_default.a.wrap(function _callee13$(_context13) {
+      while (1) {
+        switch (_context13.prev = _context13.next) {
+          case 0:
+            _context13.next = 2;
+            return _this.contract.totalSellableDeposits();
+
+          case 2:
+            return _context13.abrupt("return", _context13.sent);
+
+          case 3:
+          case "end":
+            return _context13.stop();
+        }
+      }
+    }, _callee13);
+  }));
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _resolver {String<EthAddress>}
+   * @param txParams {TxParams}
+  
+   **/
+
+  this.setResolver =
+  /*#__PURE__*/
+  function () {
     var _ref14 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee14(txParams) {
+    regenerator_default.a.mark(function _callee14(_resolver, txParams) {
       return regenerator_default.a.wrap(function _callee14$(_context14) {
         while (1) {
           switch (_context14.prev = _context14.next) {
             case 0:
               txParams = txParams || {};
               _context14.next = 3;
-              return _this.contract.terminateSelfDestruct(txParams);
+              return _this.contract.setResolver(_resolver, txParams);
 
             case 3:
               return _context14.abrupt("return", _context14.sent);
@@ -188183,56 +187992,44 @@ function kovan_Depot_Depot(contractSettings) {
       }, _callee14);
     }));
 
-    return function (_x14) {
+    return function (_x13, _x14) {
       return _ref14.apply(this, arguments);
     };
   }();
   /**
-   * Set the Synth contract that the issuance controller uses to issue Synths.<br>
-   * Transaction (consumes gas, requires signer)
-   * @param _synth {String<EthAddress>}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
    **/
 
 
-  this.setSynth =
+  this.nominatedOwner =
   /*#__PURE__*/
-  function () {
-    var _ref15 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee15(_synth, txParams) {
-      return regenerator_default.a.wrap(function _callee15$(_context15) {
-        while (1) {
-          switch (_context15.prev = _context15.next) {
-            case 0:
-              txParams = txParams || {};
-              _context15.next = 3;
-              return _this.contract.setSynth(_synth, txParams);
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee15() {
+    return regenerator_default.a.wrap(function _callee15$(_context15) {
+      while (1) {
+        switch (_context15.prev = _context15.next) {
+          case 0:
+            _context15.next = 2;
+            return _this.contract.nominatedOwner();
 
-            case 3:
-              return _context15.abrupt("return", _context15.sent);
+          case 2:
+            return _context15.abrupt("return", _context15.sent);
 
-            case 4:
-            case "end":
-              return _context15.stop();
-          }
+          case 3:
+          case "end":
+            return _context15.stop();
         }
-      }, _callee15);
-    }));
-
-    return function (_x15, _x16) {
-      return _ref15.apply(this, arguments);
-    };
-  }();
+      }
+    }, _callee15);
+  }));
   /**
-   * Check if the prices haven't been updated for longer than the stale period.<br>
    * Call (no gas consumed, doesn't require signer)
    * @returns boolean
    **/
 
-
-  this.pricesAreStale =
+  this.paused =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -188242,7 +188039,7 @@ function kovan_Depot_Depot(contractSettings) {
         switch (_context16.prev = _context16.next) {
           case 0:
             _context16.next = 2;
-            return _this.contract.pricesAreStale();
+            return _this.contract.paused();
 
           case 2:
             return _context16.abrupt("return", _context16.sent);
@@ -188255,28 +188052,26 @@ function kovan_Depot_Depot(contractSettings) {
     }, _callee16);
   }));
   /**
-   * Access point for the oracle to update the prices of SNX / eth.<br>
+   * Set the funds wallet where ETH raised is held.<br>
    * Transaction (consumes gas, requires signer)
-   * @param newEthPrice {BigNumber}
-   * @param newSynthetixPrice {BigNumber}
-   * @param timeSent {BigNumber}
+   * @param _fundsWallet {String<EthAddress>}
    * @param txParams {TxParams}
   
    **/
 
-  this.updatePrices =
+  this.setFundsWallet =
   /*#__PURE__*/
   function () {
     var _ref17 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee17(newEthPrice, newSynthetixPrice, timeSent, txParams) {
+    regenerator_default.a.mark(function _callee17(_fundsWallet, txParams) {
       return regenerator_default.a.wrap(function _callee17$(_context17) {
         while (1) {
           switch (_context17.prev = _context17.next) {
             case 0:
               txParams = txParams || {};
               _context17.next = 3;
-              return _this.contract.updatePrices(newEthPrice, newSynthetixPrice, timeSent, txParams);
+              return _this.contract.setFundsWallet(_fundsWallet, txParams);
 
             case 3:
               return _context17.abrupt("return", _context17.sent);
@@ -188289,7 +188084,7 @@ function kovan_Depot_Depot(contractSettings) {
       }, _callee17);
     }));
 
-    return function (_x17, _x18, _x19, _x20) {
+    return function (_x15, _x16) {
       return _ref17.apply(this, arguments);
     };
   }();
@@ -188299,7 +188094,7 @@ function kovan_Depot_Depot(contractSettings) {
    **/
 
 
-  this.lastPriceUpdateTime =
+  this.depositStartIndex =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -188309,7 +188104,7 @@ function kovan_Depot_Depot(contractSettings) {
         switch (_context18.prev = _context18.next) {
           case 0:
             _context18.next = 2;
-            return _this.contract.lastPriceUpdateTime();
+            return _this.contract.depositStartIndex();
 
           case 2:
             return _context18.abrupt("return", _context18.sent);
@@ -188322,65 +188117,84 @@ function kovan_Depot_Depot(contractSettings) {
     }, _callee18);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
    **/
 
-  this.totalSellableDeposits =
+  this.acceptOwnership =
   /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee19() {
-    return regenerator_default.a.wrap(function _callee19$(_context19) {
-      while (1) {
-        switch (_context19.prev = _context19.next) {
-          case 0:
-            _context19.next = 2;
-            return _this.contract.totalSellableDeposits();
+  function () {
+    var _ref19 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee19(txParams) {
+      return regenerator_default.a.wrap(function _callee19$(_context19) {
+        while (1) {
+          switch (_context19.prev = _context19.next) {
+            case 0:
+              txParams = txParams || {};
+              _context19.next = 3;
+              return _this.contract.acceptOwnership(txParams);
 
-          case 2:
-            return _context19.abrupt("return", _context19.sent);
+            case 3:
+              return _context19.abrupt("return", _context19.sent);
 
-          case 3:
-          case "end":
-            return _context19.stop();
+            case 4:
+            case "end":
+              return _context19.stop();
+          }
         }
-      }
-    }, _callee19);
-  }));
+      }, _callee19);
+    }));
+
+    return function (_x17) {
+      return _ref19.apply(this, arguments);
+    };
+  }();
+  /**
+   * Allows a user to withdraw all of their previously deposited synths from this contract if needed. Developer note: We could keep an index of address to deposits to make this operation more efficient but then all the other operations on the queue become less efficient. It's expected that this function will be very rarely used, so placing the inefficiency here is intentional. The usual use case does not involve a withdrawal.<br>
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.withdrawMyDepositedSynths =
+  /*#__PURE__*/
+  function () {
+    var _ref20 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee20(txParams) {
+      return regenerator_default.a.wrap(function _callee20$(_context20) {
+        while (1) {
+          switch (_context20.prev = _context20.next) {
+            case 0:
+              txParams = txParams || {};
+              _context20.next = 3;
+              return _this.contract.withdrawMyDepositedSynths(txParams);
+
+            case 3:
+              return _context20.abrupt("return", _context20.sent);
+
+            case 4:
+            case "end":
+              return _context20.stop();
+          }
+        }
+      }, _callee20);
+    }));
+
+    return function (_x18) {
+      return _ref20.apply(this, arguments);
+    };
+  }();
   /**
    * Call (no gas consumed, doesn't require signer)
    * @returns String<EthAddress>
    **/
 
-  this.snxProxy =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee20() {
-    return regenerator_default.a.wrap(function _callee20$(_context20) {
-      while (1) {
-        switch (_context20.prev = _context20.next) {
-          case 0:
-            _context20.next = 2;
-            return _this.contract.snxProxy();
 
-          case 2:
-            return _context20.abrupt("return", _context20.sent);
-
-          case 3:
-          case "end":
-            return _context20.stop();
-        }
-      }
-    }, _callee20);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.nominatedOwner =
+  this.owner =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -188390,7 +188204,7 @@ function kovan_Depot_Depot(contractSettings) {
         switch (_context21.prev = _context21.next) {
           case 0:
             _context21.next = 2;
-            return _this.contract.nominatedOwner();
+            return _this.contract.owner();
 
           case 2:
             return _context21.abrupt("return", _context21.sent);
@@ -188404,10 +188218,10 @@ function kovan_Depot_Depot(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
+   * @returns BigNumber
    **/
 
-  this.paused =
+  this.lastPauseTime =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -188417,7 +188231,7 @@ function kovan_Depot_Depot(contractSettings) {
         switch (_context22.prev = _context22.next) {
           case 0:
             _context22.next = 2;
-            return _this.contract.paused();
+            return _this.contract.lastPauseTime();
 
           case 2:
             return _context22.abrupt("return", _context22.sent);
@@ -188428,263 +188242,6 @@ function kovan_Depot_Depot(contractSettings) {
         }
       }
     }, _callee22);
-  }));
-  /**
-   * Set the funds wallet where ETH raised is held.<br>
-   * Transaction (consumes gas, requires signer)
-   * @param _fundsWallet {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setFundsWallet =
-  /*#__PURE__*/
-  function () {
-    var _ref23 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee23(_fundsWallet, txParams) {
-      return regenerator_default.a.wrap(function _callee23$(_context23) {
-        while (1) {
-          switch (_context23.prev = _context23.next) {
-            case 0:
-              txParams = txParams || {};
-              _context23.next = 3;
-              return _this.contract.setFundsWallet(_fundsWallet, txParams);
-
-            case 3:
-              return _context23.abrupt("return", _context23.sent);
-
-            case 4:
-            case "end":
-              return _context23.stop();
-          }
-        }
-      }, _callee23);
-    }));
-
-    return function (_x21, _x22) {
-      return _ref23.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-
-  this.depositStartIndex =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee24() {
-    return regenerator_default.a.wrap(function _callee24$(_context24) {
-      while (1) {
-        switch (_context24.prev = _context24.next) {
-          case 0:
-            _context24.next = 2;
-            return _this.contract.depositStartIndex();
-
-          case 2:
-            return _context24.abrupt("return", _context24.sent);
-
-          case 3:
-          case "end":
-            return _context24.stop();
-        }
-      }
-    }, _callee24);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.acceptOwnership =
-  /*#__PURE__*/
-  function () {
-    var _ref25 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee25(txParams) {
-      return regenerator_default.a.wrap(function _callee25$(_context25) {
-        while (1) {
-          switch (_context25.prev = _context25.next) {
-            case 0:
-              txParams = txParams || {};
-              _context25.next = 3;
-              return _this.contract.acceptOwnership(txParams);
-
-            case 3:
-              return _context25.abrupt("return", _context25.sent);
-
-            case 4:
-            case "end":
-              return _context25.stop();
-          }
-        }
-      }, _callee25);
-    }));
-
-    return function (_x23) {
-      return _ref25.apply(this, arguments);
-    };
-  }();
-  /**
-   * Set the Oracle that pushes the synthetix price to this contract.<br>
-   * Transaction (consumes gas, requires signer)
-   * @param _oracle {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.setOracle =
-  /*#__PURE__*/
-  function () {
-    var _ref26 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee26(_oracle, txParams) {
-      return regenerator_default.a.wrap(function _callee26$(_context26) {
-        while (1) {
-          switch (_context26.prev = _context26.next) {
-            case 0:
-              txParams = txParams || {};
-              _context26.next = 3;
-              return _this.contract.setOracle(_oracle, txParams);
-
-            case 3:
-              return _context26.abrupt("return", _context26.sent);
-
-            case 4:
-            case "end":
-              return _context26.stop();
-          }
-        }
-      }, _callee26);
-    }));
-
-    return function (_x24, _x25) {
-      return _ref26.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.oracle =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee27() {
-    return regenerator_default.a.wrap(function _callee27$(_context27) {
-      while (1) {
-        switch (_context27.prev = _context27.next) {
-          case 0:
-            _context27.next = 2;
-            return _this.contract.oracle();
-
-          case 2:
-            return _context27.abrupt("return", _context27.sent);
-
-          case 3:
-          case "end":
-            return _context27.stop();
-        }
-      }
-    }, _callee27);
-  }));
-  /**
-   * Allows a user to withdraw all of their previously deposited synths from this contract if needed. Developer note: We could keep an index of address to deposits to make this operation more efficient but then all the other operations on the queue become less efficient. It's expected that this function will be very rarely used, so placing the inefficiency here is intentional. The usual use case does not involve a withdrawal.<br>
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.withdrawMyDepositedSynths =
-  /*#__PURE__*/
-  function () {
-    var _ref28 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee28(txParams) {
-      return regenerator_default.a.wrap(function _callee28$(_context28) {
-        while (1) {
-          switch (_context28.prev = _context28.next) {
-            case 0:
-              txParams = txParams || {};
-              _context28.next = 3;
-              return _this.contract.withdrawMyDepositedSynths(txParams);
-
-            case 3:
-              return _context28.abrupt("return", _context28.sent);
-
-            case 4:
-            case "end":
-              return _context28.stop();
-          }
-        }
-      }, _callee28);
-    }));
-
-    return function (_x26) {
-      return _ref28.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.owner =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee29() {
-    return regenerator_default.a.wrap(function _callee29$(_context29) {
-      while (1) {
-        switch (_context29.prev = _context29.next) {
-          case 0:
-            _context29.next = 2;
-            return _this.contract.owner();
-
-          case 2:
-            return _context29.abrupt("return", _context29.sent);
-
-          case 3:
-          case "end":
-            return _context29.stop();
-        }
-      }
-    }, _callee29);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.lastPauseTime =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee30() {
-    return regenerator_default.a.wrap(function _callee30$(_context30) {
-      while (1) {
-        switch (_context30.prev = _context30.next) {
-          case 0:
-            _context30.next = 2;
-            return _this.contract.lastPauseTime();
-
-          case 2:
-            return _context30.abrupt("return", _context30.sent);
-
-          case 3:
-          case "end":
-            return _context30.stop();
-        }
-      }
-    }, _callee30);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -188698,30 +188255,30 @@ function kovan_Depot_Depot(contractSettings) {
   this.exchangeEtherForSNXAtRate =
   /*#__PURE__*/
   function () {
-    var _ref31 = asyncToGenerator_default()(
+    var _ref23 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee31(guaranteedEtherRate, guaranteedSynthetixRate, txParams) {
-      return regenerator_default.a.wrap(function _callee31$(_context31) {
+    regenerator_default.a.mark(function _callee23(guaranteedEtherRate, guaranteedSynthetixRate, txParams) {
+      return regenerator_default.a.wrap(function _callee23$(_context23) {
         while (1) {
-          switch (_context31.prev = _context31.next) {
+          switch (_context23.prev = _context23.next) {
             case 0:
               txParams = txParams || {};
-              _context31.next = 3;
+              _context23.next = 3;
               return _this.contract.exchangeEtherForSNXAtRate(guaranteedEtherRate, guaranteedSynthetixRate, txParams);
 
             case 3:
-              return _context31.abrupt("return", _context31.sent);
+              return _context23.abrupt("return", _context23.sent);
 
             case 4:
             case "end":
-              return _context31.stop();
+              return _context23.stop();
           }
         }
-      }, _callee31);
+      }, _callee23);
     }));
 
-    return function (_x27, _x28, _x29) {
-      return _ref31.apply(this, arguments);
+    return function (_x19, _x20, _x21) {
+      return _ref23.apply(this, arguments);
     };
   }();
   /**
@@ -188734,30 +188291,30 @@ function kovan_Depot_Depot(contractSettings) {
   this.selfDestruct =
   /*#__PURE__*/
   function () {
-    var _ref32 = asyncToGenerator_default()(
+    var _ref24 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee32(txParams) {
-      return regenerator_default.a.wrap(function _callee32$(_context32) {
+    regenerator_default.a.mark(function _callee24(txParams) {
+      return regenerator_default.a.wrap(function _callee24$(_context24) {
         while (1) {
-          switch (_context32.prev = _context32.next) {
+          switch (_context24.prev = _context24.next) {
             case 0:
               txParams = txParams || {};
-              _context32.next = 3;
+              _context24.next = 3;
               return _this.contract.selfDestruct(txParams);
 
             case 3:
-              return _context32.abrupt("return", _context32.sent);
+              return _context24.abrupt("return", _context24.sent);
 
             case 4:
             case "end":
-              return _context32.stop();
+              return _context24.stop();
           }
         }
-      }, _callee32);
+      }, _callee24);
     }));
 
-    return function (_x30) {
-      return _ref32.apply(this, arguments);
+    return function (_x22) {
+      return _ref24.apply(this, arguments);
     };
   }();
   /**
@@ -188771,29 +188328,29 @@ function kovan_Depot_Depot(contractSettings) {
   this.synthetixReceivedForSynths =
   /*#__PURE__*/
   function () {
-    var _ref33 = asyncToGenerator_default()(
+    var _ref25 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee33(amount) {
-      return regenerator_default.a.wrap(function _callee33$(_context33) {
+    regenerator_default.a.mark(function _callee25(amount) {
+      return regenerator_default.a.wrap(function _callee25$(_context25) {
         while (1) {
-          switch (_context33.prev = _context33.next) {
+          switch (_context25.prev = _context25.next) {
             case 0:
-              _context33.next = 2;
+              _context25.next = 2;
               return _this.contract.synthetixReceivedForSynths(amount);
 
             case 2:
-              return _context33.abrupt("return", _context33.sent);
+              return _context25.abrupt("return", _context25.sent);
 
             case 3:
             case "end":
-              return _context33.stop();
+              return _context25.stop();
           }
         }
-      }, _callee33);
+      }, _callee25);
     }));
 
-    return function (_x31) {
-      return _ref33.apply(this, arguments);
+    return function (_x23) {
+      return _ref25.apply(this, arguments);
     };
   }();
   /**
@@ -188806,23 +188363,23 @@ function kovan_Depot_Depot(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee34() {
-    return regenerator_default.a.wrap(function _callee34$(_context34) {
+  regenerator_default.a.mark(function _callee26() {
+    return regenerator_default.a.wrap(function _callee26$(_context26) {
       while (1) {
-        switch (_context34.prev = _context34.next) {
+        switch (_context26.prev = _context26.next) {
           case 0:
-            _context34.next = 2;
+            _context26.next = 2;
             return _this.contract.SELFDESTRUCT_DELAY();
 
           case 2:
-            return _context34.abrupt("return", _context34.sent);
+            return _context26.abrupt("return", _context26.sent);
 
           case 3:
           case "end":
-            return _context34.stop();
+            return _context26.stop();
         }
       }
-    }, _callee34);
+    }, _callee26);
   }));
   /**
    * Set the minimum deposit amount required to depoist sUSD into the FIFO queue.<br>
@@ -188835,92 +188392,65 @@ function kovan_Depot_Depot(contractSettings) {
   this.setMinimumDepositAmount =
   /*#__PURE__*/
   function () {
-    var _ref35 = asyncToGenerator_default()(
+    var _ref27 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee35(_amount, txParams) {
-      return regenerator_default.a.wrap(function _callee35$(_context35) {
+    regenerator_default.a.mark(function _callee27(_amount, txParams) {
+      return regenerator_default.a.wrap(function _callee27$(_context27) {
         while (1) {
-          switch (_context35.prev = _context35.next) {
+          switch (_context27.prev = _context27.next) {
             case 0:
               txParams = txParams || {};
-              _context35.next = 3;
+              _context27.next = 3;
               return _this.contract.setMinimumDepositAmount(_amount, txParams);
 
             case 3:
-              return _context35.abrupt("return", _context35.sent);
+              return _context27.abrupt("return", _context27.sent);
 
             case 4:
             case "end":
-              return _context35.stop();
+              return _context27.stop();
           }
         }
-      }, _callee35);
+      }, _callee27);
     }));
 
-    return function (_x32, _x33) {
-      return _ref35.apply(this, arguments);
+    return function (_x24, _x25) {
+      return _ref27.apply(this, arguments);
     };
   }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.feePool =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee36() {
-    return regenerator_default.a.wrap(function _callee36$(_context36) {
-      while (1) {
-        switch (_context36.prev = _context36.next) {
-          case 0:
-            _context36.next = 2;
-            return _this.contract.feePool();
-
-          case 2:
-            return _context36.abrupt("return", _context36.sent);
-
-          case 3:
-          case "end":
-            return _context36.stop();
-        }
-      }
-    }, _callee36);
-  }));
   /**
    * Call (no gas consumed, doesn't require signer)
    * @param  {BigNumber}
    * @returns Object
    **/
 
+
   this.deposits =
   /*#__PURE__*/
   function () {
-    var _ref37 = asyncToGenerator_default()(
+    var _ref28 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee37(uint256_1) {
-      return regenerator_default.a.wrap(function _callee37$(_context37) {
+    regenerator_default.a.mark(function _callee28(uint256_1) {
+      return regenerator_default.a.wrap(function _callee28$(_context28) {
         while (1) {
-          switch (_context37.prev = _context37.next) {
+          switch (_context28.prev = _context28.next) {
             case 0:
-              _context37.next = 2;
+              _context28.next = 2;
               return _this.contract.deposits(uint256_1);
 
             case 2:
-              return _context37.abrupt("return", _context37.sent);
+              return _context28.abrupt("return", _context28.sent);
 
             case 3:
             case "end":
-              return _context37.stop();
+              return _context28.stop();
           }
         }
-      }, _callee37);
+      }, _callee28);
     }));
 
-    return function (_x34) {
-      return _ref37.apply(this, arguments);
+    return function (_x26) {
+      return _ref28.apply(this, arguments);
     };
   }();
   /**
@@ -188935,120 +188465,157 @@ function kovan_Depot_Depot(contractSettings) {
   this.exchangeSynthsForSNXAtRate =
   /*#__PURE__*/
   function () {
-    var _ref38 = asyncToGenerator_default()(
+    var _ref29 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee38(synthAmount, guaranteedRate, txParams) {
-      return regenerator_default.a.wrap(function _callee38$(_context38) {
+    regenerator_default.a.mark(function _callee29(synthAmount, guaranteedRate, txParams) {
+      return regenerator_default.a.wrap(function _callee29$(_context29) {
         while (1) {
-          switch (_context38.prev = _context38.next) {
+          switch (_context29.prev = _context29.next) {
             case 0:
               txParams = txParams || {};
-              _context38.next = 3;
+              _context29.next = 3;
               return _this.contract.exchangeSynthsForSNXAtRate(synthAmount, guaranteedRate, txParams);
 
             case 3:
-              return _context38.abrupt("return", _context38.sent);
+              return _context29.abrupt("return", _context29.sent);
 
             case 4:
             case "end":
-              return _context38.stop();
+              return _context29.stop();
           }
         }
-      }, _callee38);
+      }, _callee29);
     }));
 
-    return function (_x35, _x36, _x37) {
-      return _ref38.apply(this, arguments);
+    return function (_x27, _x28, _x29) {
+      return _ref29.apply(this, arguments);
     };
   }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-
-  this.selfDestructInitiated =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee39() {
-    return regenerator_default.a.wrap(function _callee39$(_context39) {
-      while (1) {
-        switch (_context39.prev = _context39.next) {
-          case 0:
-            _context39.next = 2;
-            return _this.contract.selfDestructInitiated();
-
-          case 2:
-            return _context39.abrupt("return", _context39.sent);
-
-          case 3:
-          case "end":
-            return _context39.stop();
-        }
-      }
-    }, _callee39);
-  }));
   /**
    * Call (no gas consumed, doesn't require signer)
    * @returns BigNumber
    **/
 
-  this.usdToEthPrice =
+
+  this.maxEthPurchase =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee40() {
-    return regenerator_default.a.wrap(function _callee40$(_context40) {
+  regenerator_default.a.mark(function _callee30() {
+    return regenerator_default.a.wrap(function _callee30$(_context30) {
       while (1) {
-        switch (_context40.prev = _context40.next) {
+        switch (_context30.prev = _context30.next) {
           case 0:
-            _context40.next = 2;
-            return _this.contract.usdToEthPrice();
+            _context30.next = 2;
+            return _this.contract.maxEthPurchase();
 
           case 2:
-            return _context40.abrupt("return", _context40.sent);
+            return _context30.abrupt("return", _context30.sent);
 
           case 3:
           case "end":
-            return _context40.stop();
+            return _context30.stop();
         }
       }
-    }, _callee40);
+    }, _callee30);
   }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns boolean
+   **/
+
+  this.selfDestructInitiated =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee31() {
+    return regenerator_default.a.wrap(function _callee31$(_context31) {
+      while (1) {
+        switch (_context31.prev = _context31.next) {
+          case 0:
+            _context31.next = 2;
+            return _this.contract.selfDestructInitiated();
+
+          case 2:
+            return _context31.abrupt("return", _context31.sent);
+
+          case 3:
+          case "end":
+            return _context31.stop();
+        }
+      }
+    }, _callee31);
+  }));
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _maxEthPurchase {BigNumber}
+   * @param txParams {TxParams}
+  
+   **/
+
+  this.setMaxEthPurchase =
+  /*#__PURE__*/
+  function () {
+    var _ref32 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee32(_maxEthPurchase, txParams) {
+      return regenerator_default.a.wrap(function _callee32$(_context32) {
+        while (1) {
+          switch (_context32.prev = _context32.next) {
+            case 0:
+              txParams = txParams || {};
+              _context32.next = 3;
+              return _this.contract.setMaxEthPurchase(_maxEthPurchase, txParams);
+
+            case 3:
+              return _context32.abrupt("return", _context32.sent);
+
+            case 4:
+            case "end":
+              return _context32.stop();
+          }
+        }
+      }, _callee32);
+    }));
+
+    return function (_x30, _x31) {
+      return _ref32.apply(this, arguments);
+    };
+  }();
   /**
    * Transaction (consumes gas, requires signer)
    * @param txParams {TxParams}
   
    **/
 
+
   this.initiateSelfDestruct =
   /*#__PURE__*/
   function () {
-    var _ref41 = asyncToGenerator_default()(
+    var _ref33 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee41(txParams) {
-      return regenerator_default.a.wrap(function _callee41$(_context41) {
+    regenerator_default.a.mark(function _callee33(txParams) {
+      return regenerator_default.a.wrap(function _callee33$(_context33) {
         while (1) {
-          switch (_context41.prev = _context41.next) {
+          switch (_context33.prev = _context33.next) {
             case 0:
               txParams = txParams || {};
-              _context41.next = 3;
+              _context33.next = 3;
               return _this.contract.initiateSelfDestruct(txParams);
 
             case 3:
-              return _context41.abrupt("return", _context41.sent);
+              return _context33.abrupt("return", _context33.sent);
 
             case 4:
             case "end":
-              return _context41.stop();
+              return _context33.stop();
           }
         }
-      }, _callee41);
+      }, _callee33);
     }));
 
-    return function (_x38) {
-      return _ref41.apply(this, arguments);
+    return function (_x32) {
+      return _ref33.apply(this, arguments);
     };
   }();
   /**
@@ -189061,23 +188628,23 @@ function kovan_Depot_Depot(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee42() {
-    return regenerator_default.a.wrap(function _callee42$(_context42) {
+  regenerator_default.a.mark(function _callee34() {
+    return regenerator_default.a.wrap(function _callee34$(_context34) {
       while (1) {
-        switch (_context42.prev = _context42.next) {
+        switch (_context34.prev = _context34.next) {
           case 0:
-            _context42.next = 2;
+            _context34.next = 2;
             return _this.contract.selfDestructBeneficiary();
 
           case 2:
-            return _context42.abrupt("return", _context42.sent);
+            return _context34.abrupt("return", _context34.sent);
 
           case 3:
           case "end":
-            return _context42.stop();
+            return _context34.stop();
         }
       }
-    }, _callee42);
+    }, _callee34);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -189088,29 +188655,29 @@ function kovan_Depot_Depot(contractSettings) {
   this.smallDeposits =
   /*#__PURE__*/
   function () {
-    var _ref43 = asyncToGenerator_default()(
+    var _ref35 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee43(address_1) {
-      return regenerator_default.a.wrap(function _callee43$(_context43) {
+    regenerator_default.a.mark(function _callee35(address_1) {
+      return regenerator_default.a.wrap(function _callee35$(_context35) {
         while (1) {
-          switch (_context43.prev = _context43.next) {
+          switch (_context35.prev = _context35.next) {
             case 0:
-              _context43.next = 2;
+              _context35.next = 2;
               return _this.contract.smallDeposits(address_1);
 
             case 2:
-              return _context43.abrupt("return", _context43.sent);
+              return _context35.abrupt("return", _context35.sent);
 
             case 3:
             case "end":
-              return _context43.stop();
+              return _context35.stop();
           }
         }
-      }, _callee43);
+      }, _callee35);
     }));
 
-    return function (_x39) {
-      return _ref43.apply(this, arguments);
+    return function (_x33) {
+      return _ref35.apply(this, arguments);
     };
   }();
   /**
@@ -189124,29 +188691,29 @@ function kovan_Depot_Depot(contractSettings) {
   this.synthetixReceivedForEther =
   /*#__PURE__*/
   function () {
-    var _ref44 = asyncToGenerator_default()(
+    var _ref36 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee44(amount) {
-      return regenerator_default.a.wrap(function _callee44$(_context44) {
+    regenerator_default.a.mark(function _callee36(amount) {
+      return regenerator_default.a.wrap(function _callee36$(_context36) {
         while (1) {
-          switch (_context44.prev = _context44.next) {
+          switch (_context36.prev = _context36.next) {
             case 0:
-              _context44.next = 2;
+              _context36.next = 2;
               return _this.contract.synthetixReceivedForEther(amount);
 
             case 2:
-              return _context44.abrupt("return", _context44.sent);
+              return _context36.abrupt("return", _context36.sent);
 
             case 3:
             case "end":
-              return _context44.stop();
+              return _context36.stop();
           }
         }
-      }, _callee44);
+      }, _callee36);
     }));
 
-    return function (_x40) {
-      return _ref44.apply(this, arguments);
+    return function (_x34) {
+      return _ref36.apply(this, arguments);
     };
   }();
   /**
@@ -189161,30 +188728,30 @@ function kovan_Depot_Depot(contractSettings) {
   this.depositSynths =
   /*#__PURE__*/
   function () {
-    var _ref45 = asyncToGenerator_default()(
+    var _ref37 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee45(amount, txParams) {
-      return regenerator_default.a.wrap(function _callee45$(_context45) {
+    regenerator_default.a.mark(function _callee37(amount, txParams) {
+      return regenerator_default.a.wrap(function _callee37$(_context37) {
         while (1) {
-          switch (_context45.prev = _context45.next) {
+          switch (_context37.prev = _context37.next) {
             case 0:
               txParams = txParams || {};
-              _context45.next = 3;
+              _context37.next = 3;
               return _this.contract.depositSynths(amount, txParams);
 
             case 3:
-              return _context45.abrupt("return", _context45.sent);
+              return _context37.abrupt("return", _context37.sent);
 
             case 4:
             case "end":
-              return _context45.stop();
+              return _context37.stop();
           }
         }
-      }, _callee45);
+      }, _callee37);
     }));
 
-    return function (_x41, _x42) {
-      return _ref45.apply(this, arguments);
+    return function (_x35, _x36) {
+      return _ref37.apply(this, arguments);
     };
   }();
   /**
@@ -189199,87 +188766,32 @@ function kovan_Depot_Depot(contractSettings) {
   this.withdrawSynthetix =
   /*#__PURE__*/
   function () {
-    var _ref46 = asyncToGenerator_default()(
+    var _ref38 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee46(amount, txParams) {
-      return regenerator_default.a.wrap(function _callee46$(_context46) {
+    regenerator_default.a.mark(function _callee38(amount, txParams) {
+      return regenerator_default.a.wrap(function _callee38$(_context38) {
         while (1) {
-          switch (_context46.prev = _context46.next) {
+          switch (_context38.prev = _context38.next) {
             case 0:
               txParams = txParams || {};
-              _context46.next = 3;
+              _context38.next = 3;
               return _this.contract.withdrawSynthetix(amount, txParams);
 
             case 3:
-              return _context46.abrupt("return", _context46.sent);
+              return _context38.abrupt("return", _context38.sent);
 
             case 4:
             case "end":
-              return _context46.stop();
+              return _context38.stop();
           }
         }
-      }, _callee46);
+      }, _callee38);
     }));
 
-    return function (_x43, _x44) {
-      return _ref46.apply(this, arguments);
+    return function (_x37, _x38) {
+      return _ref38.apply(this, arguments);
     };
   }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-
-  this.usdToSnxPrice =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee47() {
-    return regenerator_default.a.wrap(function _callee47$(_context47) {
-      while (1) {
-        switch (_context47.prev = _context47.next) {
-          case 0:
-            _context47.next = 2;
-            return _this.contract.usdToSnxPrice();
-
-          case 2:
-            return _context47.abrupt("return", _context47.sent);
-
-          case 3:
-          case "end":
-            return _context47.stop();
-        }
-      }
-    }, _callee47);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.ORACLE_FUTURE_LIMIT =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee48() {
-    return regenerator_default.a.wrap(function _callee48$(_context48) {
-      while (1) {
-        switch (_context48.prev = _context48.next) {
-          case 0:
-            _context48.next = 2;
-            return _this.contract.ORACLE_FUTURE_LIMIT();
-
-          case 2:
-            return _context48.abrupt("return", _context48.sent);
-
-          case 3:
-          case "end":
-            return _context48.stop();
-        }
-      }
-    }, _callee48);
-  }));
   /**
    * Transaction (consumes gas, requires signer)
    * @param synthAmount {BigNumber}
@@ -189287,33 +188799,34 @@ function kovan_Depot_Depot(contractSettings) {
    * @returns BigNumber
    **/
 
+
   this.exchangeSynthsForSNX =
   /*#__PURE__*/
   function () {
-    var _ref49 = asyncToGenerator_default()(
+    var _ref39 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee49(synthAmount, txParams) {
-      return regenerator_default.a.wrap(function _callee49$(_context49) {
+    regenerator_default.a.mark(function _callee39(synthAmount, txParams) {
+      return regenerator_default.a.wrap(function _callee39$(_context39) {
         while (1) {
-          switch (_context49.prev = _context49.next) {
+          switch (_context39.prev = _context39.next) {
             case 0:
               txParams = txParams || {};
-              _context49.next = 3;
+              _context39.next = 3;
               return _this.contract.exchangeSynthsForSNX(synthAmount, txParams);
 
             case 3:
-              return _context49.abrupt("return", _context49.sent);
+              return _context39.abrupt("return", _context39.sent);
 
             case 4:
             case "end":
-              return _context49.stop();
+              return _context39.stop();
           }
         }
-      }, _callee49);
+      }, _callee39);
     }));
 
-    return function (_x45, _x46) {
-      return _ref49.apply(this, arguments);
+    return function (_x39, _x40) {
+      return _ref39.apply(this, arguments);
     };
   }();
   /**
@@ -189326,61 +188839,24 @@ function kovan_Depot_Depot(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee50() {
-    return regenerator_default.a.wrap(function _callee50$(_context50) {
+  regenerator_default.a.mark(function _callee40() {
+    return regenerator_default.a.wrap(function _callee40$(_context40) {
       while (1) {
-        switch (_context50.prev = _context50.next) {
+        switch (_context40.prev = _context40.next) {
           case 0:
-            _context50.next = 2;
+            _context40.next = 2;
             return _this.contract.depositEndIndex();
 
           case 2:
-            return _context50.abrupt("return", _context50.sent);
+            return _context40.abrupt("return", _context40.sent);
 
           case 3:
           case "end":
-            return _context50.stop();
+            return _context40.stop();
         }
       }
-    }, _callee50);
+    }, _callee40);
   }));
-  /**
-   * Set the Synthetix contract that the issuance controller uses to issue SNX.<br>
-   * Transaction (consumes gas, requires signer)
-   * @param _snxProxy {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setSynthetix =
-  /*#__PURE__*/
-  function () {
-    var _ref51 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee51(_snxProxy, txParams) {
-      return regenerator_default.a.wrap(function _callee51$(_context51) {
-        while (1) {
-          switch (_context51.prev = _context51.next) {
-            case 0:
-              txParams = txParams || {};
-              _context51.next = 3;
-              return _this.contract.setSynthetix(_snxProxy, txParams);
-
-            case 3:
-              return _context51.abrupt("return", _context51.sent);
-
-            case 4:
-            case "end":
-              return _context51.stop();
-          }
-        }
-      }, _callee51);
-    }));
-
-    return function (_x47, _x48) {
-      return _ref51.apply(this, arguments);
-    };
-  }();
 }
 
 /* harmony default export */ var contracts_kovan_Depot = (kovan_Depot_Depot);
@@ -199269,40 +198745,67 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     };
   }();
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+
+  this.accountLoanLimit =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee3() {
+    return regenerator_default.a.wrap(function _callee3$(_context3) {
+      while (1) {
+        switch (_context3.prev = _context3.next) {
+          case 0:
+            _context3.next = 2;
+            return _this.contract.accountLoanLimit();
+
+          case 2:
+            return _context3.abrupt("return", _context3.sent);
+
+          case 3:
+          case "end":
+            return _context3.stop();
+        }
+      }
+    }, _callee3);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param _owner {String<EthAddress>}
    * @param txParams {TxParams}
   
    **/
 
-
   this.nominateNewOwner =
   /*#__PURE__*/
   function () {
-    var _ref3 = asyncToGenerator_default()(
+    var _ref4 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee3(_owner, txParams) {
-      return regenerator_default.a.wrap(function _callee3$(_context3) {
+    regenerator_default.a.mark(function _callee4(_owner, txParams) {
+      return regenerator_default.a.wrap(function _callee4$(_context4) {
         while (1) {
-          switch (_context3.prev = _context3.next) {
+          switch (_context4.prev = _context4.next) {
             case 0:
               txParams = txParams || {};
-              _context3.next = 3;
+              _context4.next = 3;
               return _this.contract.nominateNewOwner(_owner, txParams);
 
             case 3:
-              return _context3.abrupt("return", _context3.sent);
+              return _context4.abrupt("return", _context4.sent);
 
             case 4:
             case "end":
-              return _context3.stop();
+              return _context4.stop();
           }
         }
-      }, _callee3);
+      }, _callee4);
     }));
 
     return function (_x2, _x3) {
-      return _ref3.apply(this, arguments);
+      return _ref4.apply(this, arguments);
     };
   }();
   /**
@@ -199316,30 +198819,30 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.setPaused =
   /*#__PURE__*/
   function () {
-    var _ref4 = asyncToGenerator_default()(
+    var _ref5 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee4(_paused, txParams) {
-      return regenerator_default.a.wrap(function _callee4$(_context4) {
+    regenerator_default.a.mark(function _callee5(_paused, txParams) {
+      return regenerator_default.a.wrap(function _callee5$(_context5) {
         while (1) {
-          switch (_context4.prev = _context4.next) {
+          switch (_context5.prev = _context5.next) {
             case 0:
               txParams = txParams || {};
-              _context4.next = 3;
+              _context5.next = 3;
               return _this.contract.setPaused(_paused, txParams);
 
             case 3:
-              return _context4.abrupt("return", _context4.sent);
+              return _context5.abrupt("return", _context5.sent);
 
             case 4:
             case "end":
-              return _context4.stop();
+              return _context5.stop();
           }
         }
-      }, _callee4);
+      }, _callee5);
     }));
 
     return function (_x4, _x5) {
-      return _ref4.apply(this, arguments);
+      return _ref5.apply(this, arguments);
     };
   }();
   /**
@@ -199352,23 +198855,23 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee5() {
-    return regenerator_default.a.wrap(function _callee5$(_context5) {
+  regenerator_default.a.mark(function _callee6() {
+    return regenerator_default.a.wrap(function _callee6$(_context6) {
       while (1) {
-        switch (_context5.prev = _context5.next) {
+        switch (_context6.prev = _context6.next) {
           case 0:
-            _context5.next = 2;
+            _context6.next = 2;
             return _this.contract.totalLoansCreated();
 
           case 2:
-            return _context5.abrupt("return", _context5.sent);
+            return _context6.abrupt("return", _context6.sent);
 
           case 3:
           case "end":
-            return _context5.stop();
+            return _context6.stop();
         }
       }
-    }, _callee5);
+    }, _callee6);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -199380,50 +198883,15 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.calculateMintingFee =
   /*#__PURE__*/
   function () {
-    var _ref6 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee6(_account, _loanID) {
-      return regenerator_default.a.wrap(function _callee6$(_context6) {
-        while (1) {
-          switch (_context6.prev = _context6.next) {
-            case 0:
-              _context6.next = 2;
-              return _this.contract.calculateMintingFee(_account, _loanID);
-
-            case 2:
-              return _context6.abrupt("return", _context6.sent);
-
-            case 3:
-            case "end":
-              return _context6.stop();
-          }
-        }
-      }, _callee6);
-    }));
-
-    return function (_x6, _x7) {
-      return _ref6.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param _account {String<EthAddress>}
-   * @returns uint256[]
-   **/
-
-
-  this.openLoanIDsByAccount =
-  /*#__PURE__*/
-  function () {
     var _ref7 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee7(_account) {
+    regenerator_default.a.mark(function _callee7(_account, _loanID) {
       return regenerator_default.a.wrap(function _callee7$(_context7) {
         while (1) {
           switch (_context7.prev = _context7.next) {
             case 0:
               _context7.next = 2;
-              return _this.contract.openLoanIDsByAccount(_account);
+              return _this.contract.calculateMintingFee(_account, _loanID);
 
             case 2:
               return _context7.abrupt("return", _context7.sent);
@@ -199436,8 +198904,43 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee7);
     }));
 
-    return function (_x8) {
+    return function (_x6, _x7) {
       return _ref7.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param _account {String<EthAddress>}
+   * @returns uint256[]
+   **/
+
+
+  this.openLoanIDsByAccount =
+  /*#__PURE__*/
+  function () {
+    var _ref8 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee8(_account) {
+      return regenerator_default.a.wrap(function _callee8$(_context8) {
+        while (1) {
+          switch (_context8.prev = _context8.next) {
+            case 0:
+              _context8.next = 2;
+              return _this.contract.openLoanIDsByAccount(_account);
+
+            case 2:
+              return _context8.abrupt("return", _context8.sent);
+
+            case 3:
+            case "end":
+              return _context8.stop();
+          }
+        }
+      }, _callee8);
+    }));
+
+    return function (_x8) {
+      return _ref8.apply(this, arguments);
     };
   }();
   /**
@@ -199450,40 +198953,13 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee8() {
-    return regenerator_default.a.wrap(function _callee8$(_context8) {
-      while (1) {
-        switch (_context8.prev = _context8.next) {
-          case 0:
-            _context8.next = 2;
-            return _this.contract.issueFeeRate();
-
-          case 2:
-            return _context8.abrupt("return", _context8.sent);
-
-          case 3:
-          case "end":
-            return _context8.stop();
-        }
-      }
-    }, _callee8);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.totalOpenLoanCount =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee9() {
     return regenerator_default.a.wrap(function _callee9$(_context9) {
       while (1) {
         switch (_context9.prev = _context9.next) {
           case 0:
             _context9.next = 2;
-            return _this.contract.totalOpenLoanCount();
+            return _this.contract.issueFeeRate();
 
           case 2:
             return _context9.abrupt("return", _context9.sent);
@@ -199496,6 +198972,33 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee9);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.totalOpenLoanCount =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee10() {
+    return regenerator_default.a.wrap(function _callee10$(_context10) {
+      while (1) {
+        switch (_context10.prev = _context10.next) {
+          case 0:
+            _context10.next = 2;
+            return _this.contract.totalOpenLoanCount();
+
+          case 2:
+            return _context10.abrupt("return", _context10.sent);
+
+          case 3:
+          case "end":
+            return _context10.stop();
+        }
+      }
+    }, _callee10);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param _resolver {String<EthAddress>}
    * @param txParams {TxParams}
@@ -199505,30 +199008,30 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.setResolver =
   /*#__PURE__*/
   function () {
-    var _ref10 = asyncToGenerator_default()(
+    var _ref11 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee10(_resolver, txParams) {
-      return regenerator_default.a.wrap(function _callee10$(_context10) {
+    regenerator_default.a.mark(function _callee11(_resolver, txParams) {
+      return regenerator_default.a.wrap(function _callee11$(_context11) {
         while (1) {
-          switch (_context10.prev = _context10.next) {
+          switch (_context11.prev = _context11.next) {
             case 0:
               txParams = txParams || {};
-              _context10.next = 3;
+              _context11.next = 3;
               return _this.contract.setResolver(_resolver, txParams);
 
             case 3:
-              return _context10.abrupt("return", _context10.sent);
+              return _context11.abrupt("return", _context11.sent);
 
             case 4:
             case "end":
-              return _context10.stop();
+              return _context11.stop();
           }
         }
-      }, _callee10);
+      }, _callee11);
     }));
 
     return function (_x9, _x10) {
-      return _ref10.apply(this, arguments);
+      return _ref11.apply(this, arguments);
     };
   }();
   /**
@@ -199542,30 +199045,30 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.setIssueLimit =
   /*#__PURE__*/
   function () {
-    var _ref11 = asyncToGenerator_default()(
+    var _ref12 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee11(_issueLimit, txParams) {
-      return regenerator_default.a.wrap(function _callee11$(_context11) {
+    regenerator_default.a.mark(function _callee12(_issueLimit, txParams) {
+      return regenerator_default.a.wrap(function _callee12$(_context12) {
         while (1) {
-          switch (_context11.prev = _context11.next) {
+          switch (_context12.prev = _context12.next) {
             case 0:
               txParams = txParams || {};
-              _context11.next = 3;
+              _context12.next = 3;
               return _this.contract.setIssueLimit(_issueLimit, txParams);
 
             case 3:
-              return _context11.abrupt("return", _context11.sent);
+              return _context12.abrupt("return", _context12.sent);
 
             case 4:
             case "end":
-              return _context11.stop();
+              return _context12.stop();
           }
         }
-      }, _callee11);
+      }, _callee12);
     }));
 
     return function (_x11, _x12) {
-      return _ref11.apply(this, arguments);
+      return _ref12.apply(this, arguments);
     };
   }();
   /**
@@ -199579,30 +199082,30 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.setMinLoanSize =
   /*#__PURE__*/
   function () {
-    var _ref12 = asyncToGenerator_default()(
+    var _ref13 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee12(_minLoanSize, txParams) {
-      return regenerator_default.a.wrap(function _callee12$(_context12) {
+    regenerator_default.a.mark(function _callee13(_minLoanSize, txParams) {
+      return regenerator_default.a.wrap(function _callee13$(_context13) {
         while (1) {
-          switch (_context12.prev = _context12.next) {
+          switch (_context13.prev = _context13.next) {
             case 0:
               txParams = txParams || {};
-              _context12.next = 3;
+              _context13.next = 3;
               return _this.contract.setMinLoanSize(_minLoanSize, txParams);
 
             case 3:
-              return _context12.abrupt("return", _context12.sent);
+              return _context13.abrupt("return", _context13.sent);
 
             case 4:
             case "end":
-              return _context12.stop();
+              return _context13.stop();
           }
         }
-      }, _callee12);
+      }, _callee13);
     }));
 
     return function (_x13, _x14) {
-      return _ref12.apply(this, arguments);
+      return _ref13.apply(this, arguments);
     };
   }();
   /**
@@ -199615,40 +199118,13 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee13() {
-    return regenerator_default.a.wrap(function _callee13$(_context13) {
-      while (1) {
-        switch (_context13.prev = _context13.next) {
-          case 0:
-            _context13.next = 2;
-            return _this.contract.nominatedOwner();
-
-          case 2:
-            return _context13.abrupt("return", _context13.sent);
-
-          case 3:
-          case "end":
-            return _context13.stop();
-        }
-      }
-    }, _callee13);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-  this.paused =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
   regenerator_default.a.mark(function _callee14() {
     return regenerator_default.a.wrap(function _callee14$(_context14) {
       while (1) {
         switch (_context14.prev = _context14.next) {
           case 0:
             _context14.next = 2;
-            return _this.contract.paused();
+            return _this.contract.nominatedOwner();
 
           case 2:
             return _context14.abrupt("return", _context14.sent);
@@ -199661,39 +199137,103 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee14);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns boolean
+   **/
+
+  this.paused =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee15() {
+    return regenerator_default.a.wrap(function _callee15$(_context15) {
+      while (1) {
+        switch (_context15.prev = _context15.next) {
+          case 0:
+            _context15.next = 2;
+            return _this.contract.paused();
+
+          case 2:
+            return _context15.abrupt("return", _context15.sent);
+
+          case 3:
+          case "end":
+            return _context15.stop();
+        }
+      }
+    }, _callee15);
+  }));
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _loanLimit {BigNumber}
+   * @param txParams {TxParams}
+  
+   **/
+
+  this.setAccountLoanLimit =
+  /*#__PURE__*/
+  function () {
+    var _ref16 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee16(_loanLimit, txParams) {
+      return regenerator_default.a.wrap(function _callee16$(_context16) {
+        while (1) {
+          switch (_context16.prev = _context16.next) {
+            case 0:
+              txParams = txParams || {};
+              _context16.next = 3;
+              return _this.contract.setAccountLoanLimit(_loanLimit, txParams);
+
+            case 3:
+              return _context16.abrupt("return", _context16.sent);
+
+            case 4:
+            case "end":
+              return _context16.stop();
+          }
+        }
+      }, _callee16);
+    }));
+
+    return function (_x15, _x16) {
+      return _ref16.apply(this, arguments);
+    };
+  }();
+  /**
    * Transaction (consumes gas, requires signer)
    * @param _interestRate {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
+
   this.setInterestRate =
   /*#__PURE__*/
   function () {
-    var _ref15 = asyncToGenerator_default()(
+    var _ref17 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee15(_interestRate, txParams) {
-      return regenerator_default.a.wrap(function _callee15$(_context15) {
+    regenerator_default.a.mark(function _callee17(_interestRate, txParams) {
+      return regenerator_default.a.wrap(function _callee17$(_context17) {
         while (1) {
-          switch (_context15.prev = _context15.next) {
+          switch (_context17.prev = _context17.next) {
             case 0:
               txParams = txParams || {};
-              _context15.next = 3;
+              _context17.next = 3;
               return _this.contract.setInterestRate(_interestRate, txParams);
 
             case 3:
-              return _context15.abrupt("return", _context15.sent);
+              return _context17.abrupt("return", _context17.sent);
 
             case 4:
             case "end":
-              return _context15.stop();
+              return _context17.stop();
           }
         }
-      }, _callee15);
+      }, _callee17);
     }));
 
-    return function (_x15, _x16) {
-      return _ref15.apply(this, arguments);
+    return function (_x17, _x18) {
+      return _ref17.apply(this, arguments);
     };
   }();
   /**
@@ -199707,30 +199247,30 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.openLoan =
   /*#__PURE__*/
   function () {
-    var _ref16 = asyncToGenerator_default()(
+    var _ref18 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee16(txParams) {
-      return regenerator_default.a.wrap(function _callee16$(_context16) {
+    regenerator_default.a.mark(function _callee18(txParams) {
+      return regenerator_default.a.wrap(function _callee18$(_context18) {
         while (1) {
-          switch (_context16.prev = _context16.next) {
+          switch (_context18.prev = _context18.next) {
             case 0:
               txParams = txParams || {};
-              _context16.next = 3;
+              _context18.next = 3;
               return _this.contract.openLoan(txParams);
 
             case 3:
-              return _context16.abrupt("return", _context16.sent);
+              return _context18.abrupt("return", _context18.sent);
 
             case 4:
             case "end":
-              return _context16.stop();
+              return _context18.stop();
           }
         }
-      }, _callee16);
+      }, _callee18);
     }));
 
-    return function (_x17) {
-      return _ref16.apply(this, arguments);
+    return function (_x19) {
+      return _ref18.apply(this, arguments);
     };
   }();
   /**
@@ -199743,30 +199283,30 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.acceptOwnership =
   /*#__PURE__*/
   function () {
-    var _ref17 = asyncToGenerator_default()(
+    var _ref19 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee17(txParams) {
-      return regenerator_default.a.wrap(function _callee17$(_context17) {
+    regenerator_default.a.mark(function _callee19(txParams) {
+      return regenerator_default.a.wrap(function _callee19$(_context19) {
         while (1) {
-          switch (_context17.prev = _context17.next) {
+          switch (_context19.prev = _context19.next) {
             case 0:
               txParams = txParams || {};
-              _context17.next = 3;
+              _context19.next = 3;
               return _this.contract.acceptOwnership(txParams);
 
             case 3:
-              return _context17.abrupt("return", _context17.sent);
+              return _context19.abrupt("return", _context19.sent);
 
             case 4:
             case "end":
-              return _context17.stop();
+              return _context19.stop();
           }
         }
-      }, _callee17);
+      }, _callee19);
     }));
 
-    return function (_x18) {
-      return _ref17.apply(this, arguments);
+    return function (_x20) {
+      return _ref19.apply(this, arguments);
     };
   }();
   /**
@@ -199779,23 +199319,23 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee18() {
-    return regenerator_default.a.wrap(function _callee18$(_context18) {
+  regenerator_default.a.mark(function _callee20() {
+    return regenerator_default.a.wrap(function _callee20$(_context20) {
       while (1) {
-        switch (_context18.prev = _context18.next) {
+        switch (_context20.prev = _context20.next) {
           case 0:
-            _context18.next = 2;
+            _context20.next = 2;
             return _this.contract.interestRate();
 
           case 2:
-            return _context18.abrupt("return", _context18.sent);
+            return _context20.abrupt("return", _context20.sent);
 
           case 3:
           case "end":
-            return _context18.stop();
+            return _context20.stop();
         }
       }
-    }, _callee18);
+    }, _callee20);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -199806,23 +199346,23 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee19() {
-    return regenerator_default.a.wrap(function _callee19$(_context19) {
+  regenerator_default.a.mark(function _callee21() {
+    return regenerator_default.a.wrap(function _callee21$(_context21) {
       while (1) {
-        switch (_context19.prev = _context19.next) {
+        switch (_context21.prev = _context21.next) {
           case 0:
-            _context19.next = 2;
+            _context21.next = 2;
             return _this.contract.getContractInfo();
 
           case 2:
-            return _context19.abrupt("return", _context19.sent);
+            return _context21.abrupt("return", _context21.sent);
 
           case 3:
           case "end":
-            return _context19.stop();
+            return _context21.stop();
         }
       }
-    }, _callee19);
+    }, _callee21);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -199834,29 +199374,29 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.currentInterestOnLoan =
   /*#__PURE__*/
   function () {
-    var _ref20 = asyncToGenerator_default()(
+    var _ref22 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee20(_account, _loanID) {
-      return regenerator_default.a.wrap(function _callee20$(_context20) {
+    regenerator_default.a.mark(function _callee22(_account, _loanID) {
+      return regenerator_default.a.wrap(function _callee22$(_context22) {
         while (1) {
-          switch (_context20.prev = _context20.next) {
+          switch (_context22.prev = _context22.next) {
             case 0:
-              _context20.next = 2;
+              _context22.next = 2;
               return _this.contract.currentInterestOnLoan(_account, _loanID);
 
             case 2:
-              return _context20.abrupt("return", _context20.sent);
+              return _context22.abrupt("return", _context22.sent);
 
             case 3:
             case "end":
-              return _context20.stop();
+              return _context22.stop();
           }
         }
-      }, _callee20);
+      }, _callee22);
     }));
 
-    return function (_x19, _x20) {
-      return _ref20.apply(this, arguments);
+    return function (_x21, _x22) {
+      return _ref22.apply(this, arguments);
     };
   }();
   /**
@@ -199870,77 +199410,15 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.loanLifeSpan =
   /*#__PURE__*/
   function () {
-    var _ref21 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee21(_account, _loanID) {
-      return regenerator_default.a.wrap(function _callee21$(_context21) {
-        while (1) {
-          switch (_context21.prev = _context21.next) {
-            case 0:
-              _context21.next = 2;
-              return _this.contract.loanLifeSpan(_account, _loanID);
-
-            case 2:
-              return _context21.abrupt("return", _context21.sent);
-
-            case 3:
-            case "end":
-              return _context21.stop();
-          }
-        }
-      }, _callee21);
-    }));
-
-    return function (_x21, _x22) {
-      return _ref21.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.owner =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee22() {
-    return regenerator_default.a.wrap(function _callee22$(_context22) {
-      while (1) {
-        switch (_context22.prev = _context22.next) {
-          case 0:
-            _context22.next = 2;
-            return _this.contract.owner();
-
-          case 2:
-            return _context22.abrupt("return", _context22.sent);
-
-          case 3:
-          case "end":
-            return _context22.stop();
-        }
-      }
-    }, _callee22);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param collateralAmount {BigNumber}
-   * @returns BigNumber
-   **/
-
-  this.loanAmountFromCollateral =
-  /*#__PURE__*/
-  function () {
     var _ref23 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee23(collateralAmount) {
+    regenerator_default.a.mark(function _callee23(_account, _loanID) {
       return regenerator_default.a.wrap(function _callee23$(_context23) {
         while (1) {
           switch (_context23.prev = _context23.next) {
             case 0:
               _context23.next = 2;
-              return _this.contract.loanAmountFromCollateral(collateralAmount);
+              return _this.contract.loanLifeSpan(_account, _loanID);
 
             case 2:
               return _context23.abrupt("return", _context23.sent);
@@ -199953,17 +199431,17 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee23);
     }));
 
-    return function (_x23) {
+    return function (_x23, _x24) {
       return _ref23.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @returns String<EthAddress>
    **/
 
 
-  this.lastPauseTime =
+  this.owner =
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
@@ -199973,7 +199451,7 @@ function EtherCollateral_EtherCollateral(contractSettings) {
         switch (_context24.prev = _context24.next) {
           case 0:
             _context24.next = 2;
-            return _this.contract.lastPauseTime();
+            return _this.contract.owner();
 
           case 2:
             return _context24.abrupt("return", _context24.sent);
@@ -199987,6 +199465,68 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
+   * @param collateralAmount {BigNumber}
+   * @returns BigNumber
+   **/
+
+  this.loanAmountFromCollateral =
+  /*#__PURE__*/
+  function () {
+    var _ref25 = asyncToGenerator_default()(
+    /*#__PURE__*/
+    regenerator_default.a.mark(function _callee25(collateralAmount) {
+      return regenerator_default.a.wrap(function _callee25$(_context25) {
+        while (1) {
+          switch (_context25.prev = _context25.next) {
+            case 0:
+              _context25.next = 2;
+              return _this.contract.loanAmountFromCollateral(collateralAmount);
+
+            case 2:
+              return _context25.abrupt("return", _context25.sent);
+
+            case 3:
+            case "end":
+              return _context25.stop();
+          }
+        }
+      }, _callee25);
+    }));
+
+    return function (_x25) {
+      return _ref25.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+
+  this.lastPauseTime =
+  /*#__PURE__*/
+  asyncToGenerator_default()(
+  /*#__PURE__*/
+  regenerator_default.a.mark(function _callee26() {
+    return regenerator_default.a.wrap(function _callee26$(_context26) {
+      while (1) {
+        switch (_context26.prev = _context26.next) {
+          case 0:
+            _context26.next = 2;
+            return _this.contract.lastPauseTime();
+
+          case 2:
+            return _context26.abrupt("return", _context26.sent);
+
+          case 3:
+          case "end":
+            return _context26.stop();
+        }
+      }
+    }, _callee26);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
    * @returns BigNumber
    **/
 
@@ -199994,23 +199534,23 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   /*#__PURE__*/
   asyncToGenerator_default()(
   /*#__PURE__*/
-  regenerator_default.a.mark(function _callee25() {
-    return regenerator_default.a.wrap(function _callee25$(_context25) {
+  regenerator_default.a.mark(function _callee27() {
+    return regenerator_default.a.wrap(function _callee27$(_context27) {
       while (1) {
-        switch (_context25.prev = _context25.next) {
+        switch (_context27.prev = _context27.next) {
           case 0:
-            _context25.next = 2;
+            _context27.next = 2;
             return _this.contract.liquidationDeadline();
 
           case 2:
-            return _context25.abrupt("return", _context25.sent);
+            return _context27.abrupt("return", _context27.sent);
 
           case 3:
           case "end":
-            return _context25.stop();
+            return _context27.stop();
         }
       }
-    }, _callee25);
+    }, _callee27);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -200022,29 +199562,29 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.getLoan =
   /*#__PURE__*/
   function () {
-    var _ref26 = asyncToGenerator_default()(
+    var _ref28 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee26(_account, _loanID) {
-      return regenerator_default.a.wrap(function _callee26$(_context26) {
+    regenerator_default.a.mark(function _callee28(_account, _loanID) {
+      return regenerator_default.a.wrap(function _callee28$(_context28) {
         while (1) {
-          switch (_context26.prev = _context26.next) {
+          switch (_context28.prev = _context28.next) {
             case 0:
-              _context26.next = 2;
+              _context28.next = 2;
               return _this.contract.getLoan(_account, _loanID);
 
             case 2:
-              return _context26.abrupt("return", _context26.sent);
+              return _context28.abrupt("return", _context28.sent);
 
             case 3:
             case "end":
-              return _context26.stop();
+              return _context28.stop();
           }
         }
-      }, _callee26);
+      }, _callee28);
     }));
 
-    return function (_x24, _x25) {
-      return _ref26.apply(this, arguments);
+    return function (_x26, _x27) {
+      return _ref28.apply(this, arguments);
     };
   }();
   /**
@@ -200058,84 +199598,20 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   this.accruedInterestOnLoan =
   /*#__PURE__*/
   function () {
-    var _ref27 = asyncToGenerator_default()(
-    /*#__PURE__*/
-    regenerator_default.a.mark(function _callee27(_loanAmount, _seconds) {
-      return regenerator_default.a.wrap(function _callee27$(_context27) {
-        while (1) {
-          switch (_context27.prev = _context27.next) {
-            case 0:
-              _context27.next = 2;
-              return _this.contract.accruedInterestOnLoan(_loanAmount, _seconds);
-
-            case 2:
-              return _context27.abrupt("return", _context27.sent);
-
-            case 3:
-            case "end":
-              return _context27.stop();
-          }
-        }
-      }, _callee27);
-    }));
-
-    return function (_x26, _x27) {
-      return _ref27.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns address[]
-   **/
-
-
-  this.getAccountsWithOpenLoans =
-  /*#__PURE__*/
-  asyncToGenerator_default()(
-  /*#__PURE__*/
-  regenerator_default.a.mark(function _callee28() {
-    return regenerator_default.a.wrap(function _callee28$(_context28) {
-      while (1) {
-        switch (_context28.prev = _context28.next) {
-          case 0:
-            _context28.next = 2;
-            return _this.contract.getAccountsWithOpenLoans();
-
-          case 2:
-            return _context28.abrupt("return", _context28.sent);
-
-          case 3:
-          case "end":
-            return _context28.stop();
-        }
-      }
-    }, _callee28);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _issueFeeRate {BigNumber}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setIssueFeeRate =
-  /*#__PURE__*/
-  function () {
     var _ref29 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee29(_issueFeeRate, txParams) {
+    regenerator_default.a.mark(function _callee29(_loanAmount, _seconds) {
       return regenerator_default.a.wrap(function _callee29$(_context29) {
         while (1) {
           switch (_context29.prev = _context29.next) {
             case 0:
-              txParams = txParams || {};
-              _context29.next = 3;
-              return _this.contract.setIssueFeeRate(_issueFeeRate, txParams);
+              _context29.next = 2;
+              return _this.contract.accruedInterestOnLoan(_loanAmount, _seconds);
 
-            case 3:
+            case 2:
               return _context29.abrupt("return", _context29.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context29.stop();
           }
@@ -200148,30 +199624,31 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     };
   }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param  {String<EthAddress>}
-   * @param  {BigNumber}
-   * @returns Object
+   * Transaction (consumes gas, requires signer)
+   * @param _issueFeeRate {BigNumber}
+   * @param txParams {TxParams}
+  
    **/
 
 
-  this.accountsSynthLoans =
+  this.setIssueFeeRate =
   /*#__PURE__*/
   function () {
     var _ref30 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee30(address_1, uint256_1) {
+    regenerator_default.a.mark(function _callee30(_issueFeeRate, txParams) {
       return regenerator_default.a.wrap(function _callee30$(_context30) {
         while (1) {
           switch (_context30.prev = _context30.next) {
             case 0:
-              _context30.next = 2;
-              return _this.contract.accountsSynthLoans(address_1, uint256_1);
-
-            case 2:
-              return _context30.abrupt("return", _context30.sent);
+              txParams = txParams || {};
+              _context30.next = 3;
+              return _this.contract.setIssueFeeRate(_issueFeeRate, txParams);
 
             case 3:
+              return _context30.abrupt("return", _context30.sent);
+
+            case 4:
             case "end":
               return _context30.stop();
           }
@@ -200185,23 +199662,24 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
+   * @param  {String<EthAddress>}
    * @param  {BigNumber}
-   * @returns String<EthAddress>
+   * @returns Object
    **/
 
 
-  this.accountsWithOpenLoans =
+  this.accountsSynthLoans =
   /*#__PURE__*/
   function () {
     var _ref31 = asyncToGenerator_default()(
     /*#__PURE__*/
-    regenerator_default.a.mark(function _callee31(uint256_1) {
+    regenerator_default.a.mark(function _callee31(address_1, uint256_1) {
       return regenerator_default.a.wrap(function _callee31$(_context31) {
         while (1) {
           switch (_context31.prev = _context31.next) {
             case 0:
               _context31.next = 2;
-              return _this.contract.accountsWithOpenLoans(uint256_1);
+              return _this.contract.accountsSynthLoans(address_1, uint256_1);
 
             case 2:
               return _context31.abrupt("return", _context31.sent);
@@ -200214,7 +199692,7 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee31);
     }));
 
-    return function (_x32) {
+    return function (_x32, _x33) {
       return _ref31.apply(this, arguments);
     };
   }();
@@ -200278,7 +199756,7 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee33);
     }));
 
-    return function (_x33, _x34) {
+    return function (_x34, _x35) {
       return _ref33.apply(this, arguments);
     };
   }();
@@ -200342,7 +199820,7 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee35);
     }));
 
-    return function (_x35, _x36) {
+    return function (_x36, _x37) {
       return _ref35.apply(this, arguments);
     };
   }();
@@ -200407,7 +199885,7 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee37);
     }));
 
-    return function (_x37, _x38, _x39) {
+    return function (_x38, _x39, _x40) {
       return _ref37.apply(this, arguments);
     };
   }();
@@ -200498,7 +199976,7 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee40);
     }));
 
-    return function (_x40, _x41) {
+    return function (_x41, _x42) {
       return _ref40.apply(this, arguments);
     };
   }();
@@ -200587,7 +200065,7 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee43);
     }));
 
-    return function (_x42) {
+    return function (_x43) {
       return _ref43.apply(this, arguments);
     };
   }();
