@@ -33910,9 +33910,9 @@ var MAINNET_SYNTHS = [{
   desc: 'Inverted Binance Coin',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 12.57,
-    upperLimit: 18.86,
-    lowerLimit: 6.29
+    entryPoint: 22.258,
+    upperLimit: 33.387,
+    lowerLimit: 11.129
   }
 }, {
   name: 'iMKR',
@@ -33946,9 +33946,9 @@ var MAINNET_SYNTHS = [{
   desc: 'Inverted Tezos',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 1.57,
-    upperLimit: 2.355,
-    lowerLimit: 0.785
+    entryPoint: 3.651,
+    upperLimit: 5.4765,
+    lowerLimit: 1.8255
   }
 }, {
   name: 'iXRP',
