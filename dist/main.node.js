@@ -33970,9 +33970,9 @@ var MAINNET_SYNTHS = [{
   desc: 'Inverted Chainlink',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 2.944615425,
-    upperLimit: 4.416923138,
-    lowerLimit: 1.472307713
+    entryPoint: 4.27296,
+    upperLimit: 6.40944,
+    lowerLimit: 2.13648
   }
 }, {
   name: 'iLTC',
@@ -34015,9 +34015,9 @@ var MAINNET_SYNTHS = [{
   desc: 'Inverted Centralised Exchange Index',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 1000,
-    upperLimit: 1500,
-    lowerLimit: 500
+    entryPoint: 935,
+    upperLimit: 1402.5,
+    lowerLimit: 467.5
   }
 }, {
   name: 'iDEFI',
