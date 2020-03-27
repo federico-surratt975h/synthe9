@@ -187,7 +187,7 @@ module.exports = JSON.parse("[{\"constant\":true,\"inputs\":[],\"name\":\"resolv
 /* 6 */
 /***/ (function(module) {
 
-module.exports = JSON.parse("[{\"constant\":true,\"inputs\":[],\"name\":\"resolver\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x04f3bcec\"},{\"constant\":true,\"inputs\":[],\"name\":\"name\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x06fdde03\"},{\"constant\":false,\"inputs\":[{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x095ea7b3\"},{\"constant\":false,\"inputs\":[{\"name\":\"_integrationProxy\",\"type\":\"address\"}],\"name\":\"setIntegrationProxy\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x131b0ae7\"},{\"constant\":false,\"inputs\":[{\"name\":\"_owner\",\"type\":\"address\"}],\"name\":\"nominateNewOwner\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x1627540c\"},{\"constant\":true,\"inputs\":[],\"name\":\"initiationTime\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x17c70de4\"},{\"constant\":true,\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x18160ddd\"},{\"constant\":false,\"inputs\":[{\"name\":\"_beneficiary\",\"type\":\"address\"}],\"name\":\"setSelfDestructBeneficiary\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x20714f88\"},{\"constant\":false,\"inputs\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x23b872dd\"},{\"constant\":true,\"inputs\":[],\"name\":\"DECIMALS\",\"outputs\":[{\"name\":\"\",\"type\":\"uint8\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x2e0f2625\"},{\"constant\":true,\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"name\":\"\",\"type\":\"uint8\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x313ce567\"},{\"constant\":false,\"inputs\":[],\"name\":\"terminateSelfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x3278c960\"},{\"constant\":false,\"inputs\":[{\"name\":\"_resolver\",\"type\":\"address\"}],\"name\":\"setResolverAndSyncCache\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x3be99e6f\"},{\"constant\":true,\"inputs\":[],\"name\":\"nominatedOwner\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x53a47bb7\"},{\"constant\":true,\"inputs\":[{\"name\":\"_resolver\",\"type\":\"address\"}],\"name\":\"isResolverCached\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x631e1444\"},{\"constant\":true,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x70a08231\"},{\"constant\":false,\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x79ba5097\"},{\"constant\":true,\"inputs\":[],\"name\":\"maxSupplyToPurgeInUSD\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x7e88ac16\"},{\"constant\":false,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"issue\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x867904b4\"},{\"constant\":true,\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x8da5cb5b\"},{\"constant\":true,\"inputs\":[],\"name\":\"symbol\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x95d89b41\"},{\"constant\":false,\"inputs\":[{\"name\":\"_proxy\",\"type\":\"address\"}],\"name\":\"setProxy\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x97107d6d\"},{\"constant\":false,\"inputs\":[],\"name\":\"selfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9cb8a26a\"},{\"constant\":true,\"inputs\":[],\"name\":\"integrationProxy\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x9cbdaeb6\"},{\"constant\":false,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"burn\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9dc29fac\"},{\"constant\":false,\"inputs\":[{\"name\":\"_tokenState\",\"type\":\"address\"}],\"name\":\"setTokenState\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9f769807\"},{\"constant\":true,\"inputs\":[],\"name\":\"SELFDESTRUCT_DELAY\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xa461fc82\"},{\"constant\":false,\"inputs\":[{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xa9059cbb\"},{\"constant\":false,\"inputs\":[{\"name\":\"addresses\",\"type\":\"address[]\"}],\"name\":\"purge\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xab593079\"},{\"constant\":false,\"inputs\":[{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferAndSettle\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xb014c3a3\"},{\"constant\":true,\"inputs\":[],\"name\":\"selfDestructInitiated\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xb8225dec\"},{\"constant\":false,\"inputs\":[{\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"setMessageSender\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xbc67f832\"},{\"constant\":false,\"inputs\":[],\"name\":\"initiateSelfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xbd32aa44\"},{\"constant\":true,\"inputs\":[],\"name\":\"selfDestructBeneficiary\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xc58aaae6\"},{\"constant\":true,\"inputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"resolverAddressesRequired\",\"outputs\":[{\"name\":\"\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xc6c9d828\"},{\"constant\":true,\"inputs\":[],\"name\":\"messageSender\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xd67bdd25\"},{\"constant\":true,\"inputs\":[],\"name\":\"currencyKey\",\"outputs\":[{\"name\":\"\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xdbd06c85\"},{\"constant\":true,\"inputs\":[{\"name\":\"owner\",\"type\":\"address\"},{\"name\":\"spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xdd62ed3e\"},{\"constant\":true,\"inputs\":[],\"name\":\"MAX_ADDRESSES_FROM_RESOLVER\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xe3235c91\"},{\"constant\":false,\"inputs\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferFromAndSettle\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xe73cced3\"},{\"constant\":true,\"inputs\":[],\"name\":\"tokenState\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xe90dd9e2\"},{\"constant\":true,\"inputs\":[],\"name\":\"FEE_ADDRESS\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xeb1edd61\"},{\"constant\":true,\"inputs\":[],\"name\":\"proxy\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xec556889\"},{\"constant\":false,\"inputs\":[{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"setTotalSupply\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xf7ea7a3d\"},{\"constant\":true,\"inputs\":[],\"name\":\"getResolverAddresses\",\"outputs\":[{\"name\":\"addresses\",\"type\":\"bytes32[24]\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xfa0b5168\"},{\"constant\":true,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"}],\"name\":\"transferableSynths\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xffff51d6\"},{\"inputs\":[{\"name\":\"_proxy\",\"type\":\"address\"},{\"name\":\"_tokenState\",\"type\":\"address\"},{\"name\":\"_tokenName\",\"type\":\"string\"},{\"name\":\"_tokenSymbol\",\"type\":\"string\"},{\"name\":\"_owner\",\"type\":\"address\"},{\"name\":\"_currencyKey\",\"type\":\"bytes32\"},{\"name\":\"_totalSupply\",\"type\":\"uint256\"},{\"name\":\"_resolver\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Purged\",\"type\":\"event\",\"signature\":\"0x265db6c9c62cb962adbcf4398a54e4b02b2d87b28ab5b7538850150465a5f43c\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Issued\",\"type\":\"event\",\"signature\":\"0xa59f12e354e8cd10bb74c559844c2dd69a5458e31fe56c7594c62ca57480509a\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Burned\",\"type\":\"event\",\"signature\":\"0x696de425f79f4a40bc6d2122ca50507f0efbeabbff86a84871b7196ab8ea8df7\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"from\",\"type\":\"address\"},{\"indexed\":true,\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\",\"signature\":\"0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"owner\",\"type\":\"address\"},{\"indexed\":true,\"name\":\"spender\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\",\"signature\":\"0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newTokenState\",\"type\":\"address\"}],\"name\":\"TokenStateUpdated\",\"type\":\"event\",\"signature\":\"0xa538c4dcfe9fb148efee2952bafe34982d2d07d5fbb38ae5b44abf659a46bfd8\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"proxyAddress\",\"type\":\"address\"}],\"name\":\"ProxyUpdated\",\"type\":\"event\",\"signature\":\"0xfc80377ca9c49cc11ae6982f390a42db976d5530af7c43889264b13fbbd7c57e\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"SelfDestructTerminated\",\"type\":\"event\",\"signature\":\"0x6adcc7125002935e0aa31697538ebbd65cfddf20431eb6ecdcfc3e238bfd082c\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"beneficiary\",\"type\":\"address\"}],\"name\":\"SelfDestructed\",\"type\":\"event\",\"signature\":\"0x8a09e1677ced846cb537dc2b172043bd05a1a81ad7e0033a7ef8ba762df990b7\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"selfDestructDelay\",\"type\":\"uint256\"}],\"name\":\"SelfDestructInitiated\",\"type\":\"event\",\"signature\":\"0xcbd94ca75b8dc45c9d80c77e851670e78843c0d75180cb81db3e2158228fa9a6\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newBeneficiary\",\"type\":\"address\"}],\"name\":\"SelfDestructBeneficiaryUpdated\",\"type\":\"event\",\"signature\":\"0xd5da63a0b864b315bc04128dedbc93888c8529ee6cf47ce664dc204339228c53\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnerNominated\",\"type\":\"event\",\"signature\":\"0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"oldOwner\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnerChanged\",\"type\":\"event\",\"signature\":\"0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c\"}]");
+module.exports = JSON.parse("[{\"constant\":true,\"inputs\":[],\"name\":\"resolver\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x04f3bcec\"},{\"constant\":true,\"inputs\":[],\"name\":\"name\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x06fdde03\"},{\"constant\":false,\"inputs\":[{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x095ea7b3\"},{\"constant\":false,\"inputs\":[{\"name\":\"_integrationProxy\",\"type\":\"address\"}],\"name\":\"setIntegrationProxy\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x131b0ae7\"},{\"constant\":false,\"inputs\":[{\"name\":\"_owner\",\"type\":\"address\"}],\"name\":\"nominateNewOwner\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x1627540c\"},{\"constant\":true,\"inputs\":[],\"name\":\"initiationTime\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x17c70de4\"},{\"constant\":true,\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x18160ddd\"},{\"constant\":false,\"inputs\":[{\"name\":\"_beneficiary\",\"type\":\"address\"}],\"name\":\"setSelfDestructBeneficiary\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x20714f88\"},{\"constant\":false,\"inputs\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x23b872dd\"},{\"constant\":true,\"inputs\":[],\"name\":\"DECIMALS\",\"outputs\":[{\"name\":\"\",\"type\":\"uint8\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x2e0f2625\"},{\"constant\":true,\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"name\":\"\",\"type\":\"uint8\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x313ce567\"},{\"constant\":false,\"inputs\":[],\"name\":\"terminateSelfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x3278c960\"},{\"constant\":false,\"inputs\":[{\"name\":\"_resolver\",\"type\":\"address\"}],\"name\":\"setResolverAndSyncCache\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x3be99e6f\"},{\"constant\":true,\"inputs\":[],\"name\":\"nominatedOwner\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x53a47bb7\"},{\"constant\":true,\"inputs\":[{\"name\":\"_resolver\",\"type\":\"address\"}],\"name\":\"isResolverCached\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x631e1444\"},{\"constant\":true,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x70a08231\"},{\"constant\":false,\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x79ba5097\"},{\"constant\":true,\"inputs\":[],\"name\":\"maxSupplyToPurgeInUSD\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x7e88ac16\"},{\"constant\":false,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"issue\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x867904b4\"},{\"constant\":true,\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x8da5cb5b\"},{\"constant\":true,\"inputs\":[],\"name\":\"symbol\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x95d89b41\"},{\"constant\":false,\"inputs\":[{\"name\":\"_proxy\",\"type\":\"address\"}],\"name\":\"setProxy\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x97107d6d\"},{\"constant\":false,\"inputs\":[],\"name\":\"selfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9cb8a26a\"},{\"constant\":true,\"inputs\":[],\"name\":\"integrationProxy\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x9cbdaeb6\"},{\"constant\":false,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"burn\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9dc29fac\"},{\"constant\":false,\"inputs\":[{\"name\":\"_tokenState\",\"type\":\"address\"}],\"name\":\"setTokenState\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9f769807\"},{\"constant\":true,\"inputs\":[],\"name\":\"SELFDESTRUCT_DELAY\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xa461fc82\"},{\"constant\":false,\"inputs\":[{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xa9059cbb\"},{\"constant\":false,\"inputs\":[{\"name\":\"addresses\",\"type\":\"address[]\"}],\"name\":\"purge\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xab593079\"},{\"constant\":false,\"inputs\":[{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferAndSettle\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xb014c3a3\"},{\"constant\":true,\"inputs\":[],\"name\":\"selfDestructInitiated\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xb8225dec\"},{\"constant\":false,\"inputs\":[{\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"setMessageSender\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xbc67f832\"},{\"constant\":false,\"inputs\":[],\"name\":\"initiateSelfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xbd32aa44\"},{\"constant\":true,\"inputs\":[],\"name\":\"selfDestructBeneficiary\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xc58aaae6\"},{\"constant\":true,\"inputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"resolverAddressesRequired\",\"outputs\":[{\"name\":\"\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xc6c9d828\"},{\"constant\":true,\"inputs\":[],\"name\":\"messageSender\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xd67bdd25\"},{\"constant\":true,\"inputs\":[],\"name\":\"currencyKey\",\"outputs\":[{\"name\":\"\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xdbd06c85\"},{\"constant\":true,\"inputs\":[{\"name\":\"owner\",\"type\":\"address\"},{\"name\":\"spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xdd62ed3e\"},{\"constant\":true,\"inputs\":[],\"name\":\"MAX_ADDRESSES_FROM_RESOLVER\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xe3235c91\"},{\"constant\":false,\"inputs\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferFromAndSettle\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xe73cced3\"},{\"constant\":true,\"inputs\":[],\"name\":\"tokenState\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xe90dd9e2\"},{\"constant\":true,\"inputs\":[],\"name\":\"FEE_ADDRESS\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xeb1edd61\"},{\"constant\":true,\"inputs\":[],\"name\":\"proxy\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xec556889\"},{\"constant\":false,\"inputs\":[{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"setTotalSupply\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xf7ea7a3d\"},{\"constant\":true,\"inputs\":[],\"name\":\"getResolverAddresses\",\"outputs\":[{\"name\":\"addresses\",\"type\":\"bytes32[24]\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xfa0b5168\"},{\"constant\":true,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"}],\"name\":\"transferableSynths\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xffff51d6\"},{\"inputs\":[{\"name\":\"_proxy\",\"type\":\"address\"},{\"name\":\"_tokenState\",\"type\":\"address\"},{\"name\":\"_tokenName\",\"type\":\"string\"},{\"name\":\"_tokenSymbol\",\"type\":\"string\"},{\"name\":\"_owner\",\"type\":\"address\"},{\"name\":\"_currencyKey\",\"type\":\"bytes32\"},{\"name\":\"_totalSupply\",\"type\":\"uint256\"},{\"name\":\"_resolver\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"constructor\",\"signature\":\"constructor\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Purged\",\"type\":\"event\",\"signature\":\"0x265db6c9c62cb962adbcf4398a54e4b02b2d87b28ab5b7538850150465a5f43c\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Issued\",\"type\":\"event\",\"signature\":\"0xa59f12e354e8cd10bb74c559844c2dd69a5458e31fe56c7594c62ca57480509a\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Burned\",\"type\":\"event\",\"signature\":\"0x696de425f79f4a40bc6d2122ca50507f0efbeabbff86a84871b7196ab8ea8df7\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"from\",\"type\":\"address\"},{\"indexed\":true,\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\",\"signature\":\"0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"owner\",\"type\":\"address\"},{\"indexed\":true,\"name\":\"spender\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\",\"signature\":\"0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newTokenState\",\"type\":\"address\"}],\"name\":\"TokenStateUpdated\",\"type\":\"event\",\"signature\":\"0xa538c4dcfe9fb148efee2952bafe34982d2d07d5fbb38ae5b44abf659a46bfd8\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"proxyAddress\",\"type\":\"address\"}],\"name\":\"ProxyUpdated\",\"type\":\"event\",\"signature\":\"0xfc80377ca9c49cc11ae6982f390a42db976d5530af7c43889264b13fbbd7c57e\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"SelfDestructTerminated\",\"type\":\"event\",\"signature\":\"0x6adcc7125002935e0aa31697538ebbd65cfddf20431eb6ecdcfc3e238bfd082c\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"beneficiary\",\"type\":\"address\"}],\"name\":\"SelfDestructed\",\"type\":\"event\",\"signature\":\"0x8a09e1677ced846cb537dc2b172043bd05a1a81ad7e0033a7ef8ba762df990b7\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"selfDestructDelay\",\"type\":\"uint256\"}],\"name\":\"SelfDestructInitiated\",\"type\":\"event\",\"signature\":\"0xcbd94ca75b8dc45c9d80c77e851670e78843c0d75180cb81db3e2158228fa9a6\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newBeneficiary\",\"type\":\"address\"}],\"name\":\"SelfDestructBeneficiaryUpdated\",\"type\":\"event\",\"signature\":\"0xd5da63a0b864b315bc04128dedbc93888c8529ee6cf47ce664dc204339228c53\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnerNominated\",\"type\":\"event\",\"signature\":\"0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"oldOwner\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnerChanged\",\"type\":\"event\",\"signature\":\"0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c\"}]");
 
 /***/ }),
 /* 7 */
@@ -11423,7 +11423,7 @@ module.exports = JSON.parse("[{\"constant\":true,\"inputs\":[],\"name\":\"resolv
 /* 63 */
 /***/ (function(module) {
 
-module.exports = JSON.parse("[{\"constant\":true,\"inputs\":[],\"name\":\"resolver\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x04f3bcec\"},{\"constant\":true,\"inputs\":[],\"name\":\"name\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x06fdde03\"},{\"constant\":false,\"inputs\":[{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x095ea7b3\"},{\"constant\":false,\"inputs\":[{\"name\":\"_integrationProxy\",\"type\":\"address\"}],\"name\":\"setIntegrationProxy\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x131b0ae7\"},{\"constant\":false,\"inputs\":[{\"name\":\"_owner\",\"type\":\"address\"}],\"name\":\"nominateNewOwner\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x1627540c\"},{\"constant\":true,\"inputs\":[],\"name\":\"initiationTime\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x17c70de4\"},{\"constant\":true,\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x18160ddd\"},{\"constant\":false,\"inputs\":[{\"name\":\"_beneficiary\",\"type\":\"address\"}],\"name\":\"setSelfDestructBeneficiary\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x20714f88\"},{\"constant\":false,\"inputs\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x23b872dd\"},{\"constant\":true,\"inputs\":[],\"name\":\"DECIMALS\",\"outputs\":[{\"name\":\"\",\"type\":\"uint8\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x2e0f2625\"},{\"constant\":true,\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"name\":\"\",\"type\":\"uint8\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x313ce567\"},{\"constant\":false,\"inputs\":[],\"name\":\"terminateSelfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x3278c960\"},{\"constant\":false,\"inputs\":[{\"name\":\"_resolver\",\"type\":\"address\"}],\"name\":\"setResolverAndSyncCache\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x3be99e6f\"},{\"constant\":true,\"inputs\":[],\"name\":\"nominatedOwner\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x53a47bb7\"},{\"constant\":true,\"inputs\":[{\"name\":\"_resolver\",\"type\":\"address\"}],\"name\":\"isResolverCached\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x631e1444\"},{\"constant\":true,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x70a08231\"},{\"constant\":false,\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x79ba5097\"},{\"constant\":false,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"issue\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x867904b4\"},{\"constant\":true,\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x8da5cb5b\"},{\"constant\":true,\"inputs\":[],\"name\":\"symbol\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x95d89b41\"},{\"constant\":false,\"inputs\":[{\"name\":\"_proxy\",\"type\":\"address\"}],\"name\":\"setProxy\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x97107d6d\"},{\"constant\":false,\"inputs\":[],\"name\":\"selfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9cb8a26a\"},{\"constant\":true,\"inputs\":[],\"name\":\"integrationProxy\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x9cbdaeb6\"},{\"constant\":false,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"burn\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9dc29fac\"},{\"constant\":false,\"inputs\":[{\"name\":\"_tokenState\",\"type\":\"address\"}],\"name\":\"setTokenState\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9f769807\"},{\"constant\":true,\"inputs\":[],\"name\":\"SELFDESTRUCT_DELAY\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xa461fc82\"},{\"constant\":false,\"inputs\":[{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xa9059cbb\"},{\"constant\":false,\"inputs\":[{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferAndSettle\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xb014c3a3\"},{\"constant\":true,\"inputs\":[],\"name\":\"selfDestructInitiated\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xb8225dec\"},{\"constant\":false,\"inputs\":[{\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"setMessageSender\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xbc67f832\"},{\"constant\":false,\"inputs\":[],\"name\":\"initiateSelfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xbd32aa44\"},{\"constant\":true,\"inputs\":[],\"name\":\"selfDestructBeneficiary\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xc58aaae6\"},{\"constant\":true,\"inputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"resolverAddressesRequired\",\"outputs\":[{\"name\":\"\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xc6c9d828\"},{\"constant\":true,\"inputs\":[],\"name\":\"messageSender\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xd67bdd25\"},{\"constant\":true,\"inputs\":[],\"name\":\"currencyKey\",\"outputs\":[{\"name\":\"\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xdbd06c85\"},{\"constant\":true,\"inputs\":[{\"name\":\"owner\",\"type\":\"address\"},{\"name\":\"spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xdd62ed3e\"},{\"constant\":true,\"inputs\":[],\"name\":\"MAX_ADDRESSES_FROM_RESOLVER\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xe3235c91\"},{\"constant\":false,\"inputs\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferFromAndSettle\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xe73cced3\"},{\"constant\":true,\"inputs\":[],\"name\":\"tokenState\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xe90dd9e2\"},{\"constant\":true,\"inputs\":[],\"name\":\"FEE_ADDRESS\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xeb1edd61\"},{\"constant\":true,\"inputs\":[],\"name\":\"proxy\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xec556889\"},{\"constant\":false,\"inputs\":[{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"setTotalSupply\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xf7ea7a3d\"},{\"constant\":true,\"inputs\":[],\"name\":\"getResolverAddresses\",\"outputs\":[{\"name\":\"addresses\",\"type\":\"bytes32[24]\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xfa0b5168\"},{\"constant\":true,\"inputs\":[],\"name\":\"multiCollateralKey\",\"outputs\":[{\"name\":\"\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xfd92ae77\"},{\"constant\":true,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"}],\"name\":\"transferableSynths\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xffff51d6\"},{\"inputs\":[{\"name\":\"_proxy\",\"type\":\"address\"},{\"name\":\"_tokenState\",\"type\":\"address\"},{\"name\":\"_tokenName\",\"type\":\"string\"},{\"name\":\"_tokenSymbol\",\"type\":\"string\"},{\"name\":\"_owner\",\"type\":\"address\"},{\"name\":\"_currencyKey\",\"type\":\"bytes32\"},{\"name\":\"_totalSupply\",\"type\":\"uint256\"},{\"name\":\"_resolver\",\"type\":\"address\"},{\"name\":\"_multiCollateralKey\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Issued\",\"type\":\"event\",\"signature\":\"0xa59f12e354e8cd10bb74c559844c2dd69a5458e31fe56c7594c62ca57480509a\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Burned\",\"type\":\"event\",\"signature\":\"0x696de425f79f4a40bc6d2122ca50507f0efbeabbff86a84871b7196ab8ea8df7\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"from\",\"type\":\"address\"},{\"indexed\":true,\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\",\"signature\":\"0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"owner\",\"type\":\"address\"},{\"indexed\":true,\"name\":\"spender\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\",\"signature\":\"0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newTokenState\",\"type\":\"address\"}],\"name\":\"TokenStateUpdated\",\"type\":\"event\",\"signature\":\"0xa538c4dcfe9fb148efee2952bafe34982d2d07d5fbb38ae5b44abf659a46bfd8\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"proxyAddress\",\"type\":\"address\"}],\"name\":\"ProxyUpdated\",\"type\":\"event\",\"signature\":\"0xfc80377ca9c49cc11ae6982f390a42db976d5530af7c43889264b13fbbd7c57e\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"SelfDestructTerminated\",\"type\":\"event\",\"signature\":\"0x6adcc7125002935e0aa31697538ebbd65cfddf20431eb6ecdcfc3e238bfd082c\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"beneficiary\",\"type\":\"address\"}],\"name\":\"SelfDestructed\",\"type\":\"event\",\"signature\":\"0x8a09e1677ced846cb537dc2b172043bd05a1a81ad7e0033a7ef8ba762df990b7\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"selfDestructDelay\",\"type\":\"uint256\"}],\"name\":\"SelfDestructInitiated\",\"type\":\"event\",\"signature\":\"0xcbd94ca75b8dc45c9d80c77e851670e78843c0d75180cb81db3e2158228fa9a6\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newBeneficiary\",\"type\":\"address\"}],\"name\":\"SelfDestructBeneficiaryUpdated\",\"type\":\"event\",\"signature\":\"0xd5da63a0b864b315bc04128dedbc93888c8529ee6cf47ce664dc204339228c53\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnerNominated\",\"type\":\"event\",\"signature\":\"0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"oldOwner\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnerChanged\",\"type\":\"event\",\"signature\":\"0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c\"}]");
+module.exports = JSON.parse("[{\"constant\":true,\"inputs\":[],\"name\":\"resolver\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x04f3bcec\"},{\"constant\":true,\"inputs\":[],\"name\":\"name\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x06fdde03\"},{\"constant\":false,\"inputs\":[{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x095ea7b3\"},{\"constant\":false,\"inputs\":[{\"name\":\"_integrationProxy\",\"type\":\"address\"}],\"name\":\"setIntegrationProxy\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x131b0ae7\"},{\"constant\":false,\"inputs\":[{\"name\":\"_owner\",\"type\":\"address\"}],\"name\":\"nominateNewOwner\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x1627540c\"},{\"constant\":true,\"inputs\":[],\"name\":\"initiationTime\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x17c70de4\"},{\"constant\":true,\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x18160ddd\"},{\"constant\":false,\"inputs\":[{\"name\":\"_beneficiary\",\"type\":\"address\"}],\"name\":\"setSelfDestructBeneficiary\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x20714f88\"},{\"constant\":false,\"inputs\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x23b872dd\"},{\"constant\":true,\"inputs\":[],\"name\":\"DECIMALS\",\"outputs\":[{\"name\":\"\",\"type\":\"uint8\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x2e0f2625\"},{\"constant\":true,\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"name\":\"\",\"type\":\"uint8\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x313ce567\"},{\"constant\":false,\"inputs\":[],\"name\":\"terminateSelfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x3278c960\"},{\"constant\":false,\"inputs\":[{\"name\":\"_resolver\",\"type\":\"address\"}],\"name\":\"setResolverAndSyncCache\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x3be99e6f\"},{\"constant\":true,\"inputs\":[],\"name\":\"nominatedOwner\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x53a47bb7\"},{\"constant\":true,\"inputs\":[{\"name\":\"_resolver\",\"type\":\"address\"}],\"name\":\"isResolverCached\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x631e1444\"},{\"constant\":true,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x70a08231\"},{\"constant\":false,\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x79ba5097\"},{\"constant\":false,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"issue\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x867904b4\"},{\"constant\":true,\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x8da5cb5b\"},{\"constant\":true,\"inputs\":[],\"name\":\"symbol\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x95d89b41\"},{\"constant\":false,\"inputs\":[{\"name\":\"_proxy\",\"type\":\"address\"}],\"name\":\"setProxy\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x97107d6d\"},{\"constant\":false,\"inputs\":[],\"name\":\"selfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9cb8a26a\"},{\"constant\":true,\"inputs\":[],\"name\":\"integrationProxy\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0x9cbdaeb6\"},{\"constant\":false,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"burn\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9dc29fac\"},{\"constant\":false,\"inputs\":[{\"name\":\"_tokenState\",\"type\":\"address\"}],\"name\":\"setTokenState\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0x9f769807\"},{\"constant\":true,\"inputs\":[],\"name\":\"SELFDESTRUCT_DELAY\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xa461fc82\"},{\"constant\":false,\"inputs\":[{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xa9059cbb\"},{\"constant\":false,\"inputs\":[{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferAndSettle\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xb014c3a3\"},{\"constant\":true,\"inputs\":[],\"name\":\"selfDestructInitiated\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xb8225dec\"},{\"constant\":false,\"inputs\":[{\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"setMessageSender\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xbc67f832\"},{\"constant\":false,\"inputs\":[],\"name\":\"initiateSelfDestruct\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xbd32aa44\"},{\"constant\":true,\"inputs\":[],\"name\":\"selfDestructBeneficiary\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xc58aaae6\"},{\"constant\":true,\"inputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"resolverAddressesRequired\",\"outputs\":[{\"name\":\"\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xc6c9d828\"},{\"constant\":true,\"inputs\":[],\"name\":\"messageSender\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xd67bdd25\"},{\"constant\":true,\"inputs\":[],\"name\":\"currencyKey\",\"outputs\":[{\"name\":\"\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xdbd06c85\"},{\"constant\":true,\"inputs\":[{\"name\":\"owner\",\"type\":\"address\"},{\"name\":\"spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xdd62ed3e\"},{\"constant\":true,\"inputs\":[],\"name\":\"MAX_ADDRESSES_FROM_RESOLVER\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xe3235c91\"},{\"constant\":false,\"inputs\":[{\"name\":\"from\",\"type\":\"address\"},{\"name\":\"to\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferFromAndSettle\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xe73cced3\"},{\"constant\":true,\"inputs\":[],\"name\":\"tokenState\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xe90dd9e2\"},{\"constant\":true,\"inputs\":[],\"name\":\"FEE_ADDRESS\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xeb1edd61\"},{\"constant\":true,\"inputs\":[],\"name\":\"proxy\",\"outputs\":[{\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xec556889\"},{\"constant\":false,\"inputs\":[{\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"setTotalSupply\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\",\"signature\":\"0xf7ea7a3d\"},{\"constant\":true,\"inputs\":[],\"name\":\"getResolverAddresses\",\"outputs\":[{\"name\":\"addresses\",\"type\":\"bytes32[24]\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xfa0b5168\"},{\"constant\":true,\"inputs\":[],\"name\":\"multiCollateralKey\",\"outputs\":[{\"name\":\"\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xfd92ae77\"},{\"constant\":true,\"inputs\":[{\"name\":\"account\",\"type\":\"address\"}],\"name\":\"transferableSynths\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\",\"signature\":\"0xffff51d6\"},{\"inputs\":[{\"name\":\"_proxy\",\"type\":\"address\"},{\"name\":\"_tokenState\",\"type\":\"address\"},{\"name\":\"_tokenName\",\"type\":\"string\"},{\"name\":\"_tokenSymbol\",\"type\":\"string\"},{\"name\":\"_owner\",\"type\":\"address\"},{\"name\":\"_currencyKey\",\"type\":\"bytes32\"},{\"name\":\"_totalSupply\",\"type\":\"uint256\"},{\"name\":\"_resolver\",\"type\":\"address\"},{\"name\":\"_multiCollateralKey\",\"type\":\"bytes32\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"constructor\",\"signature\":\"constructor\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Issued\",\"type\":\"event\",\"signature\":\"0xa59f12e354e8cd10bb74c559844c2dd69a5458e31fe56c7594c62ca57480509a\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Burned\",\"type\":\"event\",\"signature\":\"0x696de425f79f4a40bc6d2122ca50507f0efbeabbff86a84871b7196ab8ea8df7\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"from\",\"type\":\"address\"},{\"indexed\":true,\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\",\"signature\":\"0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"owner\",\"type\":\"address\"},{\"indexed\":true,\"name\":\"spender\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\",\"signature\":\"0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newTokenState\",\"type\":\"address\"}],\"name\":\"TokenStateUpdated\",\"type\":\"event\",\"signature\":\"0xa538c4dcfe9fb148efee2952bafe34982d2d07d5fbb38ae5b44abf659a46bfd8\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"proxyAddress\",\"type\":\"address\"}],\"name\":\"ProxyUpdated\",\"type\":\"event\",\"signature\":\"0xfc80377ca9c49cc11ae6982f390a42db976d5530af7c43889264b13fbbd7c57e\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"SelfDestructTerminated\",\"type\":\"event\",\"signature\":\"0x6adcc7125002935e0aa31697538ebbd65cfddf20431eb6ecdcfc3e238bfd082c\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"beneficiary\",\"type\":\"address\"}],\"name\":\"SelfDestructed\",\"type\":\"event\",\"signature\":\"0x8a09e1677ced846cb537dc2b172043bd05a1a81ad7e0033a7ef8ba762df990b7\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"selfDestructDelay\",\"type\":\"uint256\"}],\"name\":\"SelfDestructInitiated\",\"type\":\"event\",\"signature\":\"0xcbd94ca75b8dc45c9d80c77e851670e78843c0d75180cb81db3e2158228fa9a6\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newBeneficiary\",\"type\":\"address\"}],\"name\":\"SelfDestructBeneficiaryUpdated\",\"type\":\"event\",\"signature\":\"0xd5da63a0b864b315bc04128dedbc93888c8529ee6cf47ce664dc204339228c53\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnerNominated\",\"type\":\"event\",\"signature\":\"0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"name\":\"oldOwner\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnerChanged\",\"type\":\"event\",\"signature\":\"0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c\"}]");
 
 /***/ }),
 /* 64 */
@@ -22042,7 +22042,6 @@ var MAINNET_ADDRESSES = {
   TokenStateiDEFI: '0x6E9BAC2827dBBa78D11b270115086CC357988928',
   ProxyiDEFI: '0x14d10003807AC60d07BB0ba82cAeaC8d2087c157',
   SynthiDEFI: '0xaE7D62Fb6a305E6d9E9F8c43bbb41093c2bE52f6',
-  DappMaintenance: '0x778ec2d9B4baE65C57a6436a6c37AFc135baD727',
   Math: '0x385e1Eb2FF28F4A637DA2C9971F8CAF5F5b1E77c',
   AddressResolver: '0xFbB6526ed92DA8915d4843a86166020d0B7bAAd0',
   Exchanger: '0x6289fd70d3Dce8DE61896959cdEfcFF3cE46A108',
@@ -22162,7 +22161,6 @@ var ROPSTEN_ADDRESSES = {
   TokenStateiDEFI: '0xA53B24D534732fCFF3d0a1D195441A3e064D6330',
   ProxyiDEFI: '0x5F3fDF19d9358803275E4A8F32CEC96B79d868a9',
   SynthiDEFI: '0xe49B0489F9d69e0F1707A1D7078A7C856Af6C6Ef',
-  DappMaintenance: '0x2b5caBB168DF00f524531BdE1515efB5F12Bb787',
   Math: '0xb20c158094531F2e92F74bDBf4b78743b15E2122',
   AddressResolver: '0xA1D03F7bD3e298DFA9EED24b9028777eC1965B3A',
   Exchanger: '0x75bD62e2e7F0b5561e50Ce27E4E68A4215FE0327',
@@ -22282,7 +22280,6 @@ var RINKEBY_ADDRESSES = {
   TokenStateiDEFI: '0x124E59a207775f85ebd52693c6f4B5fD05baDf47',
   ProxyiDEFI: '0x69AD82d83c1e11D27473339B8990A6b8C7B8194C',
   SynthiDEFI: '0x8756CdB35E418E9378b8Ec2103911Fb0D826AcC0',
-  DappMaintenance: '0xE1F613a3ECCb331C8faB1E08e366BBc5E2b1B1b8',
   Math: '0xB72e28336B5176D4be07A6ac946204c060438277',
   AddressResolver: '0x8C502a6fF7D8E79F97c438eC7Ada2887742090d8',
   Exchanger: '0x66599F23cC66C4a82E414C2ed90557edA54ec7C7',
@@ -22295,7 +22292,7 @@ var KOVAN_ADDRESSES = {
   EscrowChecker: '0xF778Ec504245EfE1eA010C5C3E50b6F5f5E117da',
   Depot: '0xF92e70301E26AaDeCCEc5016b7D0167DAF416d72',
   ExchangeRates: '0x29A74bBDFd3eBAE39BFF917AAF4dAE8D3d505cf0',
-  FeePool: '0x3D76505Ae19D0fDd6614ccf3cDe22146e8851c74',
+  FeePool: '0xbf740AD1AeA597a315546E15a7B8F40895fd59b2',
   ProxyFeePool: '0xc43b833F93C3896472dED3EfF73311f571e38742',
   ProxysAUD: '0x4e5D412141145767F7db90c22bd0240a85da0B73',
   ProxysBTC: '0x3Aa2d4A15aA7F50158DEEAE0208F862a461f19Cf',
@@ -22308,18 +22305,18 @@ var KOVAN_ADDRESSES = {
   ProxysXAU: '0xbc62e250AD0e6759FC104f09C4a7F8b83129346f',
   ProxySynthetix: '0x22f1ba6dB6ca0A065e1b7EAe6FC22b7E675310EF',
   SafeDecimalMath: '0x1A60E2E2A8BE0BC2B6381dd31Fd3fD5F9A28dE4c',
-  Synthetix: '0xe3624bc19Ad2133A8252d131E535b8d5B22B1034',
+  Synthetix: '0x75003E8BEf2997Da76a542aE54dab34BcB06De39',
   SynthetixEscrow: '0x548c18a49a66Ad1238e17824C18B0b9Be35fB604',
   SynthetixState: '0xAfcBC491B67c01B40f6c077EF53488876a0a0D6E',
-  SynthsAUD: '0x00FCcBf813b26CD5F2e1ACA100bA0029763cCa4D',
-  SynthsBTC: '0xAeCc40DEC53Ad7889651bb2C2D71d66F883dDe20',
-  SynthsCHF: '0x19A7902F96c8dd2588B30cF8Fcb4b0f137FDC7A0',
-  SynthsEUR: '0xF2aC27d498CC3d4CE62D9d73a66eF63b353e9CCa',
-  SynthsGBP: '0xBD294e25d04A9E17f17B4e58ACB9411Ff9c210fC',
-  SynthsJPY: '0x153Faba5063eD6Fd5CC43aab74B071DdDaDC6b74',
-  SynthsUSD: '0xA34054012a4dd61AaE24aDb7262164fcE9a494C2',
-  SynthsXAG: '0xBBD8E1aff8E9cA3a5090d3126383CFBb9439E248',
-  SynthsXAU: '0xE1A0C269b1c70E7b0ac41Bccd65636EDa06C44B9',
+  SynthsAUD: '0x736DbDDdF626e23D02267148C5a365Da4fF0E59a',
+  SynthsBTC: '0x8b3a897DA42947f5096a3cE12FF4996FadA31e8f',
+  SynthsCHF: '0x3b8117bf1540cc93407F5b45B702F62d0e34bdDf',
+  SynthsEUR: '0x65a47Ba27B2D588f296d3d106aC2f745f6eCA3d1',
+  SynthsGBP: '0xBF199A503D023fe62F6EFe07D20bcbD46ecBCe5C',
+  SynthsJPY: '0xd2EDEcAf8974443e4EbBc8046ca3D0dfA9a4E603',
+  SynthsUSD: '0x9251D74C9eB5d53cD52C4Ec00d15f9be07E3fDED',
+  SynthsXAG: '0xB82808070e19CE1716D358E40BBDcA6cD558C319',
+  SynthsXAU: '0x454e9E8eF5d80df2245D2708fAf3A251dF0f4187',
   TokenStatesAUD: '0xDDEfe42790f2dEC7b0C37D4399884eFceA5361b1',
   TokenStatesBTC: '0x029E1687c7BB8ead5Ab02DB390eB82b87b2D54a2',
   TokenStatesCHF: '0xEf58E3aC7F34649B640fb04188642B5e062Fa3Be',
@@ -22332,19 +22329,19 @@ var KOVAN_ADDRESSES = {
   TokenStateSynthetix: '0x46824bFAaFd049fB0Af9a45159A88e595Bbbb9f7',
   TokenStatesETH: '0xFbB6526ed92DA8915d4843a86166020d0B7bAAd0',
   ProxysETH: '0x54c4B5cb58C880DD1734123c8b588e49eDf442Fb',
-  SynthsETH: '0xF9045DF72192BE7A91B92FF4C03a5Aa15A2944fC',
+  SynthsETH: '0x45e8Fc8C7B41905DC81C88982CFF97cB452D3C8f',
   TokenStatesBNB: '0x6289fd70d3Dce8DE61896959cdEfcFF3cE46A108',
   ProxysBNB: '0x4D5C55a1046725a80B20296D0A98DcE02d8eAAc3',
-  SynthsBNB: '0x7B6090DB4b7650aF4F5B6af4245b5707AfE81425',
+  SynthsBNB: '0x4eb01Ba92d08474e10206e4c83FaDA472Dcc8b81',
   TokenStateiBTC: '0x04CFbc89F161EE33f4984490B1B73A2D1548fA3D',
   ProxyiBTC: '0xF418D59792E4bd9ab8cC4b733Ea60edC01abc77c',
-  SynthiBTC: '0x20A366934F9C5e82f756c6D5889D3F77c00E9f78',
+  SynthiBTC: '0xfE7C07F008712F3A9871022171E4B890294e8f98',
   TokenStateiETH: '0xe95134Cc50EADFE2C9dd950C8a86c0766a3C829F',
   ProxyiETH: '0x498df32429693fE31685Da7fb9B4b65696a5508d',
-  SynthiETH: '0x1c887EA195D28Ac598cC4179A0E8A23aeB4494b0',
+  SynthiETH: '0x514800b23F2775f62F6a9A579223DC079c2DB986',
   TokenStateiBNB: '0x7fefB90141c56fBE2D55f36181b26B3Dc514d256',
   ProxyiBNB: '0xdbB1D3B58D7e101588a44E642F8c442165730289',
-  SynthiBNB: '0x70488c0c7aB60bc79ca6F52Eb5135f8545FC30C1',
+  SynthiBNB: '0x7a37E771a8F3ed5249a6196900e3EAB153fC721E',
   RewardEscrow: '0x8c6680412e914932A9abC02B6c7cbf690e583aFA',
   FeePoolState: '0x78b70223d9Fa1a0abE6cD967472Fa04fEf3C7586',
   SupplySchedule: '0x3728543A1e0ca98FFC0A979cF817C95b6F8d9E7b',
@@ -22352,65 +22349,65 @@ var KOVAN_ADDRESSES = {
   FeePoolEternalStorage: '0x7bB8B3Cc191600547b9467639aD397c05AF3ce8D',
   TokenStatesMKR: '0xF4c1EF59bd05Ea557BdeeDd2Be079765e395A745',
   ProxysMKR: '0xEB644334B2Adab1b5b965e0a1aC794917f1DD712',
-  SynthsMKR: '0xD5898Cc506b760a19f3856b80F22bC7BA439A1A8',
+  SynthsMKR: '0x6A642a68007b7FD2708e999f9203B01A27e40cA1',
   TokenStatesTRX: '0xe34552e5E0CEBC83e742BCB11F426731EF05e34a',
   ProxysTRX: '0x0754bd514B7b41052777417217655fD7254F4528',
-  SynthsTRX: '0xbb1f67651AB4afb3eF23BE1d62485750fbdF4A31',
+  SynthsTRX: '0x93fFE7321dEBA55Db306163c94127890A5377AeD',
   TokenStatesXTZ: '0x76870433F648ad4FDa62111381ACe0A9FAC6F413',
   ProxysXTZ: '0xd39bBa8F8049674152B5439A631eEd691436b92a',
-  SynthsXTZ: '0x8d520a518C6c06f27655A16cBa716ccD7f0b6745',
+  SynthsXTZ: '0x026Ba0e141c6F30E7083ec72eE4706eb0f495f8b',
   TokenStateiMKR: '0x07EB4c1638e6b9fE56F90f3b9A99B0b5A74ac411',
   ProxyiMKR: '0xeEe13c7Df0Cd76d936E8477407b278C104DdBE43',
-  SynthiMKR: '0x3A4Cd056eA71B6E897fcEc61aD7361D89FB38DdE',
+  SynthiMKR: '0x491B16173694bd0D82Df4123EdEA07882D9E6100',
   TokenStateiTRX: '0x20bf23be496fA039F5a11358DE93F9417189659b',
   ProxyiTRX: '0x4C3213Db129C528D97CBF48f451913071b094Af2',
-  SynthiTRX: '0xA23a25631266aab7b77e9aA2f8fafF14399e10B3',
+  SynthiTRX: '0x7A18bDc0f4CE65770E4A6D0186ef31E09c706613',
   TokenStateiXTZ: '0xc81CaC605D14d3eDF6BbC8ABcc3bb04B7bD96a7D',
   ProxyiXTZ: '0x022E3dFfDeE42eE5C9d3335c1fbC1100b29Ab9ab',
-  SynthiXTZ: '0x9342Ec953051308DA6bdd1E25c656E44Eb627958',
+  SynthiXTZ: '0x8DF74dB63B591d503a0f3C3bC1a9E85807b623aF',
   ProxyERC20: '0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F',
   TokenStatesCEX: '0x8F70d2d9a593e28c86Ae0f1B03600310B3491C43',
   ProxysCEX: '0xAE1101551c334Ed0f4c6238E7fD4Fc0fdB2b7C77',
-  SynthsCEX: '0x070698A2AEFd674B1432EBE5547Bc71da340fce8',
+  SynthsCEX: '0x51EED824708e2e619F5f033977D25930f0B7a47a',
   TokenStateiCEX: '0xF1B4c2A03cd37d5B9c7B908f1BE66D2f098880Ca',
   ProxyiCEX: '0x5047d4FeD0805632a6d84D16C08E9899d17ef3e2',
-  SynthiCEX: '0x0a1d4C736b499622E8b3d516D5b40F147929147F',
+  SynthiCEX: '0x6dB76B99f5d1b73A2B8Faa6Eb4aE34A8b463FF7b',
   RewardsDistribution: '0xD29160e4f5D2e5818041f9Cd9192853BA349c47E',
   ArbRewarder: '0x46a6123DD50eF2F82AC15E2954D7790F2edCeDc9',
   ProxyERC20sUSD: '0xC674ad732Dfd4E1359ec4B18fA5472c0747E480A',
   TokenStatesXRP: '0xd632C73752944D1d999270d4e9c33099d7C302b1',
   ProxysXRP: '0x5C59b3eFAE14Bb56c30319fbAF0413b543278382',
-  SynthsXRP: '0x13eF20a81Abc95577b883A8D92618679AA0DDB7e',
+  SynthsXRP: '0x4B3261272f7D6e9bF8c9BBE255E67ea9760F5141',
   TokenStatesLTC: '0x2E73aE701C3fd0c9856ed7fa5321938C9f753e36',
   ProxysLTC: '0xCffb601E31D4f1D967Aac24f742DEEb2459a2e18',
-  SynthsLTC: '0x525aBf10b31D2Cc3ED4Af7b443Ae65D2542F623B',
+  SynthsLTC: '0xcB7A85f62343EE88423c401C170955B041667a49',
   TokenStatesLINK: '0x89656EF0A87fD947A181189209F6525E91D91f46',
   ProxysLINK: '0x3a4A90a2D8cBA26F2e32C4a6e6d01ffBfCE8DBB4',
-  SynthsLINK: '0x8507045685cB3a59160C68F68Cb30F0d45cFD0dc',
+  SynthsLINK: '0x37d103076d9332a84a6FFD52EE76e3FC9a844740',
   TokenStatesDEFI: '0xa8eE3730031f28a4a4a3Ed28A3308d83cabd9Ce1',
   ProxysDEFI: '0xf91b2d345838922b26c8899483be3f867eeaFAb5',
-  SynthsDEFI: '0x4C404f873C5cA52F59029503b90908613b0f7086',
+  SynthsDEFI: '0xB71A6a49F960d29D1AfA84D786CD14208a7C8974',
   TokenStateiXRP: '0xF356b4Fa2ff124eff4ad4a707D740F1d22c8548a',
   ProxyiXRP: '0x141A298596a25D86D0E6D4F8cC0eC0223ebaa938',
-  SynthiXRP: '0x5efCaAac2a99852cD29cC8e48De2e5d7f9323B09',
+  SynthiXRP: '0x3d32e870533bc83Fe44a2E2f6be7eAE19df46f2C',
   TokenStateiLINK: '0xC33D4644B5c6F73F34B48ABBC566BF0b62e7D647',
   ProxyiLINK: '0x21dc51Dd8BFfeCe537eFf6FbAB3D1C82340b0A40',
-  SynthiLINK: '0x3a22BA9cc007b40a3bee874Cc7Cadc6AC36649A5',
+  SynthiLINK: '0xFF225475Fd76C0dB33973e97b8751B7f77c0f6cb',
   TokenStateiLTC: '0xdA3D35Bd84155B01a1EccD8fa96367F90675eeDc',
   ProxyiLTC: '0xcC72c855D4d5792938611Ca44Bd3A07860f64dd0',
-  SynthiLTC: '0x9cddBC34662F87C976589675aB81da278D5F70D6',
+  SynthiLTC: '0xbf7D21f7324f277EaEBdf4F8D5bd5848D7728b5a',
   TokenStateiDEFI: '0xfB4B52980FbdA970fcb414CF70d412F618656d71',
   ProxyiDEFI: '0x23Db12CF9Ad1fBBdE25650D4AAA6B46AC17EAA80',
-  SynthiDEFI: '0x5AF39e1C7bdf4E81179b7dF5BFd5dFe26853628E',
-  DappMaintenance: '0x5e758C95f4B6A76dafDec3771ed429aEE844e3d9',
+  SynthiDEFI: '0xe6b5E054962F762bCd87e5A9E2DF679E4B9ff36b',
   Math: '0x2cAaB90c2D4328E32baB3e2fAdf84cEd1DD229F6',
   AddressResolver: '0xee38902aFDA193c8d4EDA7F0216f645AD9350402',
-  Exchanger: '0x475dB05B5ABc9c1CA7005777b8A390a1782dE257',
+  Exchanger: '0x8B4Fba594827aC1EE3497507E9283f45bbA88C08',
   ExchangeState: '0xa3F59b8E28cABC4411198dDa2e65C380BD5d6Dfe',
   Issuer: '0x316e6bDB6B38A8F41F2E0Fb3A3b7Fa1c4Ae74EFC',
-  EtherCollateral: '0xC15bF975d40A2e077373a29AaD52bfC27c1BF8E5',
+  EtherCollateral: '0xaA148Dd8E89CEeEb1AD2b76e729f6cf0Df281bc3',
   IssuanceEternalStorage: '0xe66000ee63050461Fe930E6F5A3456A735dC86A1',
-  DelegateApprovalsEternalStorage: '0x5437e4Ea6770ddCD0Cb281A2F2136324A24c38F8'
+  DelegateApprovalsEternalStorage: '0x5437e4Ea6770ddCD0Cb281A2F2136324A24c38F8',
+  SystemStatus: '0x30f96F1A4065771B2820180FB6eBd09Fb3f8FAE1'
 };
 /* harmony default export */ var lib_addresses = ({
   1: MAINNET_ADDRESSES,
@@ -27768,165 +27765,6 @@ var KOVAN_ADDRESSES = {
   type: 'event',
   signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
 }]);
-// CONCATENATED MODULE: ./lib/abis/mainnet/DappMaintenance.js
-/* harmony default export */ var DappMaintenance = ([{
-  constant: false,
-  inputs: [{
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'setMaintenanceModeMintr',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x106da3c7'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_owner',
-    type: 'address'
-  }],
-  name: 'nominateNewOwner',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1627540c'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'setMaintenanceModeAll',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1d008652'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'isPausedMintr',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x23809aeb'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'nominatedOwner',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x53a47bb7'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'acceptOwnership',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x79ba5097'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'owner',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8da5cb5b'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'isPausedSX',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x93c22125'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'setMaintenanceModeSX',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xee02f27c'
-}, {
-  inputs: [{
-    name: '_owner',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'constructor'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'MintrMaintenance',
-  type: 'event',
-  signature: '0xd09598e28a7718ba82fb46218709d72c779f4db50b7190590c3051e54505b497'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'SXMaintenance',
-  type: 'event',
-  signature: '0x5c1a8bee0278c3d0a78882d64b2152ae4cacfea1789f447025658aead92331c6'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerNominated',
-  type: 'event',
-  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'oldOwner',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerChanged',
-  type: 'event',
-  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
-}]);
 // CONCATENATED MODULE: ./lib/abis/mainnet/Exchanger.js
 /* harmony default export */ var Exchanger = ([{
   constant: true,
@@ -29422,7 +29260,6 @@ var KOVAN_ADDRESSES = {
 
 
 
-
 /* harmony default export */ var mainnet = ({
   Depot: mainnet_Depot,
   EscrowChecker: EscrowChecker,
@@ -29433,7 +29270,6 @@ var KOVAN_ADDRESSES = {
   SynthetixEscrow: SynthetixEscrow,
   SynthetixState: SynthetixState,
   RewardEscrow: RewardEscrow,
-  DappMaintenance: DappMaintenance,
   Exchanger: Exchanger,
   EtherCollateral: EtherCollateral,
   Issuer: Issuer,
@@ -29858,9 +29694,6 @@ var KOVAN_ADDRESSES = {
 // CONCATENATED MODULE: ./lib/abis/ropsten/RewardEscrow.js
 
 /* harmony default export */ var ropsten_RewardEscrow = (RewardEscrow);
-// CONCATENATED MODULE: ./lib/abis/ropsten/DappMaintenance.js
-
-/* harmony default export */ var ropsten_DappMaintenance = (DappMaintenance);
 // CONCATENATED MODULE: ./lib/abis/ropsten/Exchanger.js
 
 /* harmony default export */ var ropsten_Exchanger = (Exchanger);
@@ -29887,7 +29720,6 @@ var KOVAN_ADDRESSES = {
 
 
 
-
 /* harmony default export */ var ropsten = ({
   Depot: ropsten_Depot,
   EscrowChecker: ropsten_EscrowChecker,
@@ -29898,7 +29730,6 @@ var KOVAN_ADDRESSES = {
   SynthetixEscrow: ropsten_SynthetixEscrow,
   SynthetixState: ropsten_SynthetixState,
   RewardEscrow: ropsten_RewardEscrow,
-  DappMaintenance: ropsten_DappMaintenance,
   Exchanger: ropsten_Exchanger,
   EtherCollateral: ropsten_EtherCollateral,
   Issuer: ropsten_Issuer,
@@ -29931,9 +29762,6 @@ var KOVAN_ADDRESSES = {
 // CONCATENATED MODULE: ./lib/abis/rinkeby/RewardEscrow.js
 
 /* harmony default export */ var rinkeby_RewardEscrow = (RewardEscrow);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/DappMaintenance.js
-
-/* harmony default export */ var rinkeby_DappMaintenance = (DappMaintenance);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/Exchanger.js
 
 /* harmony default export */ var rinkeby_Exchanger = (Exchanger);
@@ -29960,7 +29788,6 @@ var KOVAN_ADDRESSES = {
 
 
 
-
 /* harmony default export */ var rinkeby = ({
   Depot: rinkeby_Depot,
   EscrowChecker: rinkeby_EscrowChecker,
@@ -29971,7 +29798,6 @@ var KOVAN_ADDRESSES = {
   SynthetixEscrow: rinkeby_SynthetixEscrow,
   SynthetixState: rinkeby_SynthetixState,
   RewardEscrow: rinkeby_RewardEscrow,
-  DappMaintenance: rinkeby_DappMaintenance,
   Exchanger: rinkeby_Exchanger,
   EtherCollateral: rinkeby_EtherCollateral,
   Issuer: rinkeby_Issuer,
@@ -30738,7 +30564,8 @@ var KOVAN_ADDRESSES = {
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor'
+  type: 'constructor',
+  signature: 'constructor'
 }, {
   anonymous: false,
   inputs: [{
@@ -31485,7 +31312,8 @@ var KOVAN_ADDRESSES = {
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor'
+  type: 'constructor',
+  signature: 'constructor'
 }, {
   anonymous: false,
   inputs: [{
@@ -32590,7 +32418,8 @@ var KOVAN_ADDRESSES = {
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor'
+  type: 'constructor',
+  signature: 'constructor'
 }, {
   anonymous: false,
   inputs: [{
@@ -32783,9 +32612,6 @@ var KOVAN_ADDRESSES = {
 // CONCATENATED MODULE: ./lib/abis/kovan/RewardEscrow.js
 
 /* harmony default export */ var kovan_RewardEscrow = (RewardEscrow);
-// CONCATENATED MODULE: ./lib/abis/kovan/DappMaintenance.js
-
-/* harmony default export */ var kovan_DappMaintenance = (DappMaintenance);
 // CONCATENATED MODULE: ./lib/abis/kovan/Exchanger.js
 /* harmony default export */ var kovan_Exchanger = ([{
   constant: true,
@@ -33058,18 +32884,6 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0x8da5cb5b'
 }, {
-  constant: false,
-  inputs: [{
-    name: '_exchangeEnabled',
-    type: 'bool'
-  }],
-  name: 'setExchangeEnabled',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x94524096'
-}, {
   constant: true,
   inputs: [{
     name: '',
@@ -33099,18 +32913,6 @@ var KOVAN_ADDRESSES = {
 }, {
   constant: true,
   inputs: [],
-  name: 'exchangeEnabled',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xf5343752'
-}, {
-  constant: true,
-  inputs: [],
   name: 'getResolverAddresses',
   outputs: [{
     name: 'addresses',
@@ -33130,7 +32932,8 @@ var KOVAN_ADDRESSES = {
   }],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'constructor'
+  type: 'constructor',
+  signature: 'constructor'
 }, {
   anonymous: false,
   inputs: [{
@@ -33278,6 +33081,18 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0x361e2086'
 }, {
+  constant: false,
+  inputs: [{
+    name: '_resolver',
+    type: 'address'
+  }],
+  name: 'setResolverAndSyncCache',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x3be99e6f'
+}, {
   constant: true,
   inputs: [],
   name: 'totalOpenLoanCount',
@@ -33289,18 +33104,6 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'view',
   type: 'function',
   signature: '0x4189bb49'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_resolver',
-    type: 'address'
-  }],
-  name: 'setResolver',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x4e543b26'
 }, {
   constant: false,
   inputs: [{
@@ -33373,6 +33176,21 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'nonpayable',
   type: 'function',
   signature: '0x5f84f302'
+}, {
+  constant: true,
+  inputs: [{
+    name: '_resolver',
+    type: 'address'
+  }],
+  name: 'isResolverCached',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x631e1444'
 }, {
   constant: false,
   inputs: [],
@@ -33669,6 +33487,21 @@ var KOVAN_ADDRESSES = {
   signature: '0xbb8c6d6c'
 }, {
   constant: true,
+  inputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'resolverAddressesRequired',
+  outputs: [{
+    name: '',
+    type: 'bytes32'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xc6c9d828'
+}, {
+  constant: true,
   inputs: [],
   name: 'minLoanSize',
   outputs: [{
@@ -33718,6 +33551,18 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'nonpayable',
   type: 'function',
   signature: '0xe220a811'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'MAX_ADDRESSES_FROM_RESOLVER',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xe3235c91'
 }, {
   constant: true,
   inputs: [],
@@ -33793,6 +33638,18 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'view',
   type: 'function',
   signature: '0xf53dfb84'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'getResolverAddresses',
+  outputs: [{
+    name: 'addresses',
+    type: 'bytes32[24]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xfa0b5168'
 }, {
   inputs: [{
     name: '_owner',
@@ -34349,7 +34206,6 @@ var KOVAN_ADDRESSES = {
 
 
 
-
 /* harmony default export */ var kovan = ({
   Depot: kovan_Depot,
   EscrowChecker: kovan_EscrowChecker,
@@ -34360,7 +34216,6 @@ var KOVAN_ADDRESSES = {
   SynthetixEscrow: kovan_SynthetixEscrow,
   SynthetixState: kovan_SynthetixState,
   RewardEscrow: kovan_RewardEscrow,
-  DappMaintenance: kovan_DappMaintenance,
   Exchanger: kovan_Exchanger,
   EtherCollateral: kovan_EtherCollateral,
   Issuer: kovan_Issuer,
@@ -34569,7 +34424,7 @@ var MAINNET_SYNTHS = [{
   asset: 'BTC',
   category: 'crypto',
   sign: '₿',
-  desc: 'Inverted Bitcoin',
+  desc: 'Inverse Bitcoin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 5275,
@@ -34581,7 +34436,7 @@ var MAINNET_SYNTHS = [{
   asset: 'ETH',
   category: 'crypto',
   sign: 'Ξ',
-  desc: 'Inverted Ether',
+  desc: 'Inverse Ether',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 122.43,
@@ -34593,7 +34448,7 @@ var MAINNET_SYNTHS = [{
   asset: 'BNB',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Binance Coin',
+  desc: 'Inverse Binance Coin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 10.19,
@@ -34605,7 +34460,7 @@ var MAINNET_SYNTHS = [{
   asset: 'MKR',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Maker',
+  desc: 'Inverse Maker',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 550,
@@ -34617,7 +34472,7 @@ var MAINNET_SYNTHS = [{
   asset: 'TRX',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted TRON',
+  desc: 'Inverse TRON',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 0.0101651,
@@ -34629,7 +34484,7 @@ var MAINNET_SYNTHS = [{
   asset: 'XTZ',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Tezos',
+  desc: 'Inverse Tezos',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 1.49,
@@ -34641,7 +34496,7 @@ var MAINNET_SYNTHS = [{
   asset: 'XRP',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Ripple',
+  desc: 'Inverse Ripple',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 0.15,
@@ -34653,7 +34508,7 @@ var MAINNET_SYNTHS = [{
   asset: 'LINK',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Chainlink',
+  desc: 'Inverse Chainlink',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 2.02,
@@ -34665,7 +34520,7 @@ var MAINNET_SYNTHS = [{
   asset: 'LTC',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Litecoin',
+  desc: 'Inverse Litecoin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 35.66,
@@ -34698,7 +34553,7 @@ var MAINNET_SYNTHS = [{
     units: 59.82
   }],
   sign: '',
-  desc: 'Inverted Centralised Exchange Index',
+  desc: 'Inverse Centralised Exchange Index',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 563.2,
@@ -34747,7 +34602,7 @@ var MAINNET_SYNTHS = [{
     units: 6.495
   }],
   sign: '',
-  desc: 'Inverted DeFi Index',
+  desc: 'Inverse DeFi Index',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 1000,
@@ -34946,7 +34801,7 @@ var ROPSTEN_SYNTHS = [{
   asset: 'BTC',
   category: 'crypto',
   sign: '₿',
-  desc: 'Inverted Bitcoin',
+  desc: 'Inverse Bitcoin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 10600,
@@ -34958,7 +34813,7 @@ var ROPSTEN_SYNTHS = [{
   asset: 'ETH',
   category: 'crypto',
   sign: 'Ξ',
-  desc: 'Inverted Ether',
+  desc: 'Inverse Ether',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 220,
@@ -34970,7 +34825,7 @@ var ROPSTEN_SYNTHS = [{
   asset: 'BNB',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Binance Coin',
+  desc: 'Inverse Binance Coin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 22.258,
@@ -34982,7 +34837,7 @@ var ROPSTEN_SYNTHS = [{
   asset: 'MKR',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Maker',
+  desc: 'Inverse Maker',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 550,
@@ -34994,7 +34849,7 @@ var ROPSTEN_SYNTHS = [{
   asset: 'TRX',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted TRON',
+  desc: 'Inverse TRON',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 0.0186888,
@@ -35006,7 +34861,7 @@ var ROPSTEN_SYNTHS = [{
   asset: 'XTZ',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Tezos',
+  desc: 'Inverse Tezos',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 3.651,
@@ -35018,7 +34873,7 @@ var ROPSTEN_SYNTHS = [{
   asset: 'XRP',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Ripple',
+  desc: 'Inverse Ripple',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 0.2605,
@@ -35030,7 +34885,7 @@ var ROPSTEN_SYNTHS = [{
   asset: 'LINK',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Chainlink',
+  desc: 'Inverse Chainlink',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 4.27296,
@@ -35042,7 +34897,7 @@ var ROPSTEN_SYNTHS = [{
   asset: 'LTC',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Litecoin',
+  desc: 'Inverse Litecoin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 58.73,
@@ -35075,7 +34930,7 @@ var ROPSTEN_SYNTHS = [{
     units: 59.82
   }],
   sign: '',
-  desc: 'Inverted Centralised Exchange Index',
+  desc: 'Inverse Centralised Exchange Index',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 935,
@@ -35124,7 +34979,7 @@ var ROPSTEN_SYNTHS = [{
     units: 6.495
   }],
   sign: '',
-  desc: 'Inverted DeFi Index',
+  desc: 'Inverse DeFi Index',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 1000,
@@ -35323,7 +35178,7 @@ var RINKEBY_SYNTHS = [{
   asset: 'BTC',
   category: 'crypto',
   sign: '₿',
-  desc: 'Inverted Bitcoin',
+  desc: 'Inverse Bitcoin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 10600,
@@ -35335,7 +35190,7 @@ var RINKEBY_SYNTHS = [{
   asset: 'ETH',
   category: 'crypto',
   sign: 'Ξ',
-  desc: 'Inverted Ether',
+  desc: 'Inverse Ether',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 220,
@@ -35347,7 +35202,7 @@ var RINKEBY_SYNTHS = [{
   asset: 'BNB',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Binance Coin',
+  desc: 'Inverse Binance Coin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 22.258,
@@ -35359,7 +35214,7 @@ var RINKEBY_SYNTHS = [{
   asset: 'MKR',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Maker',
+  desc: 'Inverse Maker',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 550,
@@ -35371,7 +35226,7 @@ var RINKEBY_SYNTHS = [{
   asset: 'TRX',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted TRON',
+  desc: 'Inverse TRON',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 0.0186888,
@@ -35383,7 +35238,7 @@ var RINKEBY_SYNTHS = [{
   asset: 'XTZ',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Tezos',
+  desc: 'Inverse Tezos',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 3.651,
@@ -35395,7 +35250,7 @@ var RINKEBY_SYNTHS = [{
   asset: 'XRP',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Ripple',
+  desc: 'Inverse Ripple',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 0.2605,
@@ -35407,7 +35262,7 @@ var RINKEBY_SYNTHS = [{
   asset: 'LINK',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Chainlink',
+  desc: 'Inverse Chainlink',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 4.27296,
@@ -35419,7 +35274,7 @@ var RINKEBY_SYNTHS = [{
   asset: 'LTC',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Litecoin',
+  desc: 'Inverse Litecoin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 58.73,
@@ -35452,7 +35307,7 @@ var RINKEBY_SYNTHS = [{
     units: 59.82
   }],
   sign: '',
-  desc: 'Inverted Centralised Exchange Index',
+  desc: 'Inverse Centralised Exchange Index',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 935,
@@ -35501,7 +35356,7 @@ var RINKEBY_SYNTHS = [{
     units: 6.495
   }],
   sign: '',
-  desc: 'Inverted DeFi Index',
+  desc: 'Inverse DeFi Index',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 1000,
@@ -35699,7 +35554,7 @@ var KOVAN_SYNTHS = [{
   asset: 'BTC',
   category: 'crypto',
   sign: '₿',
-  desc: 'Inverted Bitcoin',
+  desc: 'Inverse Bitcoin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 5275,
@@ -35711,7 +35566,7 @@ var KOVAN_SYNTHS = [{
   asset: 'ETH',
   category: 'crypto',
   sign: 'Ξ',
-  desc: 'Inverted Ether',
+  desc: 'Inverse Ether',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 122.43,
@@ -35723,7 +35578,7 @@ var KOVAN_SYNTHS = [{
   asset: 'BNB',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Binance Coin',
+  desc: 'Inverse Binance Coin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 10.19,
@@ -35735,7 +35590,7 @@ var KOVAN_SYNTHS = [{
   asset: 'MKR',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Maker',
+  desc: 'Inverse Maker',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 550,
@@ -35747,7 +35602,7 @@ var KOVAN_SYNTHS = [{
   asset: 'TRX',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted TRON',
+  desc: 'Inverse TRON',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 0.0101651,
@@ -35759,7 +35614,7 @@ var KOVAN_SYNTHS = [{
   asset: 'XTZ',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Tezos',
+  desc: 'Inverse Tezos',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 1.49,
@@ -35771,7 +35626,7 @@ var KOVAN_SYNTHS = [{
   asset: 'XRP',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Ripple',
+  desc: 'Inverse Ripple',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 0.15,
@@ -35783,7 +35638,7 @@ var KOVAN_SYNTHS = [{
   asset: 'LINK',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Chainlink',
+  desc: 'Inverse Chainlink',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 2.02,
@@ -35795,7 +35650,7 @@ var KOVAN_SYNTHS = [{
   asset: 'LTC',
   category: 'crypto',
   sign: '',
-  desc: 'Inverted Litecoin',
+  desc: 'Inverse Litecoin',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 35.66,
@@ -35828,7 +35683,7 @@ var KOVAN_SYNTHS = [{
     units: 59.82
   }],
   sign: '',
-  desc: 'Inverted Centralised Exchange Index',
+  desc: 'Inverse Centralised Exchange Index',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 563.2,
@@ -35877,7 +35732,7 @@ var KOVAN_SYNTHS = [{
     units: 6.495
   }],
   sign: '',
-  desc: 'Inverted DeFi Index',
+  desc: 'Inverse DeFi Index',
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 1000,
@@ -45120,279 +44975,6 @@ function RewardEscrow_RewardEscrow(contractSettings) {
 }
 
 /* harmony default export */ var mainnet_RewardEscrow = (RewardEscrow_RewardEscrow);
-// CONCATENATED MODULE: ./src/contracts/mainnet/DappMaintenance.js
-
-
-
-
-
-/** @constructor
- * @param contractSettings {ContractSettings}
- */
-
-function DappMaintenance_DappMaintenance(contractSettings) {
-  var _this = this;
-
-  this.contractSettings = contractSettings || new src_contractSettings();
-  this.contract = new ethers["Contract"](this.contractSettings.addressList['DappMaintenance'], DappMaintenance, this.contractSettings.signer || this.contractSettings.provider);
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setMaintenanceModeMintr = /*#__PURE__*/function () {
-    var _ref = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee$(_context) {
-        while (1) {
-          switch (_context.prev = _context.next) {
-            case 0:
-              txParams = txParams || {};
-              _context.next = 3;
-              return _this.contract.setMaintenanceModeMintr(isPaused, txParams);
-
-            case 3:
-              return _context.abrupt("return", _context.sent);
-
-            case 4:
-            case "end":
-              return _context.stop();
-          }
-        }
-      }, _callee);
-    }));
-
-    return function (_x, _x2) {
-      return _ref.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _owner {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.nominateNewOwner = /*#__PURE__*/function () {
-    var _ref2 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2(_owner, txParams) {
-      return regenerator_default.a.wrap(function _callee2$(_context2) {
-        while (1) {
-          switch (_context2.prev = _context2.next) {
-            case 0:
-              txParams = txParams || {};
-              _context2.next = 3;
-              return _this.contract.nominateNewOwner(_owner, txParams);
-
-            case 3:
-              return _context2.abrupt("return", _context2.sent);
-
-            case 4:
-            case "end":
-              return _context2.stop();
-          }
-        }
-      }, _callee2);
-    }));
-
-    return function (_x3, _x4) {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.setMaintenanceModeAll = /*#__PURE__*/function () {
-    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee3$(_context3) {
-        while (1) {
-          switch (_context3.prev = _context3.next) {
-            case 0:
-              txParams = txParams || {};
-              _context3.next = 3;
-              return _this.contract.setMaintenanceModeAll(isPaused, txParams);
-
-            case 3:
-              return _context3.abrupt("return", _context3.sent);
-
-            case 4:
-            case "end":
-              return _context3.stop();
-          }
-        }
-      }, _callee3);
-    }));
-
-    return function (_x5, _x6) {
-      return _ref3.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-
-  this.isPausedMintr = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4() {
-    return regenerator_default.a.wrap(function _callee4$(_context4) {
-      while (1) {
-        switch (_context4.prev = _context4.next) {
-          case 0:
-            _context4.next = 2;
-            return _this.contract.isPausedMintr();
-
-          case 2:
-            return _context4.abrupt("return", _context4.sent);
-
-          case 3:
-          case "end":
-            return _context4.stop();
-        }
-      }
-    }, _callee4);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.nominatedOwner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5() {
-    return regenerator_default.a.wrap(function _callee5$(_context5) {
-      while (1) {
-        switch (_context5.prev = _context5.next) {
-          case 0:
-            _context5.next = 2;
-            return _this.contract.nominatedOwner();
-
-          case 2:
-            return _context5.abrupt("return", _context5.sent);
-
-          case 3:
-          case "end":
-            return _context5.stop();
-        }
-      }
-    }, _callee5);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.acceptOwnership = /*#__PURE__*/function () {
-    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(txParams) {
-      return regenerator_default.a.wrap(function _callee6$(_context6) {
-        while (1) {
-          switch (_context6.prev = _context6.next) {
-            case 0:
-              txParams = txParams || {};
-              _context6.next = 3;
-              return _this.contract.acceptOwnership(txParams);
-
-            case 3:
-              return _context6.abrupt("return", _context6.sent);
-
-            case 4:
-            case "end":
-              return _context6.stop();
-          }
-        }
-      }, _callee6);
-    }));
-
-    return function (_x7) {
-      return _ref6.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee7() {
-    return regenerator_default.a.wrap(function _callee7$(_context7) {
-      while (1) {
-        switch (_context7.prev = _context7.next) {
-          case 0:
-            _context7.next = 2;
-            return _this.contract.owner();
-
-          case 2:
-            return _context7.abrupt("return", _context7.sent);
-
-          case 3:
-          case "end":
-            return _context7.stop();
-        }
-      }
-    }, _callee7);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-  this.isPausedSX = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee8() {
-    return regenerator_default.a.wrap(function _callee8$(_context8) {
-      while (1) {
-        switch (_context8.prev = _context8.next) {
-          case 0:
-            _context8.next = 2;
-            return _this.contract.isPausedSX();
-
-          case 2:
-            return _context8.abrupt("return", _context8.sent);
-
-          case 3:
-          case "end":
-            return _context8.stop();
-        }
-      }
-    }, _callee8);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setMaintenanceModeSX = /*#__PURE__*/function () {
-    var _ref9 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee9(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee9$(_context9) {
-        while (1) {
-          switch (_context9.prev = _context9.next) {
-            case 0:
-              txParams = txParams || {};
-              _context9.next = 3;
-              return _this.contract.setMaintenanceModeSX(isPaused, txParams);
-
-            case 3:
-              return _context9.abrupt("return", _context9.sent);
-
-            case 4:
-            case "end":
-              return _context9.stop();
-          }
-        }
-      }, _callee9);
-    }));
-
-    return function (_x8, _x9) {
-      return _ref9.apply(this, arguments);
-    };
-  }();
-}
-
-/* harmony default export */ var mainnet_DappMaintenance = (DappMaintenance_DappMaintenance);
 // CONCATENATED MODULE: ./src/contracts/mainnet/Exchanger.js
 
 
@@ -83620,7 +83202,6 @@ function iDEFI(contractSettings) {
 
 
 
-
 /* harmony default export */ var contracts_mainnet = ({
   Depot: contracts_mainnet_Depot,
   EscrowChecker: mainnet_EscrowChecker,
@@ -83631,7 +83212,6 @@ function iDEFI(contractSettings) {
   SynthetixEscrow: mainnet_SynthetixEscrow,
   SynthetixState: mainnet_SynthetixState,
   RewardEscrow: mainnet_RewardEscrow,
-  DappMaintenance: mainnet_DappMaintenance,
   Exchanger: mainnet_Exchanger,
   EtherCollateral: mainnet_EtherCollateral,
   Issuer: mainnet_Issuer,
@@ -92807,279 +92387,6 @@ function ropsten_RewardEscrow_RewardEscrow(contractSettings) {
 }
 
 /* harmony default export */ var contracts_ropsten_RewardEscrow = (ropsten_RewardEscrow_RewardEscrow);
-// CONCATENATED MODULE: ./src/contracts/ropsten/DappMaintenance.js
-
-
-
-
-
-/** @constructor
- * @param contractSettings {ContractSettings}
- */
-
-function ropsten_DappMaintenance_DappMaintenance(contractSettings) {
-  var _this = this;
-
-  this.contractSettings = contractSettings || new src_contractSettings();
-  this.contract = new ethers["Contract"](this.contractSettings.addressList['DappMaintenance'], ropsten_DappMaintenance, this.contractSettings.signer || this.contractSettings.provider);
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setMaintenanceModeMintr = /*#__PURE__*/function () {
-    var _ref = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee$(_context) {
-        while (1) {
-          switch (_context.prev = _context.next) {
-            case 0:
-              txParams = txParams || {};
-              _context.next = 3;
-              return _this.contract.setMaintenanceModeMintr(isPaused, txParams);
-
-            case 3:
-              return _context.abrupt("return", _context.sent);
-
-            case 4:
-            case "end":
-              return _context.stop();
-          }
-        }
-      }, _callee);
-    }));
-
-    return function (_x, _x2) {
-      return _ref.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _owner {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.nominateNewOwner = /*#__PURE__*/function () {
-    var _ref2 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2(_owner, txParams) {
-      return regenerator_default.a.wrap(function _callee2$(_context2) {
-        while (1) {
-          switch (_context2.prev = _context2.next) {
-            case 0:
-              txParams = txParams || {};
-              _context2.next = 3;
-              return _this.contract.nominateNewOwner(_owner, txParams);
-
-            case 3:
-              return _context2.abrupt("return", _context2.sent);
-
-            case 4:
-            case "end":
-              return _context2.stop();
-          }
-        }
-      }, _callee2);
-    }));
-
-    return function (_x3, _x4) {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.setMaintenanceModeAll = /*#__PURE__*/function () {
-    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee3$(_context3) {
-        while (1) {
-          switch (_context3.prev = _context3.next) {
-            case 0:
-              txParams = txParams || {};
-              _context3.next = 3;
-              return _this.contract.setMaintenanceModeAll(isPaused, txParams);
-
-            case 3:
-              return _context3.abrupt("return", _context3.sent);
-
-            case 4:
-            case "end":
-              return _context3.stop();
-          }
-        }
-      }, _callee3);
-    }));
-
-    return function (_x5, _x6) {
-      return _ref3.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-
-  this.isPausedMintr = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4() {
-    return regenerator_default.a.wrap(function _callee4$(_context4) {
-      while (1) {
-        switch (_context4.prev = _context4.next) {
-          case 0:
-            _context4.next = 2;
-            return _this.contract.isPausedMintr();
-
-          case 2:
-            return _context4.abrupt("return", _context4.sent);
-
-          case 3:
-          case "end":
-            return _context4.stop();
-        }
-      }
-    }, _callee4);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.nominatedOwner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5() {
-    return regenerator_default.a.wrap(function _callee5$(_context5) {
-      while (1) {
-        switch (_context5.prev = _context5.next) {
-          case 0:
-            _context5.next = 2;
-            return _this.contract.nominatedOwner();
-
-          case 2:
-            return _context5.abrupt("return", _context5.sent);
-
-          case 3:
-          case "end":
-            return _context5.stop();
-        }
-      }
-    }, _callee5);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.acceptOwnership = /*#__PURE__*/function () {
-    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(txParams) {
-      return regenerator_default.a.wrap(function _callee6$(_context6) {
-        while (1) {
-          switch (_context6.prev = _context6.next) {
-            case 0:
-              txParams = txParams || {};
-              _context6.next = 3;
-              return _this.contract.acceptOwnership(txParams);
-
-            case 3:
-              return _context6.abrupt("return", _context6.sent);
-
-            case 4:
-            case "end":
-              return _context6.stop();
-          }
-        }
-      }, _callee6);
-    }));
-
-    return function (_x7) {
-      return _ref6.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee7() {
-    return regenerator_default.a.wrap(function _callee7$(_context7) {
-      while (1) {
-        switch (_context7.prev = _context7.next) {
-          case 0:
-            _context7.next = 2;
-            return _this.contract.owner();
-
-          case 2:
-            return _context7.abrupt("return", _context7.sent);
-
-          case 3:
-          case "end":
-            return _context7.stop();
-        }
-      }
-    }, _callee7);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-  this.isPausedSX = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee8() {
-    return regenerator_default.a.wrap(function _callee8$(_context8) {
-      while (1) {
-        switch (_context8.prev = _context8.next) {
-          case 0:
-            _context8.next = 2;
-            return _this.contract.isPausedSX();
-
-          case 2:
-            return _context8.abrupt("return", _context8.sent);
-
-          case 3:
-          case "end":
-            return _context8.stop();
-        }
-      }
-    }, _callee8);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setMaintenanceModeSX = /*#__PURE__*/function () {
-    var _ref9 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee9(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee9$(_context9) {
-        while (1) {
-          switch (_context9.prev = _context9.next) {
-            case 0:
-              txParams = txParams || {};
-              _context9.next = 3;
-              return _this.contract.setMaintenanceModeSX(isPaused, txParams);
-
-            case 3:
-              return _context9.abrupt("return", _context9.sent);
-
-            case 4:
-            case "end":
-              return _context9.stop();
-          }
-        }
-      }, _callee9);
-    }));
-
-    return function (_x8, _x9) {
-      return _ref9.apply(this, arguments);
-    };
-  }();
-}
-
-/* harmony default export */ var contracts_ropsten_DappMaintenance = (ropsten_DappMaintenance_DappMaintenance);
 // CONCATENATED MODULE: ./src/contracts/ropsten/Exchanger.js
 
 
@@ -131307,7 +130614,6 @@ function iDEFI_iDEFI(contractSettings) {
 
 
 
-
 /* harmony default export */ var contracts_ropsten = ({
   Depot: contracts_ropsten_Depot,
   EscrowChecker: contracts_ropsten_EscrowChecker,
@@ -131318,7 +130624,6 @@ function iDEFI_iDEFI(contractSettings) {
   SynthetixEscrow: contracts_ropsten_SynthetixEscrow,
   SynthetixState: contracts_ropsten_SynthetixState,
   RewardEscrow: contracts_ropsten_RewardEscrow,
-  DappMaintenance: contracts_ropsten_DappMaintenance,
   Exchanger: contracts_ropsten_Exchanger,
   EtherCollateral: contracts_ropsten_EtherCollateral,
   Issuer: contracts_ropsten_Issuer,
@@ -140494,279 +139799,6 @@ function rinkeby_RewardEscrow_RewardEscrow(contractSettings) {
 }
 
 /* harmony default export */ var contracts_rinkeby_RewardEscrow = (rinkeby_RewardEscrow_RewardEscrow);
-// CONCATENATED MODULE: ./src/contracts/rinkeby/DappMaintenance.js
-
-
-
-
-
-/** @constructor
- * @param contractSettings {ContractSettings}
- */
-
-function rinkeby_DappMaintenance_DappMaintenance(contractSettings) {
-  var _this = this;
-
-  this.contractSettings = contractSettings || new src_contractSettings();
-  this.contract = new ethers["Contract"](this.contractSettings.addressList['DappMaintenance'], rinkeby_DappMaintenance, this.contractSettings.signer || this.contractSettings.provider);
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setMaintenanceModeMintr = /*#__PURE__*/function () {
-    var _ref = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee$(_context) {
-        while (1) {
-          switch (_context.prev = _context.next) {
-            case 0:
-              txParams = txParams || {};
-              _context.next = 3;
-              return _this.contract.setMaintenanceModeMintr(isPaused, txParams);
-
-            case 3:
-              return _context.abrupt("return", _context.sent);
-
-            case 4:
-            case "end":
-              return _context.stop();
-          }
-        }
-      }, _callee);
-    }));
-
-    return function (_x, _x2) {
-      return _ref.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _owner {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.nominateNewOwner = /*#__PURE__*/function () {
-    var _ref2 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2(_owner, txParams) {
-      return regenerator_default.a.wrap(function _callee2$(_context2) {
-        while (1) {
-          switch (_context2.prev = _context2.next) {
-            case 0:
-              txParams = txParams || {};
-              _context2.next = 3;
-              return _this.contract.nominateNewOwner(_owner, txParams);
-
-            case 3:
-              return _context2.abrupt("return", _context2.sent);
-
-            case 4:
-            case "end":
-              return _context2.stop();
-          }
-        }
-      }, _callee2);
-    }));
-
-    return function (_x3, _x4) {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.setMaintenanceModeAll = /*#__PURE__*/function () {
-    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee3$(_context3) {
-        while (1) {
-          switch (_context3.prev = _context3.next) {
-            case 0:
-              txParams = txParams || {};
-              _context3.next = 3;
-              return _this.contract.setMaintenanceModeAll(isPaused, txParams);
-
-            case 3:
-              return _context3.abrupt("return", _context3.sent);
-
-            case 4:
-            case "end":
-              return _context3.stop();
-          }
-        }
-      }, _callee3);
-    }));
-
-    return function (_x5, _x6) {
-      return _ref3.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-
-  this.isPausedMintr = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4() {
-    return regenerator_default.a.wrap(function _callee4$(_context4) {
-      while (1) {
-        switch (_context4.prev = _context4.next) {
-          case 0:
-            _context4.next = 2;
-            return _this.contract.isPausedMintr();
-
-          case 2:
-            return _context4.abrupt("return", _context4.sent);
-
-          case 3:
-          case "end":
-            return _context4.stop();
-        }
-      }
-    }, _callee4);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.nominatedOwner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5() {
-    return regenerator_default.a.wrap(function _callee5$(_context5) {
-      while (1) {
-        switch (_context5.prev = _context5.next) {
-          case 0:
-            _context5.next = 2;
-            return _this.contract.nominatedOwner();
-
-          case 2:
-            return _context5.abrupt("return", _context5.sent);
-
-          case 3:
-          case "end":
-            return _context5.stop();
-        }
-      }
-    }, _callee5);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.acceptOwnership = /*#__PURE__*/function () {
-    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(txParams) {
-      return regenerator_default.a.wrap(function _callee6$(_context6) {
-        while (1) {
-          switch (_context6.prev = _context6.next) {
-            case 0:
-              txParams = txParams || {};
-              _context6.next = 3;
-              return _this.contract.acceptOwnership(txParams);
-
-            case 3:
-              return _context6.abrupt("return", _context6.sent);
-
-            case 4:
-            case "end":
-              return _context6.stop();
-          }
-        }
-      }, _callee6);
-    }));
-
-    return function (_x7) {
-      return _ref6.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee7() {
-    return regenerator_default.a.wrap(function _callee7$(_context7) {
-      while (1) {
-        switch (_context7.prev = _context7.next) {
-          case 0:
-            _context7.next = 2;
-            return _this.contract.owner();
-
-          case 2:
-            return _context7.abrupt("return", _context7.sent);
-
-          case 3:
-          case "end":
-            return _context7.stop();
-        }
-      }
-    }, _callee7);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-  this.isPausedSX = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee8() {
-    return regenerator_default.a.wrap(function _callee8$(_context8) {
-      while (1) {
-        switch (_context8.prev = _context8.next) {
-          case 0:
-            _context8.next = 2;
-            return _this.contract.isPausedSX();
-
-          case 2:
-            return _context8.abrupt("return", _context8.sent);
-
-          case 3:
-          case "end":
-            return _context8.stop();
-        }
-      }
-    }, _callee8);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setMaintenanceModeSX = /*#__PURE__*/function () {
-    var _ref9 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee9(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee9$(_context9) {
-        while (1) {
-          switch (_context9.prev = _context9.next) {
-            case 0:
-              txParams = txParams || {};
-              _context9.next = 3;
-              return _this.contract.setMaintenanceModeSX(isPaused, txParams);
-
-            case 3:
-              return _context9.abrupt("return", _context9.sent);
-
-            case 4:
-            case "end":
-              return _context9.stop();
-          }
-        }
-      }, _callee9);
-    }));
-
-    return function (_x8, _x9) {
-      return _ref9.apply(this, arguments);
-    };
-  }();
-}
-
-/* harmony default export */ var contracts_rinkeby_DappMaintenance = (rinkeby_DappMaintenance_DappMaintenance);
 // CONCATENATED MODULE: ./src/contracts/rinkeby/Exchanger.js
 
 
@@ -178994,7 +178026,6 @@ function rinkeby_iDEFI_iDEFI(contractSettings) {
 
 
 
-
 /* harmony default export */ var contracts_rinkeby = ({
   Depot: contracts_rinkeby_Depot,
   EscrowChecker: contracts_rinkeby_EscrowChecker,
@@ -179005,7 +178036,6 @@ function rinkeby_iDEFI_iDEFI(contractSettings) {
   SynthetixEscrow: contracts_rinkeby_SynthetixEscrow,
   SynthetixState: contracts_rinkeby_SynthetixState,
   RewardEscrow: contracts_rinkeby_RewardEscrow,
-  DappMaintenance: contracts_rinkeby_DappMaintenance,
   Exchanger: contracts_rinkeby_Exchanger,
   EtherCollateral: contracts_rinkeby_EtherCollateral,
   Issuer: contracts_rinkeby_Issuer,
@@ -188577,279 +187607,6 @@ function kovan_RewardEscrow_RewardEscrow(contractSettings) {
 }
 
 /* harmony default export */ var contracts_kovan_RewardEscrow = (kovan_RewardEscrow_RewardEscrow);
-// CONCATENATED MODULE: ./src/contracts/kovan/DappMaintenance.js
-
-
-
-
-
-/** @constructor
- * @param contractSettings {ContractSettings}
- */
-
-function kovan_DappMaintenance_DappMaintenance(contractSettings) {
-  var _this = this;
-
-  this.contractSettings = contractSettings || new src_contractSettings();
-  this.contract = new ethers["Contract"](this.contractSettings.addressList['DappMaintenance'], kovan_DappMaintenance, this.contractSettings.signer || this.contractSettings.provider);
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setMaintenanceModeMintr = /*#__PURE__*/function () {
-    var _ref = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee$(_context) {
-        while (1) {
-          switch (_context.prev = _context.next) {
-            case 0:
-              txParams = txParams || {};
-              _context.next = 3;
-              return _this.contract.setMaintenanceModeMintr(isPaused, txParams);
-
-            case 3:
-              return _context.abrupt("return", _context.sent);
-
-            case 4:
-            case "end":
-              return _context.stop();
-          }
-        }
-      }, _callee);
-    }));
-
-    return function (_x, _x2) {
-      return _ref.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _owner {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.nominateNewOwner = /*#__PURE__*/function () {
-    var _ref2 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2(_owner, txParams) {
-      return regenerator_default.a.wrap(function _callee2$(_context2) {
-        while (1) {
-          switch (_context2.prev = _context2.next) {
-            case 0:
-              txParams = txParams || {};
-              _context2.next = 3;
-              return _this.contract.nominateNewOwner(_owner, txParams);
-
-            case 3:
-              return _context2.abrupt("return", _context2.sent);
-
-            case 4:
-            case "end":
-              return _context2.stop();
-          }
-        }
-      }, _callee2);
-    }));
-
-    return function (_x3, _x4) {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.setMaintenanceModeAll = /*#__PURE__*/function () {
-    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee3$(_context3) {
-        while (1) {
-          switch (_context3.prev = _context3.next) {
-            case 0:
-              txParams = txParams || {};
-              _context3.next = 3;
-              return _this.contract.setMaintenanceModeAll(isPaused, txParams);
-
-            case 3:
-              return _context3.abrupt("return", _context3.sent);
-
-            case 4:
-            case "end":
-              return _context3.stop();
-          }
-        }
-      }, _callee3);
-    }));
-
-    return function (_x5, _x6) {
-      return _ref3.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-
-  this.isPausedMintr = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4() {
-    return regenerator_default.a.wrap(function _callee4$(_context4) {
-      while (1) {
-        switch (_context4.prev = _context4.next) {
-          case 0:
-            _context4.next = 2;
-            return _this.contract.isPausedMintr();
-
-          case 2:
-            return _context4.abrupt("return", _context4.sent);
-
-          case 3:
-          case "end":
-            return _context4.stop();
-        }
-      }
-    }, _callee4);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.nominatedOwner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5() {
-    return regenerator_default.a.wrap(function _callee5$(_context5) {
-      while (1) {
-        switch (_context5.prev = _context5.next) {
-          case 0:
-            _context5.next = 2;
-            return _this.contract.nominatedOwner();
-
-          case 2:
-            return _context5.abrupt("return", _context5.sent);
-
-          case 3:
-          case "end":
-            return _context5.stop();
-        }
-      }
-    }, _callee5);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.acceptOwnership = /*#__PURE__*/function () {
-    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(txParams) {
-      return regenerator_default.a.wrap(function _callee6$(_context6) {
-        while (1) {
-          switch (_context6.prev = _context6.next) {
-            case 0:
-              txParams = txParams || {};
-              _context6.next = 3;
-              return _this.contract.acceptOwnership(txParams);
-
-            case 3:
-              return _context6.abrupt("return", _context6.sent);
-
-            case 4:
-            case "end":
-              return _context6.stop();
-          }
-        }
-      }, _callee6);
-    }));
-
-    return function (_x7) {
-      return _ref6.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee7() {
-    return regenerator_default.a.wrap(function _callee7$(_context7) {
-      while (1) {
-        switch (_context7.prev = _context7.next) {
-          case 0:
-            _context7.next = 2;
-            return _this.contract.owner();
-
-          case 2:
-            return _context7.abrupt("return", _context7.sent);
-
-          case 3:
-          case "end":
-            return _context7.stop();
-        }
-      }
-    }, _callee7);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-  this.isPausedSX = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee8() {
-    return regenerator_default.a.wrap(function _callee8$(_context8) {
-      while (1) {
-        switch (_context8.prev = _context8.next) {
-          case 0:
-            _context8.next = 2;
-            return _this.contract.isPausedSX();
-
-          case 2:
-            return _context8.abrupt("return", _context8.sent);
-
-          case 3:
-          case "end":
-            return _context8.stop();
-        }
-      }
-    }, _callee8);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param isPaused {boolean}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.setMaintenanceModeSX = /*#__PURE__*/function () {
-    var _ref9 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee9(isPaused, txParams) {
-      return regenerator_default.a.wrap(function _callee9$(_context9) {
-        while (1) {
-          switch (_context9.prev = _context9.next) {
-            case 0:
-              txParams = txParams || {};
-              _context9.next = 3;
-              return _this.contract.setMaintenanceModeSX(isPaused, txParams);
-
-            case 3:
-              return _context9.abrupt("return", _context9.sent);
-
-            case 4:
-            case "end":
-              return _context9.stop();
-          }
-        }
-      }, _callee9);
-    }));
-
-    return function (_x8, _x9) {
-      return _ref9.apply(this, arguments);
-    };
-  }();
-}
-
-/* harmony default export */ var contracts_kovan_DappMaintenance = (kovan_DappMaintenance_DappMaintenance);
 // CONCATENATED MODULE: ./src/contracts/kovan/Exchanger.js
 
 
@@ -189358,26 +188115,24 @@ function kovan_Exchanger_Exchanger(contractSettings) {
     }, _callee16);
   }));
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param _exchangeEnabled {boolean}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {BigNumber}
+   * @returns bytes32
    **/
 
-  this.setExchangeEnabled = /*#__PURE__*/function () {
-    var _ref17 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee17(_exchangeEnabled, txParams) {
+  this.resolverAddressesRequired = /*#__PURE__*/function () {
+    var _ref17 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee17(uint256_1) {
       return regenerator_default.a.wrap(function _callee17$(_context17) {
         while (1) {
           switch (_context17.prev = _context17.next) {
             case 0:
-              txParams = txParams || {};
-              _context17.next = 3;
-              return _this.contract.setExchangeEnabled(_exchangeEnabled, txParams);
+              _context17.next = 2;
+              return _this.contract.resolverAddressesRequired(uint256_1);
 
-            case 3:
+            case 2:
               return _context17.abrupt("return", _context17.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context17.stop();
           }
@@ -189385,39 +188140,8 @@ function kovan_Exchanger_Exchanger(contractSettings) {
       }, _callee17);
     }));
 
-    return function (_x34, _x35) {
+    return function (_x34) {
       return _ref17.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param  {BigNumber}
-   * @returns bytes32
-   **/
-
-
-  this.resolverAddressesRequired = /*#__PURE__*/function () {
-    var _ref18 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee18(uint256_1) {
-      return regenerator_default.a.wrap(function _callee18$(_context18) {
-        while (1) {
-          switch (_context18.prev = _context18.next) {
-            case 0:
-              _context18.next = 2;
-              return _this.contract.resolverAddressesRequired(uint256_1);
-
-            case 2:
-              return _context18.abrupt("return", _context18.sent);
-
-            case 3:
-            case "end":
-              return _context18.stop();
-          }
-        }
-      }, _callee18);
-    }));
-
-    return function (_x36) {
-      return _ref18.apply(this, arguments);
     };
   }();
   /**
@@ -189426,13 +188150,36 @@ function kovan_Exchanger_Exchanger(contractSettings) {
    **/
 
 
-  this.MAX_ADDRESSES_FROM_RESOLVER = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19() {
+  this.MAX_ADDRESSES_FROM_RESOLVER = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee18() {
+    return regenerator_default.a.wrap(function _callee18$(_context18) {
+      while (1) {
+        switch (_context18.prev = _context18.next) {
+          case 0:
+            _context18.next = 2;
+            return _this.contract.MAX_ADDRESSES_FROM_RESOLVER();
+
+          case 2:
+            return _context18.abrupt("return", _context18.sent);
+
+          case 3:
+          case "end":
+            return _context18.stop();
+        }
+      }
+    }, _callee18);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns bytes32[24]
+   **/
+
+  this.getResolverAddresses = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19() {
     return regenerator_default.a.wrap(function _callee19$(_context19) {
       while (1) {
         switch (_context19.prev = _context19.next) {
           case 0:
             _context19.next = 2;
-            return _this.contract.MAX_ADDRESSES_FROM_RESOLVER();
+            return _this.contract.getResolverAddresses();
 
           case 2:
             return _context19.abrupt("return", _context19.sent);
@@ -189443,52 +188190,6 @@ function kovan_Exchanger_Exchanger(contractSettings) {
         }
       }
     }, _callee19);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-  this.exchangeEnabled = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20() {
-    return regenerator_default.a.wrap(function _callee20$(_context20) {
-      while (1) {
-        switch (_context20.prev = _context20.next) {
-          case 0:
-            _context20.next = 2;
-            return _this.contract.exchangeEnabled();
-
-          case 2:
-            return _context20.abrupt("return", _context20.sent);
-
-          case 3:
-          case "end":
-            return _context20.stop();
-        }
-      }
-    }, _callee20);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns bytes32[24]
-   **/
-
-  this.getResolverAddresses = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee21() {
-    return regenerator_default.a.wrap(function _callee21$(_context21) {
-      while (1) {
-        switch (_context21.prev = _context21.next) {
-          case 0:
-            _context21.next = 2;
-            return _this.contract.getResolverAddresses();
-
-          case 2:
-            return _context21.abrupt("return", _context21.sent);
-
-          case 3:
-          case "end":
-            return _context21.stop();
-        }
-      }
-    }, _callee21);
   }));
 }
 
@@ -189761,67 +188462,67 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee9);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.totalOpenLoanCount = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee10() {
-    return regenerator_default.a.wrap(function _callee10$(_context10) {
-      while (1) {
-        switch (_context10.prev = _context10.next) {
-          case 0:
-            _context10.next = 2;
-            return _this.contract.totalOpenLoanCount();
-
-          case 2:
-            return _context10.abrupt("return", _context10.sent);
-
-          case 3:
-          case "end":
-            return _context10.stop();
-        }
-      }
-    }, _callee10);
-  }));
-  /**
    * Transaction (consumes gas, requires signer)
    * @param _resolver {String<EthAddress>}
    * @param txParams {TxParams}
   
    **/
 
-  this.setResolver = /*#__PURE__*/function () {
-    var _ref11 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee11(_resolver, txParams) {
-      return regenerator_default.a.wrap(function _callee11$(_context11) {
+  this.setResolverAndSyncCache = /*#__PURE__*/function () {
+    var _ref10 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee10(_resolver, txParams) {
+      return regenerator_default.a.wrap(function _callee10$(_context10) {
         while (1) {
-          switch (_context11.prev = _context11.next) {
+          switch (_context10.prev = _context10.next) {
             case 0:
               txParams = txParams || {};
-              _context11.next = 3;
-              return _this.contract.setResolver(_resolver, txParams);
+              _context10.next = 3;
+              return _this.contract.setResolverAndSyncCache(_resolver, txParams);
 
             case 3:
-              return _context11.abrupt("return", _context11.sent);
+              return _context10.abrupt("return", _context10.sent);
 
             case 4:
             case "end":
-              return _context11.stop();
+              return _context10.stop();
           }
         }
-      }, _callee11);
+      }, _callee10);
     }));
 
     return function (_x9, _x10) {
-      return _ref11.apply(this, arguments);
+      return _ref10.apply(this, arguments);
     };
   }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+
+  this.totalOpenLoanCount = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee11() {
+    return regenerator_default.a.wrap(function _callee11$(_context11) {
+      while (1) {
+        switch (_context11.prev = _context11.next) {
+          case 0:
+            _context11.next = 2;
+            return _this.contract.totalOpenLoanCount();
+
+          case 2:
+            return _context11.abrupt("return", _context11.sent);
+
+          case 3:
+          case "end":
+            return _context11.stop();
+        }
+      }
+    }, _callee11);
+  }));
   /**
    * Transaction (consumes gas, requires signer)
    * @param _issueLimit {BigNumber}
    * @param txParams {TxParams}
   
    **/
-
 
   this.setIssueLimit = /*#__PURE__*/function () {
     var _ref12 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee12(_issueLimit, txParams) {
@@ -189994,27 +188695,25 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
     };
   }();
   /**
-   * Transaction (consumes gas, requires signer)
-  <br>Payable (to enter ETH amount set txParams.value)
-   * @param txParams {TxParams}
-   * @returns BigNumber
+   * Call (no gas consumed, doesn't require signer)
+   * @param _resolver {String<EthAddress>}
+   * @returns boolean
    **/
 
 
-  this.openLoan = /*#__PURE__*/function () {
-    var _ref18 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee18(txParams) {
+  this.isResolverCached = /*#__PURE__*/function () {
+    var _ref18 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee18(_resolver) {
       return regenerator_default.a.wrap(function _callee18$(_context18) {
         while (1) {
           switch (_context18.prev = _context18.next) {
             case 0:
-              txParams = txParams || {};
-              _context18.next = 3;
-              return _this.contract.openLoan(txParams);
+              _context18.next = 2;
+              return _this.contract.isResolverCached(_resolver);
 
-            case 3:
+            case 2:
               return _context18.abrupt("return", _context18.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context18.stop();
           }
@@ -190028,12 +188727,13 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
   }();
   /**
    * Transaction (consumes gas, requires signer)
+  <br>Payable (to enter ETH amount set txParams.value)
    * @param txParams {TxParams}
-  
+   * @returns BigNumber
    **/
 
 
-  this.acceptOwnership = /*#__PURE__*/function () {
+  this.openLoan = /*#__PURE__*/function () {
     var _ref19 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19(txParams) {
       return regenerator_default.a.wrap(function _callee19$(_context19) {
         while (1) {
@@ -190041,7 +188741,7 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
             case 0:
               txParams = txParams || {};
               _context19.next = 3;
-              return _this.contract.acceptOwnership(txParams);
+              return _this.contract.openLoan(txParams);
 
             case 3:
               return _context19.abrupt("return", _context19.sent);
@@ -190059,41 +188759,50 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
     };
   }();
   /**
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.acceptOwnership = /*#__PURE__*/function () {
+    var _ref20 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20(txParams) {
+      return regenerator_default.a.wrap(function _callee20$(_context20) {
+        while (1) {
+          switch (_context20.prev = _context20.next) {
+            case 0:
+              txParams = txParams || {};
+              _context20.next = 3;
+              return _this.contract.acceptOwnership(txParams);
+
+            case 3:
+              return _context20.abrupt("return", _context20.sent);
+
+            case 4:
+            case "end":
+              return _context20.stop();
+          }
+        }
+      }, _callee20);
+    }));
+
+    return function (_x21) {
+      return _ref20.apply(this, arguments);
+    };
+  }();
+  /**
    * Call (no gas consumed, doesn't require signer)
    * @returns BigNumber
    **/
 
 
-  this.interestRate = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20() {
-    return regenerator_default.a.wrap(function _callee20$(_context20) {
-      while (1) {
-        switch (_context20.prev = _context20.next) {
-          case 0:
-            _context20.next = 2;
-            return _this.contract.interestRate();
-
-          case 2:
-            return _context20.abrupt("return", _context20.sent);
-
-          case 3:
-          case "end":
-            return _context20.stop();
-        }
-      }
-    }, _callee20);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns Object
-   **/
-
-  this.getContractInfo = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee21() {
+  this.interestRate = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee21() {
     return regenerator_default.a.wrap(function _callee21$(_context21) {
       while (1) {
         switch (_context21.prev = _context21.next) {
           case 0:
             _context21.next = 2;
-            return _this.contract.getContractInfo();
+            return _this.contract.interestRate();
 
           case 2:
             return _context21.abrupt("return", _context21.sent);
@@ -190107,35 +188816,27 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @param _account {String<EthAddress>}
-   * @param _loanID {BigNumber}
-   * @returns BigNumber
+   * @returns Object
    **/
 
-  this.currentInterestOnLoan = /*#__PURE__*/function () {
-    var _ref22 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee22(_account, _loanID) {
-      return regenerator_default.a.wrap(function _callee22$(_context22) {
-        while (1) {
-          switch (_context22.prev = _context22.next) {
-            case 0:
-              _context22.next = 2;
-              return _this.contract.currentInterestOnLoan(_account, _loanID);
+  this.getContractInfo = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee22() {
+    return regenerator_default.a.wrap(function _callee22$(_context22) {
+      while (1) {
+        switch (_context22.prev = _context22.next) {
+          case 0:
+            _context22.next = 2;
+            return _this.contract.getContractInfo();
 
-            case 2:
-              return _context22.abrupt("return", _context22.sent);
+          case 2:
+            return _context22.abrupt("return", _context22.sent);
 
-            case 3:
-            case "end":
-              return _context22.stop();
-          }
+          case 3:
+          case "end":
+            return _context22.stop();
         }
-      }, _callee22);
-    }));
-
-    return function (_x21, _x22) {
-      return _ref22.apply(this, arguments);
-    };
-  }();
+      }
+    }, _callee22);
+  }));
   /**
    * Call (no gas consumed, doesn't require signer)
    * @param _account {String<EthAddress>}
@@ -190143,15 +188844,14 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
    * @returns BigNumber
    **/
 
-
-  this.loanLifeSpan = /*#__PURE__*/function () {
+  this.currentInterestOnLoan = /*#__PURE__*/function () {
     var _ref23 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee23(_account, _loanID) {
       return regenerator_default.a.wrap(function _callee23$(_context23) {
         while (1) {
           switch (_context23.prev = _context23.next) {
             case 0:
               _context23.next = 2;
-              return _this.contract.loanLifeSpan(_account, _loanID);
+              return _this.contract.currentInterestOnLoan(_account, _loanID);
 
             case 2:
               return _context23.abrupt("return", _context23.sent);
@@ -190164,8 +188864,40 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee23);
     }));
 
-    return function (_x23, _x24) {
+    return function (_x22, _x23) {
       return _ref23.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param _account {String<EthAddress>}
+   * @param _loanID {BigNumber}
+   * @returns BigNumber
+   **/
+
+
+  this.loanLifeSpan = /*#__PURE__*/function () {
+    var _ref24 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee24(_account, _loanID) {
+      return regenerator_default.a.wrap(function _callee24$(_context24) {
+        while (1) {
+          switch (_context24.prev = _context24.next) {
+            case 0:
+              _context24.next = 2;
+              return _this.contract.loanLifeSpan(_account, _loanID);
+
+            case 2:
+              return _context24.abrupt("return", _context24.sent);
+
+            case 3:
+            case "end":
+              return _context24.stop();
+          }
+        }
+      }, _callee24);
+    }));
+
+    return function (_x24, _x25) {
+      return _ref24.apply(this, arguments);
     };
   }();
   /**
@@ -190174,23 +188906,23 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
    **/
 
 
-  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee24() {
-    return regenerator_default.a.wrap(function _callee24$(_context24) {
+  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee25() {
+    return regenerator_default.a.wrap(function _callee25$(_context25) {
       while (1) {
-        switch (_context24.prev = _context24.next) {
+        switch (_context25.prev = _context25.next) {
           case 0:
-            _context24.next = 2;
+            _context25.next = 2;
             return _this.contract.owner();
 
           case 2:
-            return _context24.abrupt("return", _context24.sent);
+            return _context25.abrupt("return", _context25.sent);
 
           case 3:
           case "end":
-            return _context24.stop();
+            return _context25.stop();
         }
       }
-    }, _callee24);
+    }, _callee25);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -190199,27 +188931,27 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
    **/
 
   this.loanAmountFromCollateral = /*#__PURE__*/function () {
-    var _ref25 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee25(collateralAmount) {
-      return regenerator_default.a.wrap(function _callee25$(_context25) {
+    var _ref26 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee26(collateralAmount) {
+      return regenerator_default.a.wrap(function _callee26$(_context26) {
         while (1) {
-          switch (_context25.prev = _context25.next) {
+          switch (_context26.prev = _context26.next) {
             case 0:
-              _context25.next = 2;
+              _context26.next = 2;
               return _this.contract.loanAmountFromCollateral(collateralAmount);
 
             case 2:
-              return _context25.abrupt("return", _context25.sent);
+              return _context26.abrupt("return", _context26.sent);
 
             case 3:
             case "end":
-              return _context25.stop();
+              return _context26.stop();
           }
         }
-      }, _callee25);
+      }, _callee26);
     }));
 
-    return function (_x25) {
-      return _ref25.apply(this, arguments);
+    return function (_x26) {
+      return _ref26.apply(this, arguments);
     };
   }();
   /**
@@ -190228,36 +188960,13 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
    **/
 
 
-  this.lastPauseTime = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee26() {
-    return regenerator_default.a.wrap(function _callee26$(_context26) {
-      while (1) {
-        switch (_context26.prev = _context26.next) {
-          case 0:
-            _context26.next = 2;
-            return _this.contract.lastPauseTime();
-
-          case 2:
-            return _context26.abrupt("return", _context26.sent);
-
-          case 3:
-          case "end":
-            return _context26.stop();
-        }
-      }
-    }, _callee26);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.liquidationDeadline = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee27() {
+  this.lastPauseTime = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee27() {
     return regenerator_default.a.wrap(function _callee27$(_context27) {
       while (1) {
         switch (_context27.prev = _context27.next) {
           case 0:
             _context27.next = 2;
-            return _this.contract.liquidationDeadline();
+            return _this.contract.lastPauseTime();
 
           case 2:
             return _context27.abrupt("return", _context27.sent);
@@ -190271,51 +188980,42 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.liquidationDeadline = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee28() {
+    return regenerator_default.a.wrap(function _callee28$(_context28) {
+      while (1) {
+        switch (_context28.prev = _context28.next) {
+          case 0:
+            _context28.next = 2;
+            return _this.contract.liquidationDeadline();
+
+          case 2:
+            return _context28.abrupt("return", _context28.sent);
+
+          case 3:
+          case "end":
+            return _context28.stop();
+        }
+      }
+    }, _callee28);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
    * @param _account {String<EthAddress>}
    * @param _loanID {BigNumber}
    * @returns Object
    **/
 
   this.getLoan = /*#__PURE__*/function () {
-    var _ref28 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee28(_account, _loanID) {
-      return regenerator_default.a.wrap(function _callee28$(_context28) {
-        while (1) {
-          switch (_context28.prev = _context28.next) {
-            case 0:
-              _context28.next = 2;
-              return _this.contract.getLoan(_account, _loanID);
-
-            case 2:
-              return _context28.abrupt("return", _context28.sent);
-
-            case 3:
-            case "end":
-              return _context28.stop();
-          }
-        }
-      }, _callee28);
-    }));
-
-    return function (_x26, _x27) {
-      return _ref28.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param _loanAmount {BigNumber}
-   * @param _seconds {BigNumber}
-   * @returns BigNumber
-   **/
-
-
-  this.accruedInterestOnLoan = /*#__PURE__*/function () {
-    var _ref29 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee29(_loanAmount, _seconds) {
+    var _ref29 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee29(_account, _loanID) {
       return regenerator_default.a.wrap(function _callee29$(_context29) {
         while (1) {
           switch (_context29.prev = _context29.next) {
             case 0:
               _context29.next = 2;
-              return _this.contract.accruedInterestOnLoan(_loanAmount, _seconds);
+              return _this.contract.getLoan(_account, _loanID);
 
             case 2:
               return _context29.abrupt("return", _context29.sent);
@@ -190328,8 +189028,40 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee29);
     }));
 
-    return function (_x28, _x29) {
+    return function (_x27, _x28) {
       return _ref29.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param _loanAmount {BigNumber}
+   * @param _seconds {BigNumber}
+   * @returns BigNumber
+   **/
+
+
+  this.accruedInterestOnLoan = /*#__PURE__*/function () {
+    var _ref30 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee30(_loanAmount, _seconds) {
+      return regenerator_default.a.wrap(function _callee30$(_context30) {
+        while (1) {
+          switch (_context30.prev = _context30.next) {
+            case 0:
+              _context30.next = 2;
+              return _this.contract.accruedInterestOnLoan(_loanAmount, _seconds);
+
+            case 2:
+              return _context30.abrupt("return", _context30.sent);
+
+            case 3:
+            case "end":
+              return _context30.stop();
+          }
+        }
+      }, _callee30);
+    }));
+
+    return function (_x29, _x30) {
+      return _ref30.apply(this, arguments);
     };
   }();
   /**
@@ -190341,28 +189073,28 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
 
 
   this.setIssueFeeRate = /*#__PURE__*/function () {
-    var _ref30 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee30(_issueFeeRate, txParams) {
-      return regenerator_default.a.wrap(function _callee30$(_context30) {
+    var _ref31 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee31(_issueFeeRate, txParams) {
+      return regenerator_default.a.wrap(function _callee31$(_context31) {
         while (1) {
-          switch (_context30.prev = _context30.next) {
+          switch (_context31.prev = _context31.next) {
             case 0:
               txParams = txParams || {};
-              _context30.next = 3;
+              _context31.next = 3;
               return _this.contract.setIssueFeeRate(_issueFeeRate, txParams);
 
             case 3:
-              return _context30.abrupt("return", _context30.sent);
+              return _context31.abrupt("return", _context31.sent);
 
             case 4:
             case "end":
-              return _context30.stop();
+              return _context31.stop();
           }
         }
-      }, _callee30);
+      }, _callee31);
     }));
 
-    return function (_x30, _x31) {
-      return _ref30.apply(this, arguments);
+    return function (_x31, _x32) {
+      return _ref31.apply(this, arguments);
     };
   }();
   /**
@@ -190374,27 +189106,27 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
 
 
   this.accountsSynthLoans = /*#__PURE__*/function () {
-    var _ref31 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee31(address_1, uint256_1) {
-      return regenerator_default.a.wrap(function _callee31$(_context31) {
+    var _ref32 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee32(address_1, uint256_1) {
+      return regenerator_default.a.wrap(function _callee32$(_context32) {
         while (1) {
-          switch (_context31.prev = _context31.next) {
+          switch (_context32.prev = _context32.next) {
             case 0:
-              _context31.next = 2;
+              _context32.next = 2;
               return _this.contract.accountsSynthLoans(address_1, uint256_1);
 
             case 2:
-              return _context31.abrupt("return", _context31.sent);
+              return _context32.abrupt("return", _context32.sent);
 
             case 3:
             case "end":
-              return _context31.stop();
+              return _context32.stop();
           }
         }
-      }, _callee31);
+      }, _callee32);
     }));
 
-    return function (_x32, _x33) {
-      return _ref31.apply(this, arguments);
+    return function (_x33, _x34) {
+      return _ref32.apply(this, arguments);
     };
   }();
   /**
@@ -190403,23 +189135,23 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
    **/
 
 
-  this.issuanceRatio = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee32() {
-    return regenerator_default.a.wrap(function _callee32$(_context32) {
+  this.issuanceRatio = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee33() {
+    return regenerator_default.a.wrap(function _callee33$(_context33) {
       while (1) {
-        switch (_context32.prev = _context32.next) {
+        switch (_context33.prev = _context33.next) {
           case 0:
-            _context32.next = 2;
+            _context33.next = 2;
             return _this.contract.issuanceRatio();
 
           case 2:
-            return _context32.abrupt("return", _context32.sent);
+            return _context33.abrupt("return", _context33.sent);
 
           case 3:
           case "end":
-            return _context32.stop();
+            return _context33.stop();
         }
       }
-    }, _callee32);
+    }, _callee33);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -190429,75 +189161,50 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
    **/
 
   this.setLoanLiquidationOpen = /*#__PURE__*/function () {
-    var _ref33 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee33(_loanLiquidationOpen, txParams) {
-      return regenerator_default.a.wrap(function _callee33$(_context33) {
+    var _ref34 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee34(_loanLiquidationOpen, txParams) {
+      return regenerator_default.a.wrap(function _callee34$(_context34) {
         while (1) {
-          switch (_context33.prev = _context33.next) {
+          switch (_context34.prev = _context34.next) {
             case 0:
               txParams = txParams || {};
-              _context33.next = 3;
+              _context34.next = 3;
               return _this.contract.setLoanLiquidationOpen(_loanLiquidationOpen, txParams);
 
             case 3:
-              return _context33.abrupt("return", _context33.sent);
+              return _context34.abrupt("return", _context34.sent);
 
             case 4:
             case "end":
-              return _context33.stop();
+              return _context34.stop();
           }
         }
-      }, _callee33);
+      }, _callee34);
     }));
 
-    return function (_x34, _x35) {
-      return _ref33.apply(this, arguments);
+    return function (_x35, _x36) {
+      return _ref34.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @param  {BigNumber}
+   * @returns bytes32
    **/
 
 
-  this.minLoanSize = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee34() {
-    return regenerator_default.a.wrap(function _callee34$(_context34) {
-      while (1) {
-        switch (_context34.prev = _context34.next) {
-          case 0:
-            _context34.next = 2;
-            return _this.contract.minLoanSize();
-
-          case 2:
-            return _context34.abrupt("return", _context34.sent);
-
-          case 3:
-          case "end":
-            return _context34.stop();
-        }
-      }
-    }, _callee34);
-  }));
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param loanID {BigNumber}
-   * @param txParams {TxParams}
-  
-   **/
-
-  this.closeLoan = /*#__PURE__*/function () {
-    var _ref35 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee35(loanID, txParams) {
+  this.resolverAddressesRequired = /*#__PURE__*/function () {
+    var _ref35 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee35(uint256_1) {
       return regenerator_default.a.wrap(function _callee35$(_context35) {
         while (1) {
           switch (_context35.prev = _context35.next) {
             case 0:
-              txParams = txParams || {};
-              _context35.next = 3;
-              return _this.contract.closeLoan(loanID, txParams);
+              _context35.next = 2;
+              return _this.contract.resolverAddressesRequired(uint256_1);
 
-            case 3:
+            case 2:
               return _context35.abrupt("return", _context35.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context35.stop();
           }
@@ -190505,7 +189212,7 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee35);
     }));
 
-    return function (_x36, _x37) {
+    return function (_x37) {
       return _ref35.apply(this, arguments);
     };
   }();
@@ -190515,13 +189222,13 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
    **/
 
 
-  this.collateralizationRatio = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee36() {
+  this.minLoanSize = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee36() {
     return regenerator_default.a.wrap(function _callee36$(_context36) {
       while (1) {
         switch (_context36.prev = _context36.next) {
           case 0:
             _context36.next = 2;
-            return _this.contract.collateralizationRatio();
+            return _this.contract.minLoanSize();
 
           case 2:
             return _context36.abrupt("return", _context36.sent);
@@ -190535,21 +189242,20 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
   }));
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _loanCreatorsAddress {String<EthAddress>}
-   * @param _loanID {BigNumber}
+   * @param loanID {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
-  this.liquidateUnclosedLoan = /*#__PURE__*/function () {
-    var _ref37 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee37(_loanCreatorsAddress, _loanID, txParams) {
+  this.closeLoan = /*#__PURE__*/function () {
+    var _ref37 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee37(loanID, txParams) {
       return regenerator_default.a.wrap(function _callee37$(_context37) {
         while (1) {
           switch (_context37.prev = _context37.next) {
             case 0:
               txParams = txParams || {};
               _context37.next = 3;
-              return _this.contract.liquidateUnclosedLoan(_loanCreatorsAddress, _loanID, txParams);
+              return _this.contract.closeLoan(loanID, txParams);
 
             case 3:
               return _context37.abrupt("return", _context37.sent);
@@ -190562,23 +189268,23 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee37);
     }));
 
-    return function (_x38, _x39, _x40) {
+    return function (_x38, _x39) {
       return _ref37.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
+   * @returns BigNumber
    **/
 
 
-  this.loanLiquidationOpen = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee38() {
+  this.collateralizationRatio = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee38() {
     return regenerator_default.a.wrap(function _callee38$(_context38) {
       while (1) {
         switch (_context38.prev = _context38.next) {
           case 0:
             _context38.next = 2;
-            return _this.contract.loanLiquidationOpen();
+            return _this.contract.collateralizationRatio();
 
           case 2:
             return _context38.abrupt("return", _context38.sent);
@@ -190591,58 +189297,36 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee38);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.interestPerSecond = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee39() {
-    return regenerator_default.a.wrap(function _callee39$(_context39) {
-      while (1) {
-        switch (_context39.prev = _context39.next) {
-          case 0:
-            _context39.next = 2;
-            return _this.contract.interestPerSecond();
-
-          case 2:
-            return _context39.abrupt("return", _context39.sent);
-
-          case 3:
-          case "end":
-            return _context39.stop();
-        }
-      }
-    }, _callee39);
-  }));
-  /**
    * Transaction (consumes gas, requires signer)
-   * @param ratio {BigNumber}
+   * @param _loanCreatorsAddress {String<EthAddress>}
+   * @param _loanID {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
-  this.setCollateralizationRatio = /*#__PURE__*/function () {
-    var _ref40 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee40(ratio, txParams) {
-      return regenerator_default.a.wrap(function _callee40$(_context40) {
+  this.liquidateUnclosedLoan = /*#__PURE__*/function () {
+    var _ref39 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee39(_loanCreatorsAddress, _loanID, txParams) {
+      return regenerator_default.a.wrap(function _callee39$(_context39) {
         while (1) {
-          switch (_context40.prev = _context40.next) {
+          switch (_context39.prev = _context39.next) {
             case 0:
               txParams = txParams || {};
-              _context40.next = 3;
-              return _this.contract.setCollateralizationRatio(ratio, txParams);
+              _context39.next = 3;
+              return _this.contract.liquidateUnclosedLoan(_loanCreatorsAddress, _loanID, txParams);
 
             case 3:
-              return _context40.abrupt("return", _context40.sent);
+              return _context39.abrupt("return", _context39.sent);
 
             case 4:
             case "end":
-              return _context40.stop();
+              return _context39.stop();
           }
         }
-      }, _callee40);
+      }, _callee39);
     }));
 
-    return function (_x41, _x42) {
-      return _ref40.apply(this, arguments);
+    return function (_x40, _x41, _x42) {
+      return _ref39.apply(this, arguments);
     };
   }();
   /**
@@ -190651,13 +189335,36 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
    **/
 
 
-  this.totalIssuedSynths = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee41() {
+  this.MAX_ADDRESSES_FROM_RESOLVER = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee40() {
+    return regenerator_default.a.wrap(function _callee40$(_context40) {
+      while (1) {
+        switch (_context40.prev = _context40.next) {
+          case 0:
+            _context40.next = 2;
+            return _this.contract.MAX_ADDRESSES_FROM_RESOLVER();
+
+          case 2:
+            return _context40.abrupt("return", _context40.sent);
+
+          case 3:
+          case "end":
+            return _context40.stop();
+        }
+      }
+    }, _callee40);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns boolean
+   **/
+
+  this.loanLiquidationOpen = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee41() {
     return regenerator_default.a.wrap(function _callee41$(_context41) {
       while (1) {
         switch (_context41.prev = _context41.next) {
           case 0:
             _context41.next = 2;
-            return _this.contract.totalIssuedSynths();
+            return _this.contract.loanLiquidationOpen();
 
           case 2:
             return _context41.abrupt("return", _context41.sent);
@@ -190674,13 +189381,13 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
    * @returns BigNumber
    **/
 
-  this.issueLimit = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee42() {
+  this.interestPerSecond = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee42() {
     return regenerator_default.a.wrap(function _callee42$(_context42) {
       while (1) {
         switch (_context42.prev = _context42.next) {
           case 0:
             _context42.next = 2;
-            return _this.contract.issueLimit();
+            return _this.contract.interestPerSecond();
 
           case 2:
             return _context42.abrupt("return", _context42.sent);
@@ -190693,24 +189400,26 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee42);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param loanAmount {BigNumber}
-   * @returns BigNumber
+   * Transaction (consumes gas, requires signer)
+   * @param ratio {BigNumber}
+   * @param txParams {TxParams}
+  
    **/
 
-  this.collateralAmountForLoan = /*#__PURE__*/function () {
-    var _ref43 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee43(loanAmount) {
+  this.setCollateralizationRatio = /*#__PURE__*/function () {
+    var _ref43 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee43(ratio, txParams) {
       return regenerator_default.a.wrap(function _callee43$(_context43) {
         while (1) {
           switch (_context43.prev = _context43.next) {
             case 0:
-              _context43.next = 2;
-              return _this.contract.collateralAmountForLoan(loanAmount);
-
-            case 2:
-              return _context43.abrupt("return", _context43.sent);
+              txParams = txParams || {};
+              _context43.next = 3;
+              return _this.contract.setCollateralizationRatio(ratio, txParams);
 
             case 3:
+              return _context43.abrupt("return", _context43.sent);
+
+            case 4:
             case "end":
               return _context43.stop();
           }
@@ -190718,10 +189427,111 @@ function kovan_EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee43);
     }));
 
-    return function (_x43) {
+    return function (_x43, _x44) {
       return _ref43.apply(this, arguments);
     };
   }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+
+  this.totalIssuedSynths = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee44() {
+    return regenerator_default.a.wrap(function _callee44$(_context44) {
+      while (1) {
+        switch (_context44.prev = _context44.next) {
+          case 0:
+            _context44.next = 2;
+            return _this.contract.totalIssuedSynths();
+
+          case 2:
+            return _context44.abrupt("return", _context44.sent);
+
+          case 3:
+          case "end":
+            return _context44.stop();
+        }
+      }
+    }, _callee44);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.issueLimit = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee45() {
+    return regenerator_default.a.wrap(function _callee45$(_context45) {
+      while (1) {
+        switch (_context45.prev = _context45.next) {
+          case 0:
+            _context45.next = 2;
+            return _this.contract.issueLimit();
+
+          case 2:
+            return _context45.abrupt("return", _context45.sent);
+
+          case 3:
+          case "end":
+            return _context45.stop();
+        }
+      }
+    }, _callee45);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param loanAmount {BigNumber}
+   * @returns BigNumber
+   **/
+
+  this.collateralAmountForLoan = /*#__PURE__*/function () {
+    var _ref46 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee46(loanAmount) {
+      return regenerator_default.a.wrap(function _callee46$(_context46) {
+        while (1) {
+          switch (_context46.prev = _context46.next) {
+            case 0:
+              _context46.next = 2;
+              return _this.contract.collateralAmountForLoan(loanAmount);
+
+            case 2:
+              return _context46.abrupt("return", _context46.sent);
+
+            case 3:
+            case "end":
+              return _context46.stop();
+          }
+        }
+      }, _callee46);
+    }));
+
+    return function (_x45) {
+      return _ref46.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns bytes32[24]
+   **/
+
+
+  this.getResolverAddresses = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee47() {
+    return regenerator_default.a.wrap(function _callee47$(_context47) {
+      while (1) {
+        switch (_context47.prev = _context47.next) {
+          case 0:
+            _context47.next = 2;
+            return _this.contract.getResolverAddresses();
+
+          case 2:
+            return _context47.abrupt("return", _context47.sent);
+
+          case 3:
+          case "end":
+            return _context47.stop();
+        }
+      }
+    }, _callee47);
+  }));
 }
 
 /* harmony default export */ var contracts_kovan_EtherCollateral = (kovan_EtherCollateral_EtherCollateral);
@@ -230654,7 +229464,6 @@ function kovan_iDEFI_iDEFI(contractSettings) {
 
 
 
-
 /* harmony default export */ var contracts_kovan = ({
   Depot: contracts_kovan_Depot,
   EscrowChecker: contracts_kovan_EscrowChecker,
@@ -230665,7 +229474,6 @@ function kovan_iDEFI_iDEFI(contractSettings) {
   SynthetixEscrow: contracts_kovan_SynthetixEscrow,
   SynthetixState: contracts_kovan_SynthetixState,
   RewardEscrow: contracts_kovan_RewardEscrow,
-  DappMaintenance: contracts_kovan_DappMaintenance,
   Exchanger: contracts_kovan_Exchanger,
   EtherCollateral: contracts_kovan_EtherCollateral,
   Issuer: contracts_kovan_Issuer,
