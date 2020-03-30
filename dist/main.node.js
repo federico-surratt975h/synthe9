@@ -22292,7 +22292,7 @@ var KOVAN_ADDRESSES = {
   EscrowChecker: '0xF778Ec504245EfE1eA010C5C3E50b6F5f5E117da',
   Depot: '0xF92e70301E26AaDeCCEc5016b7D0167DAF416d72',
   ExchangeRates: '0x29A74bBDFd3eBAE39BFF917AAF4dAE8D3d505cf0',
-  FeePool: '0xfDC368787518de6183416fC8B68fe98840C77fdC',
+  FeePool: '0x19e736e02b5A2d268Eae7F9deD04bCEcCa17b153',
   ProxyFeePool: '0xc43b833F93C3896472dED3EfF73311f571e38742',
   ProxysAUD: '0x4e5D412141145767F7db90c22bd0240a85da0B73',
   ProxysBTC: '0x3Aa2d4A15aA7F50158DEEAE0208F862a461f19Cf',
@@ -22345,7 +22345,7 @@ var KOVAN_ADDRESSES = {
   RewardEscrow: '0x8c6680412e914932A9abC02B6c7cbf690e583aFA',
   FeePoolState: '0x78b70223d9Fa1a0abE6cD967472Fa04fEf3C7586',
   SupplySchedule: '0x3728543A1e0ca98FFC0A979cF817C95b6F8d9E7b',
-  DelegateApprovals: '0x8B9b2c79466A6543e6748275c6d58aD63c802013',
+  DelegateApprovals: '0x0E32712f3D49F5cf241D6dC085b0A7952F3f9DfB',
   FeePoolEternalStorage: '0x7bB8B3Cc191600547b9467639aD397c05AF3ce8D',
   TokenStatesMKR: '0xF4c1EF59bd05Ea557BdeeDd2Be079765e395A745',
   ProxysMKR: '0xEB644334B2Adab1b5b965e0a1aC794917f1DD712',
@@ -34629,6 +34629,24 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'nonpayable',
   type: 'function',
   signature: '0x9f61d336'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'authoriser',
+    type: 'address'
+  }, {
+    name: 'delegate',
+    type: 'address'
+  }],
+  name: 'approvedAll',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xb42e0f15'
 }, {
   constant: false,
   inputs: [{
@@ -193075,27 +193093,26 @@ function kovan_DelegateApprovals_DelegateApprovals(contractSettings) {
     };
   }();
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param _eternalStorage {String<EthAddress>}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @param authoriser {String<EthAddress>}
+   * @param delegate {String<EthAddress>}
+   * @returns boolean
    **/
 
 
-  this.setEternalStorage = /*#__PURE__*/function () {
-    var _ref19 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19(_eternalStorage, txParams) {
+  this.approvedAll = /*#__PURE__*/function () {
+    var _ref19 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19(authoriser, delegate) {
       return regenerator_default.a.wrap(function _callee19$(_context19) {
         while (1) {
           switch (_context19.prev = _context19.next) {
             case 0:
-              txParams = txParams || {};
-              _context19.next = 3;
-              return _this.contract.setEternalStorage(_eternalStorage, txParams);
+              _context19.next = 2;
+              return _this.contract.approvedAll(authoriser, delegate);
 
-            case 3:
+            case 2:
               return _context19.abrupt("return", _context19.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context19.stop();
           }
@@ -193109,21 +193126,21 @@ function kovan_DelegateApprovals_DelegateApprovals(contractSettings) {
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param delegate {String<EthAddress>}
+   * @param _eternalStorage {String<EthAddress>}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.removeExchangeOnBehalf = /*#__PURE__*/function () {
-    var _ref20 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20(delegate, txParams) {
+  this.setEternalStorage = /*#__PURE__*/function () {
+    var _ref20 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20(_eternalStorage, txParams) {
       return regenerator_default.a.wrap(function _callee20$(_context20) {
         while (1) {
           switch (_context20.prev = _context20.next) {
             case 0:
               txParams = txParams || {};
               _context20.next = 3;
-              return _this.contract.removeExchangeOnBehalf(delegate, txParams);
+              return _this.contract.setEternalStorage(_eternalStorage, txParams);
 
             case 3:
               return _context20.abrupt("return", _context20.sent);
@@ -193148,7 +193165,7 @@ function kovan_DelegateApprovals_DelegateApprovals(contractSettings) {
    **/
 
 
-  this.approveAllDelegatePowers = /*#__PURE__*/function () {
+  this.removeExchangeOnBehalf = /*#__PURE__*/function () {
     var _ref21 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee21(delegate, txParams) {
       return regenerator_default.a.wrap(function _callee21$(_context21) {
         while (1) {
@@ -193156,7 +193173,7 @@ function kovan_DelegateApprovals_DelegateApprovals(contractSettings) {
             case 0:
               txParams = txParams || {};
               _context21.next = 3;
-              return _this.contract.approveAllDelegatePowers(delegate, txParams);
+              return _this.contract.removeExchangeOnBehalf(delegate, txParams);
 
             case 3:
               return _context21.abrupt("return", _context21.sent);
@@ -193174,41 +193191,51 @@ function kovan_DelegateApprovals_DelegateApprovals(contractSettings) {
     };
   }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns bytes32
+   * Transaction (consumes gas, requires signer)
+   * @param delegate {String<EthAddress>}
+   * @param txParams {TxParams}
+  
    **/
 
 
-  this.CLAIM_FOR_ADDRESS = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee22() {
-    return regenerator_default.a.wrap(function _callee22$(_context22) {
-      while (1) {
-        switch (_context22.prev = _context22.next) {
-          case 0:
-            _context22.next = 2;
-            return _this.contract.CLAIM_FOR_ADDRESS();
+  this.approveAllDelegatePowers = /*#__PURE__*/function () {
+    var _ref22 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee22(delegate, txParams) {
+      return regenerator_default.a.wrap(function _callee22$(_context22) {
+        while (1) {
+          switch (_context22.prev = _context22.next) {
+            case 0:
+              txParams = txParams || {};
+              _context22.next = 3;
+              return _this.contract.approveAllDelegatePowers(delegate, txParams);
 
-          case 2:
-            return _context22.abrupt("return", _context22.sent);
+            case 3:
+              return _context22.abrupt("return", _context22.sent);
 
-          case 3:
-          case "end":
-            return _context22.stop();
+            case 4:
+            case "end":
+              return _context22.stop();
+          }
         }
-      }
-    }, _callee22);
-  }));
+      }, _callee22);
+    }));
+
+    return function (_x32, _x33) {
+      return _ref22.apply(this, arguments);
+    };
+  }();
   /**
    * Call (no gas consumed, doesn't require signer)
    * @returns bytes32
    **/
 
-  this.EXCHANGE_FOR_ADDRESS = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee23() {
+
+  this.CLAIM_FOR_ADDRESS = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee23() {
     return regenerator_default.a.wrap(function _callee23$(_context23) {
       while (1) {
         switch (_context23.prev = _context23.next) {
           case 0:
             _context23.next = 2;
-            return _this.contract.EXCHANGE_FOR_ADDRESS();
+            return _this.contract.CLAIM_FOR_ADDRESS();
 
           case 2:
             return _context23.abrupt("return", _context23.sent);
@@ -193225,13 +193252,13 @@ function kovan_DelegateApprovals_DelegateApprovals(contractSettings) {
    * @returns bytes32
    **/
 
-  this.BURN_FOR_ADDRESS = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee24() {
+  this.EXCHANGE_FOR_ADDRESS = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee24() {
     return regenerator_default.a.wrap(function _callee24$(_context24) {
       while (1) {
         switch (_context24.prev = _context24.next) {
           case 0:
             _context24.next = 2;
-            return _this.contract.BURN_FOR_ADDRESS();
+            return _this.contract.EXCHANGE_FOR_ADDRESS();
 
           case 2:
             return _context24.abrupt("return", _context24.sent);
@@ -193245,33 +193272,56 @@ function kovan_DelegateApprovals_DelegateApprovals(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
+   * @returns bytes32
+   **/
+
+  this.BURN_FOR_ADDRESS = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee25() {
+    return regenerator_default.a.wrap(function _callee25$(_context25) {
+      while (1) {
+        switch (_context25.prev = _context25.next) {
+          case 0:
+            _context25.next = 2;
+            return _this.contract.BURN_FOR_ADDRESS();
+
+          case 2:
+            return _context25.abrupt("return", _context25.sent);
+
+          case 3:
+          case "end":
+            return _context25.stop();
+        }
+      }
+    }, _callee25);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
    * @param authoriser {String<EthAddress>}
    * @param delegate {String<EthAddress>}
    * @returns boolean
    **/
 
   this.canExchangeFor = /*#__PURE__*/function () {
-    var _ref25 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee25(authoriser, delegate) {
-      return regenerator_default.a.wrap(function _callee25$(_context25) {
+    var _ref26 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee26(authoriser, delegate) {
+      return regenerator_default.a.wrap(function _callee26$(_context26) {
         while (1) {
-          switch (_context25.prev = _context25.next) {
+          switch (_context26.prev = _context26.next) {
             case 0:
-              _context25.next = 2;
+              _context26.next = 2;
               return _this.contract.canExchangeFor(authoriser, delegate);
 
             case 2:
-              return _context25.abrupt("return", _context25.sent);
+              return _context26.abrupt("return", _context26.sent);
 
             case 3:
             case "end":
-              return _context25.stop();
+              return _context26.stop();
           }
         }
-      }, _callee25);
+      }, _callee26);
     }));
 
-    return function (_x32, _x33) {
-      return _ref25.apply(this, arguments);
+    return function (_x34, _x35) {
+      return _ref26.apply(this, arguments);
     };
   }();
 }
