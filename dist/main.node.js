@@ -33805,9 +33805,9 @@ var MAINNET_SYNTHS = [{
   desc: 'Inverse Ether',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 122.43,
-    upperLimit: 183.645,
-    lowerLimit: 61.215
+    entryPoint: 180.16,
+    upperLimit: 270.24,
+    lowerLimit: 90.08
   }
 }, {
   name: 'iBNB',
@@ -33817,9 +33817,9 @@ var MAINNET_SYNTHS = [{
   desc: 'Inverse Binance Coin',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 10.19,
-    upperLimit: 15.285,
-    lowerLimit: 5.095
+    entryPoint: 16.13,
+    upperLimit: 24.195,
+    lowerLimit: 8.065
   }
 }, {
   name: 'iTRX',
@@ -33841,9 +33841,9 @@ var MAINNET_SYNTHS = [{
   desc: 'Inverse Tezos',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 1.49,
-    upperLimit: 2.235,
-    lowerLimit: 0.745
+    entryPoint: 2.27,
+    upperLimit: 3.405,
+    lowerLimit: 1.135
   }
 }, {
   name: 'iXRP',
@@ -33865,9 +33865,9 @@ var MAINNET_SYNTHS = [{
   desc: 'Inverse Chainlink',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 2.02,
-    upperLimit: 3.03,
-    lowerLimit: 1.01
+    entryPoint: 3.66,
+    upperLimit: 5.49,
+    lowerLimit: 1.83
   }
 }, {
   name: 'iLTC',
