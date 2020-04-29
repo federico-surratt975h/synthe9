@@ -33806,8 +33806,8 @@ var MAINNET_SYNTHS = [{
   subclass: 'PurgeableSynth',
   inverted: {
     entryPoint: 180.16,
-    upperLimit: 270.24,
-    lowerLimit: 90.08
+    upperLimit: 315.28,
+    lowerLimit: 45.04
   }
 }, {
   name: 'iBNB',
@@ -34287,9 +34287,9 @@ var ROPSTEN_SYNTHS = [{
   desc: 'Inverse Ether',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 220,
-    upperLimit: 330,
-    lowerLimit: 110
+    entryPoint: 180.16,
+    upperLimit: 315.28,
+    lowerLimit: 45.04
   }
 }, {
   name: 'iBNB',
@@ -34753,9 +34753,9 @@ var RINKEBY_SYNTHS = [{
   desc: 'Inverse Ether',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 220,
-    upperLimit: 330,
-    lowerLimit: 110
+    entryPoint: 180.16,
+    upperLimit: 315.28,
+    lowerLimit: 45.04
   }
 }, {
   name: 'iBNB',
@@ -35219,9 +35219,9 @@ var KOVAN_SYNTHS = [{
   desc: 'Inverse Ether',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 122.43,
-    upperLimit: 183.645,
-    lowerLimit: 61.215
+    entryPoint: 180.16,
+    upperLimit: 315.28,
+    lowerLimit: 45.04
   }
 }, {
   name: 'iBNB',
