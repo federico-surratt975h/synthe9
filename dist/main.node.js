@@ -4101,7 +4101,13 @@ assert.equal = function assertEqual(l, r, msg) {
     } else if (cmp > 0) {
       r.isub(this.p);
     } else {
-      r.strip();
+      if (r.strip !== undefined) {
+        // r is BN v4 instance
+        r.strip();
+      } else {
+        // r is BN v5 instance
+        r._strip();
+      }
     }
 
     return r;
@@ -23197,6 +23203,12 @@ __webpack_require__.r(__webpack_exports__);
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, "SynthetixJs", function() { return /* binding */ index_node_SynthetixJs; });
+
+// NAMESPACE OBJECT: ./src/util/binaryOptions.js
+var binaryOptions_namespaceObject = {};
+__webpack_require__.r(binaryOptions_namespaceObject);
+__webpack_require__.d(binaryOptions_namespaceObject, "pricesAfterBidOrRefund", function() { return pricesAfterBidOrRefund; });
+__webpack_require__.d(binaryOptions_namespaceObject, "bidOrRefundForPrice", function() { return bidOrRefundForPrice; });
 
 // EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/classCallCheck.js
 var classCallCheck = __webpack_require__(20);
@@ -318250,6 +318262,141 @@ var util_Util = /*#__PURE__*/function () {
 }();
 
 /* harmony default export */ var util = (util_Util);
+// CONCATENATED MODULE: ./src/util/binaryOptions.js
+var utils = __webpack_require__(2).utils;
+
+var Side = {
+  Long: 0,
+  Short: 1
+};
+var toBN = utils.bigNumberify;
+var toUnit = utils.parseEther;
+var UNIT = toUnit('1');
+
+var mulDecRound = function mulDecRound(x, y) {
+  var result = x.mul(y).div(toUnit('0.1'));
+
+  if (result.mod(toBN(10)).gte(toBN(5))) {
+    result = result.add(toBN(10));
+  }
+
+  return result.div(toBN(10));
+};
+
+var divDecRound = function divDecRound(x, y) {
+  var result = x.mul(toUnit('10')).div(y);
+
+  if (result.mod(toBN(10)).gte(toBN(5))) {
+    result = result.add(toBN(10));
+  }
+
+  return result.div(toBN(10));
+};
+
+function exercisableDeposits(_ref) {
+  var resolved = _ref.resolved,
+      deposited = _ref.deposited,
+      fee = _ref.fee;
+  return resolved ? deposited : mulDecRound(deposited, UNIT.sub(fee));
+}
+
+function computePrices(_ref2) {
+  var longBids = _ref2.longBids,
+      shortBids = _ref2.shortBids,
+      resolved = _ref2.resolved,
+      deposited = _ref2.deposited,
+      fee = _ref2.fee;
+  var optionsPerSide = exercisableDeposits({
+    resolved: resolved,
+    deposited: deposited,
+    fee: fee
+  });
+  return {
+    long: divDecRound(longBids, optionsPerSide),
+    short: divDecRound(shortBids, optionsPerSide)
+  };
+}
+
+function subToZero(a, b) {
+  return a.lte(b) ? toBN(0) : a.sub(b);
+}
+
+function pricesAfterBidOrRefund(_ref3) {
+  var side = _ref3.side,
+      value = _ref3.value,
+      refund = _ref3.refund,
+      longBids = _ref3.longBids,
+      shortBids = _ref3.shortBids,
+      fee = _ref3.fee,
+      refundFee = _ref3.refundFee,
+      resolved = _ref3.resolved,
+      deposited = _ref3.deposited;
+
+  var sub = function sub(a, b) {
+    return a.sub(b);
+  };
+
+  var add = function add(a, b) {
+    return a.add(b);
+  };
+
+  var operation = refund ? sub : add;
+
+  if (side === Side.Long) {
+    longBids = operation(longBids, value);
+  } else {
+    shortBids = operation(shortBids, value);
+  }
+
+  if (refund) {
+    value = mulDecRound(value, UNIT.sub(refundFee));
+  }
+
+  return computePrices({
+    longBids: longBids,
+    shortBids: shortBids,
+    resolved: resolved,
+    deposited: operation(deposited, value),
+    fee: fee
+  });
+}
+function bidOrRefundForPrice(_ref4) {
+  var bidSide = _ref4.bidSide,
+      priceSide = _ref4.priceSide,
+      price = _ref4.price,
+      refund = _ref4.refund,
+      fee = _ref4.fee,
+      refundFee = _ref4.refundFee,
+      longBids = _ref4.longBids,
+      shortBids = _ref4.shortBids,
+      deposited = _ref4.deposited;
+  var adjustedPrice = mulDecRound(price, UNIT.sub(fee));
+  var bids = bidSide === Side.Long ? longBids : shortBids;
+
+  if (bidSide === priceSide) {
+    var depositedByPrice = mulDecRound(deposited, adjustedPrice);
+
+    if (refund) {
+      var _ref5 = [bids, depositedByPrice];
+      depositedByPrice = _ref5[0];
+      bids = _ref5[1];
+      adjustedPrice = mulDecRound(adjustedPrice, UNIT.sub(refundFee));
+    }
+
+    return divDecRound(subToZero(depositedByPrice, bids), UNIT.sub(adjustedPrice));
+  } else {
+    var bidsPerPrice = divDecRound(bids, adjustedPrice);
+
+    if (refund) {
+      var _ref6 = [deposited, bidsPerPrice];
+      bidsPerPrice = _ref6[0];
+      deposited = _ref6[1];
+    }
+
+    var value = subToZero(bidsPerPrice, deposited);
+    return refund ? divDecRound(value, UNIT.sub(refundFee)) : value;
+  }
+}
 // CONCATENATED MODULE: ./lib/signers/privateKeySigner.js
 
 
@@ -318264,6 +318411,7 @@ var privateKeySigner_PrivateKeySigner = function PrivateKeySigner(provider, netw
 
 /* harmony default export */ var privateKeySigner = (privateKeySigner_PrivateKeySigner);
 // CONCATENATED MODULE: ./src/SynthetixJsBase.js
+
 
 
 
@@ -318295,6 +318443,7 @@ var SynthetixJsBase_SynthetixJsBase = function SynthetixJsBase(contractSettings)
   });
   this.util = new util(contractSettings);
   this.utils = this.util;
+  this.binaryOptionsUtils = binaryOptions_namespaceObject;
   this.ethers = ethers;
   this.SUPPORTED_NETWORKS = src_contractSettings.SUPPORTED_NETWORKS;
 };
