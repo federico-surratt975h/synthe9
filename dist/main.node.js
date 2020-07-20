@@ -23712,8 +23712,8 @@ var RINKEBY_ADDRESSES = {
   ReadProxyAddressResolver: '0x6c145745565a6A12D8b734e30C7af2cF7e94F6D9',
   Liquidations: '0x3BB144f5544e059Bb0091bc8428bb0cF2204e0c5',
   EternalStorageLiquidations: '0x7FC688836A927a7751847Dd45e0c5dc93ac65dFD',
-  BinaryOptionMarketFactory: '0x11cE3807b975cFF979c91CC7e09047F560555D57',
-  BinaryOptionMarketManager: '0x61ecBC30F82DA8A590A0D28eD0891290BD65eBa3'
+  BinaryOptionMarketFactory: '0x9a80756007628F90BAe964E3547Ea9a08810d297',
+  BinaryOptionMarketManager: '0x55C3840A361c43f1Ab83Cd4CbD858f588C4acD97'
 };
 var KOVAN_ADDRESSES = {
   EscrowChecker: '0xF778Ec504245EfE1eA010C5C3E50b6F5f5E117da',
@@ -34926,954 +34926,7 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var rinkeby_RewardsDistribution = (RewardsDistribution);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/BinaryOptionMarketManager.js
-
-/* harmony default export */ var rinkeby_BinaryOptionMarketManager = (BinaryOptionMarketManager);
-// CONCATENATED MODULE: ./lib/abis/rinkeby/index.js
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* harmony default export */ var rinkeby = ({
-  Depot: rinkeby_Depot,
-  EscrowChecker: rinkeby_EscrowChecker,
-  ExchangeRates: rinkeby_ExchangeRates,
-  FeePool: rinkeby_FeePool,
-  Synth: rinkeby_Synth,
-  Synthetix: rinkeby_Synthetix,
-  SynthetixEscrow: rinkeby_SynthetixEscrow,
-  SynthetixState: rinkeby_SynthetixState,
-  RewardEscrow: rinkeby_RewardEscrow,
-  Exchanger: rinkeby_Exchanger,
-  EtherCollateral: rinkeby_EtherCollateral,
-  Issuer: rinkeby_Issuer,
-  AddressResolver: rinkeby_AddressResolver,
-  DelegateApprovals: rinkeby_DelegateApprovals,
-  SystemStatus: rinkeby_SystemStatus,
-  RewardsDistribution: rinkeby_RewardsDistribution,
-  BinaryOptionMarketManager: rinkeby_BinaryOptionMarketManager
-});
-// CONCATENATED MODULE: ./lib/abis/kovan/Depot.js
-
-/* harmony default export */ var kovan_Depot = (mainnet_Depot);
-// CONCATENATED MODULE: ./lib/abis/kovan/EscrowChecker.js
-
-/* harmony default export */ var kovan_EscrowChecker = (EscrowChecker);
-// CONCATENATED MODULE: ./lib/abis/kovan/ExchangeRates.js
-
-/* harmony default export */ var kovan_ExchangeRates = (ExchangeRates);
-// CONCATENATED MODULE: ./lib/abis/kovan/FeePool.js
-
-/* harmony default export */ var kovan_FeePool = (FeePool);
-// CONCATENATED MODULE: ./lib/abis/kovan/Synth.js
-
-/* harmony default export */ var kovan_Synth = (mainnet_Synth);
-// CONCATENATED MODULE: ./lib/abis/kovan/Synthetix.js
-
-/* harmony default export */ var kovan_Synthetix = (mainnet_Synthetix);
-// CONCATENATED MODULE: ./lib/abis/kovan/SynthetixEscrow.js
-
-/* harmony default export */ var kovan_SynthetixEscrow = (ropsten_SynthetixEscrow);
-// CONCATENATED MODULE: ./lib/abis/kovan/SynthetixState.js
-
-/* harmony default export */ var kovan_SynthetixState = (SynthetixState);
-// CONCATENATED MODULE: ./lib/abis/kovan/RewardEscrow.js
-
-/* harmony default export */ var kovan_RewardEscrow = (RewardEscrow);
-// CONCATENATED MODULE: ./lib/abis/kovan/Exchanger.js
-
-/* harmony default export */ var kovan_Exchanger = (Exchanger);
-// CONCATENATED MODULE: ./lib/abis/kovan/EtherCollateral.js
-/* harmony default export */ var kovan_EtherCollateral = ([{
-  constant: true,
-  inputs: [],
-  name: 'resolver',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x04f3bcec'
-}, {
-  constant: true,
-  inputs: [{
-    name: '',
-    type: 'address'
-  }],
-  name: 'accountOpenLoanCounter',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x089f7fb4'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'accountLoanLimit',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x1474b279'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_owner',
-    type: 'address'
-  }],
-  name: 'nominateNewOwner',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1627540c'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_paused',
-    type: 'bool'
-  }],
-  name: 'setPaused',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x16c38b3c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'totalLoansCreated',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x23aa7f0f'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_account',
-    type: 'address'
-  }, {
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'calculateMintingFee',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x27cff2e5'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_account',
-    type: 'address'
-  }],
-  name: 'openLoanIDsByAccount',
-  outputs: [{
-    name: '',
-    type: 'uint256[]'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x2f2bf15b'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'issueFeeRate',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x361e2086'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_resolver',
-    type: 'address'
-  }],
-  name: 'setResolverAndSyncCache',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x3be99e6f'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'totalOpenLoanCount',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x4189bb49'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_issueLimit',
-    type: 'uint256'
-  }],
-  name: 'setIssueLimit',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x4f069f66'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_minLoanSize',
-    type: 'uint256'
-  }],
-  name: 'setMinLoanSize',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x50e3b2e7'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'nominatedOwner',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x53a47bb7'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'paused',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x5c975abb'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_loanLimit',
-    type: 'uint256'
-  }],
-  name: 'setAccountLoanLimit',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x5d1a2229'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_interestRate',
-    type: 'uint256'
-  }],
-  name: 'setInterestRate',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x5f84f302'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_resolver',
-    type: 'address'
-  }],
-  name: 'isResolverCached',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x631e1444'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'openLoan',
-  outputs: [{
-    name: 'loanID',
-    type: 'uint256'
-  }],
-  payable: true,
-  stateMutability: 'payable',
-  type: 'function',
-  signature: '0x6b231938'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'acceptOwnership',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x79ba5097'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'interestRate',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x7c3a00fd'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'getContractInfo',
-  outputs: [{
-    name: '_collateralizationRatio',
-    type: 'uint256'
-  }, {
-    name: '_issuanceRatio',
-    type: 'uint256'
-  }, {
-    name: '_interestRate',
-    type: 'uint256'
-  }, {
-    name: '_interestPerSecond',
-    type: 'uint256'
-  }, {
-    name: '_issueFeeRate',
-    type: 'uint256'
-  }, {
-    name: '_issueLimit',
-    type: 'uint256'
-  }, {
-    name: '_minLoanSize',
-    type: 'uint256'
-  }, {
-    name: '_totalIssuedSynths',
-    type: 'uint256'
-  }, {
-    name: '_totalLoansCreated',
-    type: 'uint256'
-  }, {
-    name: '_totalOpenLoanCount',
-    type: 'uint256'
-  }, {
-    name: '_ethBalance',
-    type: 'uint256'
-  }, {
-    name: '_liquidationDeadline',
-    type: 'uint256'
-  }, {
-    name: '_loanLiquidationOpen',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x7cc1f867'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_account',
-    type: 'address'
-  }, {
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'currentInterestOnLoan',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x89c937de'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_account',
-    type: 'address'
-  }, {
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'loanLifeSpan',
-  outputs: [{
-    name: 'loanLifeSpan',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8c463869'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'owner',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8da5cb5b'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'collateralAmount',
-    type: 'uint256'
-  }],
-  name: 'loanAmountFromCollateral',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8fdc8f3b'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'lastPauseTime',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x91b4ded9'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'liquidationDeadline',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x9f7d5688'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_account',
-    type: 'address'
-  }, {
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'getLoan',
-  outputs: [{
-    name: 'account',
-    type: 'address'
-  }, {
-    name: 'collateralAmount',
-    type: 'uint256'
-  }, {
-    name: 'loanAmount',
-    type: 'uint256'
-  }, {
-    name: 'timeCreated',
-    type: 'uint256'
-  }, {
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    name: 'timeClosed',
-    type: 'uint256'
-  }, {
-    name: 'interest',
-    type: 'uint256'
-  }, {
-    name: 'totalFees',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa1c51586'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_loanAmount',
-    type: 'uint256'
-  }, {
-    name: '_seconds',
-    type: 'uint256'
-  }],
-  name: 'accruedInterestOnLoan',
-  outputs: [{
-    name: 'interestAmount',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa2e17342'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_issueFeeRate',
-    type: 'uint256'
-  }],
-  name: 'setIssueFeeRate',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xa76cdfa5'
-}, {
-  constant: true,
-  inputs: [{
-    name: '',
-    type: 'address'
-  }, {
-    name: '',
-    type: 'uint256'
-  }],
-  name: 'accountsSynthLoans',
-  outputs: [{
-    name: 'account',
-    type: 'address'
-  }, {
-    name: 'collateralAmount',
-    type: 'uint256'
-  }, {
-    name: 'loanAmount',
-    type: 'uint256'
-  }, {
-    name: 'timeCreated',
-    type: 'uint256'
-  }, {
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    name: 'timeClosed',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xaa754a2a'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'getResolverAddressesRequired',
-  outputs: [{
-    name: 'addressesRequired',
-    type: 'bytes32[24]'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xab49848c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'issuanceRatio',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xb410a034'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_loanLiquidationOpen',
-    type: 'bool'
-  }],
-  name: 'setLoanLiquidationOpen',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xbb8c6d6c'
-}, {
-  constant: true,
-  inputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  name: 'resolverAddressesRequired',
-  outputs: [{
-    name: '',
-    type: 'bytes32'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xc6c9d828'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'minLoanSize',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xcf09b4ae'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'loanID',
-    type: 'uint256'
-  }],
-  name: 'closeLoan',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xd05951a0'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'collateralizationRatio',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xdcaf9c44'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_loanCreatorsAddress',
-    type: 'address'
-  }, {
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'liquidateUnclosedLoan',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xe220a811'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'MAX_ADDRESSES_FROM_RESOLVER',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe3235c91'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'loanLiquidationOpen',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe3c1e58c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'interestPerSecond',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe40108ed'
-}, {
-  constant: false,
-  inputs: [{
-    name: 'ratio',
-    type: 'uint256'
-  }],
-  name: 'setCollateralizationRatio',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xe5829d20'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'totalIssuedSynths',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xee5f3f5c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'issueLimit',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xeea8f5da'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'loanAmount',
-    type: 'uint256'
-  }],
-  name: 'collateralAmountForLoan',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xf53dfb84'
-}, {
-  inputs: [{
-    name: '_owner',
-    type: 'address'
-  }, {
-    name: '_resolver',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'constructor',
-  signature: 'constructor'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'ratio',
-    type: 'uint256'
-  }],
-  name: 'CollateralizationRatioUpdated',
-  type: 'event',
-  signature: '0xfb0ebe8c7316e6a251494c38876d13d9a3a029273fce7964c12aa2ce07869530'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'interestRate',
-    type: 'uint256'
-  }],
-  name: 'InterestRateUpdated',
-  type: 'event',
-  signature: '0xa90e14be5aa57b910aa6dc16c31ff1b5cda380ae25a793b0d3f74df6131a7d74'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'issueFeeRate',
-    type: 'uint256'
-  }],
-  name: 'IssueFeeRateUpdated',
-  type: 'event',
-  signature: '0xe7bd72551c54d568cd97b00dc52d2787b5c5d4f0070d3582c1e8ba25141f799c'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'issueLimit',
-    type: 'uint256'
-  }],
-  name: 'IssueLimitUpdated',
-  type: 'event',
-  signature: '0xbb72ce8874020b3b98429d653df927cac6618ac1932384b1446bf04bf9a1b7e5'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'minLoanSize',
-    type: 'uint256'
-  }],
-  name: 'MinLoanSizeUpdated',
-  type: 'event',
-  signature: '0x8640e538c9503bd8d11554fc26280efe867c12195c0eee0aeede5f4a8d528839'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'loanLimit',
-    type: 'uint256'
-  }],
-  name: 'AccountLoanLimitUpdated',
-  type: 'event',
-  signature: '0x59822dc2d999f6f0618e8b0db5cfc8496084574c769b09609d9b5f4394a310b6'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'loanLiquidationOpen',
-    type: 'bool'
-  }],
-  name: 'LoanLiquidationOpenUpdated',
-  type: 'event',
-  signature: '0xaa52cf15c1fbb778214c66f64726e141551158858d1c06ca0392c6c5869c8567'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'amount',
-    type: 'uint256'
-  }],
-  name: 'LoanCreated',
-  type: 'event',
-  signature: '0x58d170de3a12438e22d81380f353b2fcac86f0a708a1374deaa5c6322a95992f'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'feesPaid',
-    type: 'uint256'
-  }],
-  name: 'LoanClosed',
-  type: 'event',
-  signature: '0x3cc9f5d298758bad94536f27fa6a3033c2793e0a387a2d78e72550a3b8dacf1e'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'liquidator',
-    type: 'address'
-  }],
-  name: 'LoanLiquidated',
-  type: 'event',
-  signature: '0xde21b2a43b0a2c2109c049fb1e4bb8653fd67d0ffd74fdcb662db381f1eeab38'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'PauseChanged',
-  type: 'event',
-  signature: '0x8fb6c181ee25a520cf3dd6565006ef91229fcfe5a989566c2a3b8c115570cec5'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerNominated',
-  type: 'event',
-  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'oldOwner',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerChanged',
-  type: 'event',
-  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
-}]);
-// CONCATENATED MODULE: ./lib/abis/kovan/Issuer.js
-
-/* harmony default export */ var kovan_Issuer = (Issuer);
-// CONCATENATED MODULE: ./lib/abis/kovan/AddressResolver.js
-
-/* harmony default export */ var kovan_AddressResolver = (AddressResolver);
-// CONCATENATED MODULE: ./lib/abis/kovan/DelegateApprovals.js
-
-/* harmony default export */ var kovan_DelegateApprovals = (DelegateApprovals);
-// CONCATENATED MODULE: ./lib/abis/kovan/SystemStatus.js
-
-/* harmony default export */ var kovan_SystemStatus = (SystemStatus);
-// CONCATENATED MODULE: ./lib/abis/kovan/RewardsDistribution.js
-
-/* harmony default export */ var kovan_RewardsDistribution = (RewardsDistribution);
-// CONCATENATED MODULE: ./lib/abis/kovan/BinaryOptionMarketManager.js
-/* harmony default export */ var kovan_BinaryOptionMarketManager = ([{
+/* harmony default export */ var rinkeby_BinaryOptionMarketManager = ([{
   inputs: [{
     internalType: 'address',
     name: '_owner',
@@ -36903,6 +35956,953 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0xff50abdc'
 }]);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/index.js
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* harmony default export */ var rinkeby = ({
+  Depot: rinkeby_Depot,
+  EscrowChecker: rinkeby_EscrowChecker,
+  ExchangeRates: rinkeby_ExchangeRates,
+  FeePool: rinkeby_FeePool,
+  Synth: rinkeby_Synth,
+  Synthetix: rinkeby_Synthetix,
+  SynthetixEscrow: rinkeby_SynthetixEscrow,
+  SynthetixState: rinkeby_SynthetixState,
+  RewardEscrow: rinkeby_RewardEscrow,
+  Exchanger: rinkeby_Exchanger,
+  EtherCollateral: rinkeby_EtherCollateral,
+  Issuer: rinkeby_Issuer,
+  AddressResolver: rinkeby_AddressResolver,
+  DelegateApprovals: rinkeby_DelegateApprovals,
+  SystemStatus: rinkeby_SystemStatus,
+  RewardsDistribution: rinkeby_RewardsDistribution,
+  BinaryOptionMarketManager: rinkeby_BinaryOptionMarketManager
+});
+// CONCATENATED MODULE: ./lib/abis/kovan/Depot.js
+
+/* harmony default export */ var kovan_Depot = (mainnet_Depot);
+// CONCATENATED MODULE: ./lib/abis/kovan/EscrowChecker.js
+
+/* harmony default export */ var kovan_EscrowChecker = (EscrowChecker);
+// CONCATENATED MODULE: ./lib/abis/kovan/ExchangeRates.js
+
+/* harmony default export */ var kovan_ExchangeRates = (ExchangeRates);
+// CONCATENATED MODULE: ./lib/abis/kovan/FeePool.js
+
+/* harmony default export */ var kovan_FeePool = (FeePool);
+// CONCATENATED MODULE: ./lib/abis/kovan/Synth.js
+
+/* harmony default export */ var kovan_Synth = (mainnet_Synth);
+// CONCATENATED MODULE: ./lib/abis/kovan/Synthetix.js
+
+/* harmony default export */ var kovan_Synthetix = (mainnet_Synthetix);
+// CONCATENATED MODULE: ./lib/abis/kovan/SynthetixEscrow.js
+
+/* harmony default export */ var kovan_SynthetixEscrow = (ropsten_SynthetixEscrow);
+// CONCATENATED MODULE: ./lib/abis/kovan/SynthetixState.js
+
+/* harmony default export */ var kovan_SynthetixState = (SynthetixState);
+// CONCATENATED MODULE: ./lib/abis/kovan/RewardEscrow.js
+
+/* harmony default export */ var kovan_RewardEscrow = (RewardEscrow);
+// CONCATENATED MODULE: ./lib/abis/kovan/Exchanger.js
+
+/* harmony default export */ var kovan_Exchanger = (Exchanger);
+// CONCATENATED MODULE: ./lib/abis/kovan/EtherCollateral.js
+/* harmony default export */ var kovan_EtherCollateral = ([{
+  constant: true,
+  inputs: [],
+  name: 'resolver',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x04f3bcec'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'address'
+  }],
+  name: 'accountOpenLoanCounter',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x089f7fb4'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'accountLoanLimit',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x1474b279'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_owner',
+    type: 'address'
+  }],
+  name: 'nominateNewOwner',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1627540c'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_paused',
+    type: 'bool'
+  }],
+  name: 'setPaused',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x16c38b3c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'totalLoansCreated',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x23aa7f0f'
+}, {
+  constant: true,
+  inputs: [{
+    name: '_account',
+    type: 'address'
+  }, {
+    name: '_loanID',
+    type: 'uint256'
+  }],
+  name: 'calculateMintingFee',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x27cff2e5'
+}, {
+  constant: true,
+  inputs: [{
+    name: '_account',
+    type: 'address'
+  }],
+  name: 'openLoanIDsByAccount',
+  outputs: [{
+    name: '',
+    type: 'uint256[]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x2f2bf15b'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'issueFeeRate',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x361e2086'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_resolver',
+    type: 'address'
+  }],
+  name: 'setResolverAndSyncCache',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x3be99e6f'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'totalOpenLoanCount',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x4189bb49'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_issueLimit',
+    type: 'uint256'
+  }],
+  name: 'setIssueLimit',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x4f069f66'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_minLoanSize',
+    type: 'uint256'
+  }],
+  name: 'setMinLoanSize',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x50e3b2e7'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'nominatedOwner',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x53a47bb7'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'paused',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x5c975abb'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_loanLimit',
+    type: 'uint256'
+  }],
+  name: 'setAccountLoanLimit',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x5d1a2229'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_interestRate',
+    type: 'uint256'
+  }],
+  name: 'setInterestRate',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x5f84f302'
+}, {
+  constant: true,
+  inputs: [{
+    name: '_resolver',
+    type: 'address'
+  }],
+  name: 'isResolverCached',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x631e1444'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'openLoan',
+  outputs: [{
+    name: 'loanID',
+    type: 'uint256'
+  }],
+  payable: true,
+  stateMutability: 'payable',
+  type: 'function',
+  signature: '0x6b231938'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'acceptOwnership',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x79ba5097'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'interestRate',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x7c3a00fd'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'getContractInfo',
+  outputs: [{
+    name: '_collateralizationRatio',
+    type: 'uint256'
+  }, {
+    name: '_issuanceRatio',
+    type: 'uint256'
+  }, {
+    name: '_interestRate',
+    type: 'uint256'
+  }, {
+    name: '_interestPerSecond',
+    type: 'uint256'
+  }, {
+    name: '_issueFeeRate',
+    type: 'uint256'
+  }, {
+    name: '_issueLimit',
+    type: 'uint256'
+  }, {
+    name: '_minLoanSize',
+    type: 'uint256'
+  }, {
+    name: '_totalIssuedSynths',
+    type: 'uint256'
+  }, {
+    name: '_totalLoansCreated',
+    type: 'uint256'
+  }, {
+    name: '_totalOpenLoanCount',
+    type: 'uint256'
+  }, {
+    name: '_ethBalance',
+    type: 'uint256'
+  }, {
+    name: '_liquidationDeadline',
+    type: 'uint256'
+  }, {
+    name: '_loanLiquidationOpen',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x7cc1f867'
+}, {
+  constant: true,
+  inputs: [{
+    name: '_account',
+    type: 'address'
+  }, {
+    name: '_loanID',
+    type: 'uint256'
+  }],
+  name: 'currentInterestOnLoan',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x89c937de'
+}, {
+  constant: true,
+  inputs: [{
+    name: '_account',
+    type: 'address'
+  }, {
+    name: '_loanID',
+    type: 'uint256'
+  }],
+  name: 'loanLifeSpan',
+  outputs: [{
+    name: 'loanLifeSpan',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8c463869'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'owner',
+  outputs: [{
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8da5cb5b'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'collateralAmount',
+    type: 'uint256'
+  }],
+  name: 'loanAmountFromCollateral',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8fdc8f3b'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'lastPauseTime',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x91b4ded9'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'liquidationDeadline',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x9f7d5688'
+}, {
+  constant: true,
+  inputs: [{
+    name: '_account',
+    type: 'address'
+  }, {
+    name: '_loanID',
+    type: 'uint256'
+  }],
+  name: 'getLoan',
+  outputs: [{
+    name: 'account',
+    type: 'address'
+  }, {
+    name: 'collateralAmount',
+    type: 'uint256'
+  }, {
+    name: 'loanAmount',
+    type: 'uint256'
+  }, {
+    name: 'timeCreated',
+    type: 'uint256'
+  }, {
+    name: 'loanID',
+    type: 'uint256'
+  }, {
+    name: 'timeClosed',
+    type: 'uint256'
+  }, {
+    name: 'interest',
+    type: 'uint256'
+  }, {
+    name: 'totalFees',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa1c51586'
+}, {
+  constant: true,
+  inputs: [{
+    name: '_loanAmount',
+    type: 'uint256'
+  }, {
+    name: '_seconds',
+    type: 'uint256'
+  }],
+  name: 'accruedInterestOnLoan',
+  outputs: [{
+    name: 'interestAmount',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa2e17342'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_issueFeeRate',
+    type: 'uint256'
+  }],
+  name: 'setIssueFeeRate',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xa76cdfa5'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'address'
+  }, {
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'accountsSynthLoans',
+  outputs: [{
+    name: 'account',
+    type: 'address'
+  }, {
+    name: 'collateralAmount',
+    type: 'uint256'
+  }, {
+    name: 'loanAmount',
+    type: 'uint256'
+  }, {
+    name: 'timeCreated',
+    type: 'uint256'
+  }, {
+    name: 'loanID',
+    type: 'uint256'
+  }, {
+    name: 'timeClosed',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xaa754a2a'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'getResolverAddressesRequired',
+  outputs: [{
+    name: 'addressesRequired',
+    type: 'bytes32[24]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xab49848c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'issuanceRatio',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xb410a034'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_loanLiquidationOpen',
+    type: 'bool'
+  }],
+  name: 'setLoanLiquidationOpen',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xbb8c6d6c'
+}, {
+  constant: true,
+  inputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'resolverAddressesRequired',
+  outputs: [{
+    name: '',
+    type: 'bytes32'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xc6c9d828'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'minLoanSize',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xcf09b4ae'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'loanID',
+    type: 'uint256'
+  }],
+  name: 'closeLoan',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xd05951a0'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'collateralizationRatio',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xdcaf9c44'
+}, {
+  constant: false,
+  inputs: [{
+    name: '_loanCreatorsAddress',
+    type: 'address'
+  }, {
+    name: '_loanID',
+    type: 'uint256'
+  }],
+  name: 'liquidateUnclosedLoan',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xe220a811'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'MAX_ADDRESSES_FROM_RESOLVER',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xe3235c91'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'loanLiquidationOpen',
+  outputs: [{
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xe3c1e58c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'interestPerSecond',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xe40108ed'
+}, {
+  constant: false,
+  inputs: [{
+    name: 'ratio',
+    type: 'uint256'
+  }],
+  name: 'setCollateralizationRatio',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xe5829d20'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'totalIssuedSynths',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xee5f3f5c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'issueLimit',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xeea8f5da'
+}, {
+  constant: true,
+  inputs: [{
+    name: 'loanAmount',
+    type: 'uint256'
+  }],
+  name: 'collateralAmountForLoan',
+  outputs: [{
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xf53dfb84'
+}, {
+  inputs: [{
+    name: '_owner',
+    type: 'address'
+  }, {
+    name: '_resolver',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'constructor',
+  signature: 'constructor'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'ratio',
+    type: 'uint256'
+  }],
+  name: 'CollateralizationRatioUpdated',
+  type: 'event',
+  signature: '0xfb0ebe8c7316e6a251494c38876d13d9a3a029273fce7964c12aa2ce07869530'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'interestRate',
+    type: 'uint256'
+  }],
+  name: 'InterestRateUpdated',
+  type: 'event',
+  signature: '0xa90e14be5aa57b910aa6dc16c31ff1b5cda380ae25a793b0d3f74df6131a7d74'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'issueFeeRate',
+    type: 'uint256'
+  }],
+  name: 'IssueFeeRateUpdated',
+  type: 'event',
+  signature: '0xe7bd72551c54d568cd97b00dc52d2787b5c5d4f0070d3582c1e8ba25141f799c'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'issueLimit',
+    type: 'uint256'
+  }],
+  name: 'IssueLimitUpdated',
+  type: 'event',
+  signature: '0xbb72ce8874020b3b98429d653df927cac6618ac1932384b1446bf04bf9a1b7e5'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'minLoanSize',
+    type: 'uint256'
+  }],
+  name: 'MinLoanSizeUpdated',
+  type: 'event',
+  signature: '0x8640e538c9503bd8d11554fc26280efe867c12195c0eee0aeede5f4a8d528839'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'loanLimit',
+    type: 'uint256'
+  }],
+  name: 'AccountLoanLimitUpdated',
+  type: 'event',
+  signature: '0x59822dc2d999f6f0618e8b0db5cfc8496084574c769b09609d9b5f4394a310b6'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'loanLiquidationOpen',
+    type: 'bool'
+  }],
+  name: 'LoanLiquidationOpenUpdated',
+  type: 'event',
+  signature: '0xaa52cf15c1fbb778214c66f64726e141551158858d1c06ca0392c6c5869c8567'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    name: 'loanID',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'LoanCreated',
+  type: 'event',
+  signature: '0x58d170de3a12438e22d81380f353b2fcac86f0a708a1374deaa5c6322a95992f'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    name: 'loanID',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    name: 'feesPaid',
+    type: 'uint256'
+  }],
+  name: 'LoanClosed',
+  type: 'event',
+  signature: '0x3cc9f5d298758bad94536f27fa6a3033c2793e0a387a2d78e72550a3b8dacf1e'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    name: 'loanID',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    name: 'liquidator',
+    type: 'address'
+  }],
+  name: 'LoanLiquidated',
+  type: 'event',
+  signature: '0xde21b2a43b0a2c2109c049fb1e4bb8653fd67d0ffd74fdcb662db381f1eeab38'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'PauseChanged',
+  type: 'event',
+  signature: '0x8fb6c181ee25a520cf3dd6565006ef91229fcfe5a989566c2a3b8c115570cec5'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerNominated',
+  type: 'event',
+  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    name: 'oldOwner',
+    type: 'address'
+  }, {
+    indexed: false,
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerChanged',
+  type: 'event',
+  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
+}]);
+// CONCATENATED MODULE: ./lib/abis/kovan/Issuer.js
+
+/* harmony default export */ var kovan_Issuer = (Issuer);
+// CONCATENATED MODULE: ./lib/abis/kovan/AddressResolver.js
+
+/* harmony default export */ var kovan_AddressResolver = (AddressResolver);
+// CONCATENATED MODULE: ./lib/abis/kovan/DelegateApprovals.js
+
+/* harmony default export */ var kovan_DelegateApprovals = (DelegateApprovals);
+// CONCATENATED MODULE: ./lib/abis/kovan/SystemStatus.js
+
+/* harmony default export */ var kovan_SystemStatus = (SystemStatus);
+// CONCATENATED MODULE: ./lib/abis/kovan/RewardsDistribution.js
+
+/* harmony default export */ var kovan_RewardsDistribution = (RewardsDistribution);
+// CONCATENATED MODULE: ./lib/abis/kovan/BinaryOptionMarketManager.js
+
+/* harmony default export */ var kovan_BinaryOptionMarketManager = (rinkeby_BinaryOptionMarketManager);
 // CONCATENATED MODULE: ./lib/abis/kovan/index.js
 
 
@@ -196661,24 +196661,21 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param oracleKey {bytes32}
-   * @param strikePrice {BigNumber}
-   * @param times {uint256[2]}
-   * @param bids {uint256[2]}
+   * @param market {String<EthAddress>}
    * @param txParams {TxParams}
-   * @returns String<EthAddress>
+  
    **/
 
 
-  this.createMarket = /*#__PURE__*/function () {
-    var _ref5 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5(oracleKey, strikePrice, times, bids, txParams) {
+  this.cancelMarket = /*#__PURE__*/function () {
+    var _ref5 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5(market, txParams) {
       return regenerator_default.a.wrap(function _callee5$(_context5) {
         while (1) {
           switch (_context5.prev = _context5.next) {
             case 0:
               txParams = txParams || {};
               _context5.next = 3;
-              return _this.contract.createMarket(oracleKey, strikePrice, times, bids, txParams);
+              return _this.contract.cancelMarket(market, txParams);
 
             case 3:
               return _context5.abrupt("return", _context5.sent);
@@ -196691,8 +196688,45 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee5);
     }));
 
-    return function (_x4, _x5, _x6, _x7, _x8) {
+    return function (_x4, _x5) {
       return _ref5.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param oracleKey {bytes32}
+   * @param strikePrice {BigNumber}
+   * @param refundsEnabled {boolean}
+   * @param times {uint256[2]}
+   * @param bids {uint256[2]}
+   * @param txParams {TxParams}
+   * @returns String<EthAddress>
+   **/
+
+
+  this.createMarket = /*#__PURE__*/function () {
+    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(oracleKey, strikePrice, refundsEnabled, times, bids, txParams) {
+      return regenerator_default.a.wrap(function _callee6$(_context6) {
+        while (1) {
+          switch (_context6.prev = _context6.next) {
+            case 0:
+              txParams = txParams || {};
+              _context6.next = 3;
+              return _this.contract.createMarket(oracleKey, strikePrice, refundsEnabled, times, bids, txParams);
+
+            case 3:
+              return _context6.abrupt("return", _context6.sent);
+
+            case 4:
+            case "end":
+              return _context6.stop();
+          }
+        }
+      }, _callee6);
+    }));
+
+    return function (_x6, _x7, _x8, _x9, _x10, _x11) {
+      return _ref6.apply(this, arguments);
     };
   }();
   /**
@@ -196701,23 +196735,23 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
 
-  this.creatorLimits = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6() {
-    return regenerator_default.a.wrap(function _callee6$(_context6) {
+  this.creatorLimits = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee7() {
+    return regenerator_default.a.wrap(function _callee7$(_context7) {
       while (1) {
-        switch (_context6.prev = _context6.next) {
+        switch (_context7.prev = _context7.next) {
           case 0:
-            _context6.next = 2;
+            _context7.next = 2;
             return _this.contract.creatorLimits();
 
           case 2:
-            return _context6.abrupt("return", _context6.sent);
+            return _context7.abrupt("return", _context7.sent);
 
           case 3:
           case "end":
-            return _context6.stop();
+            return _context7.stop();
         }
       }
-    }, _callee6);
+    }, _callee7);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -196727,28 +196761,28 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
   this.decrementTotalDeposited = /*#__PURE__*/function () {
-    var _ref7 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee7(delta, txParams) {
-      return regenerator_default.a.wrap(function _callee7$(_context7) {
+    var _ref8 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee8(delta, txParams) {
+      return regenerator_default.a.wrap(function _callee8$(_context8) {
         while (1) {
-          switch (_context7.prev = _context7.next) {
+          switch (_context8.prev = _context8.next) {
             case 0:
               txParams = txParams || {};
-              _context7.next = 3;
+              _context8.next = 3;
               return _this.contract.decrementTotalDeposited(delta, txParams);
 
             case 3:
-              return _context7.abrupt("return", _context7.sent);
+              return _context8.abrupt("return", _context8.sent);
 
             case 4:
             case "end":
-              return _context7.stop();
+              return _context8.stop();
           }
         }
-      }, _callee7);
+      }, _callee8);
     }));
 
-    return function (_x9, _x10) {
-      return _ref7.apply(this, arguments);
+    return function (_x12, _x13) {
+      return _ref8.apply(this, arguments);
     };
   }();
   /**
@@ -196757,23 +196791,23 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
 
-  this.durations = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee8() {
-    return regenerator_default.a.wrap(function _callee8$(_context8) {
+  this.durations = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee9() {
+    return regenerator_default.a.wrap(function _callee9$(_context9) {
       while (1) {
-        switch (_context8.prev = _context8.next) {
+        switch (_context9.prev = _context9.next) {
           case 0:
-            _context8.next = 2;
+            _context9.next = 2;
             return _this.contract.durations();
 
           case 2:
-            return _context8.abrupt("return", _context8.sent);
+            return _context9.abrupt("return", _context9.sent);
 
           case 3:
           case "end":
-            return _context8.stop();
+            return _context9.stop();
         }
       }
-    }, _callee8);
+    }, _callee9);
   }));
   /**
    * Transaction (consumes gas, requires signer)
@@ -196783,28 +196817,28 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
   this.expireMarkets = /*#__PURE__*/function () {
-    var _ref9 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee9(markets, txParams) {
-      return regenerator_default.a.wrap(function _callee9$(_context9) {
+    var _ref10 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee10(markets, txParams) {
+      return regenerator_default.a.wrap(function _callee10$(_context10) {
         while (1) {
-          switch (_context9.prev = _context9.next) {
+          switch (_context10.prev = _context10.next) {
             case 0:
               txParams = txParams || {};
-              _context9.next = 3;
+              _context10.next = 3;
               return _this.contract.expireMarkets(markets, txParams);
 
             case 3:
-              return _context9.abrupt("return", _context9.sent);
+              return _context10.abrupt("return", _context10.sent);
 
             case 4:
             case "end":
-              return _context9.stop();
+              return _context10.stop();
           }
         }
-      }, _callee9);
+      }, _callee10);
     }));
 
-    return function (_x11, _x12) {
-      return _ref9.apply(this, arguments);
+    return function (_x14, _x15) {
+      return _ref10.apply(this, arguments);
     };
   }();
   /**
@@ -196813,36 +196847,13 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
 
-  this.fees = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee10() {
-    return regenerator_default.a.wrap(function _callee10$(_context10) {
-      while (1) {
-        switch (_context10.prev = _context10.next) {
-          case 0:
-            _context10.next = 2;
-            return _this.contract.fees();
-
-          case 2:
-            return _context10.abrupt("return", _context10.sent);
-
-          case 3:
-          case "end":
-            return _context10.stop();
-        }
-      }
-    }, _callee10);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns bytes32[24]
-   **/
-
-  this.getResolverAddressesRequired = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee11() {
+  this.fees = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee11() {
     return regenerator_default.a.wrap(function _callee11$(_context11) {
       while (1) {
         switch (_context11.prev = _context11.next) {
           case 0:
             _context11.next = 2;
-            return _this.contract.getResolverAddressesRequired();
+            return _this.contract.fees();
 
           case 2:
             return _context11.abrupt("return", _context11.sent);
@@ -196855,6 +196866,29 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
     }, _callee11);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns bytes32[24]
+   **/
+
+  this.getResolverAddressesRequired = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee12() {
+    return regenerator_default.a.wrap(function _callee12$(_context12) {
+      while (1) {
+        switch (_context12.prev = _context12.next) {
+          case 0:
+            _context12.next = 2;
+            return _this.contract.getResolverAddressesRequired();
+
+          case 2:
+            return _context12.abrupt("return", _context12.sent);
+
+          case 3:
+          case "end":
+            return _context12.stop();
+        }
+      }
+    }, _callee12);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param delta {BigNumber}
    * @param txParams {TxParams}
@@ -196862,46 +196896,14 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
   this.incrementTotalDeposited = /*#__PURE__*/function () {
-    var _ref12 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee12(delta, txParams) {
-      return regenerator_default.a.wrap(function _callee12$(_context12) {
-        while (1) {
-          switch (_context12.prev = _context12.next) {
-            case 0:
-              txParams = txParams || {};
-              _context12.next = 3;
-              return _this.contract.incrementTotalDeposited(delta, txParams);
-
-            case 3:
-              return _context12.abrupt("return", _context12.sent);
-
-            case 4:
-            case "end":
-              return _context12.stop();
-          }
-        }
-      }, _callee12);
-    }));
-
-    return function (_x13, _x14) {
-      return _ref12.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.initiateSelfDestruct = /*#__PURE__*/function () {
-    var _ref13 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee13(txParams) {
+    var _ref13 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee13(delta, txParams) {
       return regenerator_default.a.wrap(function _callee13$(_context13) {
         while (1) {
           switch (_context13.prev = _context13.next) {
             case 0:
               txParams = txParams || {};
               _context13.next = 3;
-              return _this.contract.initiateSelfDestruct(txParams);
+              return _this.contract.incrementTotalDeposited(delta, txParams);
 
             case 3:
               return _context13.abrupt("return", _context13.sent);
@@ -196914,8 +196916,40 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee13);
     }));
 
-    return function (_x15) {
+    return function (_x16, _x17) {
       return _ref13.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.initiateSelfDestruct = /*#__PURE__*/function () {
+    var _ref14 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee14(txParams) {
+      return regenerator_default.a.wrap(function _callee14$(_context14) {
+        while (1) {
+          switch (_context14.prev = _context14.next) {
+            case 0:
+              txParams = txParams || {};
+              _context14.next = 3;
+              return _this.contract.initiateSelfDestruct(txParams);
+
+            case 3:
+              return _context14.abrupt("return", _context14.sent);
+
+            case 4:
+            case "end":
+              return _context14.stop();
+          }
+        }
+      }, _callee14);
+    }));
+
+    return function (_x18) {
+      return _ref14.apply(this, arguments);
     };
   }();
   /**
@@ -196924,23 +196958,23 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
 
-  this.initiationTime = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee14() {
-    return regenerator_default.a.wrap(function _callee14$(_context14) {
+  this.initiationTime = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee15() {
+    return regenerator_default.a.wrap(function _callee15$(_context15) {
       while (1) {
-        switch (_context14.prev = _context14.next) {
+        switch (_context15.prev = _context15.next) {
           case 0:
-            _context14.next = 2;
+            _context15.next = 2;
             return _this.contract.initiationTime();
 
           case 2:
-            return _context14.abrupt("return", _context14.sent);
+            return _context15.abrupt("return", _context15.sent);
 
           case 3:
           case "end":
-            return _context14.stop();
+            return _context15.stop();
         }
       }
-    }, _callee14);
+    }, _callee15);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -196949,27 +196983,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
   this.isResolverCached = /*#__PURE__*/function () {
-    var _ref15 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee15(_resolver) {
-      return regenerator_default.a.wrap(function _callee15$(_context15) {
+    var _ref16 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee16(_resolver) {
+      return regenerator_default.a.wrap(function _callee16$(_context16) {
         while (1) {
-          switch (_context15.prev = _context15.next) {
+          switch (_context16.prev = _context16.next) {
             case 0:
-              _context15.next = 2;
+              _context16.next = 2;
               return _this.contract.isResolverCached(_resolver);
 
             case 2:
-              return _context15.abrupt("return", _context15.sent);
+              return _context16.abrupt("return", _context16.sent);
 
             case 3:
             case "end":
-              return _context15.stop();
+              return _context16.stop();
           }
         }
-      }, _callee15);
+      }, _callee16);
     }));
 
-    return function (_x16) {
-      return _ref15.apply(this, arguments);
+    return function (_x19) {
+      return _ref16.apply(this, arguments);
     };
   }();
   /**
@@ -196978,36 +197012,13 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
 
-  this.lastPauseTime = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee16() {
-    return regenerator_default.a.wrap(function _callee16$(_context16) {
-      while (1) {
-        switch (_context16.prev = _context16.next) {
-          case 0:
-            _context16.next = 2;
-            return _this.contract.lastPauseTime();
-
-          case 2:
-            return _context16.abrupt("return", _context16.sent);
-
-          case 3:
-          case "end":
-            return _context16.stop();
-        }
-      }
-    }, _callee16);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-  this.marketCreationEnabled = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee17() {
+  this.lastPauseTime = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee17() {
     return regenerator_default.a.wrap(function _callee17$(_context17) {
       while (1) {
         switch (_context17.prev = _context17.next) {
           case 0:
             _context17.next = 2;
-            return _this.contract.marketCreationEnabled();
+            return _this.contract.lastPauseTime();
 
           case 2:
             return _context17.abrupt("return", _context17.sent);
@@ -197021,33 +197032,56 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
+   * @returns boolean
+   **/
+
+  this.marketCreationEnabled = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee18() {
+    return regenerator_default.a.wrap(function _callee18$(_context18) {
+      while (1) {
+        switch (_context18.prev = _context18.next) {
+          case 0:
+            _context18.next = 2;
+            return _this.contract.marketCreationEnabled();
+
+          case 2:
+            return _context18.abrupt("return", _context18.sent);
+
+          case 3:
+          case "end":
+            return _context18.stop();
+        }
+      }
+    }, _callee18);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
    * @param index {BigNumber}
    * @param pageSize {BigNumber}
    * @returns address[]
    **/
 
   this.maturedMarkets = /*#__PURE__*/function () {
-    var _ref18 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee18(index, pageSize) {
-      return regenerator_default.a.wrap(function _callee18$(_context18) {
+    var _ref19 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19(index, pageSize) {
+      return regenerator_default.a.wrap(function _callee19$(_context19) {
         while (1) {
-          switch (_context18.prev = _context18.next) {
+          switch (_context19.prev = _context19.next) {
             case 0:
-              _context18.next = 2;
+              _context19.next = 2;
               return _this.contract.maturedMarkets(index, pageSize);
 
             case 2:
-              return _context18.abrupt("return", _context18.sent);
+              return _context19.abrupt("return", _context19.sent);
 
             case 3:
             case "end":
-              return _context18.stop();
+              return _context19.stop();
           }
         }
-      }, _callee18);
+      }, _callee19);
     }));
 
-    return function (_x17, _x18) {
-      return _ref18.apply(this, arguments);
+    return function (_x20, _x21) {
+      return _ref19.apply(this, arguments);
     };
   }();
   /**
@@ -197061,47 +197095,14 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
 
 
   this.migrateMarkets = /*#__PURE__*/function () {
-    var _ref19 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19(receivingManager, active, marketsToMigrate, txParams) {
-      return regenerator_default.a.wrap(function _callee19$(_context19) {
-        while (1) {
-          switch (_context19.prev = _context19.next) {
-            case 0:
-              txParams = txParams || {};
-              _context19.next = 3;
-              return _this.contract.migrateMarkets(receivingManager, active, marketsToMigrate, txParams);
-
-            case 3:
-              return _context19.abrupt("return", _context19.sent);
-
-            case 4:
-            case "end":
-              return _context19.stop();
-          }
-        }
-      }, _callee19);
-    }));
-
-    return function (_x19, _x20, _x21, _x22) {
-      return _ref19.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _owner {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.nominateNewOwner = /*#__PURE__*/function () {
-    var _ref20 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20(_owner, txParams) {
+    var _ref20 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20(receivingManager, active, marketsToMigrate, txParams) {
       return regenerator_default.a.wrap(function _callee20$(_context20) {
         while (1) {
           switch (_context20.prev = _context20.next) {
             case 0:
               txParams = txParams || {};
               _context20.next = 3;
-              return _this.contract.nominateNewOwner(_owner, txParams);
+              return _this.contract.migrateMarkets(receivingManager, active, marketsToMigrate, txParams);
 
             case 3:
               return _context20.abrupt("return", _context20.sent);
@@ -197114,8 +197115,41 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee20);
     }));
 
-    return function (_x23, _x24) {
+    return function (_x22, _x23, _x24, _x25) {
       return _ref20.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _owner {String<EthAddress>}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.nominateNewOwner = /*#__PURE__*/function () {
+    var _ref21 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee21(_owner, txParams) {
+      return regenerator_default.a.wrap(function _callee21$(_context21) {
+        while (1) {
+          switch (_context21.prev = _context21.next) {
+            case 0:
+              txParams = txParams || {};
+              _context21.next = 3;
+              return _this.contract.nominateNewOwner(_owner, txParams);
+
+            case 3:
+              return _context21.abrupt("return", _context21.sent);
+
+            case 4:
+            case "end":
+              return _context21.stop();
+          }
+        }
+      }, _callee21);
+    }));
+
+    return function (_x26, _x27) {
+      return _ref21.apply(this, arguments);
     };
   }();
   /**
@@ -197124,36 +197158,13 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
 
-  this.nominatedOwner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee21() {
-    return regenerator_default.a.wrap(function _callee21$(_context21) {
-      while (1) {
-        switch (_context21.prev = _context21.next) {
-          case 0:
-            _context21.next = 2;
-            return _this.contract.nominatedOwner();
-
-          case 2:
-            return _context21.abrupt("return", _context21.sent);
-
-          case 3:
-          case "end":
-            return _context21.stop();
-        }
-      }
-    }, _callee21);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.numActiveMarkets = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee22() {
+  this.nominatedOwner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee22() {
     return regenerator_default.a.wrap(function _callee22$(_context22) {
       while (1) {
         switch (_context22.prev = _context22.next) {
           case 0:
             _context22.next = 2;
-            return _this.contract.numActiveMarkets();
+            return _this.contract.nominatedOwner();
 
           case 2:
             return _context22.abrupt("return", _context22.sent);
@@ -197170,13 +197181,13 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    * @returns BigNumber
    **/
 
-  this.numMaturedMarkets = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee23() {
+  this.numActiveMarkets = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee23() {
     return regenerator_default.a.wrap(function _callee23$(_context23) {
       while (1) {
         switch (_context23.prev = _context23.next) {
           case 0:
             _context23.next = 2;
-            return _this.contract.numMaturedMarkets();
+            return _this.contract.numActiveMarkets();
 
           case 2:
             return _context23.abrupt("return", _context23.sent);
@@ -197190,16 +197201,16 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
+   * @returns BigNumber
    **/
 
-  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee24() {
+  this.numMaturedMarkets = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee24() {
     return regenerator_default.a.wrap(function _callee24$(_context24) {
       while (1) {
         switch (_context24.prev = _context24.next) {
           case 0:
             _context24.next = 2;
-            return _this.contract.owner();
+            return _this.contract.numMaturedMarkets();
 
           case 2:
             return _context24.abrupt("return", _context24.sent);
@@ -197213,16 +197224,16 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
+   * @returns String<EthAddress>
    **/
 
-  this.paused = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee25() {
+  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee25() {
     return regenerator_default.a.wrap(function _callee25$(_context25) {
       while (1) {
         switch (_context25.prev = _context25.next) {
           case 0:
             _context25.next = 2;
-            return _this.contract.paused();
+            return _this.contract.owner();
 
           case 2:
             return _context25.abrupt("return", _context25.sent);
@@ -197235,6 +197246,29 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
     }, _callee25);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns boolean
+   **/
+
+  this.paused = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee26() {
+    return regenerator_default.a.wrap(function _callee26$(_context26) {
+      while (1) {
+        switch (_context26.prev = _context26.next) {
+          case 0:
+            _context26.next = 2;
+            return _this.contract.paused();
+
+          case 2:
+            return _context26.abrupt("return", _context26.sent);
+
+          case 3:
+          case "end":
+            return _context26.stop();
+        }
+      }
+    }, _callee26);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param active {boolean}
    * @param marketsToReceive {address[]}
@@ -197243,47 +197277,14 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
   this.receiveMarkets = /*#__PURE__*/function () {
-    var _ref26 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee26(active, marketsToReceive, txParams) {
-      return regenerator_default.a.wrap(function _callee26$(_context26) {
-        while (1) {
-          switch (_context26.prev = _context26.next) {
-            case 0:
-              txParams = txParams || {};
-              _context26.next = 3;
-              return _this.contract.receiveMarkets(active, marketsToReceive, txParams);
-
-            case 3:
-              return _context26.abrupt("return", _context26.sent);
-
-            case 4:
-            case "end":
-              return _context26.stop();
-          }
-        }
-      }, _callee26);
-    }));
-
-    return function (_x25, _x26, _x27) {
-      return _ref26.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param market {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.resolveMarket = /*#__PURE__*/function () {
-    var _ref27 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee27(market, txParams) {
+    var _ref27 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee27(active, marketsToReceive, txParams) {
       return regenerator_default.a.wrap(function _callee27$(_context27) {
         while (1) {
           switch (_context27.prev = _context27.next) {
             case 0:
               txParams = txParams || {};
               _context27.next = 3;
-              return _this.contract.resolveMarket(market, txParams);
+              return _this.contract.receiveMarkets(active, marketsToReceive, txParams);
 
             case 3:
               return _context27.abrupt("return", _context27.sent);
@@ -197296,8 +197297,41 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee27);
     }));
 
-    return function (_x28, _x29) {
+    return function (_x28, _x29, _x30) {
       return _ref27.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param market {String<EthAddress>}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.resolveMarket = /*#__PURE__*/function () {
+    var _ref28 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee28(market, txParams) {
+      return regenerator_default.a.wrap(function _callee28$(_context28) {
+        while (1) {
+          switch (_context28.prev = _context28.next) {
+            case 0:
+              txParams = txParams || {};
+              _context28.next = 3;
+              return _this.contract.resolveMarket(market, txParams);
+
+            case 3:
+              return _context28.abrupt("return", _context28.sent);
+
+            case 4:
+            case "end":
+              return _context28.stop();
+          }
+        }
+      }, _callee28);
+    }));
+
+    return function (_x31, _x32) {
+      return _ref28.apply(this, arguments);
     };
   }();
   /**
@@ -197306,23 +197340,23 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
 
-  this.resolver = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee28() {
-    return regenerator_default.a.wrap(function _callee28$(_context28) {
+  this.resolver = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee29() {
+    return regenerator_default.a.wrap(function _callee29$(_context29) {
       while (1) {
-        switch (_context28.prev = _context28.next) {
+        switch (_context29.prev = _context29.next) {
           case 0:
-            _context28.next = 2;
+            _context29.next = 2;
             return _this.contract.resolver();
 
           case 2:
-            return _context28.abrupt("return", _context28.sent);
+            return _context29.abrupt("return", _context29.sent);
 
           case 3:
           case "end":
-            return _context28.stop();
+            return _context29.stop();
         }
       }
-    }, _callee28);
+    }, _callee29);
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
@@ -197331,27 +197365,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
   this.resolverAddressesRequired = /*#__PURE__*/function () {
-    var _ref29 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee29(uint256_1) {
-      return regenerator_default.a.wrap(function _callee29$(_context29) {
+    var _ref30 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee30(uint256_1) {
+      return regenerator_default.a.wrap(function _callee30$(_context30) {
         while (1) {
-          switch (_context29.prev = _context29.next) {
+          switch (_context30.prev = _context30.next) {
             case 0:
-              _context29.next = 2;
+              _context30.next = 2;
               return _this.contract.resolverAddressesRequired(uint256_1);
 
             case 2:
-              return _context29.abrupt("return", _context29.sent);
+              return _context30.abrupt("return", _context30.sent);
 
             case 3:
             case "end":
-              return _context29.stop();
+              return _context30.stop();
           }
         }
-      }, _callee29);
+      }, _callee30);
     }));
 
-    return function (_x30) {
-      return _ref29.apply(this, arguments);
+    return function (_x33) {
+      return _ref30.apply(this, arguments);
     };
   }();
   /**
@@ -197362,28 +197396,28 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
 
 
   this.selfDestruct = /*#__PURE__*/function () {
-    var _ref30 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee30(txParams) {
-      return regenerator_default.a.wrap(function _callee30$(_context30) {
+    var _ref31 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee31(txParams) {
+      return regenerator_default.a.wrap(function _callee31$(_context31) {
         while (1) {
-          switch (_context30.prev = _context30.next) {
+          switch (_context31.prev = _context31.next) {
             case 0:
               txParams = txParams || {};
-              _context30.next = 3;
+              _context31.next = 3;
               return _this.contract.selfDestruct(txParams);
 
             case 3:
-              return _context30.abrupt("return", _context30.sent);
+              return _context31.abrupt("return", _context31.sent);
 
             case 4:
             case "end":
-              return _context30.stop();
+              return _context31.stop();
           }
         }
-      }, _callee30);
+      }, _callee31);
     }));
 
-    return function (_x31) {
-      return _ref30.apply(this, arguments);
+    return function (_x34) {
+      return _ref31.apply(this, arguments);
     };
   }();
   /**
@@ -197392,36 +197426,13 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
 
-  this.selfDestructBeneficiary = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee31() {
-    return regenerator_default.a.wrap(function _callee31$(_context31) {
-      while (1) {
-        switch (_context31.prev = _context31.next) {
-          case 0:
-            _context31.next = 2;
-            return _this.contract.selfDestructBeneficiary();
-
-          case 2:
-            return _context31.abrupt("return", _context31.sent);
-
-          case 3:
-          case "end":
-            return _context31.stop();
-        }
-      }
-    }, _callee31);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-  this.selfDestructInitiated = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee32() {
+  this.selfDestructBeneficiary = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee32() {
     return regenerator_default.a.wrap(function _callee32$(_context32) {
       while (1) {
         switch (_context32.prev = _context32.next) {
           case 0:
             _context32.next = 2;
-            return _this.contract.selfDestructInitiated();
+            return _this.contract.selfDestructBeneficiary();
 
           case 2:
             return _context32.abrupt("return", _context32.sent);
@@ -197434,6 +197445,29 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
     }, _callee32);
   }));
   /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns boolean
+   **/
+
+  this.selfDestructInitiated = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee33() {
+    return regenerator_default.a.wrap(function _callee33$(_context33) {
+      while (1) {
+        switch (_context33.prev = _context33.next) {
+          case 0:
+            _context33.next = 2;
+            return _this.contract.selfDestructInitiated();
+
+          case 2:
+            return _context33.abrupt("return", _context33.sent);
+
+          case 3:
+          case "end":
+            return _context33.stop();
+        }
+      }
+    }, _callee33);
+  }));
+  /**
    * Transaction (consumes gas, requires signer)
    * @param _creatorCapitalRequirement {BigNumber}
    * @param txParams {TxParams}
@@ -197441,47 +197475,14 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
   this.setCreatorCapitalRequirement = /*#__PURE__*/function () {
-    var _ref33 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee33(_creatorCapitalRequirement, txParams) {
-      return regenerator_default.a.wrap(function _callee33$(_context33) {
-        while (1) {
-          switch (_context33.prev = _context33.next) {
-            case 0:
-              txParams = txParams || {};
-              _context33.next = 3;
-              return _this.contract.setCreatorCapitalRequirement(_creatorCapitalRequirement, txParams);
-
-            case 3:
-              return _context33.abrupt("return", _context33.sent);
-
-            case 4:
-            case "end":
-              return _context33.stop();
-          }
-        }
-      }, _callee33);
-    }));
-
-    return function (_x32, _x33) {
-      return _ref33.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _creatorFee {BigNumber}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.setCreatorFee = /*#__PURE__*/function () {
-    var _ref34 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee34(_creatorFee, txParams) {
+    var _ref34 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee34(_creatorCapitalRequirement, txParams) {
       return regenerator_default.a.wrap(function _callee34$(_context34) {
         while (1) {
           switch (_context34.prev = _context34.next) {
             case 0:
               txParams = txParams || {};
               _context34.next = 3;
-              return _this.contract.setCreatorFee(_creatorFee, txParams);
+              return _this.contract.setCreatorCapitalRequirement(_creatorCapitalRequirement, txParams);
 
             case 3:
               return _context34.abrupt("return", _context34.sent);
@@ -197494,27 +197495,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee34);
     }));
 
-    return function (_x34, _x35) {
+    return function (_x35, _x36) {
       return _ref34.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _creatorSkewLimit {BigNumber}
+   * @param _creatorFee {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setCreatorSkewLimit = /*#__PURE__*/function () {
-    var _ref35 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee35(_creatorSkewLimit, txParams) {
+  this.setCreatorFee = /*#__PURE__*/function () {
+    var _ref35 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee35(_creatorFee, txParams) {
       return regenerator_default.a.wrap(function _callee35$(_context35) {
         while (1) {
           switch (_context35.prev = _context35.next) {
             case 0:
               txParams = txParams || {};
               _context35.next = 3;
-              return _this.contract.setCreatorSkewLimit(_creatorSkewLimit, txParams);
+              return _this.contract.setCreatorFee(_creatorFee, txParams);
 
             case 3:
               return _context35.abrupt("return", _context35.sent);
@@ -197527,27 +197528,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee35);
     }));
 
-    return function (_x36, _x37) {
+    return function (_x37, _x38) {
       return _ref35.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _expiryDuration {BigNumber}
+   * @param _creatorSkewLimit {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setExpiryDuration = /*#__PURE__*/function () {
-    var _ref36 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee36(_expiryDuration, txParams) {
+  this.setCreatorSkewLimit = /*#__PURE__*/function () {
+    var _ref36 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee36(_creatorSkewLimit, txParams) {
       return regenerator_default.a.wrap(function _callee36$(_context36) {
         while (1) {
           switch (_context36.prev = _context36.next) {
             case 0:
               txParams = txParams || {};
               _context36.next = 3;
-              return _this.contract.setExpiryDuration(_expiryDuration, txParams);
+              return _this.contract.setCreatorSkewLimit(_creatorSkewLimit, txParams);
 
             case 3:
               return _context36.abrupt("return", _context36.sent);
@@ -197560,27 +197561,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee36);
     }));
 
-    return function (_x38, _x39) {
+    return function (_x39, _x40) {
       return _ref36.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param enabled {boolean}
+   * @param _expiryDuration {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setMarketCreationEnabled = /*#__PURE__*/function () {
-    var _ref37 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee37(enabled, txParams) {
+  this.setExpiryDuration = /*#__PURE__*/function () {
+    var _ref37 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee37(_expiryDuration, txParams) {
       return regenerator_default.a.wrap(function _callee37$(_context37) {
         while (1) {
           switch (_context37.prev = _context37.next) {
             case 0:
               txParams = txParams || {};
               _context37.next = 3;
-              return _this.contract.setMarketCreationEnabled(enabled, txParams);
+              return _this.contract.setExpiryDuration(_expiryDuration, txParams);
 
             case 3:
               return _context37.abrupt("return", _context37.sent);
@@ -197593,27 +197594,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee37);
     }));
 
-    return function (_x40, _x41) {
+    return function (_x41, _x42) {
       return _ref37.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _maxOraclePriceAge {BigNumber}
+   * @param enabled {boolean}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setMaxOraclePriceAge = /*#__PURE__*/function () {
-    var _ref38 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee38(_maxOraclePriceAge, txParams) {
+  this.setMarketCreationEnabled = /*#__PURE__*/function () {
+    var _ref38 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee38(enabled, txParams) {
       return regenerator_default.a.wrap(function _callee38$(_context38) {
         while (1) {
           switch (_context38.prev = _context38.next) {
             case 0:
               txParams = txParams || {};
               _context38.next = 3;
-              return _this.contract.setMaxOraclePriceAge(_maxOraclePriceAge, txParams);
+              return _this.contract.setMarketCreationEnabled(enabled, txParams);
 
             case 3:
               return _context38.abrupt("return", _context38.sent);
@@ -197626,27 +197627,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee38);
     }));
 
-    return function (_x42, _x43) {
+    return function (_x43, _x44) {
       return _ref38.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _maxTimeToMaturity {BigNumber}
+   * @param _maxOraclePriceAge {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setMaxTimeToMaturity = /*#__PURE__*/function () {
-    var _ref39 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee39(_maxTimeToMaturity, txParams) {
+  this.setMaxOraclePriceAge = /*#__PURE__*/function () {
+    var _ref39 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee39(_maxOraclePriceAge, txParams) {
       return regenerator_default.a.wrap(function _callee39$(_context39) {
         while (1) {
           switch (_context39.prev = _context39.next) {
             case 0:
               txParams = txParams || {};
               _context39.next = 3;
-              return _this.contract.setMaxTimeToMaturity(_maxTimeToMaturity, txParams);
+              return _this.contract.setMaxOraclePriceAge(_maxOraclePriceAge, txParams);
 
             case 3:
               return _context39.abrupt("return", _context39.sent);
@@ -197659,27 +197660,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee39);
     }));
 
-    return function (_x44, _x45) {
+    return function (_x45, _x46) {
       return _ref39.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param manager {String<EthAddress>}
+   * @param _maxTimeToMaturity {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setMigratingManager = /*#__PURE__*/function () {
-    var _ref40 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee40(manager, txParams) {
+  this.setMaxTimeToMaturity = /*#__PURE__*/function () {
+    var _ref40 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee40(_maxTimeToMaturity, txParams) {
       return regenerator_default.a.wrap(function _callee40$(_context40) {
         while (1) {
           switch (_context40.prev = _context40.next) {
             case 0:
               txParams = txParams || {};
               _context40.next = 3;
-              return _this.contract.setMigratingManager(manager, txParams);
+              return _this.contract.setMaxTimeToMaturity(_maxTimeToMaturity, txParams);
 
             case 3:
               return _context40.abrupt("return", _context40.sent);
@@ -197692,27 +197693,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee40);
     }));
 
-    return function (_x46, _x47) {
+    return function (_x47, _x48) {
       return _ref40.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _paused {boolean}
+   * @param manager {String<EthAddress>}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setPaused = /*#__PURE__*/function () {
-    var _ref41 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee41(_paused, txParams) {
+  this.setMigratingManager = /*#__PURE__*/function () {
+    var _ref41 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee41(manager, txParams) {
       return regenerator_default.a.wrap(function _callee41$(_context41) {
         while (1) {
           switch (_context41.prev = _context41.next) {
             case 0:
               txParams = txParams || {};
               _context41.next = 3;
-              return _this.contract.setPaused(_paused, txParams);
+              return _this.contract.setMigratingManager(manager, txParams);
 
             case 3:
               return _context41.abrupt("return", _context41.sent);
@@ -197725,27 +197726,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee41);
     }));
 
-    return function (_x48, _x49) {
+    return function (_x49, _x50) {
       return _ref41.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _poolFee {BigNumber}
+   * @param _paused {boolean}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setPoolFee = /*#__PURE__*/function () {
-    var _ref42 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee42(_poolFee, txParams) {
+  this.setPaused = /*#__PURE__*/function () {
+    var _ref42 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee42(_paused, txParams) {
       return regenerator_default.a.wrap(function _callee42$(_context42) {
         while (1) {
           switch (_context42.prev = _context42.next) {
             case 0:
               txParams = txParams || {};
               _context42.next = 3;
-              return _this.contract.setPoolFee(_poolFee, txParams);
+              return _this.contract.setPaused(_paused, txParams);
 
             case 3:
               return _context42.abrupt("return", _context42.sent);
@@ -197758,27 +197759,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee42);
     }));
 
-    return function (_x50, _x51) {
+    return function (_x51, _x52) {
       return _ref42.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _refundFee {BigNumber}
+   * @param _poolFee {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setRefundFee = /*#__PURE__*/function () {
-    var _ref43 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee43(_refundFee, txParams) {
+  this.setPoolFee = /*#__PURE__*/function () {
+    var _ref43 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee43(_poolFee, txParams) {
       return regenerator_default.a.wrap(function _callee43$(_context43) {
         while (1) {
           switch (_context43.prev = _context43.next) {
             case 0:
               txParams = txParams || {};
               _context43.next = 3;
-              return _this.contract.setRefundFee(_refundFee, txParams);
+              return _this.contract.setPoolFee(_poolFee, txParams);
 
             case 3:
               return _context43.abrupt("return", _context43.sent);
@@ -197791,27 +197792,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee43);
     }));
 
-    return function (_x52, _x53) {
+    return function (_x53, _x54) {
       return _ref43.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _resolver {String<EthAddress>}
+   * @param _refundFee {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setResolverAndSyncCache = /*#__PURE__*/function () {
-    var _ref44 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee44(_resolver, txParams) {
+  this.setRefundFee = /*#__PURE__*/function () {
+    var _ref44 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee44(_refundFee, txParams) {
       return regenerator_default.a.wrap(function _callee44$(_context44) {
         while (1) {
           switch (_context44.prev = _context44.next) {
             case 0:
               txParams = txParams || {};
               _context44.next = 3;
-              return _this.contract.setResolverAndSyncCache(_resolver, txParams);
+              return _this.contract.setRefundFee(_refundFee, txParams);
 
             case 3:
               return _context44.abrupt("return", _context44.sent);
@@ -197824,28 +197825,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee44);
     }));
 
-    return function (_x54, _x55) {
+    return function (_x55, _x56) {
       return _ref44.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
    * @param _resolver {String<EthAddress>}
-   * @param marketsToSync {address[]}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setResolverAndSyncCacheOnMarkets = /*#__PURE__*/function () {
-    var _ref45 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee45(_resolver, marketsToSync, txParams) {
+  this.setResolverAndSyncCache = /*#__PURE__*/function () {
+    var _ref45 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee45(_resolver, txParams) {
       return regenerator_default.a.wrap(function _callee45$(_context45) {
         while (1) {
           switch (_context45.prev = _context45.next) {
             case 0:
               txParams = txParams || {};
               _context45.next = 3;
-              return _this.contract.setResolverAndSyncCacheOnMarkets(_resolver, marketsToSync, txParams);
+              return _this.contract.setResolverAndSyncCache(_resolver, txParams);
 
             case 3:
               return _context45.abrupt("return", _context45.sent);
@@ -197858,27 +197858,28 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee45);
     }));
 
-    return function (_x56, _x57, _x58) {
+    return function (_x57, _x58) {
       return _ref45.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
-   * @param _beneficiary {String<EthAddress>}
+   * @param _resolver {String<EthAddress>}
+   * @param marketsToSync {address[]}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.setSelfDestructBeneficiary = /*#__PURE__*/function () {
-    var _ref46 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee46(_beneficiary, txParams) {
+  this.setResolverAndSyncCacheOnMarkets = /*#__PURE__*/function () {
+    var _ref46 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee46(_resolver, marketsToSync, txParams) {
       return regenerator_default.a.wrap(function _callee46$(_context46) {
         while (1) {
           switch (_context46.prev = _context46.next) {
             case 0:
               txParams = txParams || {};
               _context46.next = 3;
-              return _this.contract.setSelfDestructBeneficiary(_beneficiary, txParams);
+              return _this.contract.setResolverAndSyncCacheOnMarkets(_resolver, marketsToSync, txParams);
 
             case 3:
               return _context46.abrupt("return", _context46.sent);
@@ -197891,26 +197892,27 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee46);
     }));
 
-    return function (_x59, _x60) {
+    return function (_x59, _x60, _x61) {
       return _ref46.apply(this, arguments);
     };
   }();
   /**
    * Transaction (consumes gas, requires signer)
+   * @param _beneficiary {String<EthAddress>}
    * @param txParams {TxParams}
   
    **/
 
 
-  this.terminateSelfDestruct = /*#__PURE__*/function () {
-    var _ref47 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee47(txParams) {
+  this.setSelfDestructBeneficiary = /*#__PURE__*/function () {
+    var _ref47 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee47(_beneficiary, txParams) {
       return regenerator_default.a.wrap(function _callee47$(_context47) {
         while (1) {
           switch (_context47.prev = _context47.next) {
             case 0:
               txParams = txParams || {};
               _context47.next = 3;
-              return _this.contract.terminateSelfDestruct(txParams);
+              return _this.contract.setSelfDestructBeneficiary(_beneficiary, txParams);
 
             case 3:
               return _context47.abrupt("return", _context47.sent);
@@ -197923,8 +197925,40 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
       }, _callee47);
     }));
 
-    return function (_x61) {
+    return function (_x62, _x63) {
       return _ref47.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.terminateSelfDestruct = /*#__PURE__*/function () {
+    var _ref48 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee48(txParams) {
+      return regenerator_default.a.wrap(function _callee48$(_context48) {
+        while (1) {
+          switch (_context48.prev = _context48.next) {
+            case 0:
+              txParams = txParams || {};
+              _context48.next = 3;
+              return _this.contract.terminateSelfDestruct(txParams);
+
+            case 3:
+              return _context48.abrupt("return", _context48.sent);
+
+            case 4:
+            case "end":
+              return _context48.stop();
+          }
+        }
+      }, _callee48);
+    }));
+
+    return function (_x64) {
+      return _ref48.apply(this, arguments);
     };
   }();
   /**
@@ -197933,23 +197967,23 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
    **/
 
 
-  this.totalDeposited = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee48() {
-    return regenerator_default.a.wrap(function _callee48$(_context48) {
+  this.totalDeposited = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee49() {
+    return regenerator_default.a.wrap(function _callee49$(_context49) {
       while (1) {
-        switch (_context48.prev = _context48.next) {
+        switch (_context49.prev = _context49.next) {
           case 0:
-            _context48.next = 2;
+            _context49.next = 2;
             return _this.contract.totalDeposited();
 
           case 2:
-            return _context48.abrupt("return", _context48.sent);
+            return _context49.abrupt("return", _context49.sent);
 
           case 3:
           case "end":
-            return _context48.stop();
+            return _context49.stop();
         }
       }
-    }, _callee48);
+    }, _callee49);
   }));
 }
 
