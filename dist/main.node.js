@@ -23396,6 +23396,12 @@ var MAINNET_ADDRESSES = {
   ReadProxyAddressResolver: '0x4E3b31eB0E5CB73641EE1E65E7dCEFe520bA3ef2',
   Liquidations: '0x9f9C7BA80442767e7BeF5E8121cEc53cF8182827',
   EternalStorageLiquidations: '0x0F7c200C4d3b5570C777764884Ce6DE67F31D3Ba',
+  StakingRewardsSNXBalancer: '0xFBaEdde70732540cE2B11A8AC58Eb2dC0D69dE10',
+  StakingRewardsiETH: '0xC746bc860781DC90BBFCD381d6A058Dc16357F8d',
+  StakingRewardssBTCCurve: '0x13C1542A468319688B89E323fe9A3Be3A90EBb27',
+  StakingRewardssUSDCurve: '0xDCB6A51eA3CA5d3Fd898Fd6564757c7aAeC3ca92',
+  StakingRewardssXAUUniswapV2: '0x8302FE9F0C509a996573D3Cc5B0D5D51e4FDD5eC',
+  StakingRewardssETHUniswapV1: '0x48D7f315feDcaD332F68aafa017c7C158BC54760',
   BinaryOptionMarketFactory: '0x72c091691b5cD86fAcD048972157985f74Ea1F07',
   BinaryOptionMarketManager: '0x8071bA88e58a19176EF007995FB5D9E1Faa73F92'
 };
@@ -38186,23 +38192,31 @@ var KOVAN_SYNTHS = [{
   index: [{
     symbol: 'BNB',
     name: 'Binance Coin',
-    units: 17.88
+    units: 12.98
+  }, {
+    symbol: 'CRO',
+    name: 'Crypto com',
+    units: 1344.11
   }, {
     symbol: 'LEO',
     name: 'UNUS SED LEO',
-    units: 153.85
+    units: 95.02
   }, {
     symbol: 'HT',
     name: 'Huobi Token',
-    units: 20.51
+    units: 23.76
+  }, {
+    symbol: 'FTT',
+    name: 'FTX',
+    units: 9.43
   }, {
     symbol: 'OKB',
     name: 'OKB',
-    units: 32.52
+    units: 25.41
   }, {
     symbol: 'KCS',
     name: 'KuCoin Shares',
-    units: 59.82
+    units: 8.66
   }],
   sign: '',
   desc: 'Centralised Exchange Index',
@@ -38212,41 +38226,53 @@ var KOVAN_SYNTHS = [{
   asset: 'DEFI',
   category: 'index',
   index: [{
-    symbol: 'LINK',
-    name: 'Chainlink',
-    units: 92.583
+    symbol: 'COMP',
+    name: 'Compound',
+    units: 4.01
   }, {
     symbol: 'MKR',
     name: 'Maker',
-    units: 0.432
+    units: 0.8
   }, {
     symbol: 'ZRX',
     name: '0x',
-    units: 502.718
+    units: 708.02
+  }, {
+    symbol: 'REP',
+    name: 'Augur',
+    units: 9.45
+  }, {
+    symbol: 'LEND',
+    name: 'Aave',
+    units: 666.51
+  }, {
+    symbol: 'UMA',
+    name: 'UMA',
+    units: 28.87
   }, {
     symbol: 'SNX',
     name: 'Synthetix',
-    units: 107.686
+    units: 81.63
   }, {
     symbol: 'REN',
     name: 'Ren Protocol',
-    units: 1222.393
+    units: 814.38
   }, {
     symbol: 'LRC',
     name: 'Loopring',
-    units: 2164.709
+    units: 913.1
   }, {
     symbol: 'KNC',
     name: 'Kyber Network',
-    units: 357.085
+    units: 213.76
   }, {
     symbol: 'BNT',
     name: 'Bancor',
-    units: 119.197
+    units: 62.87
   }, {
-    symbol: 'MLN',
-    name: 'Melon Protocol',
-    units: 6.495
+    symbol: 'BAL',
+    name: 'Balancer',
+    units: 7.06
   }],
   sign: '',
   desc: 'DeFi Index',
@@ -38426,23 +38452,31 @@ var KOVAN_SYNTHS = [{
   index: [{
     symbol: 'BNB',
     name: 'Binance Coin',
-    units: 17.88
+    units: 12.98
+  }, {
+    symbol: 'CRO',
+    name: 'Crypto com',
+    units: 1344.11
   }, {
     symbol: 'LEO',
     name: 'UNUS SED LEO',
-    units: 153.85
+    units: 95.02
   }, {
     symbol: 'HT',
     name: 'Huobi Token',
-    units: 20.51
+    units: 23.76
+  }, {
+    symbol: 'FTT',
+    name: 'FTX',
+    units: 9.43
   }, {
     symbol: 'OKB',
     name: 'OKB',
-    units: 32.52
+    units: 25.41
   }, {
     symbol: 'KCS',
     name: 'KuCoin Shares',
-    units: 59.82
+    units: 8.66
   }],
   sign: '',
   desc: 'Inverse Centralised Exchange Index',
@@ -38457,41 +38491,53 @@ var KOVAN_SYNTHS = [{
   asset: 'DEFI',
   category: 'index',
   index: [{
-    symbol: 'LINK',
-    name: 'Chainlink',
-    units: 92.583
+    symbol: 'COMP',
+    name: 'Compound',
+    units: 4.01
   }, {
     symbol: 'MKR',
     name: 'Maker',
-    units: 0.432
+    units: 0.8
   }, {
     symbol: 'ZRX',
     name: '0x',
-    units: 502.718
+    units: 708.02
+  }, {
+    symbol: 'REP',
+    name: 'Augur',
+    units: 9.45
+  }, {
+    symbol: 'LEND',
+    name: 'Aave',
+    units: 666.51
+  }, {
+    symbol: 'UMA',
+    name: 'UMA',
+    units: 28.87
   }, {
     symbol: 'SNX',
     name: 'Synthetix',
-    units: 107.686
+    units: 81.63
   }, {
     symbol: 'REN',
     name: 'Ren Protocol',
-    units: 1222.393
+    units: 814.38
   }, {
     symbol: 'LRC',
     name: 'Loopring',
-    units: 2164.709
+    units: 913.1
   }, {
     symbol: 'KNC',
     name: 'Kyber Network',
-    units: 357.085
+    units: 213.76
   }, {
     symbol: 'BNT',
     name: 'Bancor',
-    units: 119.197
+    units: 62.87
   }, {
-    symbol: 'MLN',
-    name: 'Melon Protocol',
-    units: 6.495
+    symbol: 'BAL',
+    name: 'Balancer',
+    units: 7.06
   }],
   sign: '',
   desc: 'Inverse DeFi Index',
