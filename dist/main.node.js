@@ -23344,10 +23344,10 @@ var MAINNET_ADDRESSES = {
   SynthiDEFI: '0x489d4D4c4bC781EAab3A36C44d66762Ceb6e1e2D',
   Math: '0x385e1Eb2FF28F4A637DA2C9971F8CAF5F5b1E77c',
   AddressResolver: '0x61166014E3f04E40C953fe4EAb9D9E40863C83AE',
-  Exchanger: '0xfaDAFb3ece40Eac206404B8dF5aF841F16f60E62',
+  Exchanger: '0x439502C922ADA61FE49329248B7A8ecb31C0b329',
   ExchangeState: '0x545973f28950f50fc6c7F52AAb4Ad214A27C0564',
   Issuer: '0xb7D018F57b82D1523f15a270d6b942836204310b',
-  EtherCollateral: '0x0F3d8ad599Be443A54c7934B433A87464Ed0DFdC',
+  EtherCollateral: '0x7133afF303539b0A4F60Ab9bd9656598BF49E272',
   IssuanceEternalStorage: '0x631E93A0fb06B5eC6d52c0A2D89a3f9672d6Ba64',
   SystemStatus: '0x4534E92eefecc63C6105F53893D355C14aA129cf',
   DelegateApprovalsEternalStorage: '0x8F586F063ffbb89b186C8e604FC6614766f9C9d1',
@@ -29932,6 +29932,103 @@ var KOVAN_ADDRESSES = {
 }, {
   anonymous: false,
   inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'bytes32',
+    name: 'src',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'bytes32',
+    name: 'dest',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'amountReceived',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'exchangeFeeRate',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'roundIdForSrc',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'roundIdForDest',
+    type: 'uint256'
+  }],
+  name: 'ExchangeEntryAppended',
+  type: 'event',
+  signature: '0x62e40d554c7abcdd31074960d8347a2225daeb04d93bc748f049ba2ce9462398'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'from',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'bytes32',
+    name: 'src',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'bytes32',
+    name: 'dest',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'reclaim',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'rebate',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'srcRoundIdAtPeriodEnd',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'destRoundIdAtPeriodEnd',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'exchangeTimestamp',
+    type: 'uint256'
+  }],
+  name: 'ExchangeEntrySettled',
+  type: 'event',
+  signature: '0x8e3ad1f68bec55de3b6fa12ae2674a2a683a17c918a4cbf5157ac5d9ddc6e940'
+}, {
+  anonymous: false,
+  inputs: [{
     indexed: false,
     internalType: 'address',
     name: 'oldOwner',
@@ -29956,6 +30053,41 @@ var KOVAN_ADDRESSES = {
   name: 'OwnerNominated',
   type: 'event',
   signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'uint256',
+    name: 'threshold',
+    type: 'uint256'
+  }],
+  name: 'PriceDeviationThresholdUpdated',
+  type: 'event',
+  signature: '0x6e65c7d32a9129ebc4e4e6d755e2a9668753c046f4b128ac8aeb4f3e5446a1e5'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'uint256',
+    name: 'waitingPeriodSecs',
+    type: 'uint256'
+  }],
+  name: 'WaitingPeriodSecsUpdated',
+  type: 'event',
+  signature: '0xc32c92cac11e29883e0fb2d9e38230cc510e3bda48abc270b780de60bb8465f8'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'CIRCUIT_BREAKER_SUSPENSION_REASON',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x3fa70f45'
 }, {
   constant: true,
   inputs: [],
@@ -30181,6 +30313,40 @@ var KOVAN_ADDRESSES = {
 }, {
   constant: true,
   inputs: [{
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'isSynthRateInvalid',
+  outputs: [{
+    internalType: 'bool',
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x57af302c'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'bytes32',
+    name: '',
+    type: 'bytes32'
+  }],
+  name: 'lastExchangeRate',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x7dd1a57a'
+}, {
+  constant: true,
+  inputs: [{
     internalType: 'address',
     name: 'account',
     type: 'address'
@@ -30241,6 +30407,19 @@ var KOVAN_ADDRESSES = {
 }, {
   constant: true,
   inputs: [],
+  name: 'priceDeviationThresholdFactor',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x372a395a'
+}, {
+  constant: true,
+  inputs: [],
   name: 'resolver',
   outputs: [{
     internalType: 'contract AddressResolver',
@@ -30268,6 +30447,19 @@ var KOVAN_ADDRESSES = {
   stateMutability: 'view',
   type: 'function',
   signature: '0xc6c9d828'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'uint256',
+    name: '_priceDeviationThresholdFactor',
+    type: 'uint256'
+  }],
+  name: 'setPriceDeviationThresholdFactor',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1e6e2190'
 }, {
   constant: false,
   inputs: [{
@@ -30353,6 +30545,19 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0x19d5c665'
 }, {
+  constant: false,
+  inputs: [{
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'suspendSynthWithInvalidRate',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x0b9e31c9'
+}, {
   constant: true,
   inputs: [],
   name: 'waitingPeriodSecs',
@@ -30368,233 +30573,210 @@ var KOVAN_ADDRESSES = {
 }]);
 // CONCATENATED MODULE: ./lib/abis/mainnet/EtherCollateral.js
 /* harmony default export */ var EtherCollateral = ([{
-  constant: true,
-  inputs: [],
-  name: 'resolver',
-  outputs: [{
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x04f3bcec'
-}, {
-  constant: true,
   inputs: [{
-    name: '',
-    type: 'address'
-  }],
-  name: 'accountOpenLoanCounter',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x089f7fb4'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'accountLoanLimit',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x1474b279'
-}, {
-  constant: false,
-  inputs: [{
+    internalType: 'address',
     name: '_owner',
     type: 'address'
-  }],
-  name: 'nominateNewOwner',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1627540c'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_paused',
-    type: 'bool'
-  }],
-  name: 'setPaused',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x16c38b3c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'totalLoansCreated',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x23aa7f0f'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_account',
-    type: 'address'
   }, {
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'calculateMintingFee',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x27cff2e5'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_account',
-    type: 'address'
-  }],
-  name: 'openLoanIDsByAccount',
-  outputs: [{
-    name: '',
-    type: 'uint256[]'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x2f2bf15b'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'issueFeeRate',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x361e2086'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'totalOpenLoanCount',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x4189bb49'
-}, {
-  constant: false,
-  inputs: [{
+    internalType: 'address',
     name: '_resolver',
     type: 'address'
   }],
-  name: 'setResolver',
-  outputs: [],
   payable: false,
   stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x4e543b26'
+  type: 'constructor',
+  signature: 'constructor'
 }, {
-  constant: false,
+  anonymous: false,
   inputs: [{
-    name: '_issueLimit',
+    indexed: false,
+    internalType: 'uint256',
+    name: 'loanLimit',
     type: 'uint256'
   }],
-  name: 'setIssueLimit',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x4f069f66'
+  name: 'AccountLoanLimitUpdated',
+  type: 'event',
+  signature: '0x59822dc2d999f6f0618e8b0db5cfc8496084574c769b09609d9b5f4394a310b6'
 }, {
-  constant: false,
+  anonymous: false,
   inputs: [{
-    name: '_minLoanSize',
+    indexed: false,
+    internalType: 'uint256',
+    name: 'ratio',
     type: 'uint256'
   }],
-  name: 'setMinLoanSize',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x50e3b2e7'
+  name: 'CollateralizationRatioUpdated',
+  type: 'event',
+  signature: '0xfb0ebe8c7316e6a251494c38876d13d9a3a029273fce7964c12aa2ce07869530'
 }, {
-  constant: true,
-  inputs: [],
-  name: 'nominatedOwner',
-  outputs: [{
-    name: '',
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'uint256',
+    name: 'interestRate',
+    type: 'uint256'
+  }],
+  name: 'InterestRateUpdated',
+  type: 'event',
+  signature: '0xa90e14be5aa57b910aa6dc16c31ff1b5cda380ae25a793b0d3f74df6131a7d74'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'uint256',
+    name: 'issueFeeRate',
+    type: 'uint256'
+  }],
+  name: 'IssueFeeRateUpdated',
+  type: 'event',
+  signature: '0xe7bd72551c54d568cd97b00dc52d2787b5c5d4f0070d3582c1e8ba25141f799c'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'uint256',
+    name: 'issueLimit',
+    type: 'uint256'
+  }],
+  name: 'IssueLimitUpdated',
+  type: 'event',
+  signature: '0xbb72ce8874020b3b98429d653df927cac6618ac1932384b1446bf04bf9a1b7e5'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'account',
     type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x53a47bb7'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'paused',
-  outputs: [{
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x5c975abb'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_loanLimit',
-    type: 'uint256'
-  }],
-  name: 'setAccountLoanLimit',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x5d1a2229'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_interestRate',
-    type: 'uint256'
-  }],
-  name: 'setInterestRate',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x5f84f302'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'openLoan',
-  outputs: [{
+  }, {
+    indexed: false,
+    internalType: 'uint256',
     name: 'loanID',
     type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'feesPaid',
+    type: 'uint256'
   }],
-  payable: true,
-  stateMutability: 'payable',
+  name: 'LoanClosed',
+  type: 'event',
+  signature: '0x3cc9f5d298758bad94536f27fa6a3033c2793e0a387a2d78e72550a3b8dacf1e'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'loanID',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'LoanCreated',
+  type: 'event',
+  signature: '0x58d170de3a12438e22d81380f353b2fcac86f0a708a1374deaa5c6322a95992f'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'loanID',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'address',
+    name: 'liquidator',
+    type: 'address'
+  }],
+  name: 'LoanLiquidated',
+  type: 'event',
+  signature: '0xde21b2a43b0a2c2109c049fb1e4bb8653fd67d0ffd74fdcb662db381f1eeab38'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'bool',
+    name: 'loanLiquidationOpen',
+    type: 'bool'
+  }],
+  name: 'LoanLiquidationOpenUpdated',
+  type: 'event',
+  signature: '0xaa52cf15c1fbb778214c66f64726e141551158858d1c06ca0392c6c5869c8567'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'uint256',
+    name: 'minLoanSize',
+    type: 'uint256'
+  }],
+  name: 'MinLoanSizeUpdated',
+  type: 'event',
+  signature: '0x8640e538c9503bd8d11554fc26280efe867c12195c0eee0aeede5f4a8d528839'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'address',
+    name: 'oldOwner',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'address',
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerChanged',
+  type: 'event',
+  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'address',
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerNominated',
+  type: 'event',
+  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'bool',
+    name: 'isPaused',
+    type: 'bool'
+  }],
+  name: 'PauseChanged',
+  type: 'event',
+  signature: '0x8fb6c181ee25a520cf3dd6565006ef91229fcfe5a989566c2a3b8c115570cec5'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'MAX_ADDRESSES_FROM_RESOLVER',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
   type: 'function',
-  signature: '0x6b231938'
+  signature: '0xe3235c91'
 }, {
   constant: false,
   inputs: [],
@@ -30607,245 +30789,67 @@ var KOVAN_ADDRESSES = {
 }, {
   constant: true,
   inputs: [],
-  name: 'interestRate',
+  name: 'accountLoanLimit',
   outputs: [{
+    internalType: 'uint256',
     name: '',
     type: 'uint256'
   }],
   payable: false,
   stateMutability: 'view',
   type: 'function',
-  signature: '0x7c3a00fd'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'getContractInfo',
-  outputs: [{
-    name: '_collateralizationRatio',
-    type: 'uint256'
-  }, {
-    name: '_issuanceRatio',
-    type: 'uint256'
-  }, {
-    name: '_interestRate',
-    type: 'uint256'
-  }, {
-    name: '_interestPerSecond',
-    type: 'uint256'
-  }, {
-    name: '_issueFeeRate',
-    type: 'uint256'
-  }, {
-    name: '_issueLimit',
-    type: 'uint256'
-  }, {
-    name: '_minLoanSize',
-    type: 'uint256'
-  }, {
-    name: '_totalIssuedSynths',
-    type: 'uint256'
-  }, {
-    name: '_totalLoansCreated',
-    type: 'uint256'
-  }, {
-    name: '_totalOpenLoanCount',
-    type: 'uint256'
-  }, {
-    name: '_ethBalance',
-    type: 'uint256'
-  }, {
-    name: '_liquidationDeadline',
-    type: 'uint256'
-  }, {
-    name: '_loanLiquidationOpen',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x7cc1f867'
+  signature: '0x1474b279'
 }, {
   constant: true,
   inputs: [{
-    name: '_account',
-    type: 'address'
-  }, {
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'currentInterestOnLoan',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x89c937de'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_account',
-    type: 'address'
-  }, {
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'loanLifeSpan',
-  outputs: [{
-    name: 'loanLifeSpan',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8c463869'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'owner',
-  outputs: [{
+    internalType: 'address',
     name: '',
     type: 'address'
   }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8da5cb5b'
-}, {
-  constant: true,
-  inputs: [{
-    name: 'collateralAmount',
-    type: 'uint256'
-  }],
-  name: 'loanAmountFromCollateral',
+  name: 'accountOpenLoanCounter',
   outputs: [{
+    internalType: 'uint256',
     name: '',
     type: 'uint256'
   }],
   payable: false,
   stateMutability: 'view',
   type: 'function',
-  signature: '0x8fdc8f3b'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'lastPauseTime',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x91b4ded9'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'liquidationDeadline',
-  outputs: [{
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x9f7d5688'
+  signature: '0x089f7fb4'
 }, {
   constant: true,
   inputs: [{
-    name: '_account',
-    type: 'address'
-  }, {
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'getLoan',
-  outputs: [{
-    name: 'account',
-    type: 'address'
-  }, {
-    name: 'collateralAmount',
-    type: 'uint256'
-  }, {
-    name: 'loanAmount',
-    type: 'uint256'
-  }, {
-    name: 'timeCreated',
-    type: 'uint256'
-  }, {
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    name: 'timeClosed',
-    type: 'uint256'
-  }, {
-    name: 'interest',
-    type: 'uint256'
-  }, {
-    name: 'totalFees',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa1c51586'
-}, {
-  constant: true,
-  inputs: [{
-    name: '_loanAmount',
-    type: 'uint256'
-  }, {
-    name: '_seconds',
-    type: 'uint256'
-  }],
-  name: 'accruedInterestOnLoan',
-  outputs: [{
-    name: 'interestAmount',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa2e17342'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_issueFeeRate',
-    type: 'uint256'
-  }],
-  name: 'setIssueFeeRate',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xa76cdfa5'
-}, {
-  constant: true,
-  inputs: [{
+    internalType: 'address',
     name: '',
     type: 'address'
   }, {
+    internalType: 'uint256',
     name: '',
     type: 'uint256'
   }],
   name: 'accountsSynthLoans',
   outputs: [{
+    internalType: 'address',
     name: 'account',
     type: 'address'
   }, {
+    internalType: 'uint256',
     name: 'collateralAmount',
     type: 'uint256'
   }, {
+    internalType: 'uint256',
     name: 'loanAmount',
     type: 'uint256'
   }, {
+    internalType: 'uint256',
     name: 'timeCreated',
     type: 'uint256'
   }, {
+    internalType: 'uint256',
     name: 'loanID',
     type: 'uint256'
   }, {
+    internalType: 'uint256',
     name: 'timeClosed',
     type: 'uint256'
   }],
@@ -30855,43 +30859,50 @@ var KOVAN_ADDRESSES = {
   signature: '0xaa754a2a'
 }, {
   constant: true,
-  inputs: [],
-  name: 'issuanceRatio',
+  inputs: [{
+    internalType: 'uint256',
+    name: '_loanAmount',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_seconds',
+    type: 'uint256'
+  }],
+  name: 'accruedInterestOnLoan',
   outputs: [{
-    name: '',
+    internalType: 'uint256',
+    name: 'interestAmount',
     type: 'uint256'
   }],
   payable: false,
   stateMutability: 'view',
   type: 'function',
-  signature: '0xb410a034'
-}, {
-  constant: false,
-  inputs: [{
-    name: '_loanLiquidationOpen',
-    type: 'bool'
-  }],
-  name: 'setLoanLiquidationOpen',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xbb8c6d6c'
+  signature: '0xa2e17342'
 }, {
   constant: true,
-  inputs: [],
-  name: 'minLoanSize',
+  inputs: [{
+    internalType: 'address',
+    name: '_account',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: '_loanID',
+    type: 'uint256'
+  }],
+  name: 'calculateMintingFee',
   outputs: [{
+    internalType: 'uint256',
     name: '',
     type: 'uint256'
   }],
   payable: false,
   stateMutability: 'view',
   type: 'function',
-  signature: '0xcf09b4ae'
+  signature: '0x27cff2e5'
 }, {
   constant: false,
   inputs: [{
+    internalType: 'uint256',
     name: 'loanID',
     type: 'uint256'
   }],
@@ -30903,9 +30914,27 @@ var KOVAN_ADDRESSES = {
   signature: '0xd05951a0'
 }, {
   constant: true,
+  inputs: [{
+    internalType: 'uint256',
+    name: 'loanAmount',
+    type: 'uint256'
+  }],
+  name: 'collateralAmountForLoan',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xf53dfb84'
+}, {
+  constant: true,
   inputs: [],
   name: 'collateralizationRatio',
   outputs: [{
+    internalType: 'uint256',
     name: '',
     type: 'uint256'
   }],
@@ -30914,11 +30943,252 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0xdcaf9c44'
 }, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: '_account',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: '_loanID',
+    type: 'uint256'
+  }],
+  name: 'currentInterestOnLoan',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x89c937de'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'getContractInfo',
+  outputs: [{
+    internalType: 'uint256',
+    name: '_collateralizationRatio',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_issuanceRatio',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_interestRate',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_interestPerSecond',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_issueFeeRate',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_issueLimit',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_minLoanSize',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_totalIssuedSynths',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_totalLoansCreated',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_totalOpenLoanCount',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_ethBalance',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: '_liquidationDeadline',
+    type: 'uint256'
+  }, {
+    internalType: 'bool',
+    name: '_loanLiquidationOpen',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x7cc1f867'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: '_account',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: '_loanID',
+    type: 'uint256'
+  }],
+  name: 'getLoan',
+  outputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: 'collateralAmount',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: 'loanAmount',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: 'timeCreated',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: 'loanID',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: 'timeClosed',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: 'interest',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: 'totalFees',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa1c51586'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'getResolverAddressesRequired',
+  outputs: [{
+    internalType: 'bytes32[24]',
+    name: 'addressesRequired',
+    type: 'bytes32[24]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xab49848c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'interestPerSecond',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xe40108ed'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'interestRate',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x7c3a00fd'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'contract AddressResolver',
+    name: '_resolver',
+    type: 'address'
+  }],
+  name: 'isResolverCached',
+  outputs: [{
+    internalType: 'bool',
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x631e1444'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'issuanceRatio',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xb410a034'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'issueFeeRate',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x361e2086'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'issueLimit',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xeea8f5da'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'lastPauseTime',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x91b4ded9'
+}, {
   constant: false,
   inputs: [{
+    internalType: 'address',
     name: '_loanCreatorsAddress',
     type: 'address'
   }, {
+    internalType: 'uint256',
     name: '_loanID',
     type: 'uint256'
   }],
@@ -30931,8 +31201,60 @@ var KOVAN_ADDRESSES = {
 }, {
   constant: true,
   inputs: [],
+  name: 'liquidationDeadline',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x9f7d5688'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'uint256',
+    name: 'collateralAmount',
+    type: 'uint256'
+  }],
+  name: 'loanAmountFromCollateral',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8fdc8f3b'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: '_account',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: '_loanID',
+    type: 'uint256'
+  }],
+  name: 'loanLifeSpan',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'loanLifeSpanResult',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8c463869'
+}, {
+  constant: true,
+  inputs: [],
   name: 'loanLiquidationOpen',
   outputs: [{
+    internalType: 'bool',
     name: '',
     type: 'bool'
   }],
@@ -30943,18 +31265,145 @@ var KOVAN_ADDRESSES = {
 }, {
   constant: true,
   inputs: [],
-  name: 'interestPerSecond',
+  name: 'minLoanSize',
   outputs: [{
+    internalType: 'uint256',
     name: '',
     type: 'uint256'
   }],
   payable: false,
   stateMutability: 'view',
   type: 'function',
-  signature: '0xe40108ed'
+  signature: '0xcf09b4ae'
 }, {
   constant: false,
   inputs: [{
+    internalType: 'address',
+    name: '_owner',
+    type: 'address'
+  }],
+  name: 'nominateNewOwner',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1627540c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'nominatedOwner',
+  outputs: [{
+    internalType: 'address',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x53a47bb7'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'openLoan',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'loanID',
+    type: 'uint256'
+  }],
+  payable: true,
+  stateMutability: 'payable',
+  type: 'function',
+  signature: '0x6b231938'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: '_account',
+    type: 'address'
+  }],
+  name: 'openLoanIDsByAccount',
+  outputs: [{
+    internalType: 'uint256[]',
+    name: '',
+    type: 'uint256[]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x2f2bf15b'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'owner',
+  outputs: [{
+    internalType: 'address',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8da5cb5b'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'paused',
+  outputs: [{
+    internalType: 'bool',
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x5c975abb'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'resolver',
+  outputs: [{
+    internalType: 'contract AddressResolver',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x04f3bcec'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'resolverAddressesRequired',
+  outputs: [{
+    internalType: 'bytes32',
+    name: '',
+    type: 'bytes32'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xc6c9d828'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'uint256',
+    name: '_loanLimit',
+    type: 'uint256'
+  }],
+  name: 'setAccountLoanLimit',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x5d1a2229'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'uint256',
     name: 'ratio',
     type: 'uint256'
   }],
@@ -30965,10 +31414,102 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0xe5829d20'
 }, {
+  constant: false,
+  inputs: [{
+    internalType: 'uint256',
+    name: '_interestRate',
+    type: 'uint256'
+  }],
+  name: 'setInterestRate',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x5f84f302'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'uint256',
+    name: '_issueFeeRate',
+    type: 'uint256'
+  }],
+  name: 'setIssueFeeRate',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xa76cdfa5'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'uint256',
+    name: '_issueLimit',
+    type: 'uint256'
+  }],
+  name: 'setIssueLimit',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x4f069f66'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'bool',
+    name: '_loanLiquidationOpen',
+    type: 'bool'
+  }],
+  name: 'setLoanLiquidationOpen',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xbb8c6d6c'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'uint256',
+    name: '_minLoanSize',
+    type: 'uint256'
+  }],
+  name: 'setMinLoanSize',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x50e3b2e7'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'bool',
+    name: '_paused',
+    type: 'bool'
+  }],
+  name: 'setPaused',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x16c38b3c'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'contract AddressResolver',
+    name: '_resolver',
+    type: 'address'
+  }],
+  name: 'setResolverAndSyncCache',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x3be99e6f'
+}, {
   constant: true,
   inputs: [],
   name: 'totalIssuedSynths',
   outputs: [{
+    internalType: 'uint256',
     name: '',
     type: 'uint256'
   }],
@@ -30979,199 +31520,29 @@ var KOVAN_ADDRESSES = {
 }, {
   constant: true,
   inputs: [],
-  name: 'issueLimit',
+  name: 'totalLoansCreated',
   outputs: [{
+    internalType: 'uint256',
     name: '',
     type: 'uint256'
   }],
   payable: false,
   stateMutability: 'view',
   type: 'function',
-  signature: '0xeea8f5da'
+  signature: '0x23aa7f0f'
 }, {
   constant: true,
-  inputs: [{
-    name: 'loanAmount',
-    type: 'uint256'
-  }],
-  name: 'collateralAmountForLoan',
+  inputs: [],
+  name: 'totalOpenLoanCount',
   outputs: [{
+    internalType: 'uint256',
     name: '',
     type: 'uint256'
   }],
   payable: false,
   stateMutability: 'view',
   type: 'function',
-  signature: '0xf53dfb84'
-}, {
-  inputs: [{
-    name: '_owner',
-    type: 'address'
-  }, {
-    name: '_resolver',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'constructor'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'ratio',
-    type: 'uint256'
-  }],
-  name: 'CollateralizationRatioUpdated',
-  type: 'event',
-  signature: '0xfb0ebe8c7316e6a251494c38876d13d9a3a029273fce7964c12aa2ce07869530'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'interestRate',
-    type: 'uint256'
-  }],
-  name: 'InterestRateUpdated',
-  type: 'event',
-  signature: '0xa90e14be5aa57b910aa6dc16c31ff1b5cda380ae25a793b0d3f74df6131a7d74'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'issueFeeRate',
-    type: 'uint256'
-  }],
-  name: 'IssueFeeRateUpdated',
-  type: 'event',
-  signature: '0xe7bd72551c54d568cd97b00dc52d2787b5c5d4f0070d3582c1e8ba25141f799c'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'issueLimit',
-    type: 'uint256'
-  }],
-  name: 'IssueLimitUpdated',
-  type: 'event',
-  signature: '0xbb72ce8874020b3b98429d653df927cac6618ac1932384b1446bf04bf9a1b7e5'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'minLoanSize',
-    type: 'uint256'
-  }],
-  name: 'MinLoanSizeUpdated',
-  type: 'event',
-  signature: '0x8640e538c9503bd8d11554fc26280efe867c12195c0eee0aeede5f4a8d528839'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'loanLimit',
-    type: 'uint256'
-  }],
-  name: 'AccountLoanLimitUpdated',
-  type: 'event',
-  signature: '0x59822dc2d999f6f0618e8b0db5cfc8496084574c769b09609d9b5f4394a310b6'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'loanLiquidationOpen',
-    type: 'bool'
-  }],
-  name: 'LoanLiquidationOpenUpdated',
-  type: 'event',
-  signature: '0xaa52cf15c1fbb778214c66f64726e141551158858d1c06ca0392c6c5869c8567'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'amount',
-    type: 'uint256'
-  }],
-  name: 'LoanCreated',
-  type: 'event',
-  signature: '0x58d170de3a12438e22d81380f353b2fcac86f0a708a1374deaa5c6322a95992f'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'feesPaid',
-    type: 'uint256'
-  }],
-  name: 'LoanClosed',
-  type: 'event',
-  signature: '0x3cc9f5d298758bad94536f27fa6a3033c2793e0a387a2d78e72550a3b8dacf1e'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    name: 'liquidator',
-    type: 'address'
-  }],
-  name: 'LoanLiquidated',
-  type: 'event',
-  signature: '0xde21b2a43b0a2c2109c049fb1e4bb8653fd67d0ffd74fdcb662db381f1eeab38'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'PauseChanged',
-  type: 'event',
-  signature: '0x8fb6c181ee25a520cf3dd6565006ef91229fcfe5a989566c2a3b8c115570cec5'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerNominated',
-  type: 'event',
-  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    name: 'oldOwner',
-    type: 'address'
-  }, {
-    indexed: false,
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerChanged',
-  type: 'event',
-  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
+  signature: '0x4189bb49'
 }]);
 // CONCATENATED MODULE: ./lib/abis/mainnet/Issuer.js
 /* harmony default export */ var Issuer = ([{
@@ -34851,1635 +35222,11 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var ropsten_RewardEscrow = (RewardEscrow);
 // CONCATENATED MODULE: ./lib/abis/ropsten/Exchanger.js
-/* harmony default export */ var ropsten_Exchanger = ([{
-  inputs: [{
-    internalType: 'address',
-    name: '_owner',
-    type: 'address'
-  }, {
-    internalType: 'address',
-    name: '_resolver',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'constructor',
-  signature: 'constructor'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    internalType: 'address',
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    internalType: 'bytes32',
-    name: 'src',
-    type: 'bytes32'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'amount',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'bytes32',
-    name: 'dest',
-    type: 'bytes32'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'amountReceived',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'exchangeFeeRate',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'roundIdForSrc',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'roundIdForDest',
-    type: 'uint256'
-  }],
-  name: 'ExchangeEntryAppended',
-  type: 'event',
-  signature: '0x62e40d554c7abcdd31074960d8347a2225daeb04d93bc748f049ba2ce9462398'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    internalType: 'address',
-    name: 'from',
-    type: 'address'
-  }, {
-    indexed: false,
-    internalType: 'bytes32',
-    name: 'src',
-    type: 'bytes32'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'amount',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'bytes32',
-    name: 'dest',
-    type: 'bytes32'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'reclaim',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'rebate',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'srcRoundIdAtPeriodEnd',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'destRoundIdAtPeriodEnd',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'exchangeTimestamp',
-    type: 'uint256'
-  }],
-  name: 'ExchangeEntrySettled',
-  type: 'event',
-  signature: '0x8e3ad1f68bec55de3b6fa12ae2674a2a683a17c918a4cbf5157ac5d9ddc6e940'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'address',
-    name: 'oldOwner',
-    type: 'address'
-  }, {
-    indexed: false,
-    internalType: 'address',
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerChanged',
-  type: 'event',
-  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'address',
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerNominated',
-  type: 'event',
-  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'uint256',
-    name: 'threshold',
-    type: 'uint256'
-  }],
-  name: 'PriceDeviationThresholdUpdated',
-  type: 'event',
-  signature: '0x6e65c7d32a9129ebc4e4e6d755e2a9668753c046f4b128ac8aeb4f3e5446a1e5'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'uint256',
-    name: 'waitingPeriodSecs',
-    type: 'uint256'
-  }],
-  name: 'WaitingPeriodSecsUpdated',
-  type: 'event',
-  signature: '0xc32c92cac11e29883e0fb2d9e38230cc510e3bda48abc270b780de60bb8465f8'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'CIRCUIT_BREAKER_SUSPENSION_REASON',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x3fa70f45'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'MAX_ADDRESSES_FROM_RESOLVER',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe3235c91'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'acceptOwnership',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x79ba5097'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: 'from',
-    type: 'address'
-  }, {
-    internalType: 'bytes32',
-    name: 'currencyKey',
-    type: 'bytes32'
-  }, {
-    internalType: 'uint256',
-    name: 'amount',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'refunded',
-    type: 'uint256'
-  }],
-  name: 'calculateAmountAfterSettlement',
-  outputs: [{
-    internalType: 'uint256',
-    name: 'amountAfterSettlement',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x4c268fc8'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'address',
-    name: 'from',
-    type: 'address'
-  }, {
-    internalType: 'bytes32',
-    name: 'sourceCurrencyKey',
-    type: 'bytes32'
-  }, {
-    internalType: 'uint256',
-    name: 'sourceAmount',
-    type: 'uint256'
-  }, {
-    internalType: 'bytes32',
-    name: 'destinationCurrencyKey',
-    type: 'bytes32'
-  }, {
-    internalType: 'address',
-    name: 'destinationAddress',
-    type: 'address'
-  }],
-  name: 'exchange',
-  outputs: [{
-    internalType: 'uint256',
-    name: 'amountReceived',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x0a1e187d'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'address',
-    name: 'exchangeForAddress',
-    type: 'address'
-  }, {
-    internalType: 'address',
-    name: 'from',
-    type: 'address'
-  }, {
-    internalType: 'bytes32',
-    name: 'sourceCurrencyKey',
-    type: 'bytes32'
-  }, {
-    internalType: 'uint256',
-    name: 'sourceAmount',
-    type: 'uint256'
-  }, {
-    internalType: 'bytes32',
-    name: 'destinationCurrencyKey',
-    type: 'bytes32'
-  }],
-  name: 'exchangeOnBehalf',
-  outputs: [{
-    internalType: 'uint256',
-    name: 'amountReceived',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x6a1c4758'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'bytes32',
-    name: 'sourceCurrencyKey',
-    type: 'bytes32'
-  }, {
-    internalType: 'bytes32',
-    name: 'destinationCurrencyKey',
-    type: 'bytes32'
-  }],
-  name: 'feeRateForExchange',
-  outputs: [{
-    internalType: 'uint256',
-    name: 'exchangeFeeRate',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x1a5c6095'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'uint256',
-    name: 'sourceAmount',
-    type: 'uint256'
-  }, {
-    internalType: 'bytes32',
-    name: 'sourceCurrencyKey',
-    type: 'bytes32'
-  }, {
-    internalType: 'bytes32',
-    name: 'destinationCurrencyKey',
-    type: 'bytes32'
-  }],
-  name: 'getAmountsForExchange',
-  outputs: [{
-    internalType: 'uint256',
-    name: 'amountReceived',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'fee',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'exchangeFeeRate',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xf450aa34'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'getResolverAddressesRequired',
-  outputs: [{
-    internalType: 'bytes32[24]',
-    name: 'addressesRequired',
-    type: 'bytes32[24]'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xab49848c'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: 'account',
-    type: 'address'
-  }, {
-    internalType: 'bytes32',
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'hasWaitingPeriodOrSettlementOwing',
-  outputs: [{
-    internalType: 'bool',
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xd6f32e06'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'contract AddressResolver',
-    name: '_resolver',
-    type: 'address'
-  }],
-  name: 'isResolverCached',
-  outputs: [{
-    internalType: 'bool',
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x631e1444'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'bytes32',
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'isSynthRateInvalid',
-  outputs: [{
-    internalType: 'bool',
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x57af302c'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'bytes32',
-    name: '',
-    type: 'bytes32'
-  }],
-  name: 'lastExchangeRate',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x7dd1a57a'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: 'account',
-    type: 'address'
-  }, {
-    internalType: 'bytes32',
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'maxSecsLeftInWaitingPeriod',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x059c29ec'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'address',
-    name: '_owner',
-    type: 'address'
-  }],
-  name: 'nominateNewOwner',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1627540c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'nominatedOwner',
-  outputs: [{
-    internalType: 'address',
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x53a47bb7'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'owner',
-  outputs: [{
-    internalType: 'address',
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8da5cb5b'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'priceDeviationThresholdFactor',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x372a395a'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'resolver',
-  outputs: [{
-    internalType: 'contract AddressResolver',
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x04f3bcec'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  name: 'resolverAddressesRequired',
-  outputs: [{
-    internalType: 'bytes32',
-    name: '',
-    type: 'bytes32'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xc6c9d828'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'uint256',
-    name: '_priceDeviationThresholdFactor',
-    type: 'uint256'
-  }],
-  name: 'setPriceDeviationThresholdFactor',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1e6e2190'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'contract AddressResolver',
-    name: '_resolver',
-    type: 'address'
-  }],
-  name: 'setResolverAndSyncCache',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x3be99e6f'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'uint256',
-    name: '_waitingPeriodSecs',
-    type: 'uint256'
-  }],
-  name: 'setWaitingPeriodSecs',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x635a3872'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'address',
-    name: 'from',
-    type: 'address'
-  }, {
-    internalType: 'bytes32',
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'settle',
-  outputs: [{
-    internalType: 'uint256',
-    name: 'reclaimed',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'refunded',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'numEntriesSettled',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1b16802c'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: 'account',
-    type: 'address'
-  }, {
-    internalType: 'bytes32',
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'settlementOwing',
-  outputs: [{
-    internalType: 'uint256',
-    name: 'reclaimAmount',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'rebateAmount',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'numEntries',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x19d5c665'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'bytes32',
-    name: 'currencyKey',
-    type: 'bytes32'
-  }],
-  name: 'suspendSynthWithInvalidRate',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x0b9e31c9'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'waitingPeriodSecs',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x89257117'
-}]);
+
+/* harmony default export */ var ropsten_Exchanger = (Exchanger);
 // CONCATENATED MODULE: ./lib/abis/ropsten/EtherCollateral.js
-/* harmony default export */ var ropsten_EtherCollateral = ([{
-  inputs: [{
-    internalType: 'address',
-    name: '_owner',
-    type: 'address'
-  }, {
-    internalType: 'address',
-    name: '_resolver',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'constructor',
-  signature: 'constructor'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'uint256',
-    name: 'loanLimit',
-    type: 'uint256'
-  }],
-  name: 'AccountLoanLimitUpdated',
-  type: 'event',
-  signature: '0x59822dc2d999f6f0618e8b0db5cfc8496084574c769b09609d9b5f4394a310b6'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'uint256',
-    name: 'ratio',
-    type: 'uint256'
-  }],
-  name: 'CollateralizationRatioUpdated',
-  type: 'event',
-  signature: '0xfb0ebe8c7316e6a251494c38876d13d9a3a029273fce7964c12aa2ce07869530'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'uint256',
-    name: 'interestRate',
-    type: 'uint256'
-  }],
-  name: 'InterestRateUpdated',
-  type: 'event',
-  signature: '0xa90e14be5aa57b910aa6dc16c31ff1b5cda380ae25a793b0d3f74df6131a7d74'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'uint256',
-    name: 'issueFeeRate',
-    type: 'uint256'
-  }],
-  name: 'IssueFeeRateUpdated',
-  type: 'event',
-  signature: '0xe7bd72551c54d568cd97b00dc52d2787b5c5d4f0070d3582c1e8ba25141f799c'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'uint256',
-    name: 'issueLimit',
-    type: 'uint256'
-  }],
-  name: 'IssueLimitUpdated',
-  type: 'event',
-  signature: '0xbb72ce8874020b3b98429d653df927cac6618ac1932384b1446bf04bf9a1b7e5'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    internalType: 'address',
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'feesPaid',
-    type: 'uint256'
-  }],
-  name: 'LoanClosed',
-  type: 'event',
-  signature: '0x3cc9f5d298758bad94536f27fa6a3033c2793e0a387a2d78e72550a3b8dacf1e'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    internalType: 'address',
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'amount',
-    type: 'uint256'
-  }],
-  name: 'LoanCreated',
-  type: 'event',
-  signature: '0x58d170de3a12438e22d81380f353b2fcac86f0a708a1374deaa5c6322a95992f'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: true,
-    internalType: 'address',
-    name: 'account',
-    type: 'address'
-  }, {
-    indexed: false,
-    internalType: 'uint256',
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    indexed: false,
-    internalType: 'address',
-    name: 'liquidator',
-    type: 'address'
-  }],
-  name: 'LoanLiquidated',
-  type: 'event',
-  signature: '0xde21b2a43b0a2c2109c049fb1e4bb8653fd67d0ffd74fdcb662db381f1eeab38'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'bool',
-    name: 'loanLiquidationOpen',
-    type: 'bool'
-  }],
-  name: 'LoanLiquidationOpenUpdated',
-  type: 'event',
-  signature: '0xaa52cf15c1fbb778214c66f64726e141551158858d1c06ca0392c6c5869c8567'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'uint256',
-    name: 'minLoanSize',
-    type: 'uint256'
-  }],
-  name: 'MinLoanSizeUpdated',
-  type: 'event',
-  signature: '0x8640e538c9503bd8d11554fc26280efe867c12195c0eee0aeede5f4a8d528839'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'address',
-    name: 'oldOwner',
-    type: 'address'
-  }, {
-    indexed: false,
-    internalType: 'address',
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerChanged',
-  type: 'event',
-  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'address',
-    name: 'newOwner',
-    type: 'address'
-  }],
-  name: 'OwnerNominated',
-  type: 'event',
-  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
-}, {
-  anonymous: false,
-  inputs: [{
-    indexed: false,
-    internalType: 'bool',
-    name: 'isPaused',
-    type: 'bool'
-  }],
-  name: 'PauseChanged',
-  type: 'event',
-  signature: '0x8fb6c181ee25a520cf3dd6565006ef91229fcfe5a989566c2a3b8c115570cec5'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'MAX_ADDRESSES_FROM_RESOLVER',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe3235c91'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'acceptOwnership',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x79ba5097'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'accountLoanLimit',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x1474b279'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: '',
-    type: 'address'
-  }],
-  name: 'accountOpenLoanCounter',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x089f7fb4'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: '',
-    type: 'address'
-  }, {
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  name: 'accountsSynthLoans',
-  outputs: [{
-    internalType: 'address',
-    name: 'account',
-    type: 'address'
-  }, {
-    internalType: 'uint256',
-    name: 'collateralAmount',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'loanAmount',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'timeCreated',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'timeClosed',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xaa754a2a'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'uint256',
-    name: '_loanAmount',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_seconds',
-    type: 'uint256'
-  }],
-  name: 'accruedInterestOnLoan',
-  outputs: [{
-    internalType: 'uint256',
-    name: 'interestAmount',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa2e17342'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: '_account',
-    type: 'address'
-  }, {
-    internalType: 'uint256',
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'calculateMintingFee',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x27cff2e5'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'uint256',
-    name: 'loanID',
-    type: 'uint256'
-  }],
-  name: 'closeLoan',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xd05951a0'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'uint256',
-    name: 'loanAmount',
-    type: 'uint256'
-  }],
-  name: 'collateralAmountForLoan',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xf53dfb84'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'collateralizationRatio',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xdcaf9c44'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: '_account',
-    type: 'address'
-  }, {
-    internalType: 'uint256',
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'currentInterestOnLoan',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x89c937de'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'getContractInfo',
-  outputs: [{
-    internalType: 'uint256',
-    name: '_collateralizationRatio',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_issuanceRatio',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_interestRate',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_interestPerSecond',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_issueFeeRate',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_issueLimit',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_minLoanSize',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_totalIssuedSynths',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_totalLoansCreated',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_totalOpenLoanCount',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_ethBalance',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: '_liquidationDeadline',
-    type: 'uint256'
-  }, {
-    internalType: 'bool',
-    name: '_loanLiquidationOpen',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x7cc1f867'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: '_account',
-    type: 'address'
-  }, {
-    internalType: 'uint256',
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'getLoan',
-  outputs: [{
-    internalType: 'address',
-    name: 'account',
-    type: 'address'
-  }, {
-    internalType: 'uint256',
-    name: 'collateralAmount',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'loanAmount',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'timeCreated',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'loanID',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'timeClosed',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'interest',
-    type: 'uint256'
-  }, {
-    internalType: 'uint256',
-    name: 'totalFees',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xa1c51586'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'getResolverAddressesRequired',
-  outputs: [{
-    internalType: 'bytes32[24]',
-    name: 'addressesRequired',
-    type: 'bytes32[24]'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xab49848c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'interestPerSecond',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe40108ed'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'interestRate',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x7c3a00fd'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'contract AddressResolver',
-    name: '_resolver',
-    type: 'address'
-  }],
-  name: 'isResolverCached',
-  outputs: [{
-    internalType: 'bool',
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x631e1444'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'issuanceRatio',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xb410a034'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'issueFeeRate',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x361e2086'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'issueLimit',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xeea8f5da'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'lastPauseTime',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x91b4ded9'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'address',
-    name: '_loanCreatorsAddress',
-    type: 'address'
-  }, {
-    internalType: 'uint256',
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'liquidateUnclosedLoan',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xe220a811'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'liquidationDeadline',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x9f7d5688'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'uint256',
-    name: 'collateralAmount',
-    type: 'uint256'
-  }],
-  name: 'loanAmountFromCollateral',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8fdc8f3b'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: '_account',
-    type: 'address'
-  }, {
-    internalType: 'uint256',
-    name: '_loanID',
-    type: 'uint256'
-  }],
-  name: 'loanLifeSpan',
-  outputs: [{
-    internalType: 'uint256',
-    name: 'loanLifeSpanResult',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8c463869'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'loanLiquidationOpen',
-  outputs: [{
-    internalType: 'bool',
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xe3c1e58c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'minLoanSize',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xcf09b4ae'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'address',
-    name: '_owner',
-    type: 'address'
-  }],
-  name: 'nominateNewOwner',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x1627540c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'nominatedOwner',
-  outputs: [{
-    internalType: 'address',
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x53a47bb7'
-}, {
-  constant: false,
-  inputs: [],
-  name: 'openLoan',
-  outputs: [{
-    internalType: 'uint256',
-    name: 'loanID',
-    type: 'uint256'
-  }],
-  payable: true,
-  stateMutability: 'payable',
-  type: 'function',
-  signature: '0x6b231938'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'address',
-    name: '_account',
-    type: 'address'
-  }],
-  name: 'openLoanIDsByAccount',
-  outputs: [{
-    internalType: 'uint256[]',
-    name: '',
-    type: 'uint256[]'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x2f2bf15b'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'owner',
-  outputs: [{
-    internalType: 'address',
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x8da5cb5b'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'paused',
-  outputs: [{
-    internalType: 'bool',
-    name: '',
-    type: 'bool'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x5c975abb'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'resolver',
-  outputs: [{
-    internalType: 'contract AddressResolver',
-    name: '',
-    type: 'address'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x04f3bcec'
-}, {
-  constant: true,
-  inputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  name: 'resolverAddressesRequired',
-  outputs: [{
-    internalType: 'bytes32',
-    name: '',
-    type: 'bytes32'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xc6c9d828'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'uint256',
-    name: '_loanLimit',
-    type: 'uint256'
-  }],
-  name: 'setAccountLoanLimit',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x5d1a2229'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'uint256',
-    name: 'ratio',
-    type: 'uint256'
-  }],
-  name: 'setCollateralizationRatio',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xe5829d20'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'uint256',
-    name: '_interestRate',
-    type: 'uint256'
-  }],
-  name: 'setInterestRate',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x5f84f302'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'uint256',
-    name: '_issueFeeRate',
-    type: 'uint256'
-  }],
-  name: 'setIssueFeeRate',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xa76cdfa5'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'uint256',
-    name: '_issueLimit',
-    type: 'uint256'
-  }],
-  name: 'setIssueLimit',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x4f069f66'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'bool',
-    name: '_loanLiquidationOpen',
-    type: 'bool'
-  }],
-  name: 'setLoanLiquidationOpen',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0xbb8c6d6c'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'uint256',
-    name: '_minLoanSize',
-    type: 'uint256'
-  }],
-  name: 'setMinLoanSize',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x50e3b2e7'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'bool',
-    name: '_paused',
-    type: 'bool'
-  }],
-  name: 'setPaused',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x16c38b3c'
-}, {
-  constant: false,
-  inputs: [{
-    internalType: 'contract AddressResolver',
-    name: '_resolver',
-    type: 'address'
-  }],
-  name: 'setResolverAndSyncCache',
-  outputs: [],
-  payable: false,
-  stateMutability: 'nonpayable',
-  type: 'function',
-  signature: '0x3be99e6f'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'totalIssuedSynths',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0xee5f3f5c'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'totalLoansCreated',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x23aa7f0f'
-}, {
-  constant: true,
-  inputs: [],
-  name: 'totalOpenLoanCount',
-  outputs: [{
-    internalType: 'uint256',
-    name: '',
-    type: 'uint256'
-  }],
-  payable: false,
-  stateMutability: 'view',
-  type: 'function',
-  signature: '0x4189bb49'
-}]);
+
+/* harmony default export */ var ropsten_EtherCollateral = (EtherCollateral);
 // CONCATENATED MODULE: ./lib/abis/ropsten/Issuer.js
 
 /* harmony default export */ var ropsten_Issuer = (Issuer);
@@ -36564,10 +35311,10 @@ var KOVAN_ADDRESSES = {
 /* harmony default export */ var rinkeby_RewardEscrow = (RewardEscrow);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/Exchanger.js
 
-/* harmony default export */ var rinkeby_Exchanger = (ropsten_Exchanger);
+/* harmony default export */ var rinkeby_Exchanger = (Exchanger);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/EtherCollateral.js
 
-/* harmony default export */ var rinkeby_EtherCollateral = (ropsten_EtherCollateral);
+/* harmony default export */ var rinkeby_EtherCollateral = (EtherCollateral);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/Issuer.js
 
 /* harmony default export */ var rinkeby_Issuer = (Issuer);
@@ -36652,10 +35399,10 @@ var KOVAN_ADDRESSES = {
 /* harmony default export */ var kovan_RewardEscrow = (RewardEscrow);
 // CONCATENATED MODULE: ./lib/abis/kovan/Exchanger.js
 
-/* harmony default export */ var kovan_Exchanger = (ropsten_Exchanger);
+/* harmony default export */ var kovan_Exchanger = (Exchanger);
 // CONCATENATED MODULE: ./lib/abis/kovan/EtherCollateral.js
 
-/* harmony default export */ var kovan_EtherCollateral = (ropsten_EtherCollateral);
+/* harmony default export */ var kovan_EtherCollateral = (EtherCollateral);
 // CONCATENATED MODULE: ./lib/abis/kovan/Issuer.js
 
 /* harmony default export */ var kovan_Issuer = (Issuer);
@@ -36889,23 +35636,38 @@ var MAINNET_SYNTHS = [{
   index: [{
     symbol: 'BNB',
     name: 'Binance Coin',
-    units: 17.88
+    units: 12.88,
+    weight: 29.15
+  }, {
+    symbol: 'CRO',
+    name: 'Crypto com',
+    units: 1303.31,
+    weight: 24.3
   }, {
     symbol: 'LEO',
     name: 'UNUS SED LEO',
-    units: 153.85
+    units: 94.54,
+    weight: 13.42
   }, {
     symbol: 'HT',
     name: 'Huobi Token',
-    units: 20.51
+    units: 23.06,
+    weight: 11.73
+  }, {
+    symbol: 'FTT',
+    name: 'FTX',
+    units: 9.36,
+    weight: 3.56
   }, {
     symbol: 'OKB',
     name: 'OKB',
-    units: 32.52
+    units: 25.72,
+    weight: 16.97
   }, {
     symbol: 'KCS',
     name: 'KuCoin Shares',
-    units: 59.82
+    units: 9.18,
+    weight: 0.87
   }],
   sign: '',
   desc: 'Centralised Exchange Index',
@@ -36915,41 +35677,65 @@ var MAINNET_SYNTHS = [{
   asset: 'DEFI',
   category: 'index',
   index: [{
-    symbol: 'LINK',
-    name: 'Chainlink',
-    units: 92.583
+    symbol: 'COMP',
+    name: 'Compound',
+    units: 4.14,
+    weight: 20.5
   }, {
     symbol: 'MKR',
     name: 'Maker',
-    units: 0.432
+    units: 0.74,
+    weight: 15
   }, {
     symbol: 'ZRX',
     name: '0x',
-    units: 502.718
+    units: 668.16,
+    weight: 9.7
+  }, {
+    symbol: 'REP',
+    name: 'Augur',
+    units: 9.52,
+    weight: 7.2
+  }, {
+    symbol: 'LEND',
+    name: 'Aave',
+    units: 581.76,
+    weight: 6.7
+  }, {
+    symbol: 'UMA',
+    name: 'UMA',
+    units: 28.54,
+    weight: 4.2
   }, {
     symbol: 'SNX',
     name: 'Synthetix',
-    units: 107.686
+    units: 82.84,
+    weight: 10.2
   }, {
     symbol: 'REN',
     name: 'Ren Protocol',
-    units: 1222.393
+    units: 822.92,
+    weight: 5
   }, {
     symbol: 'LRC',
     name: 'Loopring',
-    units: 2164.709
+    units: 948.31,
+    weight: 3.8
   }, {
     symbol: 'KNC',
     name: 'Kyber Network',
-    units: 357.085
+    units: 224.53,
+    weight: 11.8
   }, {
     symbol: 'BNT',
     name: 'Bancor',
-    units: 119.197
+    units: 61.2,
+    weight: 3.4
   }, {
-    symbol: 'MLN',
-    name: 'Melon Protocol',
-    units: 6.495
+    symbol: 'BAL',
+    name: 'Balancer',
+    units: 7.09,
+    weight: 2.5
   }],
   sign: '',
   desc: 'DeFi Index',
@@ -37129,23 +35915,38 @@ var MAINNET_SYNTHS = [{
   index: [{
     symbol: 'BNB',
     name: 'Binance Coin',
-    units: 17.88
+    units: 12.88,
+    weight: 29.15
+  }, {
+    symbol: 'CRO',
+    name: 'Crypto com',
+    units: 1303.31,
+    weight: 24.3
   }, {
     symbol: 'LEO',
     name: 'UNUS SED LEO',
-    units: 153.85
+    units: 94.54,
+    weight: 13.42
   }, {
     symbol: 'HT',
     name: 'Huobi Token',
-    units: 20.51
+    units: 23.06,
+    weight: 11.73
+  }, {
+    symbol: 'FTT',
+    name: 'FTX',
+    units: 9.36,
+    weight: 3.56
   }, {
     symbol: 'OKB',
     name: 'OKB',
-    units: 32.52
+    units: 25.72,
+    weight: 16.97
   }, {
     symbol: 'KCS',
     name: 'KuCoin Shares',
-    units: 59.82
+    units: 9.18,
+    weight: 0.87
   }],
   sign: '',
   desc: 'Inverse Centralised Exchange Index',
@@ -37160,41 +35961,65 @@ var MAINNET_SYNTHS = [{
   asset: 'DEFI',
   category: 'index',
   index: [{
-    symbol: 'LINK',
-    name: 'Chainlink',
-    units: 92.583
+    symbol: 'COMP',
+    name: 'Compound',
+    units: 4.14,
+    weight: 20.5
   }, {
     symbol: 'MKR',
     name: 'Maker',
-    units: 0.432
+    units: 0.74,
+    weight: 15
   }, {
     symbol: 'ZRX',
     name: '0x',
-    units: 502.718
+    units: 668.16,
+    weight: 9.7
+  }, {
+    symbol: 'REP',
+    name: 'Augur',
+    units: 9.52,
+    weight: 7.2
+  }, {
+    symbol: 'LEND',
+    name: 'Aave',
+    units: 581.76,
+    weight: 6.7
+  }, {
+    symbol: 'UMA',
+    name: 'UMA',
+    units: 28.54,
+    weight: 4.2
   }, {
     symbol: 'SNX',
     name: 'Synthetix',
-    units: 107.686
+    units: 82.84,
+    weight: 10.2
   }, {
     symbol: 'REN',
     name: 'Ren Protocol',
-    units: 1222.393
+    units: 822.92,
+    weight: 5
   }, {
     symbol: 'LRC',
     name: 'Loopring',
-    units: 2164.709
+    units: 948.31,
+    weight: 3.8
   }, {
     symbol: 'KNC',
     name: 'Kyber Network',
-    units: 357.085
+    units: 224.53,
+    weight: 11.8
   }, {
     symbol: 'BNT',
     name: 'Bancor',
-    units: 119.197
+    units: 61.2,
+    weight: 3.4
   }, {
-    symbol: 'MLN',
-    name: 'Melon Protocol',
-    units: 6.495
+    symbol: 'BAL',
+    name: 'Balancer',
+    units: 7.09,
+    weight: 2.5
   }],
   sign: '',
   desc: 'Inverse DeFi Index',
@@ -38303,31 +37128,38 @@ var KOVAN_SYNTHS = [{
   index: [{
     symbol: 'BNB',
     name: 'Binance Coin',
-    units: 12.98
+    units: 12.98,
+    weight: 29.15
   }, {
     symbol: 'CRO',
     name: 'Crypto com',
-    units: 1344.11
+    units: 1344.11,
+    weight: 24.3
   }, {
     symbol: 'LEO',
     name: 'UNUS SED LEO',
-    units: 95.02
+    units: 95.02,
+    weight: 13.42
   }, {
     symbol: 'HT',
     name: 'Huobi Token',
-    units: 23.76
+    units: 23.76,
+    weight: 11.73
   }, {
     symbol: 'FTT',
     name: 'FTX',
-    units: 9.43
+    units: 9.43,
+    weight: 3.56
   }, {
     symbol: 'OKB',
     name: 'OKB',
-    units: 25.41
+    units: 25.41,
+    weight: 16.97
   }, {
     symbol: 'KCS',
     name: 'KuCoin Shares',
-    units: 8.66
+    units: 8.66,
+    weight: 0.87
   }],
   sign: '',
   desc: 'Centralised Exchange Index',
@@ -38339,51 +37171,63 @@ var KOVAN_SYNTHS = [{
   index: [{
     symbol: 'COMP',
     name: 'Compound',
-    units: 4.01
+    units: 4.01,
+    weight: 20.5
   }, {
     symbol: 'MKR',
     name: 'Maker',
-    units: 0.8
+    units: 0.8,
+    weight: 15
   }, {
     symbol: 'ZRX',
     name: '0x',
-    units: 708.02
+    units: 708.02,
+    weight: 9.7
   }, {
     symbol: 'REP',
     name: 'Augur',
-    units: 9.45
+    units: 9.45,
+    weight: 7.2
   }, {
     symbol: 'LEND',
     name: 'Aave',
-    units: 666.51
+    units: 666.51,
+    weight: 6.7
   }, {
     symbol: 'UMA',
     name: 'UMA',
-    units: 28.87
+    units: 28.87,
+    weight: 4.2
   }, {
     symbol: 'SNX',
     name: 'Synthetix',
-    units: 81.63
+    units: 81.63,
+    weight: 10.2
   }, {
     symbol: 'REN',
     name: 'Ren Protocol',
-    units: 814.38
+    units: 814.38,
+    weight: 5
   }, {
     symbol: 'LRC',
     name: 'Loopring',
-    units: 913.1
+    units: 913.1,
+    weight: 3.8
   }, {
     symbol: 'KNC',
     name: 'Kyber Network',
-    units: 213.76
+    units: 213.76,
+    weight: 11.8
   }, {
     symbol: 'BNT',
     name: 'Bancor',
-    units: 62.87
+    units: 62.87,
+    weight: 3.4
   }, {
     symbol: 'BAL',
     name: 'Balancer',
-    units: 7.06
+    units: 7.06,
+    weight: 2.5
   }],
   sign: '',
   desc: 'DeFi Index',
@@ -38563,31 +37407,38 @@ var KOVAN_SYNTHS = [{
   index: [{
     symbol: 'BNB',
     name: 'Binance Coin',
-    units: 12.98
+    units: 12.98,
+    weight: 29.15
   }, {
     symbol: 'CRO',
     name: 'Crypto com',
-    units: 1344.11
+    units: 1344.11,
+    weight: 24.3
   }, {
     symbol: 'LEO',
     name: 'UNUS SED LEO',
-    units: 95.02
+    units: 95.02,
+    weight: 13.42
   }, {
     symbol: 'HT',
     name: 'Huobi Token',
-    units: 23.76
+    units: 23.76,
+    weight: 11.73
   }, {
     symbol: 'FTT',
     name: 'FTX',
-    units: 9.43
+    units: 9.43,
+    weight: 3.56
   }, {
     symbol: 'OKB',
     name: 'OKB',
-    units: 25.41
+    units: 25.41,
+    weight: 16.97
   }, {
     symbol: 'KCS',
     name: 'KuCoin Shares',
-    units: 8.66
+    units: 8.66,
+    weight: 0.87
   }],
   sign: '',
   desc: 'Inverse Centralised Exchange Index',
@@ -38604,51 +37455,63 @@ var KOVAN_SYNTHS = [{
   index: [{
     symbol: 'COMP',
     name: 'Compound',
-    units: 4.01
+    units: 4.01,
+    weight: 20.5
   }, {
     symbol: 'MKR',
     name: 'Maker',
-    units: 0.8
+    units: 0.8,
+    weight: 15
   }, {
     symbol: 'ZRX',
     name: '0x',
-    units: 708.02
+    units: 708.02,
+    weight: 9.7
   }, {
     symbol: 'REP',
     name: 'Augur',
-    units: 9.45
+    units: 9.45,
+    weight: 7.2
   }, {
     symbol: 'LEND',
     name: 'Aave',
-    units: 666.51
+    units: 666.51,
+    weight: 6.7
   }, {
     symbol: 'UMA',
     name: 'UMA',
-    units: 28.87
+    units: 28.87,
+    weight: 4.2
   }, {
     symbol: 'SNX',
     name: 'Synthetix',
-    units: 81.63
+    units: 81.63,
+    weight: 10.2
   }, {
     symbol: 'REN',
     name: 'Ren Protocol',
-    units: 814.38
+    units: 814.38,
+    weight: 5
   }, {
     symbol: 'LRC',
     name: 'Loopring',
-    units: 913.1
+    units: 913.1,
+    weight: 3.8
   }, {
     symbol: 'KNC',
     name: 'Kyber Network',
-    units: 213.76
+    units: 213.76,
+    weight: 11.8
   }, {
     symbol: 'BNT',
     name: 'Bancor',
-    units: 62.87
+    units: 62.87,
+    weight: 3.4
   }, {
     symbol: 'BAL',
     name: 'Balancer',
-    units: 7.06
+    units: 7.06,
+    weight: 2.5
   }],
   sign: '',
   desc: 'Inverse DeFi Index',
@@ -48425,6 +47288,832 @@ function Exchanger_Exchanger(contractSettings) {
    * @returns BigNumber
    **/
 
+  this.CIRCUIT_BREAKER_SUSPENSION_REASON = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee() {
+    return regenerator_default.a.wrap(function _callee$(_context) {
+      while (1) {
+        switch (_context.prev = _context.next) {
+          case 0:
+            _context.next = 2;
+            return _this.contract.CIRCUIT_BREAKER_SUSPENSION_REASON();
+
+          case 2:
+            return _context.abrupt("return", _context.sent);
+
+          case 3:
+          case "end":
+            return _context.stop();
+        }
+      }
+    }, _callee);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.MAX_ADDRESSES_FROM_RESOLVER = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2() {
+    return regenerator_default.a.wrap(function _callee2$(_context2) {
+      while (1) {
+        switch (_context2.prev = _context2.next) {
+          case 0:
+            _context2.next = 2;
+            return _this.contract.MAX_ADDRESSES_FROM_RESOLVER();
+
+          case 2:
+            return _context2.abrupt("return", _context2.sent);
+
+          case 3:
+          case "end":
+            return _context2.stop();
+        }
+      }
+    }, _callee2);
+  }));
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param txParams {TxParams}
+  
+   **/
+
+  this.acceptOwnership = /*#__PURE__*/function () {
+    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(txParams) {
+      return regenerator_default.a.wrap(function _callee3$(_context3) {
+        while (1) {
+          switch (_context3.prev = _context3.next) {
+            case 0:
+              txParams = txParams || {};
+              _context3.next = 3;
+              return _this.contract.acceptOwnership(txParams);
+
+            case 3:
+              return _context3.abrupt("return", _context3.sent);
+
+            case 4:
+            case "end":
+              return _context3.stop();
+          }
+        }
+      }, _callee3);
+    }));
+
+    return function (_x) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param from {String<EthAddress>}
+   * @param currencyKey {bytes32}
+   * @param amount {BigNumber}
+   * @param refunded {BigNumber}
+   * @returns BigNumber
+   **/
+
+
+  this.calculateAmountAfterSettlement = /*#__PURE__*/function () {
+    var _ref4 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4(from, currencyKey, amount, refunded) {
+      return regenerator_default.a.wrap(function _callee4$(_context4) {
+        while (1) {
+          switch (_context4.prev = _context4.next) {
+            case 0:
+              _context4.next = 2;
+              return _this.contract.calculateAmountAfterSettlement(from, currencyKey, amount, refunded);
+
+            case 2:
+              return _context4.abrupt("return", _context4.sent);
+
+            case 3:
+            case "end":
+              return _context4.stop();
+          }
+        }
+      }, _callee4);
+    }));
+
+    return function (_x2, _x3, _x4, _x5) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param from {String<EthAddress>}
+   * @param sourceCurrencyKey {bytes32}
+   * @param sourceAmount {BigNumber}
+   * @param destinationCurrencyKey {bytes32}
+   * @param destinationAddress {String<EthAddress>}
+   * @param txParams {TxParams}
+   * @returns BigNumber
+   **/
+
+
+  this.exchange = /*#__PURE__*/function () {
+    var _ref5 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5(from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, destinationAddress, txParams) {
+      return regenerator_default.a.wrap(function _callee5$(_context5) {
+        while (1) {
+          switch (_context5.prev = _context5.next) {
+            case 0:
+              txParams = txParams || {};
+              _context5.next = 3;
+              return _this.contract.exchange(from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, destinationAddress, txParams);
+
+            case 3:
+              return _context5.abrupt("return", _context5.sent);
+
+            case 4:
+            case "end":
+              return _context5.stop();
+          }
+        }
+      }, _callee5);
+    }));
+
+    return function (_x6, _x7, _x8, _x9, _x10, _x11) {
+      return _ref5.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param exchangeForAddress {String<EthAddress>}
+   * @param from {String<EthAddress>}
+   * @param sourceCurrencyKey {bytes32}
+   * @param sourceAmount {BigNumber}
+   * @param destinationCurrencyKey {bytes32}
+   * @param txParams {TxParams}
+   * @returns BigNumber
+   **/
+
+
+  this.exchangeOnBehalf = /*#__PURE__*/function () {
+    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(exchangeForAddress, from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams) {
+      return regenerator_default.a.wrap(function _callee6$(_context6) {
+        while (1) {
+          switch (_context6.prev = _context6.next) {
+            case 0:
+              txParams = txParams || {};
+              _context6.next = 3;
+              return _this.contract.exchangeOnBehalf(exchangeForAddress, from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams);
+
+            case 3:
+              return _context6.abrupt("return", _context6.sent);
+
+            case 4:
+            case "end":
+              return _context6.stop();
+          }
+        }
+      }, _callee6);
+    }));
+
+    return function (_x12, _x13, _x14, _x15, _x16, _x17) {
+      return _ref6.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param sourceCurrencyKey {bytes32}
+   * @param destinationCurrencyKey {bytes32}
+   * @returns BigNumber
+   **/
+
+
+  this.feeRateForExchange = /*#__PURE__*/function () {
+    var _ref7 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee7(sourceCurrencyKey, destinationCurrencyKey) {
+      return regenerator_default.a.wrap(function _callee7$(_context7) {
+        while (1) {
+          switch (_context7.prev = _context7.next) {
+            case 0:
+              _context7.next = 2;
+              return _this.contract.feeRateForExchange(sourceCurrencyKey, destinationCurrencyKey);
+
+            case 2:
+              return _context7.abrupt("return", _context7.sent);
+
+            case 3:
+            case "end":
+              return _context7.stop();
+          }
+        }
+      }, _callee7);
+    }));
+
+    return function (_x18, _x19) {
+      return _ref7.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param sourceAmount {BigNumber}
+   * @param sourceCurrencyKey {bytes32}
+   * @param destinationCurrencyKey {bytes32}
+   * @returns Object
+   **/
+
+
+  this.getAmountsForExchange = /*#__PURE__*/function () {
+    var _ref8 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee8(sourceAmount, sourceCurrencyKey, destinationCurrencyKey) {
+      return regenerator_default.a.wrap(function _callee8$(_context8) {
+        while (1) {
+          switch (_context8.prev = _context8.next) {
+            case 0:
+              _context8.next = 2;
+              return _this.contract.getAmountsForExchange(sourceAmount, sourceCurrencyKey, destinationCurrencyKey);
+
+            case 2:
+              return _context8.abrupt("return", _context8.sent);
+
+            case 3:
+            case "end":
+              return _context8.stop();
+          }
+        }
+      }, _callee8);
+    }));
+
+    return function (_x20, _x21, _x22) {
+      return _ref8.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns bytes32[24]
+   **/
+
+
+  this.getResolverAddressesRequired = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee9() {
+    return regenerator_default.a.wrap(function _callee9$(_context9) {
+      while (1) {
+        switch (_context9.prev = _context9.next) {
+          case 0:
+            _context9.next = 2;
+            return _this.contract.getResolverAddressesRequired();
+
+          case 2:
+            return _context9.abrupt("return", _context9.sent);
+
+          case 3:
+          case "end":
+            return _context9.stop();
+        }
+      }
+    }, _callee9);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @param currencyKey {bytes32}
+   * @returns boolean
+   **/
+
+  this.hasWaitingPeriodOrSettlementOwing = /*#__PURE__*/function () {
+    var _ref10 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee10(account, currencyKey) {
+      return regenerator_default.a.wrap(function _callee10$(_context10) {
+        while (1) {
+          switch (_context10.prev = _context10.next) {
+            case 0:
+              _context10.next = 2;
+              return _this.contract.hasWaitingPeriodOrSettlementOwing(account, currencyKey);
+
+            case 2:
+              return _context10.abrupt("return", _context10.sent);
+
+            case 3:
+            case "end":
+              return _context10.stop();
+          }
+        }
+      }, _callee10);
+    }));
+
+    return function (_x23, _x24) {
+      return _ref10.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param _resolver {String<EthAddress>}
+   * @returns boolean
+   **/
+
+
+  this.isResolverCached = /*#__PURE__*/function () {
+    var _ref11 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee11(_resolver) {
+      return regenerator_default.a.wrap(function _callee11$(_context11) {
+        while (1) {
+          switch (_context11.prev = _context11.next) {
+            case 0:
+              _context11.next = 2;
+              return _this.contract.isResolverCached(_resolver);
+
+            case 2:
+              return _context11.abrupt("return", _context11.sent);
+
+            case 3:
+            case "end":
+              return _context11.stop();
+          }
+        }
+      }, _callee11);
+    }));
+
+    return function (_x25) {
+      return _ref11.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param currencyKey {bytes32}
+   * @returns boolean
+   **/
+
+
+  this.isSynthRateInvalid = /*#__PURE__*/function () {
+    var _ref12 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee12(currencyKey) {
+      return regenerator_default.a.wrap(function _callee12$(_context12) {
+        while (1) {
+          switch (_context12.prev = _context12.next) {
+            case 0:
+              _context12.next = 2;
+              return _this.contract.isSynthRateInvalid(currencyKey);
+
+            case 2:
+              return _context12.abrupt("return", _context12.sent);
+
+            case 3:
+            case "end":
+              return _context12.stop();
+          }
+        }
+      }, _callee12);
+    }));
+
+    return function (_x26) {
+      return _ref12.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {bytes32}
+   * @returns BigNumber
+   **/
+
+
+  this.lastExchangeRate = /*#__PURE__*/function () {
+    var _ref13 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee13(bytes32_1) {
+      return regenerator_default.a.wrap(function _callee13$(_context13) {
+        while (1) {
+          switch (_context13.prev = _context13.next) {
+            case 0:
+              _context13.next = 2;
+              return _this.contract.lastExchangeRate(bytes32_1);
+
+            case 2:
+              return _context13.abrupt("return", _context13.sent);
+
+            case 3:
+            case "end":
+              return _context13.stop();
+          }
+        }
+      }, _callee13);
+    }));
+
+    return function (_x27) {
+      return _ref13.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @param currencyKey {bytes32}
+   * @returns BigNumber
+   **/
+
+
+  this.maxSecsLeftInWaitingPeriod = /*#__PURE__*/function () {
+    var _ref14 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee14(account, currencyKey) {
+      return regenerator_default.a.wrap(function _callee14$(_context14) {
+        while (1) {
+          switch (_context14.prev = _context14.next) {
+            case 0:
+              _context14.next = 2;
+              return _this.contract.maxSecsLeftInWaitingPeriod(account, currencyKey);
+
+            case 2:
+              return _context14.abrupt("return", _context14.sent);
+
+            case 3:
+            case "end":
+              return _context14.stop();
+          }
+        }
+      }, _callee14);
+    }));
+
+    return function (_x28, _x29) {
+      return _ref14.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _owner {String<EthAddress>}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.nominateNewOwner = /*#__PURE__*/function () {
+    var _ref15 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee15(_owner, txParams) {
+      return regenerator_default.a.wrap(function _callee15$(_context15) {
+        while (1) {
+          switch (_context15.prev = _context15.next) {
+            case 0:
+              txParams = txParams || {};
+              _context15.next = 3;
+              return _this.contract.nominateNewOwner(_owner, txParams);
+
+            case 3:
+              return _context15.abrupt("return", _context15.sent);
+
+            case 4:
+            case "end":
+              return _context15.stop();
+          }
+        }
+      }, _callee15);
+    }));
+
+    return function (_x30, _x31) {
+      return _ref15.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+
+  this.nominatedOwner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee16() {
+    return regenerator_default.a.wrap(function _callee16$(_context16) {
+      while (1) {
+        switch (_context16.prev = _context16.next) {
+          case 0:
+            _context16.next = 2;
+            return _this.contract.nominatedOwner();
+
+          case 2:
+            return _context16.abrupt("return", _context16.sent);
+
+          case 3:
+          case "end":
+            return _context16.stop();
+        }
+      }
+    }, _callee16);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee17() {
+    return regenerator_default.a.wrap(function _callee17$(_context17) {
+      while (1) {
+        switch (_context17.prev = _context17.next) {
+          case 0:
+            _context17.next = 2;
+            return _this.contract.owner();
+
+          case 2:
+            return _context17.abrupt("return", _context17.sent);
+
+          case 3:
+          case "end":
+            return _context17.stop();
+        }
+      }
+    }, _callee17);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.priceDeviationThresholdFactor = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee18() {
+    return regenerator_default.a.wrap(function _callee18$(_context18) {
+      while (1) {
+        switch (_context18.prev = _context18.next) {
+          case 0:
+            _context18.next = 2;
+            return _this.contract.priceDeviationThresholdFactor();
+
+          case 2:
+            return _context18.abrupt("return", _context18.sent);
+
+          case 3:
+          case "end":
+            return _context18.stop();
+        }
+      }
+    }, _callee18);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.resolver = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19() {
+    return regenerator_default.a.wrap(function _callee19$(_context19) {
+      while (1) {
+        switch (_context19.prev = _context19.next) {
+          case 0:
+            _context19.next = 2;
+            return _this.contract.resolver();
+
+          case 2:
+            return _context19.abrupt("return", _context19.sent);
+
+          case 3:
+          case "end":
+            return _context19.stop();
+        }
+      }
+    }, _callee19);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {BigNumber}
+   * @returns bytes32
+   **/
+
+  this.resolverAddressesRequired = /*#__PURE__*/function () {
+    var _ref20 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20(uint256_1) {
+      return regenerator_default.a.wrap(function _callee20$(_context20) {
+        while (1) {
+          switch (_context20.prev = _context20.next) {
+            case 0:
+              _context20.next = 2;
+              return _this.contract.resolverAddressesRequired(uint256_1);
+
+            case 2:
+              return _context20.abrupt("return", _context20.sent);
+
+            case 3:
+            case "end":
+              return _context20.stop();
+          }
+        }
+      }, _callee20);
+    }));
+
+    return function (_x32) {
+      return _ref20.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _priceDeviationThresholdFactor {BigNumber}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.setPriceDeviationThresholdFactor = /*#__PURE__*/function () {
+    var _ref21 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee21(_priceDeviationThresholdFactor, txParams) {
+      return regenerator_default.a.wrap(function _callee21$(_context21) {
+        while (1) {
+          switch (_context21.prev = _context21.next) {
+            case 0:
+              txParams = txParams || {};
+              _context21.next = 3;
+              return _this.contract.setPriceDeviationThresholdFactor(_priceDeviationThresholdFactor, txParams);
+
+            case 3:
+              return _context21.abrupt("return", _context21.sent);
+
+            case 4:
+            case "end":
+              return _context21.stop();
+          }
+        }
+      }, _callee21);
+    }));
+
+    return function (_x33, _x34) {
+      return _ref21.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _resolver {String<EthAddress>}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.setResolverAndSyncCache = /*#__PURE__*/function () {
+    var _ref22 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee22(_resolver, txParams) {
+      return regenerator_default.a.wrap(function _callee22$(_context22) {
+        while (1) {
+          switch (_context22.prev = _context22.next) {
+            case 0:
+              txParams = txParams || {};
+              _context22.next = 3;
+              return _this.contract.setResolverAndSyncCache(_resolver, txParams);
+
+            case 3:
+              return _context22.abrupt("return", _context22.sent);
+
+            case 4:
+            case "end":
+              return _context22.stop();
+          }
+        }
+      }, _callee22);
+    }));
+
+    return function (_x35, _x36) {
+      return _ref22.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _waitingPeriodSecs {BigNumber}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.setWaitingPeriodSecs = /*#__PURE__*/function () {
+    var _ref23 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee23(_waitingPeriodSecs, txParams) {
+      return regenerator_default.a.wrap(function _callee23$(_context23) {
+        while (1) {
+          switch (_context23.prev = _context23.next) {
+            case 0:
+              txParams = txParams || {};
+              _context23.next = 3;
+              return _this.contract.setWaitingPeriodSecs(_waitingPeriodSecs, txParams);
+
+            case 3:
+              return _context23.abrupt("return", _context23.sent);
+
+            case 4:
+            case "end":
+              return _context23.stop();
+          }
+        }
+      }, _callee23);
+    }));
+
+    return function (_x37, _x38) {
+      return _ref23.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param from {String<EthAddress>}
+   * @param currencyKey {bytes32}
+   * @param txParams {TxParams}
+   * @returns Object
+   **/
+
+
+  this.settle = /*#__PURE__*/function () {
+    var _ref24 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee24(from, currencyKey, txParams) {
+      return regenerator_default.a.wrap(function _callee24$(_context24) {
+        while (1) {
+          switch (_context24.prev = _context24.next) {
+            case 0:
+              txParams = txParams || {};
+              _context24.next = 3;
+              return _this.contract.settle(from, currencyKey, txParams);
+
+            case 3:
+              return _context24.abrupt("return", _context24.sent);
+
+            case 4:
+            case "end":
+              return _context24.stop();
+          }
+        }
+      }, _callee24);
+    }));
+
+    return function (_x39, _x40, _x41) {
+      return _ref24.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @param currencyKey {bytes32}
+   * @returns Object
+   **/
+
+
+  this.settlementOwing = /*#__PURE__*/function () {
+    var _ref25 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee25(account, currencyKey) {
+      return regenerator_default.a.wrap(function _callee25$(_context25) {
+        while (1) {
+          switch (_context25.prev = _context25.next) {
+            case 0:
+              _context25.next = 2;
+              return _this.contract.settlementOwing(account, currencyKey);
+
+            case 2:
+              return _context25.abrupt("return", _context25.sent);
+
+            case 3:
+            case "end":
+              return _context25.stop();
+          }
+        }
+      }, _callee25);
+    }));
+
+    return function (_x42, _x43) {
+      return _ref25.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param currencyKey {bytes32}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.suspendSynthWithInvalidRate = /*#__PURE__*/function () {
+    var _ref26 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee26(currencyKey, txParams) {
+      return regenerator_default.a.wrap(function _callee26$(_context26) {
+        while (1) {
+          switch (_context26.prev = _context26.next) {
+            case 0:
+              txParams = txParams || {};
+              _context26.next = 3;
+              return _this.contract.suspendSynthWithInvalidRate(currencyKey, txParams);
+
+            case 3:
+              return _context26.abrupt("return", _context26.sent);
+
+            case 4:
+            case "end":
+              return _context26.stop();
+          }
+        }
+      }, _callee26);
+    }));
+
+    return function (_x44, _x45) {
+      return _ref26.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+
+  this.waitingPeriodSecs = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee27() {
+    return regenerator_default.a.wrap(function _callee27$(_context27) {
+      while (1) {
+        switch (_context27.prev = _context27.next) {
+          case 0:
+            _context27.next = 2;
+            return _this.contract.waitingPeriodSecs();
+
+          case 2:
+            return _context27.abrupt("return", _context27.sent);
+
+          case 3:
+          case "end":
+            return _context27.stop();
+        }
+      }
+    }, _callee27);
+  }));
+}
+
+/* harmony default export */ var mainnet_Exchanger = (Exchanger_Exchanger);
+// CONCATENATED MODULE: ./src/contracts/mainnet/EtherCollateral.js
+
+
+
+
+
+/** @constructor
+ * @param contractSettings {ContractSettings}
+ */
+
+function EtherCollateral_EtherCollateral(contractSettings) {
+  var _this = this;
+
+  this.contractSettings = contractSettings || new src_contractSettings();
+  this.contract = new ethers["Contract"](this.contractSettings.addressList['EtherCollateral'], EtherCollateral, this.contractSettings.signer || this.contractSettings.provider);
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
   this.MAX_ADDRESSES_FROM_RESOLVER = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee() {
     return regenerator_default.a.wrap(function _callee$(_context) {
       while (1) {
@@ -48476,657 +48165,6 @@ function Exchanger_Exchanger(contractSettings) {
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @param from {String<EthAddress>}
-   * @param currencyKey {bytes32}
-   * @param amount {BigNumber}
-   * @param refunded {BigNumber}
-   * @returns BigNumber
-   **/
-
-
-  this.calculateAmountAfterSettlement = /*#__PURE__*/function () {
-    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(from, currencyKey, amount, refunded) {
-      return regenerator_default.a.wrap(function _callee3$(_context3) {
-        while (1) {
-          switch (_context3.prev = _context3.next) {
-            case 0:
-              _context3.next = 2;
-              return _this.contract.calculateAmountAfterSettlement(from, currencyKey, amount, refunded);
-
-            case 2:
-              return _context3.abrupt("return", _context3.sent);
-
-            case 3:
-            case "end":
-              return _context3.stop();
-          }
-        }
-      }, _callee3);
-    }));
-
-    return function (_x2, _x3, _x4, _x5) {
-      return _ref3.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param from {String<EthAddress>}
-   * @param sourceCurrencyKey {bytes32}
-   * @param sourceAmount {BigNumber}
-   * @param destinationCurrencyKey {bytes32}
-   * @param destinationAddress {String<EthAddress>}
-   * @param txParams {TxParams}
-   * @returns BigNumber
-   **/
-
-
-  this.exchange = /*#__PURE__*/function () {
-    var _ref4 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4(from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, destinationAddress, txParams) {
-      return regenerator_default.a.wrap(function _callee4$(_context4) {
-        while (1) {
-          switch (_context4.prev = _context4.next) {
-            case 0:
-              txParams = txParams || {};
-              _context4.next = 3;
-              return _this.contract.exchange(from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, destinationAddress, txParams);
-
-            case 3:
-              return _context4.abrupt("return", _context4.sent);
-
-            case 4:
-            case "end":
-              return _context4.stop();
-          }
-        }
-      }, _callee4);
-    }));
-
-    return function (_x6, _x7, _x8, _x9, _x10, _x11) {
-      return _ref4.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param exchangeForAddress {String<EthAddress>}
-   * @param from {String<EthAddress>}
-   * @param sourceCurrencyKey {bytes32}
-   * @param sourceAmount {BigNumber}
-   * @param destinationCurrencyKey {bytes32}
-   * @param txParams {TxParams}
-   * @returns BigNumber
-   **/
-
-
-  this.exchangeOnBehalf = /*#__PURE__*/function () {
-    var _ref5 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5(exchangeForAddress, from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams) {
-      return regenerator_default.a.wrap(function _callee5$(_context5) {
-        while (1) {
-          switch (_context5.prev = _context5.next) {
-            case 0:
-              txParams = txParams || {};
-              _context5.next = 3;
-              return _this.contract.exchangeOnBehalf(exchangeForAddress, from, sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams);
-
-            case 3:
-              return _context5.abrupt("return", _context5.sent);
-
-            case 4:
-            case "end":
-              return _context5.stop();
-          }
-        }
-      }, _callee5);
-    }));
-
-    return function (_x12, _x13, _x14, _x15, _x16, _x17) {
-      return _ref5.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param sourceCurrencyKey {bytes32}
-   * @param destinationCurrencyKey {bytes32}
-   * @returns BigNumber
-   **/
-
-
-  this.feeRateForExchange = /*#__PURE__*/function () {
-    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(sourceCurrencyKey, destinationCurrencyKey) {
-      return regenerator_default.a.wrap(function _callee6$(_context6) {
-        while (1) {
-          switch (_context6.prev = _context6.next) {
-            case 0:
-              _context6.next = 2;
-              return _this.contract.feeRateForExchange(sourceCurrencyKey, destinationCurrencyKey);
-
-            case 2:
-              return _context6.abrupt("return", _context6.sent);
-
-            case 3:
-            case "end":
-              return _context6.stop();
-          }
-        }
-      }, _callee6);
-    }));
-
-    return function (_x18, _x19) {
-      return _ref6.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param sourceAmount {BigNumber}
-   * @param sourceCurrencyKey {bytes32}
-   * @param destinationCurrencyKey {bytes32}
-   * @returns Object
-   **/
-
-
-  this.getAmountsForExchange = /*#__PURE__*/function () {
-    var _ref7 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee7(sourceAmount, sourceCurrencyKey, destinationCurrencyKey) {
-      return regenerator_default.a.wrap(function _callee7$(_context7) {
-        while (1) {
-          switch (_context7.prev = _context7.next) {
-            case 0:
-              _context7.next = 2;
-              return _this.contract.getAmountsForExchange(sourceAmount, sourceCurrencyKey, destinationCurrencyKey);
-
-            case 2:
-              return _context7.abrupt("return", _context7.sent);
-
-            case 3:
-            case "end":
-              return _context7.stop();
-          }
-        }
-      }, _callee7);
-    }));
-
-    return function (_x20, _x21, _x22) {
-      return _ref7.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns bytes32[24]
-   **/
-
-
-  this.getResolverAddressesRequired = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee8() {
-    return regenerator_default.a.wrap(function _callee8$(_context8) {
-      while (1) {
-        switch (_context8.prev = _context8.next) {
-          case 0:
-            _context8.next = 2;
-            return _this.contract.getResolverAddressesRequired();
-
-          case 2:
-            return _context8.abrupt("return", _context8.sent);
-
-          case 3:
-          case "end":
-            return _context8.stop();
-        }
-      }
-    }, _callee8);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param account {String<EthAddress>}
-   * @param currencyKey {bytes32}
-   * @returns boolean
-   **/
-
-  this.hasWaitingPeriodOrSettlementOwing = /*#__PURE__*/function () {
-    var _ref9 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee9(account, currencyKey) {
-      return regenerator_default.a.wrap(function _callee9$(_context9) {
-        while (1) {
-          switch (_context9.prev = _context9.next) {
-            case 0:
-              _context9.next = 2;
-              return _this.contract.hasWaitingPeriodOrSettlementOwing(account, currencyKey);
-
-            case 2:
-              return _context9.abrupt("return", _context9.sent);
-
-            case 3:
-            case "end":
-              return _context9.stop();
-          }
-        }
-      }, _callee9);
-    }));
-
-    return function (_x23, _x24) {
-      return _ref9.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param _resolver {String<EthAddress>}
-   * @returns boolean
-   **/
-
-
-  this.isResolverCached = /*#__PURE__*/function () {
-    var _ref10 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee10(_resolver) {
-      return regenerator_default.a.wrap(function _callee10$(_context10) {
-        while (1) {
-          switch (_context10.prev = _context10.next) {
-            case 0:
-              _context10.next = 2;
-              return _this.contract.isResolverCached(_resolver);
-
-            case 2:
-              return _context10.abrupt("return", _context10.sent);
-
-            case 3:
-            case "end":
-              return _context10.stop();
-          }
-        }
-      }, _callee10);
-    }));
-
-    return function (_x25) {
-      return _ref10.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param account {String<EthAddress>}
-   * @param currencyKey {bytes32}
-   * @returns BigNumber
-   **/
-
-
-  this.maxSecsLeftInWaitingPeriod = /*#__PURE__*/function () {
-    var _ref11 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee11(account, currencyKey) {
-      return regenerator_default.a.wrap(function _callee11$(_context11) {
-        while (1) {
-          switch (_context11.prev = _context11.next) {
-            case 0:
-              _context11.next = 2;
-              return _this.contract.maxSecsLeftInWaitingPeriod(account, currencyKey);
-
-            case 2:
-              return _context11.abrupt("return", _context11.sent);
-
-            case 3:
-            case "end":
-              return _context11.stop();
-          }
-        }
-      }, _callee11);
-    }));
-
-    return function (_x26, _x27) {
-      return _ref11.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _owner {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.nominateNewOwner = /*#__PURE__*/function () {
-    var _ref12 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee12(_owner, txParams) {
-      return regenerator_default.a.wrap(function _callee12$(_context12) {
-        while (1) {
-          switch (_context12.prev = _context12.next) {
-            case 0:
-              txParams = txParams || {};
-              _context12.next = 3;
-              return _this.contract.nominateNewOwner(_owner, txParams);
-
-            case 3:
-              return _context12.abrupt("return", _context12.sent);
-
-            case 4:
-            case "end":
-              return _context12.stop();
-          }
-        }
-      }, _callee12);
-    }));
-
-    return function (_x28, _x29) {
-      return _ref12.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.nominatedOwner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee13() {
-    return regenerator_default.a.wrap(function _callee13$(_context13) {
-      while (1) {
-        switch (_context13.prev = _context13.next) {
-          case 0:
-            _context13.next = 2;
-            return _this.contract.nominatedOwner();
-
-          case 2:
-            return _context13.abrupt("return", _context13.sent);
-
-          case 3:
-          case "end":
-            return _context13.stop();
-        }
-      }
-    }, _callee13);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee14() {
-    return regenerator_default.a.wrap(function _callee14$(_context14) {
-      while (1) {
-        switch (_context14.prev = _context14.next) {
-          case 0:
-            _context14.next = 2;
-            return _this.contract.owner();
-
-          case 2:
-            return _context14.abrupt("return", _context14.sent);
-
-          case 3:
-          case "end":
-            return _context14.stop();
-        }
-      }
-    }, _callee14);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.resolver = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee15() {
-    return regenerator_default.a.wrap(function _callee15$(_context15) {
-      while (1) {
-        switch (_context15.prev = _context15.next) {
-          case 0:
-            _context15.next = 2;
-            return _this.contract.resolver();
-
-          case 2:
-            return _context15.abrupt("return", _context15.sent);
-
-          case 3:
-          case "end":
-            return _context15.stop();
-        }
-      }
-    }, _callee15);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param  {BigNumber}
-   * @returns bytes32
-   **/
-
-  this.resolverAddressesRequired = /*#__PURE__*/function () {
-    var _ref16 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee16(uint256_1) {
-      return regenerator_default.a.wrap(function _callee16$(_context16) {
-        while (1) {
-          switch (_context16.prev = _context16.next) {
-            case 0:
-              _context16.next = 2;
-              return _this.contract.resolverAddressesRequired(uint256_1);
-
-            case 2:
-              return _context16.abrupt("return", _context16.sent);
-
-            case 3:
-            case "end":
-              return _context16.stop();
-          }
-        }
-      }, _callee16);
-    }));
-
-    return function (_x30) {
-      return _ref16.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _resolver {String<EthAddress>}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.setResolverAndSyncCache = /*#__PURE__*/function () {
-    var _ref17 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee17(_resolver, txParams) {
-      return regenerator_default.a.wrap(function _callee17$(_context17) {
-        while (1) {
-          switch (_context17.prev = _context17.next) {
-            case 0:
-              txParams = txParams || {};
-              _context17.next = 3;
-              return _this.contract.setResolverAndSyncCache(_resolver, txParams);
-
-            case 3:
-              return _context17.abrupt("return", _context17.sent);
-
-            case 4:
-            case "end":
-              return _context17.stop();
-          }
-        }
-      }, _callee17);
-    }));
-
-    return function (_x31, _x32) {
-      return _ref17.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _waitingPeriodSecs {BigNumber}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.setWaitingPeriodSecs = /*#__PURE__*/function () {
-    var _ref18 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee18(_waitingPeriodSecs, txParams) {
-      return regenerator_default.a.wrap(function _callee18$(_context18) {
-        while (1) {
-          switch (_context18.prev = _context18.next) {
-            case 0:
-              txParams = txParams || {};
-              _context18.next = 3;
-              return _this.contract.setWaitingPeriodSecs(_waitingPeriodSecs, txParams);
-
-            case 3:
-              return _context18.abrupt("return", _context18.sent);
-
-            case 4:
-            case "end":
-              return _context18.stop();
-          }
-        }
-      }, _callee18);
-    }));
-
-    return function (_x33, _x34) {
-      return _ref18.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param from {String<EthAddress>}
-   * @param currencyKey {bytes32}
-   * @param txParams {TxParams}
-   * @returns Object
-   **/
-
-
-  this.settle = /*#__PURE__*/function () {
-    var _ref19 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19(from, currencyKey, txParams) {
-      return regenerator_default.a.wrap(function _callee19$(_context19) {
-        while (1) {
-          switch (_context19.prev = _context19.next) {
-            case 0:
-              txParams = txParams || {};
-              _context19.next = 3;
-              return _this.contract.settle(from, currencyKey, txParams);
-
-            case 3:
-              return _context19.abrupt("return", _context19.sent);
-
-            case 4:
-            case "end":
-              return _context19.stop();
-          }
-        }
-      }, _callee19);
-    }));
-
-    return function (_x35, _x36, _x37) {
-      return _ref19.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param account {String<EthAddress>}
-   * @param currencyKey {bytes32}
-   * @returns Object
-   **/
-
-
-  this.settlementOwing = /*#__PURE__*/function () {
-    var _ref20 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20(account, currencyKey) {
-      return regenerator_default.a.wrap(function _callee20$(_context20) {
-        while (1) {
-          switch (_context20.prev = _context20.next) {
-            case 0:
-              _context20.next = 2;
-              return _this.contract.settlementOwing(account, currencyKey);
-
-            case 2:
-              return _context20.abrupt("return", _context20.sent);
-
-            case 3:
-            case "end":
-              return _context20.stop();
-          }
-        }
-      }, _callee20);
-    }));
-
-    return function (_x38, _x39) {
-      return _ref20.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-
-  this.waitingPeriodSecs = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee21() {
-    return regenerator_default.a.wrap(function _callee21$(_context21) {
-      while (1) {
-        switch (_context21.prev = _context21.next) {
-          case 0:
-            _context21.next = 2;
-            return _this.contract.waitingPeriodSecs();
-
-          case 2:
-            return _context21.abrupt("return", _context21.sent);
-
-          case 3:
-          case "end":
-            return _context21.stop();
-        }
-      }
-    }, _callee21);
-  }));
-}
-
-/* harmony default export */ var mainnet_Exchanger = (Exchanger_Exchanger);
-// CONCATENATED MODULE: ./src/contracts/mainnet/EtherCollateral.js
-
-
-
-
-
-/** @constructor
- * @param contractSettings {ContractSettings}
- */
-
-function EtherCollateral_EtherCollateral(contractSettings) {
-  var _this = this;
-
-  this.contractSettings = contractSettings || new src_contractSettings();
-  this.contract = new ethers["Contract"](this.contractSettings.addressList['EtherCollateral'], EtherCollateral, this.contractSettings.signer || this.contractSettings.provider);
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-  this.resolver = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee() {
-    return regenerator_default.a.wrap(function _callee$(_context) {
-      while (1) {
-        switch (_context.prev = _context.next) {
-          case 0:
-            _context.next = 2;
-            return _this.contract.resolver();
-
-          case 2:
-            return _context.abrupt("return", _context.sent);
-
-          case 3:
-          case "end":
-            return _context.stop();
-        }
-      }
-    }, _callee);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param  {String<EthAddress>}
-   * @returns BigNumber
-   **/
-
-  this.accountOpenLoanCounter = /*#__PURE__*/function () {
-    var _ref2 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2(address_1) {
-      return regenerator_default.a.wrap(function _callee2$(_context2) {
-        while (1) {
-          switch (_context2.prev = _context2.next) {
-            case 0:
-              _context2.next = 2;
-              return _this.contract.accountOpenLoanCounter(address_1);
-
-            case 2:
-              return _context2.abrupt("return", _context2.sent);
-
-            case 3:
-            case "end":
-              return _context2.stop();
-          }
-        }
-      }, _callee2);
-    }));
-
-    return function (_x) {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
    * @returns BigNumber
    **/
 
@@ -49150,26 +48188,24 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee3);
   }));
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param _owner {String<EthAddress>}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {String<EthAddress>}
+   * @returns BigNumber
    **/
 
-  this.nominateNewOwner = /*#__PURE__*/function () {
-    var _ref4 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4(_owner, txParams) {
+  this.accountOpenLoanCounter = /*#__PURE__*/function () {
+    var _ref4 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4(address_1) {
       return regenerator_default.a.wrap(function _callee4$(_context4) {
         while (1) {
           switch (_context4.prev = _context4.next) {
             case 0:
-              txParams = txParams || {};
-              _context4.next = 3;
-              return _this.contract.nominateNewOwner(_owner, txParams);
+              _context4.next = 2;
+              return _this.contract.accountOpenLoanCounter(address_1);
 
-            case 3:
+            case 2:
               return _context4.abrupt("return", _context4.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context4.stop();
           }
@@ -49177,32 +48213,31 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee4);
     }));
 
-    return function (_x2, _x3) {
+    return function (_x2) {
       return _ref4.apply(this, arguments);
     };
   }();
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param _paused {boolean}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {String<EthAddress>}
+   * @param  {BigNumber}
+   * @returns Object
    **/
 
 
-  this.setPaused = /*#__PURE__*/function () {
-    var _ref5 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5(_paused, txParams) {
+  this.accountsSynthLoans = /*#__PURE__*/function () {
+    var _ref5 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5(address_1, uint256_1) {
       return regenerator_default.a.wrap(function _callee5$(_context5) {
         while (1) {
           switch (_context5.prev = _context5.next) {
             case 0:
-              txParams = txParams || {};
-              _context5.next = 3;
-              return _this.contract.setPaused(_paused, txParams);
+              _context5.next = 2;
+              return _this.contract.accountsSynthLoans(address_1, uint256_1);
 
-            case 3:
+            case 2:
               return _context5.abrupt("return", _context5.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context5.stop();
           }
@@ -49210,40 +48245,49 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee5);
     }));
 
-    return function (_x4, _x5) {
+    return function (_x3, _x4) {
       return _ref5.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
+   * @param _loanAmount {BigNumber}
+   * @param _seconds {BigNumber}
    * @returns BigNumber
    **/
 
 
-  this.totalLoansCreated = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6() {
-    return regenerator_default.a.wrap(function _callee6$(_context6) {
-      while (1) {
-        switch (_context6.prev = _context6.next) {
-          case 0:
-            _context6.next = 2;
-            return _this.contract.totalLoansCreated();
+  this.accruedInterestOnLoan = /*#__PURE__*/function () {
+    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(_loanAmount, _seconds) {
+      return regenerator_default.a.wrap(function _callee6$(_context6) {
+        while (1) {
+          switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.next = 2;
+              return _this.contract.accruedInterestOnLoan(_loanAmount, _seconds);
 
-          case 2:
-            return _context6.abrupt("return", _context6.sent);
+            case 2:
+              return _context6.abrupt("return", _context6.sent);
 
-          case 3:
-          case "end":
-            return _context6.stop();
+            case 3:
+            case "end":
+              return _context6.stop();
+          }
         }
-      }
-    }, _callee6);
-  }));
+      }, _callee6);
+    }));
+
+    return function (_x5, _x6) {
+      return _ref6.apply(this, arguments);
+    };
+  }();
   /**
    * Call (no gas consumed, doesn't require signer)
    * @param _account {String<EthAddress>}
    * @param _loanID {BigNumber}
    * @returns BigNumber
    **/
+
 
   this.calculateMintingFee = /*#__PURE__*/function () {
     var _ref7 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee7(_account, _loanID) {
@@ -49265,30 +48309,32 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee7);
     }));
 
-    return function (_x6, _x7) {
+    return function (_x7, _x8) {
       return _ref7.apply(this, arguments);
     };
   }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param _account {String<EthAddress>}
-   * @returns uint256[]
+   * Transaction (consumes gas, requires signer)
+   * @param loanID {BigNumber}
+   * @param txParams {TxParams}
+  
    **/
 
 
-  this.openLoanIDsByAccount = /*#__PURE__*/function () {
-    var _ref8 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee8(_account) {
+  this.closeLoan = /*#__PURE__*/function () {
+    var _ref8 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee8(loanID, txParams) {
       return regenerator_default.a.wrap(function _callee8$(_context8) {
         while (1) {
           switch (_context8.prev = _context8.next) {
             case 0:
-              _context8.next = 2;
-              return _this.contract.openLoanIDsByAccount(_account);
-
-            case 2:
-              return _context8.abrupt("return", _context8.sent);
+              txParams = txParams || {};
+              _context8.next = 3;
+              return _this.contract.closeLoan(loanID, txParams);
 
             case 3:
+              return _context8.abrupt("return", _context8.sent);
+
+            case 4:
             case "end":
               return _context8.stop();
           }
@@ -49296,8 +48342,39 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee8);
     }));
 
-    return function (_x8) {
+    return function (_x9, _x10) {
       return _ref8.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param loanAmount {BigNumber}
+   * @returns BigNumber
+   **/
+
+
+  this.collateralAmountForLoan = /*#__PURE__*/function () {
+    var _ref9 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee9(loanAmount) {
+      return regenerator_default.a.wrap(function _callee9$(_context9) {
+        while (1) {
+          switch (_context9.prev = _context9.next) {
+            case 0:
+              _context9.next = 2;
+              return _this.contract.collateralAmountForLoan(loanAmount);
+
+            case 2:
+              return _context9.abrupt("return", _context9.sent);
+
+            case 3:
+            case "end":
+              return _context9.stop();
+          }
+        }
+      }, _callee9);
+    }));
+
+    return function (_x11) {
+      return _ref9.apply(this, arguments);
     };
   }();
   /**
@@ -49306,36 +48383,13 @@ function EtherCollateral_EtherCollateral(contractSettings) {
    **/
 
 
-  this.issueFeeRate = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee9() {
-    return regenerator_default.a.wrap(function _callee9$(_context9) {
-      while (1) {
-        switch (_context9.prev = _context9.next) {
-          case 0:
-            _context9.next = 2;
-            return _this.contract.issueFeeRate();
-
-          case 2:
-            return _context9.abrupt("return", _context9.sent);
-
-          case 3:
-          case "end":
-            return _context9.stop();
-        }
-      }
-    }, _callee9);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.totalOpenLoanCount = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee10() {
+  this.collateralizationRatio = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee10() {
     return regenerator_default.a.wrap(function _callee10$(_context10) {
       while (1) {
         switch (_context10.prev = _context10.next) {
           case 0:
             _context10.next = 2;
-            return _this.contract.totalOpenLoanCount();
+            return _this.contract.collateralizationRatio();
 
           case 2:
             return _context10.abrupt("return", _context10.sent);
@@ -49348,26 +48402,25 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee10);
   }));
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param _resolver {String<EthAddress>}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @param _account {String<EthAddress>}
+   * @param _loanID {BigNumber}
+   * @returns BigNumber
    **/
 
-  this.setResolver = /*#__PURE__*/function () {
-    var _ref11 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee11(_resolver, txParams) {
+  this.currentInterestOnLoan = /*#__PURE__*/function () {
+    var _ref11 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee11(_account, _loanID) {
       return regenerator_default.a.wrap(function _callee11$(_context11) {
         while (1) {
           switch (_context11.prev = _context11.next) {
             case 0:
-              txParams = txParams || {};
-              _context11.next = 3;
-              return _this.contract.setResolver(_resolver, txParams);
+              _context11.next = 2;
+              return _this.contract.currentInterestOnLoan(_account, _loanID);
 
-            case 3:
+            case 2:
               return _context11.abrupt("return", _context11.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context11.stop();
           }
@@ -49375,65 +48428,54 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee11);
     }));
 
-    return function (_x9, _x10) {
+    return function (_x12, _x13) {
       return _ref11.apply(this, arguments);
     };
   }();
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param _issueLimit {BigNumber}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @returns Object
    **/
 
 
-  this.setIssueLimit = /*#__PURE__*/function () {
-    var _ref12 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee12(_issueLimit, txParams) {
-      return regenerator_default.a.wrap(function _callee12$(_context12) {
-        while (1) {
-          switch (_context12.prev = _context12.next) {
-            case 0:
-              txParams = txParams || {};
-              _context12.next = 3;
-              return _this.contract.setIssueLimit(_issueLimit, txParams);
+  this.getContractInfo = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee12() {
+    return regenerator_default.a.wrap(function _callee12$(_context12) {
+      while (1) {
+        switch (_context12.prev = _context12.next) {
+          case 0:
+            _context12.next = 2;
+            return _this.contract.getContractInfo();
 
-            case 3:
-              return _context12.abrupt("return", _context12.sent);
+          case 2:
+            return _context12.abrupt("return", _context12.sent);
 
-            case 4:
-            case "end":
-              return _context12.stop();
-          }
+          case 3:
+          case "end":
+            return _context12.stop();
         }
-      }, _callee12);
-    }));
-
-    return function (_x11, _x12) {
-      return _ref12.apply(this, arguments);
-    };
-  }();
+      }
+    }, _callee12);
+  }));
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param _minLoanSize {BigNumber}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @param _account {String<EthAddress>}
+   * @param _loanID {BigNumber}
+   * @returns Object
    **/
 
-
-  this.setMinLoanSize = /*#__PURE__*/function () {
-    var _ref13 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee13(_minLoanSize, txParams) {
+  this.getLoan = /*#__PURE__*/function () {
+    var _ref13 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee13(_account, _loanID) {
       return regenerator_default.a.wrap(function _callee13$(_context13) {
         while (1) {
           switch (_context13.prev = _context13.next) {
             case 0:
-              txParams = txParams || {};
-              _context13.next = 3;
-              return _this.contract.setMinLoanSize(_minLoanSize, txParams);
+              _context13.next = 2;
+              return _this.contract.getLoan(_account, _loanID);
 
-            case 3:
+            case 2:
               return _context13.abrupt("return", _context13.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context13.stop();
           }
@@ -49441,23 +48483,23 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee13);
     }));
 
-    return function (_x13, _x14) {
+    return function (_x14, _x15) {
       return _ref13.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
+   * @returns bytes32[24]
    **/
 
 
-  this.nominatedOwner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee14() {
+  this.getResolverAddressesRequired = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee14() {
     return regenerator_default.a.wrap(function _callee14$(_context14) {
       while (1) {
         switch (_context14.prev = _context14.next) {
           case 0:
             _context14.next = 2;
-            return _this.contract.nominatedOwner();
+            return _this.contract.getResolverAddressesRequired();
 
           case 2:
             return _context14.abrupt("return", _context14.sent);
@@ -49471,16 +48513,16 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
+   * @returns BigNumber
    **/
 
-  this.paused = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee15() {
+  this.interestPerSecond = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee15() {
     return regenerator_default.a.wrap(function _callee15$(_context15) {
       while (1) {
         switch (_context15.prev = _context15.next) {
           case 0:
             _context15.next = 2;
-            return _this.contract.paused();
+            return _this.contract.interestPerSecond();
 
           case 2:
             return _context15.abrupt("return", _context15.sent);
@@ -49493,59 +48535,47 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee15);
   }));
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param _loanLimit {BigNumber}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
    **/
 
-  this.setAccountLoanLimit = /*#__PURE__*/function () {
-    var _ref16 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee16(_loanLimit, txParams) {
-      return regenerator_default.a.wrap(function _callee16$(_context16) {
-        while (1) {
-          switch (_context16.prev = _context16.next) {
-            case 0:
-              txParams = txParams || {};
-              _context16.next = 3;
-              return _this.contract.setAccountLoanLimit(_loanLimit, txParams);
+  this.interestRate = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee16() {
+    return regenerator_default.a.wrap(function _callee16$(_context16) {
+      while (1) {
+        switch (_context16.prev = _context16.next) {
+          case 0:
+            _context16.next = 2;
+            return _this.contract.interestRate();
 
-            case 3:
-              return _context16.abrupt("return", _context16.sent);
+          case 2:
+            return _context16.abrupt("return", _context16.sent);
 
-            case 4:
-            case "end":
-              return _context16.stop();
-          }
+          case 3:
+          case "end":
+            return _context16.stop();
         }
-      }, _callee16);
-    }));
-
-    return function (_x15, _x16) {
-      return _ref16.apply(this, arguments);
-    };
-  }();
+      }
+    }, _callee16);
+  }));
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param _interestRate {BigNumber}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @param _resolver {String<EthAddress>}
+   * @returns boolean
    **/
 
-
-  this.setInterestRate = /*#__PURE__*/function () {
-    var _ref17 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee17(_interestRate, txParams) {
+  this.isResolverCached = /*#__PURE__*/function () {
+    var _ref17 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee17(_resolver) {
       return regenerator_default.a.wrap(function _callee17$(_context17) {
         while (1) {
           switch (_context17.prev = _context17.next) {
             case 0:
-              txParams = txParams || {};
-              _context17.next = 3;
-              return _this.contract.setInterestRate(_interestRate, txParams);
+              _context17.next = 2;
+              return _this.contract.isResolverCached(_resolver);
 
-            case 3:
+            case 2:
               return _context17.abrupt("return", _context17.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context17.stop();
           }
@@ -49553,73 +48583,8 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee17);
     }));
 
-    return function (_x17, _x18) {
+    return function (_x16) {
       return _ref17.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-  <br>Payable (to enter ETH amount set txParams.value)
-   * @param txParams {TxParams}
-   * @returns BigNumber
-   **/
-
-
-  this.openLoan = /*#__PURE__*/function () {
-    var _ref18 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee18(txParams) {
-      return regenerator_default.a.wrap(function _callee18$(_context18) {
-        while (1) {
-          switch (_context18.prev = _context18.next) {
-            case 0:
-              txParams = txParams || {};
-              _context18.next = 3;
-              return _this.contract.openLoan(txParams);
-
-            case 3:
-              return _context18.abrupt("return", _context18.sent);
-
-            case 4:
-            case "end":
-              return _context18.stop();
-          }
-        }
-      }, _callee18);
-    }));
-
-    return function (_x19) {
-      return _ref18.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.acceptOwnership = /*#__PURE__*/function () {
-    var _ref19 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19(txParams) {
-      return regenerator_default.a.wrap(function _callee19$(_context19) {
-        while (1) {
-          switch (_context19.prev = _context19.next) {
-            case 0:
-              txParams = txParams || {};
-              _context19.next = 3;
-              return _this.contract.acceptOwnership(txParams);
-
-            case 3:
-              return _context19.abrupt("return", _context19.sent);
-
-            case 4:
-            case "end":
-              return _context19.stop();
-          }
-        }
-      }, _callee19);
-    }));
-
-    return function (_x20) {
-      return _ref19.apply(this, arguments);
     };
   }();
   /**
@@ -49628,13 +48593,59 @@ function EtherCollateral_EtherCollateral(contractSettings) {
    **/
 
 
-  this.interestRate = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20() {
+  this.issuanceRatio = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee18() {
+    return regenerator_default.a.wrap(function _callee18$(_context18) {
+      while (1) {
+        switch (_context18.prev = _context18.next) {
+          case 0:
+            _context18.next = 2;
+            return _this.contract.issuanceRatio();
+
+          case 2:
+            return _context18.abrupt("return", _context18.sent);
+
+          case 3:
+          case "end":
+            return _context18.stop();
+        }
+      }
+    }, _callee18);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.issueFeeRate = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee19() {
+    return regenerator_default.a.wrap(function _callee19$(_context19) {
+      while (1) {
+        switch (_context19.prev = _context19.next) {
+          case 0:
+            _context19.next = 2;
+            return _this.contract.issueFeeRate();
+
+          case 2:
+            return _context19.abrupt("return", _context19.sent);
+
+          case 3:
+          case "end":
+            return _context19.stop();
+        }
+      }
+    }, _callee19);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.issueLimit = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee20() {
     return regenerator_default.a.wrap(function _callee20$(_context20) {
       while (1) {
         switch (_context20.prev = _context20.next) {
           case 0:
             _context20.next = 2;
-            return _this.contract.interestRate();
+            return _this.contract.issueLimit();
 
           case 2:
             return _context20.abrupt("return", _context20.sent);
@@ -49648,16 +48659,16 @@ function EtherCollateral_EtherCollateral(contractSettings) {
   }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns Object
+   * @returns BigNumber
    **/
 
-  this.getContractInfo = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee21() {
+  this.lastPauseTime = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee21() {
     return regenerator_default.a.wrap(function _callee21$(_context21) {
       while (1) {
         switch (_context21.prev = _context21.next) {
           case 0:
             _context21.next = 2;
-            return _this.contract.getContractInfo();
+            return _this.contract.lastPauseTime();
 
           case 2:
             return _context21.abrupt("return", _context21.sent);
@@ -49670,25 +48681,27 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee21);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param _account {String<EthAddress>}
+   * Transaction (consumes gas, requires signer)
+   * @param _loanCreatorsAddress {String<EthAddress>}
    * @param _loanID {BigNumber}
-   * @returns BigNumber
+   * @param txParams {TxParams}
+  
    **/
 
-  this.currentInterestOnLoan = /*#__PURE__*/function () {
-    var _ref22 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee22(_account, _loanID) {
+  this.liquidateUnclosedLoan = /*#__PURE__*/function () {
+    var _ref22 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee22(_loanCreatorsAddress, _loanID, txParams) {
       return regenerator_default.a.wrap(function _callee22$(_context22) {
         while (1) {
           switch (_context22.prev = _context22.next) {
             case 0:
-              _context22.next = 2;
-              return _this.contract.currentInterestOnLoan(_account, _loanID);
-
-            case 2:
-              return _context22.abrupt("return", _context22.sent);
+              txParams = txParams || {};
+              _context22.next = 3;
+              return _this.contract.liquidateUnclosedLoan(_loanCreatorsAddress, _loanID, txParams);
 
             case 3:
+              return _context22.abrupt("return", _context22.sent);
+
+            case 4:
             case "end":
               return _context22.stop();
           }
@@ -49696,8 +48709,62 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee22);
     }));
 
-    return function (_x21, _x22) {
+    return function (_x17, _x18, _x19) {
       return _ref22.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+
+  this.liquidationDeadline = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee23() {
+    return regenerator_default.a.wrap(function _callee23$(_context23) {
+      while (1) {
+        switch (_context23.prev = _context23.next) {
+          case 0:
+            _context23.next = 2;
+            return _this.contract.liquidationDeadline();
+
+          case 2:
+            return _context23.abrupt("return", _context23.sent);
+
+          case 3:
+          case "end":
+            return _context23.stop();
+        }
+      }
+    }, _callee23);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param collateralAmount {BigNumber}
+   * @returns BigNumber
+   **/
+
+  this.loanAmountFromCollateral = /*#__PURE__*/function () {
+    var _ref24 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee24(collateralAmount) {
+      return regenerator_default.a.wrap(function _callee24$(_context24) {
+        while (1) {
+          switch (_context24.prev = _context24.next) {
+            case 0:
+              _context24.next = 2;
+              return _this.contract.loanAmountFromCollateral(collateralAmount);
+
+            case 2:
+              return _context24.abrupt("return", _context24.sent);
+
+            case 3:
+            case "end":
+              return _context24.stop();
+          }
+        }
+      }, _callee24);
+    }));
+
+    return function (_x20) {
+      return _ref24.apply(this, arguments);
     };
   }();
   /**
@@ -49709,67 +48776,13 @@ function EtherCollateral_EtherCollateral(contractSettings) {
 
 
   this.loanLifeSpan = /*#__PURE__*/function () {
-    var _ref23 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee23(_account, _loanID) {
-      return regenerator_default.a.wrap(function _callee23$(_context23) {
-        while (1) {
-          switch (_context23.prev = _context23.next) {
-            case 0:
-              _context23.next = 2;
-              return _this.contract.loanLifeSpan(_account, _loanID);
-
-            case 2:
-              return _context23.abrupt("return", _context23.sent);
-
-            case 3:
-            case "end":
-              return _context23.stop();
-          }
-        }
-      }, _callee23);
-    }));
-
-    return function (_x23, _x24) {
-      return _ref23.apply(this, arguments);
-    };
-  }();
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns String<EthAddress>
-   **/
-
-
-  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee24() {
-    return regenerator_default.a.wrap(function _callee24$(_context24) {
-      while (1) {
-        switch (_context24.prev = _context24.next) {
-          case 0:
-            _context24.next = 2;
-            return _this.contract.owner();
-
-          case 2:
-            return _context24.abrupt("return", _context24.sent);
-
-          case 3:
-          case "end":
-            return _context24.stop();
-        }
-      }
-    }, _callee24);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param collateralAmount {BigNumber}
-   * @returns BigNumber
-   **/
-
-  this.loanAmountFromCollateral = /*#__PURE__*/function () {
-    var _ref25 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee25(collateralAmount) {
+    var _ref25 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee25(_account, _loanID) {
       return regenerator_default.a.wrap(function _callee25$(_context25) {
         while (1) {
           switch (_context25.prev = _context25.next) {
             case 0:
               _context25.next = 2;
-              return _this.contract.loanAmountFromCollateral(collateralAmount);
+              return _this.contract.loanLifeSpan(_account, _loanID);
 
             case 2:
               return _context25.abrupt("return", _context25.sent);
@@ -49782,23 +48795,23 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee25);
     }));
 
-    return function (_x25) {
+    return function (_x21, _x22) {
       return _ref25.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @returns boolean
    **/
 
 
-  this.lastPauseTime = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee26() {
+  this.loanLiquidationOpen = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee26() {
     return regenerator_default.a.wrap(function _callee26$(_context26) {
       while (1) {
         switch (_context26.prev = _context26.next) {
           case 0:
             _context26.next = 2;
-            return _this.contract.lastPauseTime();
+            return _this.contract.loanLiquidationOpen();
 
           case 2:
             return _context26.abrupt("return", _context26.sent);
@@ -49815,13 +48828,13 @@ function EtherCollateral_EtherCollateral(contractSettings) {
    * @returns BigNumber
    **/
 
-  this.liquidationDeadline = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee27() {
+  this.minLoanSize = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee27() {
     return regenerator_default.a.wrap(function _callee27$(_context27) {
       while (1) {
         switch (_context27.prev = _context27.next) {
           case 0:
             _context27.next = 2;
-            return _this.contract.liquidationDeadline();
+            return _this.contract.minLoanSize();
 
           case 2:
             return _context27.abrupt("return", _context27.sent);
@@ -49834,25 +48847,26 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee27);
   }));
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param _account {String<EthAddress>}
-   * @param _loanID {BigNumber}
-   * @returns Object
+   * Transaction (consumes gas, requires signer)
+   * @param _owner {String<EthAddress>}
+   * @param txParams {TxParams}
+  
    **/
 
-  this.getLoan = /*#__PURE__*/function () {
-    var _ref28 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee28(_account, _loanID) {
+  this.nominateNewOwner = /*#__PURE__*/function () {
+    var _ref28 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee28(_owner, txParams) {
       return regenerator_default.a.wrap(function _callee28$(_context28) {
         while (1) {
           switch (_context28.prev = _context28.next) {
             case 0:
-              _context28.next = 2;
-              return _this.contract.getLoan(_account, _loanID);
-
-            case 2:
-              return _context28.abrupt("return", _context28.sent);
+              txParams = txParams || {};
+              _context28.next = 3;
+              return _this.contract.nominateNewOwner(_owner, txParams);
 
             case 3:
+              return _context28.abrupt("return", _context28.sent);
+
+            case 4:
             case "end":
               return _context28.stop();
           }
@@ -49860,59 +48874,50 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee28);
     }));
 
-    return function (_x26, _x27) {
+    return function (_x23, _x24) {
       return _ref28.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @param _loanAmount {BigNumber}
-   * @param _seconds {BigNumber}
+   * @returns String<EthAddress>
+   **/
+
+
+  this.nominatedOwner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee29() {
+    return regenerator_default.a.wrap(function _callee29$(_context29) {
+      while (1) {
+        switch (_context29.prev = _context29.next) {
+          case 0:
+            _context29.next = 2;
+            return _this.contract.nominatedOwner();
+
+          case 2:
+            return _context29.abrupt("return", _context29.sent);
+
+          case 3:
+          case "end":
+            return _context29.stop();
+        }
+      }
+    }, _callee29);
+  }));
+  /**
+   * Transaction (consumes gas, requires signer)
+  <br>Payable (to enter ETH amount set txParams.value)
+   * @param txParams {TxParams}
    * @returns BigNumber
    **/
 
-
-  this.accruedInterestOnLoan = /*#__PURE__*/function () {
-    var _ref29 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee29(_loanAmount, _seconds) {
-      return regenerator_default.a.wrap(function _callee29$(_context29) {
-        while (1) {
-          switch (_context29.prev = _context29.next) {
-            case 0:
-              _context29.next = 2;
-              return _this.contract.accruedInterestOnLoan(_loanAmount, _seconds);
-
-            case 2:
-              return _context29.abrupt("return", _context29.sent);
-
-            case 3:
-            case "end":
-              return _context29.stop();
-          }
-        }
-      }, _callee29);
-    }));
-
-    return function (_x28, _x29) {
-      return _ref29.apply(this, arguments);
-    };
-  }();
-  /**
-   * Transaction (consumes gas, requires signer)
-   * @param _issueFeeRate {BigNumber}
-   * @param txParams {TxParams}
-  
-   **/
-
-
-  this.setIssueFeeRate = /*#__PURE__*/function () {
-    var _ref30 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee30(_issueFeeRate, txParams) {
+  this.openLoan = /*#__PURE__*/function () {
+    var _ref30 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee30(txParams) {
       return regenerator_default.a.wrap(function _callee30$(_context30) {
         while (1) {
           switch (_context30.prev = _context30.next) {
             case 0:
               txParams = txParams || {};
               _context30.next = 3;
-              return _this.contract.setIssueFeeRate(_issueFeeRate, txParams);
+              return _this.contract.openLoan(txParams);
 
             case 3:
               return _context30.abrupt("return", _context30.sent);
@@ -49925,26 +48930,25 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee30);
     }));
 
-    return function (_x30, _x31) {
+    return function (_x25) {
       return _ref30.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @param  {String<EthAddress>}
-   * @param  {BigNumber}
-   * @returns Object
+   * @param _account {String<EthAddress>}
+   * @returns uint256[]
    **/
 
 
-  this.accountsSynthLoans = /*#__PURE__*/function () {
-    var _ref31 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee31(address_1, uint256_1) {
+  this.openLoanIDsByAccount = /*#__PURE__*/function () {
+    var _ref31 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee31(_account) {
       return regenerator_default.a.wrap(function _callee31$(_context31) {
         while (1) {
           switch (_context31.prev = _context31.next) {
             case 0:
               _context31.next = 2;
-              return _this.contract.accountsSynthLoans(address_1, uint256_1);
+              return _this.contract.openLoanIDsByAccount(_account);
 
             case 2:
               return _context31.abrupt("return", _context31.sent);
@@ -49957,23 +48961,23 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee31);
     }));
 
-    return function (_x32, _x33) {
+    return function (_x26) {
       return _ref31.apply(this, arguments);
     };
   }();
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @returns String<EthAddress>
    **/
 
 
-  this.issuanceRatio = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee32() {
+  this.owner = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee32() {
     return regenerator_default.a.wrap(function _callee32$(_context32) {
       while (1) {
         switch (_context32.prev = _context32.next) {
           case 0:
             _context32.next = 2;
-            return _this.contract.issuanceRatio();
+            return _this.contract.owner();
 
           case 2:
             return _context32.abrupt("return", _context32.sent);
@@ -49986,50 +48990,40 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee32);
   }));
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param _loanLiquidationOpen {boolean}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @returns boolean
    **/
 
-  this.setLoanLiquidationOpen = /*#__PURE__*/function () {
-    var _ref33 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee33(_loanLiquidationOpen, txParams) {
-      return regenerator_default.a.wrap(function _callee33$(_context33) {
-        while (1) {
-          switch (_context33.prev = _context33.next) {
-            case 0:
-              txParams = txParams || {};
-              _context33.next = 3;
-              return _this.contract.setLoanLiquidationOpen(_loanLiquidationOpen, txParams);
+  this.paused = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee33() {
+    return regenerator_default.a.wrap(function _callee33$(_context33) {
+      while (1) {
+        switch (_context33.prev = _context33.next) {
+          case 0:
+            _context33.next = 2;
+            return _this.contract.paused();
 
-            case 3:
-              return _context33.abrupt("return", _context33.sent);
+          case 2:
+            return _context33.abrupt("return", _context33.sent);
 
-            case 4:
-            case "end":
-              return _context33.stop();
-          }
+          case 3:
+          case "end":
+            return _context33.stop();
         }
-      }, _callee33);
-    }));
-
-    return function (_x34, _x35) {
-      return _ref33.apply(this, arguments);
-    };
-  }();
+      }
+    }, _callee33);
+  }));
   /**
    * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * @returns String<EthAddress>
    **/
 
-
-  this.minLoanSize = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee34() {
+  this.resolver = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee34() {
     return regenerator_default.a.wrap(function _callee34$(_context34) {
       while (1) {
         switch (_context34.prev = _context34.next) {
           case 0:
             _context34.next = 2;
-            return _this.contract.minLoanSize();
+            return _this.contract.resolver();
 
           case 2:
             return _context34.abrupt("return", _context34.sent);
@@ -50042,26 +49036,24 @@ function EtherCollateral_EtherCollateral(contractSettings) {
     }, _callee34);
   }));
   /**
-   * Transaction (consumes gas, requires signer)
-   * @param loanID {BigNumber}
-   * @param txParams {TxParams}
-  
+   * Call (no gas consumed, doesn't require signer)
+   * @param  {BigNumber}
+   * @returns bytes32
    **/
 
-  this.closeLoan = /*#__PURE__*/function () {
-    var _ref35 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee35(loanID, txParams) {
+  this.resolverAddressesRequired = /*#__PURE__*/function () {
+    var _ref35 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee35(uint256_1) {
       return regenerator_default.a.wrap(function _callee35$(_context35) {
         while (1) {
           switch (_context35.prev = _context35.next) {
             case 0:
-              txParams = txParams || {};
-              _context35.next = 3;
-              return _this.contract.closeLoan(loanID, txParams);
+              _context35.next = 2;
+              return _this.contract.resolverAddressesRequired(uint256_1);
 
-            case 3:
+            case 2:
               return _context35.abrupt("return", _context35.sent);
 
-            case 4:
+            case 3:
             case "end":
               return _context35.stop();
           }
@@ -50069,51 +49061,60 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee35);
     }));
 
-    return function (_x36, _x37) {
+    return function (_x27) {
       return _ref35.apply(this, arguments);
     };
   }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-
-  this.collateralizationRatio = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee36() {
-    return regenerator_default.a.wrap(function _callee36$(_context36) {
-      while (1) {
-        switch (_context36.prev = _context36.next) {
-          case 0:
-            _context36.next = 2;
-            return _this.contract.collateralizationRatio();
-
-          case 2:
-            return _context36.abrupt("return", _context36.sent);
-
-          case 3:
-          case "end":
-            return _context36.stop();
-        }
-      }
-    }, _callee36);
-  }));
-  /**
    * Transaction (consumes gas, requires signer)
-   * @param _loanCreatorsAddress {String<EthAddress>}
-   * @param _loanID {BigNumber}
+   * @param _loanLimit {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
-  this.liquidateUnclosedLoan = /*#__PURE__*/function () {
-    var _ref37 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee37(_loanCreatorsAddress, _loanID, txParams) {
+
+  this.setAccountLoanLimit = /*#__PURE__*/function () {
+    var _ref36 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee36(_loanLimit, txParams) {
+      return regenerator_default.a.wrap(function _callee36$(_context36) {
+        while (1) {
+          switch (_context36.prev = _context36.next) {
+            case 0:
+              txParams = txParams || {};
+              _context36.next = 3;
+              return _this.contract.setAccountLoanLimit(_loanLimit, txParams);
+
+            case 3:
+              return _context36.abrupt("return", _context36.sent);
+
+            case 4:
+            case "end":
+              return _context36.stop();
+          }
+        }
+      }, _callee36);
+    }));
+
+    return function (_x28, _x29) {
+      return _ref36.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param ratio {BigNumber}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.setCollateralizationRatio = /*#__PURE__*/function () {
+    var _ref37 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee37(ratio, txParams) {
       return regenerator_default.a.wrap(function _callee37$(_context37) {
         while (1) {
           switch (_context37.prev = _context37.next) {
             case 0:
               txParams = txParams || {};
               _context37.next = 3;
-              return _this.contract.liquidateUnclosedLoan(_loanCreatorsAddress, _loanID, txParams);
+              return _this.contract.setCollateralizationRatio(ratio, txParams);
 
             case 3:
               return _context37.abrupt("return", _context37.sent);
@@ -50126,73 +49127,93 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee37);
     }));
 
-    return function (_x38, _x39, _x40) {
+    return function (_x30, _x31) {
       return _ref37.apply(this, arguments);
     };
   }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns boolean
-   **/
-
-
-  this.loanLiquidationOpen = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee38() {
-    return regenerator_default.a.wrap(function _callee38$(_context38) {
-      while (1) {
-        switch (_context38.prev = _context38.next) {
-          case 0:
-            _context38.next = 2;
-            return _this.contract.loanLiquidationOpen();
-
-          case 2:
-            return _context38.abrupt("return", _context38.sent);
-
-          case 3:
-          case "end":
-            return _context38.stop();
-        }
-      }
-    }, _callee38);
-  }));
-  /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
-   **/
-
-  this.interestPerSecond = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee39() {
-    return regenerator_default.a.wrap(function _callee39$(_context39) {
-      while (1) {
-        switch (_context39.prev = _context39.next) {
-          case 0:
-            _context39.next = 2;
-            return _this.contract.interestPerSecond();
-
-          case 2:
-            return _context39.abrupt("return", _context39.sent);
-
-          case 3:
-          case "end":
-            return _context39.stop();
-        }
-      }
-    }, _callee39);
-  }));
-  /**
    * Transaction (consumes gas, requires signer)
-   * @param ratio {BigNumber}
+   * @param _interestRate {BigNumber}
    * @param txParams {TxParams}
   
    **/
 
-  this.setCollateralizationRatio = /*#__PURE__*/function () {
-    var _ref40 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee40(ratio, txParams) {
+
+  this.setInterestRate = /*#__PURE__*/function () {
+    var _ref38 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee38(_interestRate, txParams) {
+      return regenerator_default.a.wrap(function _callee38$(_context38) {
+        while (1) {
+          switch (_context38.prev = _context38.next) {
+            case 0:
+              txParams = txParams || {};
+              _context38.next = 3;
+              return _this.contract.setInterestRate(_interestRate, txParams);
+
+            case 3:
+              return _context38.abrupt("return", _context38.sent);
+
+            case 4:
+            case "end":
+              return _context38.stop();
+          }
+        }
+      }, _callee38);
+    }));
+
+    return function (_x32, _x33) {
+      return _ref38.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _issueFeeRate {BigNumber}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.setIssueFeeRate = /*#__PURE__*/function () {
+    var _ref39 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee39(_issueFeeRate, txParams) {
+      return regenerator_default.a.wrap(function _callee39$(_context39) {
+        while (1) {
+          switch (_context39.prev = _context39.next) {
+            case 0:
+              txParams = txParams || {};
+              _context39.next = 3;
+              return _this.contract.setIssueFeeRate(_issueFeeRate, txParams);
+
+            case 3:
+              return _context39.abrupt("return", _context39.sent);
+
+            case 4:
+            case "end":
+              return _context39.stop();
+          }
+        }
+      }, _callee39);
+    }));
+
+    return function (_x34, _x35) {
+      return _ref39.apply(this, arguments);
+    };
+  }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _issueLimit {BigNumber}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.setIssueLimit = /*#__PURE__*/function () {
+    var _ref40 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee40(_issueLimit, txParams) {
       return regenerator_default.a.wrap(function _callee40$(_context40) {
         while (1) {
           switch (_context40.prev = _context40.next) {
             case 0:
               txParams = txParams || {};
               _context40.next = 3;
-              return _this.contract.setCollateralizationRatio(ratio, txParams);
+              return _this.contract.setIssueLimit(_issueLimit, txParams);
 
             case 3:
               return _context40.abrupt("return", _context40.sent);
@@ -50205,76 +49226,98 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee40);
     }));
 
-    return function (_x41, _x42) {
+    return function (_x36, _x37) {
       return _ref40.apply(this, arguments);
     };
   }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * Transaction (consumes gas, requires signer)
+   * @param _loanLiquidationOpen {boolean}
+   * @param txParams {TxParams}
+  
    **/
 
 
-  this.totalIssuedSynths = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee41() {
-    return regenerator_default.a.wrap(function _callee41$(_context41) {
-      while (1) {
-        switch (_context41.prev = _context41.next) {
-          case 0:
-            _context41.next = 2;
-            return _this.contract.totalIssuedSynths();
+  this.setLoanLiquidationOpen = /*#__PURE__*/function () {
+    var _ref41 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee41(_loanLiquidationOpen, txParams) {
+      return regenerator_default.a.wrap(function _callee41$(_context41) {
+        while (1) {
+          switch (_context41.prev = _context41.next) {
+            case 0:
+              txParams = txParams || {};
+              _context41.next = 3;
+              return _this.contract.setLoanLiquidationOpen(_loanLiquidationOpen, txParams);
 
-          case 2:
-            return _context41.abrupt("return", _context41.sent);
+            case 3:
+              return _context41.abrupt("return", _context41.sent);
 
-          case 3:
-          case "end":
-            return _context41.stop();
+            case 4:
+            case "end":
+              return _context41.stop();
+          }
         }
-      }
-    }, _callee41);
-  }));
+      }, _callee41);
+    }));
+
+    return function (_x38, _x39) {
+      return _ref41.apply(this, arguments);
+    };
+  }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @returns BigNumber
+   * Transaction (consumes gas, requires signer)
+   * @param _minLoanSize {BigNumber}
+   * @param txParams {TxParams}
+  
    **/
 
-  this.issueLimit = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee42() {
-    return regenerator_default.a.wrap(function _callee42$(_context42) {
-      while (1) {
-        switch (_context42.prev = _context42.next) {
-          case 0:
-            _context42.next = 2;
-            return _this.contract.issueLimit();
 
-          case 2:
-            return _context42.abrupt("return", _context42.sent);
+  this.setMinLoanSize = /*#__PURE__*/function () {
+    var _ref42 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee42(_minLoanSize, txParams) {
+      return regenerator_default.a.wrap(function _callee42$(_context42) {
+        while (1) {
+          switch (_context42.prev = _context42.next) {
+            case 0:
+              txParams = txParams || {};
+              _context42.next = 3;
+              return _this.contract.setMinLoanSize(_minLoanSize, txParams);
 
-          case 3:
-          case "end":
-            return _context42.stop();
+            case 3:
+              return _context42.abrupt("return", _context42.sent);
+
+            case 4:
+            case "end":
+              return _context42.stop();
+          }
         }
-      }
-    }, _callee42);
-  }));
+      }, _callee42);
+    }));
+
+    return function (_x40, _x41) {
+      return _ref42.apply(this, arguments);
+    };
+  }();
   /**
-   * Call (no gas consumed, doesn't require signer)
-   * @param loanAmount {BigNumber}
-   * @returns BigNumber
+   * Transaction (consumes gas, requires signer)
+   * @param _paused {boolean}
+   * @param txParams {TxParams}
+  
    **/
 
-  this.collateralAmountForLoan = /*#__PURE__*/function () {
-    var _ref43 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee43(loanAmount) {
+
+  this.setPaused = /*#__PURE__*/function () {
+    var _ref43 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee43(_paused, txParams) {
       return regenerator_default.a.wrap(function _callee43$(_context43) {
         while (1) {
           switch (_context43.prev = _context43.next) {
             case 0:
-              _context43.next = 2;
-              return _this.contract.collateralAmountForLoan(loanAmount);
-
-            case 2:
-              return _context43.abrupt("return", _context43.sent);
+              txParams = txParams || {};
+              _context43.next = 3;
+              return _this.contract.setPaused(_paused, txParams);
 
             case 3:
+              return _context43.abrupt("return", _context43.sent);
+
+            case 4:
             case "end":
               return _context43.stop();
           }
@@ -50282,10 +49325,113 @@ function EtherCollateral_EtherCollateral(contractSettings) {
       }, _callee43);
     }));
 
-    return function (_x43) {
+    return function (_x42, _x43) {
       return _ref43.apply(this, arguments);
     };
   }();
+  /**
+   * Transaction (consumes gas, requires signer)
+   * @param _resolver {String<EthAddress>}
+   * @param txParams {TxParams}
+  
+   **/
+
+
+  this.setResolverAndSyncCache = /*#__PURE__*/function () {
+    var _ref44 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee44(_resolver, txParams) {
+      return regenerator_default.a.wrap(function _callee44$(_context44) {
+        while (1) {
+          switch (_context44.prev = _context44.next) {
+            case 0:
+              txParams = txParams || {};
+              _context44.next = 3;
+              return _this.contract.setResolverAndSyncCache(_resolver, txParams);
+
+            case 3:
+              return _context44.abrupt("return", _context44.sent);
+
+            case 4:
+            case "end":
+              return _context44.stop();
+          }
+        }
+      }, _callee44);
+    }));
+
+    return function (_x44, _x45) {
+      return _ref44.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+
+  this.totalIssuedSynths = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee45() {
+    return regenerator_default.a.wrap(function _callee45$(_context45) {
+      while (1) {
+        switch (_context45.prev = _context45.next) {
+          case 0:
+            _context45.next = 2;
+            return _this.contract.totalIssuedSynths();
+
+          case 2:
+            return _context45.abrupt("return", _context45.sent);
+
+          case 3:
+          case "end":
+            return _context45.stop();
+        }
+      }
+    }, _callee45);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.totalLoansCreated = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee46() {
+    return regenerator_default.a.wrap(function _callee46$(_context46) {
+      while (1) {
+        switch (_context46.prev = _context46.next) {
+          case 0:
+            _context46.next = 2;
+            return _this.contract.totalLoansCreated();
+
+          case 2:
+            return _context46.abrupt("return", _context46.sent);
+
+          case 3:
+          case "end":
+            return _context46.stop();
+        }
+      }
+    }, _callee46);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns BigNumber
+   **/
+
+  this.totalOpenLoanCount = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee47() {
+    return regenerator_default.a.wrap(function _callee47$(_context47) {
+      while (1) {
+        switch (_context47.prev = _context47.next) {
+          case 0:
+            _context47.next = 2;
+            return _this.contract.totalOpenLoanCount();
+
+          case 2:
+            return _context47.abrupt("return", _context47.sent);
+
+          case 3:
+          case "end":
+            return _context47.stop();
+        }
+      }
+    }, _callee47);
+  }));
 }
 
 /* harmony default export */ var mainnet_EtherCollateral = (EtherCollateral_EtherCollateral);
