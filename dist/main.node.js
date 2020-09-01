@@ -13995,7 +13995,7 @@ elliptic.eddsa = __webpack_require__(105);
 /* 81 */
 /***/ (function(module) {
 
-module.exports = JSON.parse("{\"_args\":[[\"elliptic@6.5.2\",\"/home/circleci/project/synthetix-js\"]],\"_from\":\"elliptic@6.5.2\",\"_id\":\"elliptic@6.5.2\",\"_inBundle\":false,\"_integrity\":\"sha512-f4x70okzZbIQl/NSRLkI/+tteV/9WqL98zx+SQ69KbXxmVrmjwsNUPn/gYJJ0sHvEak24cZgHIPegRePAtA/xw==\",\"_location\":\"/ethers/elliptic\",\"_phantomChildren\":{},\"_requested\":{\"type\":\"version\",\"registry\":true,\"raw\":\"elliptic@6.5.2\",\"name\":\"elliptic\",\"escapedName\":\"elliptic\",\"rawSpec\":\"6.5.2\",\"saveSpec\":null,\"fetchSpec\":\"6.5.2\"},\"_requiredBy\":[\"/ethers\"],\"_resolved\":\"https://registry.npmjs.org/elliptic/-/elliptic-6.5.2.tgz\",\"_spec\":\"6.5.2\",\"_where\":\"/home/circleci/project/synthetix-js\",\"author\":{\"name\":\"Fedor Indutny\",\"email\":\"fedor@indutny.com\"},\"bugs\":{\"url\":\"https://github.com/indutny/elliptic/issues\"},\"dependencies\":{\"bn.js\":\"^4.4.0\",\"brorand\":\"^1.0.1\",\"hash.js\":\"^1.0.0\",\"hmac-drbg\":\"^1.0.0\",\"inherits\":\"^2.0.1\",\"minimalistic-assert\":\"^1.0.0\",\"minimalistic-crypto-utils\":\"^1.0.0\"},\"description\":\"EC cryptography\",\"devDependencies\":{\"brfs\":\"^1.4.3\",\"coveralls\":\"^3.0.8\",\"grunt\":\"^1.0.4\",\"grunt-browserify\":\"^5.0.0\",\"grunt-cli\":\"^1.2.0\",\"grunt-contrib-connect\":\"^1.0.0\",\"grunt-contrib-copy\":\"^1.0.0\",\"grunt-contrib-uglify\":\"^1.0.1\",\"grunt-mocha-istanbul\":\"^3.0.1\",\"grunt-saucelabs\":\"^9.0.1\",\"istanbul\":\"^0.4.2\",\"jscs\":\"^3.0.7\",\"jshint\":\"^2.10.3\",\"mocha\":\"^6.2.2\"},\"files\":[\"lib\"],\"homepage\":\"https://github.com/indutny/elliptic\",\"keywords\":[\"EC\",\"Elliptic\",\"curve\",\"Cryptography\"],\"license\":\"MIT\",\"main\":\"lib/elliptic.js\",\"name\":\"elliptic\",\"repository\":{\"type\":\"git\",\"url\":\"git+ssh://git@github.com/indutny/elliptic.git\"},\"scripts\":{\"jscs\":\"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js\",\"jshint\":\"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js\",\"lint\":\"npm run jscs && npm run jshint\",\"test\":\"npm run lint && npm run unit\",\"unit\":\"istanbul test _mocha --reporter=spec test/index.js\",\"version\":\"grunt dist && git add dist/\"},\"version\":\"6.5.2\"}");
+module.exports = JSON.parse("{\"_from\":\"elliptic@6.5.2\",\"_id\":\"elliptic@6.5.2\",\"_inBundle\":false,\"_integrity\":\"sha512-f4x70okzZbIQl/NSRLkI/+tteV/9WqL98zx+SQ69KbXxmVrmjwsNUPn/gYJJ0sHvEak24cZgHIPegRePAtA/xw==\",\"_location\":\"/ethers/elliptic\",\"_phantomChildren\":{},\"_requested\":{\"type\":\"version\",\"registry\":true,\"raw\":\"elliptic@6.5.2\",\"name\":\"elliptic\",\"escapedName\":\"elliptic\",\"rawSpec\":\"6.5.2\",\"saveSpec\":null,\"fetchSpec\":\"6.5.2\"},\"_requiredBy\":[\"/ethers\"],\"_resolved\":\"https://registry.npmjs.org/elliptic/-/elliptic-6.5.2.tgz\",\"_shasum\":\"05c5678d7173c049d8ca433552224a495d0e3762\",\"_spec\":\"elliptic@6.5.2\",\"_where\":\"/Users/clementbalestrat/Workspace/synthetix-js/node_modules/ethers\",\"author\":{\"name\":\"Fedor Indutny\",\"email\":\"fedor@indutny.com\"},\"bugs\":{\"url\":\"https://github.com/indutny/elliptic/issues\"},\"bundleDependencies\":false,\"dependencies\":{\"bn.js\":\"^4.4.0\",\"brorand\":\"^1.0.1\",\"hash.js\":\"^1.0.0\",\"hmac-drbg\":\"^1.0.0\",\"inherits\":\"^2.0.1\",\"minimalistic-assert\":\"^1.0.0\",\"minimalistic-crypto-utils\":\"^1.0.0\"},\"deprecated\":false,\"description\":\"EC cryptography\",\"devDependencies\":{\"brfs\":\"^1.4.3\",\"coveralls\":\"^3.0.8\",\"grunt\":\"^1.0.4\",\"grunt-browserify\":\"^5.0.0\",\"grunt-cli\":\"^1.2.0\",\"grunt-contrib-connect\":\"^1.0.0\",\"grunt-contrib-copy\":\"^1.0.0\",\"grunt-contrib-uglify\":\"^1.0.1\",\"grunt-mocha-istanbul\":\"^3.0.1\",\"grunt-saucelabs\":\"^9.0.1\",\"istanbul\":\"^0.4.2\",\"jscs\":\"^3.0.7\",\"jshint\":\"^2.10.3\",\"mocha\":\"^6.2.2\"},\"files\":[\"lib\"],\"homepage\":\"https://github.com/indutny/elliptic\",\"keywords\":[\"EC\",\"Elliptic\",\"curve\",\"Cryptography\"],\"license\":\"MIT\",\"main\":\"lib/elliptic.js\",\"name\":\"elliptic\",\"repository\":{\"type\":\"git\",\"url\":\"git+ssh://git@github.com/indutny/elliptic.git\"},\"scripts\":{\"jscs\":\"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js\",\"jshint\":\"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js\",\"lint\":\"npm run jscs && npm run jshint\",\"test\":\"npm run lint && npm run unit\",\"unit\":\"istanbul test _mocha --reporter=spec test/index.js\",\"version\":\"grunt dist && git add dist/\"},\"version\":\"6.5.2\"}");
 
 /***/ }),
 /* 82 */
@@ -34961,7 +34961,410 @@ var KOVAN_ADDRESSES = {
   type: 'function',
   signature: '0xff50abdc'
 }]);
+// CONCATENATED MODULE: ./lib/abis/mainnet/BinaryOptionMarketData.js
+/* harmony default export */ var BinaryOptionMarketData = ([{
+  constant: true,
+  inputs: [{
+    internalType: 'contract BinaryOptionMarket',
+    name: 'market',
+    type: 'address'
+  }, {
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'getAccountMarketData',
+  outputs: [{
+    components: [{
+      components: [{
+        internalType: 'uint256',
+        name: 'long',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'short',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarketData.OptionValues',
+      name: 'bids',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'uint256',
+        name: 'long',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'short',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarketData.OptionValues',
+      name: 'claimable',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'uint256',
+        name: 'long',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'short',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarketData.OptionValues',
+      name: 'balances',
+      type: 'tuple'
+    }],
+    internalType: 'struct BinaryOptionMarketData.AccountData',
+    name: '',
+    type: 'tuple'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xdca5f5c3'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'contract BinaryOptionMarket',
+    name: 'market',
+    type: 'address'
+  }],
+  name: 'getMarketData',
+  outputs: [{
+    components: [{
+      components: [{
+        internalType: 'uint256',
+        name: 'price',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'updatedAt',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarketData.OraclePriceAndTimestamp',
+      name: 'oraclePriceAndTimestamp',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'uint256',
+        name: 'long',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'short',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarket.Prices',
+      name: 'prices',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'uint256',
+        name: 'deposited',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'exercisableDeposits',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarketData.Deposits',
+      name: 'deposits',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'bool',
+        name: 'resolved',
+        type: 'bool'
+      }, {
+        internalType: 'bool',
+        name: 'canResolve',
+        type: 'bool'
+      }],
+      internalType: 'struct BinaryOptionMarketData.Resolution',
+      name: 'resolution',
+      type: 'tuple'
+    }, {
+      internalType: 'enum IBinaryOptionMarket.Phase',
+      name: 'phase',
+      type: 'uint8'
+    }, {
+      internalType: 'enum IBinaryOptionMarket.Side',
+      name: 'result',
+      type: 'uint8'
+    }, {
+      components: [{
+        internalType: 'uint256',
+        name: 'long',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'short',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarketData.OptionValues',
+      name: 'totalBids',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'uint256',
+        name: 'long',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'short',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarketData.OptionValues',
+      name: 'totalClaimableSupplies',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'uint256',
+        name: 'long',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'short',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarketData.OptionValues',
+      name: 'totalSupplies',
+      type: 'tuple'
+    }],
+    internalType: 'struct BinaryOptionMarketData.MarketData',
+    name: '',
+    type: 'tuple'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa30c302d'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'contract BinaryOptionMarket',
+    name: 'market',
+    type: 'address'
+  }],
+  name: 'getMarketParameters',
+  outputs: [{
+    components: [{
+      internalType: 'address',
+      name: 'creator',
+      type: 'address'
+    }, {
+      components: [{
+        internalType: 'contract BinaryOption',
+        name: 'long',
+        type: 'address'
+      }, {
+        internalType: 'contract BinaryOption',
+        name: 'short',
+        type: 'address'
+      }],
+      internalType: 'struct BinaryOptionMarket.Options',
+      name: 'options',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'uint256',
+        name: 'biddingEnd',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'maturity',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'expiry',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarket.Times',
+      name: 'times',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'bytes32',
+        name: 'key',
+        type: 'bytes32'
+      }, {
+        internalType: 'uint256',
+        name: 'strikePrice',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'finalPrice',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarket.OracleDetails',
+      name: 'oracleDetails',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'uint256',
+        name: 'poolFee',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'creatorFee',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'refundFee',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarketManager.Fees',
+      name: 'fees',
+      type: 'tuple'
+    }, {
+      components: [{
+        internalType: 'uint256',
+        name: 'capitalRequirement',
+        type: 'uint256'
+      }, {
+        internalType: 'uint256',
+        name: 'skewLimit',
+        type: 'uint256'
+      }],
+      internalType: 'struct BinaryOptionMarketManager.CreatorLimits',
+      name: 'creatorLimits',
+      type: 'tuple'
+    }],
+    internalType: 'struct BinaryOptionMarketData.MarketParameters',
+    name: '',
+    type: 'tuple'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x1216fc7b'
+}]);
+// CONCATENATED MODULE: ./lib/abis/mainnet/SynthUtil.js
+/* harmony default export */ var SynthUtil = ([{
+  inputs: [{
+    internalType: 'address',
+    name: 'resolver',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'constructor',
+  signature: 'constructor'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'addressResolverProxy',
+  outputs: [{
+    internalType: 'contract IAddressResolver',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xd18ab376'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'frozenSynths',
+  outputs: [{
+    internalType: 'bytes32[]',
+    name: '',
+    type: 'bytes32[]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xeade6d2d'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'synthsBalances',
+  outputs: [{
+    internalType: 'bytes32[]',
+    name: '',
+    type: 'bytes32[]'
+  }, {
+    internalType: 'uint256[]',
+    name: '',
+    type: 'uint256[]'
+  }, {
+    internalType: 'uint256[]',
+    name: '',
+    type: 'uint256[]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa827bf48'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'synthsRates',
+  outputs: [{
+    internalType: 'bytes32[]',
+    name: '',
+    type: 'bytes32[]'
+  }, {
+    internalType: 'uint256[]',
+    name: '',
+    type: 'uint256[]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x27fe55a6'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'synthsTotalSupplies',
+  outputs: [{
+    internalType: 'bytes32[]',
+    name: '',
+    type: 'bytes32[]'
+  }, {
+    internalType: 'uint256[]',
+    name: '',
+    type: 'uint256[]'
+  }, {
+    internalType: 'uint256[]',
+    name: '',
+    type: 'uint256[]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x492dbcdd'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'totalSynthsInKey',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'total',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x0120be33'
+}]);
 // CONCATENATED MODULE: ./lib/abis/mainnet/index.js
+
+
 
 
 
@@ -34998,7 +35401,9 @@ var KOVAN_ADDRESSES = {
   DelegateApprovals: DelegateApprovals,
   SystemStatus: SystemStatus,
   RewardsDistribution: RewardsDistribution,
-  BinaryOptionMarketManager: BinaryOptionMarketManager
+  BinaryOptionMarketManager: BinaryOptionMarketManager,
+  BinaryOptionMarketData: BinaryOptionMarketData,
+  SynthUtil: SynthUtil
 });
 // CONCATENATED MODULE: ./lib/abis/ropsten/Depot.js
 
@@ -40339,7 +40744,15 @@ var KOVAN_ADDRESSES = {
 // CONCATENATED MODULE: ./lib/abis/ropsten/BinaryOptionMarketManager.js
 
 /* harmony default export */ var ropsten_BinaryOptionMarketManager = (BinaryOptionMarketManager);
+// CONCATENATED MODULE: ./lib/abis/ropsten/BinaryOptionMarketData.js
+
+/* harmony default export */ var ropsten_BinaryOptionMarketData = (BinaryOptionMarketData);
+// CONCATENATED MODULE: ./lib/abis/ropsten/SynthUtil.js
+
+/* harmony default export */ var ropsten_SynthUtil = (SynthUtil);
 // CONCATENATED MODULE: ./lib/abis/ropsten/index.js
+
+
 
 
 
@@ -40376,7 +40789,9 @@ var KOVAN_ADDRESSES = {
   DelegateApprovals: ropsten_DelegateApprovals,
   SystemStatus: ropsten_SystemStatus,
   RewardsDistribution: ropsten_RewardsDistribution,
-  BinaryOptionMarketManager: ropsten_BinaryOptionMarketManager
+  BinaryOptionMarketManager: ropsten_BinaryOptionMarketManager,
+  BinaryOptionMarketData: ropsten_BinaryOptionMarketData,
+  SynthUtil: ropsten_SynthUtil
 });
 // CONCATENATED MODULE: ./lib/abis/rinkeby/Depot.js
 
@@ -40432,7 +40847,15 @@ var KOVAN_ADDRESSES = {
 // CONCATENATED MODULE: ./lib/abis/rinkeby/BinaryOptionMarketManager.js
 
 /* harmony default export */ var rinkeby_BinaryOptionMarketManager = (BinaryOptionMarketManager);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/BinaryOptionMarketData.js
+
+/* harmony default export */ var rinkeby_BinaryOptionMarketData = (BinaryOptionMarketData);
+// CONCATENATED MODULE: ./lib/abis/rinkeby/SynthUtil.js
+
+/* harmony default export */ var rinkeby_SynthUtil = (SynthUtil);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/index.js
+
+
 
 
 
@@ -40469,7 +40892,9 @@ var KOVAN_ADDRESSES = {
   DelegateApprovals: rinkeby_DelegateApprovals,
   SystemStatus: rinkeby_SystemStatus,
   RewardsDistribution: rinkeby_RewardsDistribution,
-  BinaryOptionMarketManager: rinkeby_BinaryOptionMarketManager
+  BinaryOptionMarketManager: rinkeby_BinaryOptionMarketManager,
+  BinaryOptionMarketData: rinkeby_BinaryOptionMarketData,
+  SynthUtil: rinkeby_SynthUtil
 });
 // CONCATENATED MODULE: ./lib/abis/kovan/Depot.js
 
@@ -40525,7 +40950,15 @@ var KOVAN_ADDRESSES = {
 // CONCATENATED MODULE: ./lib/abis/kovan/BinaryOptionMarketManager.js
 
 /* harmony default export */ var kovan_BinaryOptionMarketManager = (BinaryOptionMarketManager);
+// CONCATENATED MODULE: ./lib/abis/kovan/BinaryOptionMarketData.js
+
+/* harmony default export */ var kovan_BinaryOptionMarketData = (BinaryOptionMarketData);
+// CONCATENATED MODULE: ./lib/abis/kovan/SynthUtil.js
+
+/* harmony default export */ var kovan_SynthUtil = (SynthUtil);
 // CONCATENATED MODULE: ./lib/abis/kovan/index.js
+
+
 
 
 
@@ -40562,7 +40995,9 @@ var KOVAN_ADDRESSES = {
   DelegateApprovals: kovan_DelegateApprovals,
   SystemStatus: kovan_SystemStatus,
   RewardsDistribution: kovan_RewardsDistribution,
-  BinaryOptionMarketManager: kovan_BinaryOptionMarketManager
+  BinaryOptionMarketManager: kovan_BinaryOptionMarketManager,
+  BinaryOptionMarketData: kovan_BinaryOptionMarketData,
+  SynthUtil: kovan_SynthUtil
 });
 // CONCATENATED MODULE: ./lib/abis/index.js
 
@@ -60382,6 +60817,289 @@ function BinaryOptionMarketManager_BinaryOptionMarketManager(contractSettings) {
 }
 
 /* harmony default export */ var mainnet_BinaryOptionMarketManager = (BinaryOptionMarketManager_BinaryOptionMarketManager);
+// CONCATENATED MODULE: ./src/contracts/mainnet/BinaryOptionMarketData.js
+
+
+
+
+
+/** @constructor
+ * @param contractSettings {ContractSettings}
+ */
+
+function BinaryOptionMarketData_BinaryOptionMarketData(contractSettings) {
+  var _this = this;
+
+  this.contractSettings = contractSettings || new src_contractSettings();
+  this.contract = new ethers["Contract"](this.contractSettings.addressList['BinaryOptionMarketData'], BinaryOptionMarketData, this.contractSettings.signer || this.contractSettings.provider);
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @param account {String<EthAddress>}
+   * @returns tuple
+   **/
+
+  this.getAccountMarketData = /*#__PURE__*/function () {
+    var _ref = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee(market, account) {
+      return regenerator_default.a.wrap(function _callee$(_context) {
+        while (1) {
+          switch (_context.prev = _context.next) {
+            case 0:
+              _context.next = 2;
+              return _this.contract.getAccountMarketData(market, account);
+
+            case 2:
+              return _context.abrupt("return", _context.sent);
+
+            case 3:
+            case "end":
+              return _context.stop();
+          }
+        }
+      }, _callee);
+    }));
+
+    return function (_x, _x2) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @returns tuple
+   **/
+
+
+  this.getMarketData = /*#__PURE__*/function () {
+    var _ref2 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2(market) {
+      return regenerator_default.a.wrap(function _callee2$(_context2) {
+        while (1) {
+          switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.next = 2;
+              return _this.contract.getMarketData(market);
+
+            case 2:
+              return _context2.abrupt("return", _context2.sent);
+
+            case 3:
+            case "end":
+              return _context2.stop();
+          }
+        }
+      }, _callee2);
+    }));
+
+    return function (_x3) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @returns tuple
+   **/
+
+
+  this.getMarketParameters = /*#__PURE__*/function () {
+    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(market) {
+      return regenerator_default.a.wrap(function _callee3$(_context3) {
+        while (1) {
+          switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.next = 2;
+              return _this.contract.getMarketParameters(market);
+
+            case 2:
+              return _context3.abrupt("return", _context3.sent);
+
+            case 3:
+            case "end":
+              return _context3.stop();
+          }
+        }
+      }, _callee3);
+    }));
+
+    return function (_x4) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+}
+
+/* harmony default export */ var mainnet_BinaryOptionMarketData = (BinaryOptionMarketData_BinaryOptionMarketData);
+// CONCATENATED MODULE: ./src/contracts/mainnet/SynthUtil.js
+
+
+
+
+
+/** @constructor
+ * @param contractSettings {ContractSettings}
+ */
+
+function SynthUtil_SynthUtil(contractSettings) {
+  var _this = this;
+
+  this.contractSettings = contractSettings || new src_contractSettings();
+  this.contract = new ethers["Contract"](this.contractSettings.addressList['SynthUtil'], SynthUtil, this.contractSettings.signer || this.contractSettings.provider);
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.addressResolverProxy = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee() {
+    return regenerator_default.a.wrap(function _callee$(_context) {
+      while (1) {
+        switch (_context.prev = _context.next) {
+          case 0:
+            _context.next = 2;
+            return _this.contract.addressResolverProxy();
+
+          case 2:
+            return _context.abrupt("return", _context.sent);
+
+          case 3:
+          case "end":
+            return _context.stop();
+        }
+      }
+    }, _callee);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns bytes32[]
+   **/
+
+  this.frozenSynths = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2() {
+    return regenerator_default.a.wrap(function _callee2$(_context2) {
+      while (1) {
+        switch (_context2.prev = _context2.next) {
+          case 0:
+            _context2.next = 2;
+            return _this.contract.frozenSynths();
+
+          case 2:
+            return _context2.abrupt("return", _context2.sent);
+
+          case 3:
+          case "end":
+            return _context2.stop();
+        }
+      }
+    }, _callee2);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @returns Object
+   **/
+
+  this.synthsBalances = /*#__PURE__*/function () {
+    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(account) {
+      return regenerator_default.a.wrap(function _callee3$(_context3) {
+        while (1) {
+          switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.next = 2;
+              return _this.contract.synthsBalances(account);
+
+            case 2:
+              return _context3.abrupt("return", _context3.sent);
+
+            case 3:
+            case "end":
+              return _context3.stop();
+          }
+        }
+      }, _callee3);
+    }));
+
+    return function (_x) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns Object
+   **/
+
+
+  this.synthsRates = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4() {
+    return regenerator_default.a.wrap(function _callee4$(_context4) {
+      while (1) {
+        switch (_context4.prev = _context4.next) {
+          case 0:
+            _context4.next = 2;
+            return _this.contract.synthsRates();
+
+          case 2:
+            return _context4.abrupt("return", _context4.sent);
+
+          case 3:
+          case "end":
+            return _context4.stop();
+        }
+      }
+    }, _callee4);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns Object
+   **/
+
+  this.synthsTotalSupplies = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5() {
+    return regenerator_default.a.wrap(function _callee5$(_context5) {
+      while (1) {
+        switch (_context5.prev = _context5.next) {
+          case 0:
+            _context5.next = 2;
+            return _this.contract.synthsTotalSupplies();
+
+          case 2:
+            return _context5.abrupt("return", _context5.sent);
+
+          case 3:
+          case "end":
+            return _context5.stop();
+        }
+      }
+    }, _callee5);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @param currencyKey {bytes32}
+   * @returns BigNumber
+   **/
+
+  this.totalSynthsInKey = /*#__PURE__*/function () {
+    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(account, currencyKey) {
+      return regenerator_default.a.wrap(function _callee6$(_context6) {
+        while (1) {
+          switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.next = 2;
+              return _this.contract.totalSynthsInKey(account, currencyKey);
+
+            case 2:
+              return _context6.abrupt("return", _context6.sent);
+
+            case 3:
+            case "end":
+              return _context6.stop();
+          }
+        }
+      }, _callee6);
+    }));
+
+    return function (_x2, _x3) {
+      return _ref6.apply(this, arguments);
+    };
+  }();
+}
+
+/* harmony default export */ var mainnet_SynthUtil = (SynthUtil_SynthUtil);
 // CONCATENATED MODULE: ./src/contracts/mainnet/sUSD.js
 
 
@@ -114818,6 +115536,8 @@ function iDEFI(contractSettings) {
 
 
 
+
+
 /* harmony default export */ var contracts_mainnet = ({
   Depot: contracts_mainnet_Depot,
   EscrowChecker: mainnet_EscrowChecker,
@@ -114837,6 +115557,8 @@ function iDEFI(contractSettings) {
   SystemStatus: mainnet_SystemStatus,
   RewardsDistribution: mainnet_RewardsDistribution,
   BinaryOptionMarketManager: mainnet_BinaryOptionMarketManager,
+  BinaryOptionMarketData: mainnet_BinaryOptionMarketData,
+  SynthUtil: mainnet_SynthUtil,
   sUSD: mainnet_sUSD,
   sEUR: mainnet_sEUR,
   sJPY: mainnet_sJPY,
@@ -132446,6 +133168,289 @@ function ropsten_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
 }
 
 /* harmony default export */ var contracts_ropsten_BinaryOptionMarketManager = (ropsten_BinaryOptionMarketManager_BinaryOptionMarketManager);
+// CONCATENATED MODULE: ./src/contracts/ropsten/BinaryOptionMarketData.js
+
+
+
+
+
+/** @constructor
+ * @param contractSettings {ContractSettings}
+ */
+
+function ropsten_BinaryOptionMarketData_BinaryOptionMarketData(contractSettings) {
+  var _this = this;
+
+  this.contractSettings = contractSettings || new src_contractSettings();
+  this.contract = new ethers["Contract"](this.contractSettings.addressList['BinaryOptionMarketData'], ropsten_BinaryOptionMarketData, this.contractSettings.signer || this.contractSettings.provider);
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @param account {String<EthAddress>}
+   * @returns tuple
+   **/
+
+  this.getAccountMarketData = /*#__PURE__*/function () {
+    var _ref = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee(market, account) {
+      return regenerator_default.a.wrap(function _callee$(_context) {
+        while (1) {
+          switch (_context.prev = _context.next) {
+            case 0:
+              _context.next = 2;
+              return _this.contract.getAccountMarketData(market, account);
+
+            case 2:
+              return _context.abrupt("return", _context.sent);
+
+            case 3:
+            case "end":
+              return _context.stop();
+          }
+        }
+      }, _callee);
+    }));
+
+    return function (_x, _x2) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @returns tuple
+   **/
+
+
+  this.getMarketData = /*#__PURE__*/function () {
+    var _ref2 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2(market) {
+      return regenerator_default.a.wrap(function _callee2$(_context2) {
+        while (1) {
+          switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.next = 2;
+              return _this.contract.getMarketData(market);
+
+            case 2:
+              return _context2.abrupt("return", _context2.sent);
+
+            case 3:
+            case "end":
+              return _context2.stop();
+          }
+        }
+      }, _callee2);
+    }));
+
+    return function (_x3) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @returns tuple
+   **/
+
+
+  this.getMarketParameters = /*#__PURE__*/function () {
+    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(market) {
+      return regenerator_default.a.wrap(function _callee3$(_context3) {
+        while (1) {
+          switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.next = 2;
+              return _this.contract.getMarketParameters(market);
+
+            case 2:
+              return _context3.abrupt("return", _context3.sent);
+
+            case 3:
+            case "end":
+              return _context3.stop();
+          }
+        }
+      }, _callee3);
+    }));
+
+    return function (_x4) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+}
+
+/* harmony default export */ var contracts_ropsten_BinaryOptionMarketData = (ropsten_BinaryOptionMarketData_BinaryOptionMarketData);
+// CONCATENATED MODULE: ./src/contracts/ropsten/SynthUtil.js
+
+
+
+
+
+/** @constructor
+ * @param contractSettings {ContractSettings}
+ */
+
+function ropsten_SynthUtil_SynthUtil(contractSettings) {
+  var _this = this;
+
+  this.contractSettings = contractSettings || new src_contractSettings();
+  this.contract = new ethers["Contract"](this.contractSettings.addressList['SynthUtil'], ropsten_SynthUtil, this.contractSettings.signer || this.contractSettings.provider);
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.addressResolverProxy = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee() {
+    return regenerator_default.a.wrap(function _callee$(_context) {
+      while (1) {
+        switch (_context.prev = _context.next) {
+          case 0:
+            _context.next = 2;
+            return _this.contract.addressResolverProxy();
+
+          case 2:
+            return _context.abrupt("return", _context.sent);
+
+          case 3:
+          case "end":
+            return _context.stop();
+        }
+      }
+    }, _callee);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns bytes32[]
+   **/
+
+  this.frozenSynths = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2() {
+    return regenerator_default.a.wrap(function _callee2$(_context2) {
+      while (1) {
+        switch (_context2.prev = _context2.next) {
+          case 0:
+            _context2.next = 2;
+            return _this.contract.frozenSynths();
+
+          case 2:
+            return _context2.abrupt("return", _context2.sent);
+
+          case 3:
+          case "end":
+            return _context2.stop();
+        }
+      }
+    }, _callee2);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @returns Object
+   **/
+
+  this.synthsBalances = /*#__PURE__*/function () {
+    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(account) {
+      return regenerator_default.a.wrap(function _callee3$(_context3) {
+        while (1) {
+          switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.next = 2;
+              return _this.contract.synthsBalances(account);
+
+            case 2:
+              return _context3.abrupt("return", _context3.sent);
+
+            case 3:
+            case "end":
+              return _context3.stop();
+          }
+        }
+      }, _callee3);
+    }));
+
+    return function (_x) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns Object
+   **/
+
+
+  this.synthsRates = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4() {
+    return regenerator_default.a.wrap(function _callee4$(_context4) {
+      while (1) {
+        switch (_context4.prev = _context4.next) {
+          case 0:
+            _context4.next = 2;
+            return _this.contract.synthsRates();
+
+          case 2:
+            return _context4.abrupt("return", _context4.sent);
+
+          case 3:
+          case "end":
+            return _context4.stop();
+        }
+      }
+    }, _callee4);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns Object
+   **/
+
+  this.synthsTotalSupplies = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5() {
+    return regenerator_default.a.wrap(function _callee5$(_context5) {
+      while (1) {
+        switch (_context5.prev = _context5.next) {
+          case 0:
+            _context5.next = 2;
+            return _this.contract.synthsTotalSupplies();
+
+          case 2:
+            return _context5.abrupt("return", _context5.sent);
+
+          case 3:
+          case "end":
+            return _context5.stop();
+        }
+      }
+    }, _callee5);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @param currencyKey {bytes32}
+   * @returns BigNumber
+   **/
+
+  this.totalSynthsInKey = /*#__PURE__*/function () {
+    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(account, currencyKey) {
+      return regenerator_default.a.wrap(function _callee6$(_context6) {
+        while (1) {
+          switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.next = 2;
+              return _this.contract.totalSynthsInKey(account, currencyKey);
+
+            case 2:
+              return _context6.abrupt("return", _context6.sent);
+
+            case 3:
+            case "end":
+              return _context6.stop();
+          }
+        }
+      }, _callee6);
+    }));
+
+    return function (_x2, _x3) {
+      return _ref6.apply(this, arguments);
+    };
+  }();
+}
+
+/* harmony default export */ var contracts_ropsten_SynthUtil = (ropsten_SynthUtil_SynthUtil);
 // CONCATENATED MODULE: ./src/contracts/ropsten/sUSD.js
 
 
@@ -186882,6 +187887,8 @@ function iDEFI_iDEFI(contractSettings) {
 
 
 
+
+
 /* harmony default export */ var contracts_ropsten = ({
   Depot: contracts_ropsten_Depot,
   EscrowChecker: contracts_ropsten_EscrowChecker,
@@ -186901,6 +187908,8 @@ function iDEFI_iDEFI(contractSettings) {
   SystemStatus: contracts_ropsten_SystemStatus,
   RewardsDistribution: contracts_ropsten_RewardsDistribution,
   BinaryOptionMarketManager: contracts_ropsten_BinaryOptionMarketManager,
+  BinaryOptionMarketData: contracts_ropsten_BinaryOptionMarketData,
+  SynthUtil: contracts_ropsten_SynthUtil,
   sUSD: ropsten_sUSD,
   sEUR: ropsten_sEUR,
   sJPY: ropsten_sJPY,
@@ -204510,6 +205519,289 @@ function rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSet
 }
 
 /* harmony default export */ var contracts_rinkeby_BinaryOptionMarketManager = (rinkeby_BinaryOptionMarketManager_BinaryOptionMarketManager);
+// CONCATENATED MODULE: ./src/contracts/rinkeby/BinaryOptionMarketData.js
+
+
+
+
+
+/** @constructor
+ * @param contractSettings {ContractSettings}
+ */
+
+function rinkeby_BinaryOptionMarketData_BinaryOptionMarketData(contractSettings) {
+  var _this = this;
+
+  this.contractSettings = contractSettings || new src_contractSettings();
+  this.contract = new ethers["Contract"](this.contractSettings.addressList['BinaryOptionMarketData'], rinkeby_BinaryOptionMarketData, this.contractSettings.signer || this.contractSettings.provider);
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @param account {String<EthAddress>}
+   * @returns tuple
+   **/
+
+  this.getAccountMarketData = /*#__PURE__*/function () {
+    var _ref = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee(market, account) {
+      return regenerator_default.a.wrap(function _callee$(_context) {
+        while (1) {
+          switch (_context.prev = _context.next) {
+            case 0:
+              _context.next = 2;
+              return _this.contract.getAccountMarketData(market, account);
+
+            case 2:
+              return _context.abrupt("return", _context.sent);
+
+            case 3:
+            case "end":
+              return _context.stop();
+          }
+        }
+      }, _callee);
+    }));
+
+    return function (_x, _x2) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @returns tuple
+   **/
+
+
+  this.getMarketData = /*#__PURE__*/function () {
+    var _ref2 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2(market) {
+      return regenerator_default.a.wrap(function _callee2$(_context2) {
+        while (1) {
+          switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.next = 2;
+              return _this.contract.getMarketData(market);
+
+            case 2:
+              return _context2.abrupt("return", _context2.sent);
+
+            case 3:
+            case "end":
+              return _context2.stop();
+          }
+        }
+      }, _callee2);
+    }));
+
+    return function (_x3) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @returns tuple
+   **/
+
+
+  this.getMarketParameters = /*#__PURE__*/function () {
+    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(market) {
+      return regenerator_default.a.wrap(function _callee3$(_context3) {
+        while (1) {
+          switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.next = 2;
+              return _this.contract.getMarketParameters(market);
+
+            case 2:
+              return _context3.abrupt("return", _context3.sent);
+
+            case 3:
+            case "end":
+              return _context3.stop();
+          }
+        }
+      }, _callee3);
+    }));
+
+    return function (_x4) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+}
+
+/* harmony default export */ var contracts_rinkeby_BinaryOptionMarketData = (rinkeby_BinaryOptionMarketData_BinaryOptionMarketData);
+// CONCATENATED MODULE: ./src/contracts/rinkeby/SynthUtil.js
+
+
+
+
+
+/** @constructor
+ * @param contractSettings {ContractSettings}
+ */
+
+function rinkeby_SynthUtil_SynthUtil(contractSettings) {
+  var _this = this;
+
+  this.contractSettings = contractSettings || new src_contractSettings();
+  this.contract = new ethers["Contract"](this.contractSettings.addressList['SynthUtil'], rinkeby_SynthUtil, this.contractSettings.signer || this.contractSettings.provider);
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.addressResolverProxy = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee() {
+    return regenerator_default.a.wrap(function _callee$(_context) {
+      while (1) {
+        switch (_context.prev = _context.next) {
+          case 0:
+            _context.next = 2;
+            return _this.contract.addressResolverProxy();
+
+          case 2:
+            return _context.abrupt("return", _context.sent);
+
+          case 3:
+          case "end":
+            return _context.stop();
+        }
+      }
+    }, _callee);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns bytes32[]
+   **/
+
+  this.frozenSynths = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2() {
+    return regenerator_default.a.wrap(function _callee2$(_context2) {
+      while (1) {
+        switch (_context2.prev = _context2.next) {
+          case 0:
+            _context2.next = 2;
+            return _this.contract.frozenSynths();
+
+          case 2:
+            return _context2.abrupt("return", _context2.sent);
+
+          case 3:
+          case "end":
+            return _context2.stop();
+        }
+      }
+    }, _callee2);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @returns Object
+   **/
+
+  this.synthsBalances = /*#__PURE__*/function () {
+    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(account) {
+      return regenerator_default.a.wrap(function _callee3$(_context3) {
+        while (1) {
+          switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.next = 2;
+              return _this.contract.synthsBalances(account);
+
+            case 2:
+              return _context3.abrupt("return", _context3.sent);
+
+            case 3:
+            case "end":
+              return _context3.stop();
+          }
+        }
+      }, _callee3);
+    }));
+
+    return function (_x) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns Object
+   **/
+
+
+  this.synthsRates = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4() {
+    return regenerator_default.a.wrap(function _callee4$(_context4) {
+      while (1) {
+        switch (_context4.prev = _context4.next) {
+          case 0:
+            _context4.next = 2;
+            return _this.contract.synthsRates();
+
+          case 2:
+            return _context4.abrupt("return", _context4.sent);
+
+          case 3:
+          case "end":
+            return _context4.stop();
+        }
+      }
+    }, _callee4);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns Object
+   **/
+
+  this.synthsTotalSupplies = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5() {
+    return regenerator_default.a.wrap(function _callee5$(_context5) {
+      while (1) {
+        switch (_context5.prev = _context5.next) {
+          case 0:
+            _context5.next = 2;
+            return _this.contract.synthsTotalSupplies();
+
+          case 2:
+            return _context5.abrupt("return", _context5.sent);
+
+          case 3:
+          case "end":
+            return _context5.stop();
+        }
+      }
+    }, _callee5);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @param currencyKey {bytes32}
+   * @returns BigNumber
+   **/
+
+  this.totalSynthsInKey = /*#__PURE__*/function () {
+    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(account, currencyKey) {
+      return regenerator_default.a.wrap(function _callee6$(_context6) {
+        while (1) {
+          switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.next = 2;
+              return _this.contract.totalSynthsInKey(account, currencyKey);
+
+            case 2:
+              return _context6.abrupt("return", _context6.sent);
+
+            case 3:
+            case "end":
+              return _context6.stop();
+          }
+        }
+      }, _callee6);
+    }));
+
+    return function (_x2, _x3) {
+      return _ref6.apply(this, arguments);
+    };
+  }();
+}
+
+/* harmony default export */ var contracts_rinkeby_SynthUtil = (rinkeby_SynthUtil_SynthUtil);
 // CONCATENATED MODULE: ./src/contracts/rinkeby/sUSD.js
 
 
@@ -256410,6 +257702,8 @@ function rinkeby_iDEFI_iDEFI(contractSettings) {
 
 
 
+
+
 /* harmony default export */ var contracts_rinkeby = ({
   Depot: contracts_rinkeby_Depot,
   EscrowChecker: contracts_rinkeby_EscrowChecker,
@@ -256429,6 +257723,8 @@ function rinkeby_iDEFI_iDEFI(contractSettings) {
   SystemStatus: contracts_rinkeby_SystemStatus,
   RewardsDistribution: contracts_rinkeby_RewardsDistribution,
   BinaryOptionMarketManager: contracts_rinkeby_BinaryOptionMarketManager,
+  BinaryOptionMarketData: contracts_rinkeby_BinaryOptionMarketData,
+  SynthUtil: contracts_rinkeby_SynthUtil,
   sUSD: rinkeby_sUSD,
   sEUR: rinkeby_sEUR,
   sJPY: rinkeby_sJPY,
@@ -274036,6 +275332,289 @@ function kovan_BinaryOptionMarketManager_BinaryOptionMarketManager(contractSetti
 }
 
 /* harmony default export */ var contracts_kovan_BinaryOptionMarketManager = (kovan_BinaryOptionMarketManager_BinaryOptionMarketManager);
+// CONCATENATED MODULE: ./src/contracts/kovan/BinaryOptionMarketData.js
+
+
+
+
+
+/** @constructor
+ * @param contractSettings {ContractSettings}
+ */
+
+function kovan_BinaryOptionMarketData_BinaryOptionMarketData(contractSettings) {
+  var _this = this;
+
+  this.contractSettings = contractSettings || new src_contractSettings();
+  this.contract = new ethers["Contract"](this.contractSettings.addressList['BinaryOptionMarketData'], kovan_BinaryOptionMarketData, this.contractSettings.signer || this.contractSettings.provider);
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @param account {String<EthAddress>}
+   * @returns tuple
+   **/
+
+  this.getAccountMarketData = /*#__PURE__*/function () {
+    var _ref = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee(market, account) {
+      return regenerator_default.a.wrap(function _callee$(_context) {
+        while (1) {
+          switch (_context.prev = _context.next) {
+            case 0:
+              _context.next = 2;
+              return _this.contract.getAccountMarketData(market, account);
+
+            case 2:
+              return _context.abrupt("return", _context.sent);
+
+            case 3:
+            case "end":
+              return _context.stop();
+          }
+        }
+      }, _callee);
+    }));
+
+    return function (_x, _x2) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @returns tuple
+   **/
+
+
+  this.getMarketData = /*#__PURE__*/function () {
+    var _ref2 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2(market) {
+      return regenerator_default.a.wrap(function _callee2$(_context2) {
+        while (1) {
+          switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.next = 2;
+              return _this.contract.getMarketData(market);
+
+            case 2:
+              return _context2.abrupt("return", _context2.sent);
+
+            case 3:
+            case "end":
+              return _context2.stop();
+          }
+        }
+      }, _callee2);
+    }));
+
+    return function (_x3) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param market {String<EthAddress>}
+   * @returns tuple
+   **/
+
+
+  this.getMarketParameters = /*#__PURE__*/function () {
+    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(market) {
+      return regenerator_default.a.wrap(function _callee3$(_context3) {
+        while (1) {
+          switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.next = 2;
+              return _this.contract.getMarketParameters(market);
+
+            case 2:
+              return _context3.abrupt("return", _context3.sent);
+
+            case 3:
+            case "end":
+              return _context3.stop();
+          }
+        }
+      }, _callee3);
+    }));
+
+    return function (_x4) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+}
+
+/* harmony default export */ var contracts_kovan_BinaryOptionMarketData = (kovan_BinaryOptionMarketData_BinaryOptionMarketData);
+// CONCATENATED MODULE: ./src/contracts/kovan/SynthUtil.js
+
+
+
+
+
+/** @constructor
+ * @param contractSettings {ContractSettings}
+ */
+
+function kovan_SynthUtil_SynthUtil(contractSettings) {
+  var _this = this;
+
+  this.contractSettings = contractSettings || new src_contractSettings();
+  this.contract = new ethers["Contract"](this.contractSettings.addressList['SynthUtil'], kovan_SynthUtil, this.contractSettings.signer || this.contractSettings.provider);
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns String<EthAddress>
+   **/
+
+  this.addressResolverProxy = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee() {
+    return regenerator_default.a.wrap(function _callee$(_context) {
+      while (1) {
+        switch (_context.prev = _context.next) {
+          case 0:
+            _context.next = 2;
+            return _this.contract.addressResolverProxy();
+
+          case 2:
+            return _context.abrupt("return", _context.sent);
+
+          case 3:
+          case "end":
+            return _context.stop();
+        }
+      }
+    }, _callee);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns bytes32[]
+   **/
+
+  this.frozenSynths = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee2() {
+    return regenerator_default.a.wrap(function _callee2$(_context2) {
+      while (1) {
+        switch (_context2.prev = _context2.next) {
+          case 0:
+            _context2.next = 2;
+            return _this.contract.frozenSynths();
+
+          case 2:
+            return _context2.abrupt("return", _context2.sent);
+
+          case 3:
+          case "end":
+            return _context2.stop();
+        }
+      }
+    }, _callee2);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @returns Object
+   **/
+
+  this.synthsBalances = /*#__PURE__*/function () {
+    var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee3(account) {
+      return regenerator_default.a.wrap(function _callee3$(_context3) {
+        while (1) {
+          switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.next = 2;
+              return _this.contract.synthsBalances(account);
+
+            case 2:
+              return _context3.abrupt("return", _context3.sent);
+
+            case 3:
+            case "end":
+              return _context3.stop();
+          }
+        }
+      }, _callee3);
+    }));
+
+    return function (_x) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns Object
+   **/
+
+
+  this.synthsRates = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee4() {
+    return regenerator_default.a.wrap(function _callee4$(_context4) {
+      while (1) {
+        switch (_context4.prev = _context4.next) {
+          case 0:
+            _context4.next = 2;
+            return _this.contract.synthsRates();
+
+          case 2:
+            return _context4.abrupt("return", _context4.sent);
+
+          case 3:
+          case "end":
+            return _context4.stop();
+        }
+      }
+    }, _callee4);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @returns Object
+   **/
+
+  this.synthsTotalSupplies = /*#__PURE__*/asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee5() {
+    return regenerator_default.a.wrap(function _callee5$(_context5) {
+      while (1) {
+        switch (_context5.prev = _context5.next) {
+          case 0:
+            _context5.next = 2;
+            return _this.contract.synthsTotalSupplies();
+
+          case 2:
+            return _context5.abrupt("return", _context5.sent);
+
+          case 3:
+          case "end":
+            return _context5.stop();
+        }
+      }
+    }, _callee5);
+  }));
+  /**
+   * Call (no gas consumed, doesn't require signer)
+   * @param account {String<EthAddress>}
+   * @param currencyKey {bytes32}
+   * @returns BigNumber
+   **/
+
+  this.totalSynthsInKey = /*#__PURE__*/function () {
+    var _ref6 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee6(account, currencyKey) {
+      return regenerator_default.a.wrap(function _callee6$(_context6) {
+        while (1) {
+          switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.next = 2;
+              return _this.contract.totalSynthsInKey(account, currencyKey);
+
+            case 2:
+              return _context6.abrupt("return", _context6.sent);
+
+            case 3:
+            case "end":
+              return _context6.stop();
+          }
+        }
+      }, _callee6);
+    }));
+
+    return function (_x2, _x3) {
+      return _ref6.apply(this, arguments);
+    };
+  }();
+}
+
+/* harmony default export */ var contracts_kovan_SynthUtil = (kovan_SynthUtil_SynthUtil);
 // CONCATENATED MODULE: ./src/contracts/kovan/sUSD.js
 
 
@@ -325936,6 +327515,8 @@ function kovan_iDEFI_iDEFI(contractSettings) {
 
 
 
+
+
 /* harmony default export */ var contracts_kovan = ({
   Depot: contracts_kovan_Depot,
   EscrowChecker: contracts_kovan_EscrowChecker,
@@ -325955,6 +327536,8 @@ function kovan_iDEFI_iDEFI(contractSettings) {
   SystemStatus: contracts_kovan_SystemStatus,
   RewardsDistribution: contracts_kovan_RewardsDistribution,
   BinaryOptionMarketManager: contracts_kovan_BinaryOptionMarketManager,
+  BinaryOptionMarketData: contracts_kovan_BinaryOptionMarketData,
+  SynthUtil: contracts_kovan_SynthUtil,
   sUSD: kovan_sUSD,
   sEUR: kovan_sEUR,
   sJPY: kovan_sJPY,
