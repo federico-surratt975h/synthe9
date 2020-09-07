@@ -36576,9 +36576,9 @@ var MAINNET_SYNTHS = [{
   name: 'iBNB',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 16.13,
-    upperLimit: 24.195,
-    lowerLimit: 8.065
+    entryPoint: 22.88,
+    upperLimit: 34.32,
+    lowerLimit: 11.44
   }
 }, {
   asset: 'XTZ',
@@ -36589,9 +36589,9 @@ var MAINNET_SYNTHS = [{
   name: 'iXTZ',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 2.27,
-    upperLimit: 3.405,
-    lowerLimit: 1.135
+    entryPoint: 2.542,
+    upperLimit: 3.813,
+    lowerLimit: 1.271
   }
 }, {
   asset: 'XRP',
@@ -36615,9 +36615,9 @@ var MAINNET_SYNTHS = [{
   name: 'iLINK',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 7.9,
-    upperLimit: 11.85,
-    lowerLimit: 3.95
+    entryPoint: 12.73,
+    upperLimit: 19.095,
+    lowerLimit: 6.365
   }
 }, {
   asset: 'LTC',
@@ -36628,9 +36628,9 @@ var MAINNET_SYNTHS = [{
   name: 'iLTC',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 35.66,
-    upperLimit: 53.49,
-    lowerLimit: 17.83
+    entryPoint: 48.12,
+    upperLimit: 72.18,
+    lowerLimit: 24.06
   }
 }, {
   asset: 'BCH',
@@ -36641,9 +36641,9 @@ var MAINNET_SYNTHS = [{
   name: 'iBCH',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 218.33,
-    upperLimit: 327.495,
-    lowerLimit: 109.165
+    entryPoint: 229.54,
+    upperLimit: 344.31,
+    lowerLimit: 114.77
   }
 }, {
   asset: 'ADA',
@@ -36752,9 +36752,9 @@ var MAINNET_SYNTHS = [{
   }],
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 2757,
-    upperLimit: 4135.5,
-    lowerLimit: 1378.5
+    entryPoint: 3762,
+    upperLimit: 5643,
+    lowerLimit: 1881
   }
 }];
 var ROPSTEN_SYNTHS = [{
