@@ -13995,7 +13995,7 @@ elliptic.eddsa = __webpack_require__(105);
 /* 81 */
 /***/ (function(module) {
 
-module.exports = JSON.parse("{\"_args\":[[\"elliptic@6.5.2\",\"/Users/clementbalestrat/Workspace/synthetix-js\"]],\"_from\":\"elliptic@6.5.2\",\"_id\":\"elliptic@6.5.2\",\"_inBundle\":false,\"_integrity\":\"sha512-f4x70okzZbIQl/NSRLkI/+tteV/9WqL98zx+SQ69KbXxmVrmjwsNUPn/gYJJ0sHvEak24cZgHIPegRePAtA/xw==\",\"_location\":\"/ethers/elliptic\",\"_phantomChildren\":{},\"_requested\":{\"type\":\"version\",\"registry\":true,\"raw\":\"elliptic@6.5.2\",\"name\":\"elliptic\",\"escapedName\":\"elliptic\",\"rawSpec\":\"6.5.2\",\"saveSpec\":null,\"fetchSpec\":\"6.5.2\"},\"_requiredBy\":[\"/ethers\"],\"_resolved\":\"https://registry.npmjs.org/elliptic/-/elliptic-6.5.2.tgz\",\"_spec\":\"6.5.2\",\"_where\":\"/Users/clementbalestrat/Workspace/synthetix-js\",\"author\":{\"name\":\"Fedor Indutny\",\"email\":\"fedor@indutny.com\"},\"bugs\":{\"url\":\"https://github.com/indutny/elliptic/issues\"},\"dependencies\":{\"bn.js\":\"^4.4.0\",\"brorand\":\"^1.0.1\",\"hash.js\":\"^1.0.0\",\"hmac-drbg\":\"^1.0.0\",\"inherits\":\"^2.0.1\",\"minimalistic-assert\":\"^1.0.0\",\"minimalistic-crypto-utils\":\"^1.0.0\"},\"description\":\"EC cryptography\",\"devDependencies\":{\"brfs\":\"^1.4.3\",\"coveralls\":\"^3.0.8\",\"grunt\":\"^1.0.4\",\"grunt-browserify\":\"^5.0.0\",\"grunt-cli\":\"^1.2.0\",\"grunt-contrib-connect\":\"^1.0.0\",\"grunt-contrib-copy\":\"^1.0.0\",\"grunt-contrib-uglify\":\"^1.0.1\",\"grunt-mocha-istanbul\":\"^3.0.1\",\"grunt-saucelabs\":\"^9.0.1\",\"istanbul\":\"^0.4.2\",\"jscs\":\"^3.0.7\",\"jshint\":\"^2.10.3\",\"mocha\":\"^6.2.2\"},\"files\":[\"lib\"],\"homepage\":\"https://github.com/indutny/elliptic\",\"keywords\":[\"EC\",\"Elliptic\",\"curve\",\"Cryptography\"],\"license\":\"MIT\",\"main\":\"lib/elliptic.js\",\"name\":\"elliptic\",\"repository\":{\"type\":\"git\",\"url\":\"git+ssh://git@github.com/indutny/elliptic.git\"},\"scripts\":{\"jscs\":\"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js\",\"jshint\":\"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js\",\"lint\":\"npm run jscs && npm run jshint\",\"test\":\"npm run lint && npm run unit\",\"unit\":\"istanbul test _mocha --reporter=spec test/index.js\",\"version\":\"grunt dist && git add dist/\"},\"version\":\"6.5.2\"}");
+module.exports = JSON.parse("{\"_args\":[[\"elliptic@6.5.2\",\"/home/circleci/project/synthetix-js\"]],\"_from\":\"elliptic@6.5.2\",\"_id\":\"elliptic@6.5.2\",\"_inBundle\":false,\"_integrity\":\"sha512-f4x70okzZbIQl/NSRLkI/+tteV/9WqL98zx+SQ69KbXxmVrmjwsNUPn/gYJJ0sHvEak24cZgHIPegRePAtA/xw==\",\"_location\":\"/ethers/elliptic\",\"_phantomChildren\":{},\"_requested\":{\"type\":\"version\",\"registry\":true,\"raw\":\"elliptic@6.5.2\",\"name\":\"elliptic\",\"escapedName\":\"elliptic\",\"rawSpec\":\"6.5.2\",\"saveSpec\":null,\"fetchSpec\":\"6.5.2\"},\"_requiredBy\":[\"/ethers\"],\"_resolved\":\"https://registry.npmjs.org/elliptic/-/elliptic-6.5.2.tgz\",\"_spec\":\"6.5.2\",\"_where\":\"/home/circleci/project/synthetix-js\",\"author\":{\"name\":\"Fedor Indutny\",\"email\":\"fedor@indutny.com\"},\"bugs\":{\"url\":\"https://github.com/indutny/elliptic/issues\"},\"dependencies\":{\"bn.js\":\"^4.4.0\",\"brorand\":\"^1.0.1\",\"hash.js\":\"^1.0.0\",\"hmac-drbg\":\"^1.0.0\",\"inherits\":\"^2.0.1\",\"minimalistic-assert\":\"^1.0.0\",\"minimalistic-crypto-utils\":\"^1.0.0\"},\"description\":\"EC cryptography\",\"devDependencies\":{\"brfs\":\"^1.4.3\",\"coveralls\":\"^3.0.8\",\"grunt\":\"^1.0.4\",\"grunt-browserify\":\"^5.0.0\",\"grunt-cli\":\"^1.2.0\",\"grunt-contrib-connect\":\"^1.0.0\",\"grunt-contrib-copy\":\"^1.0.0\",\"grunt-contrib-uglify\":\"^1.0.1\",\"grunt-mocha-istanbul\":\"^3.0.1\",\"grunt-saucelabs\":\"^9.0.1\",\"istanbul\":\"^0.4.2\",\"jscs\":\"^3.0.7\",\"jshint\":\"^2.10.3\",\"mocha\":\"^6.2.2\"},\"files\":[\"lib\"],\"homepage\":\"https://github.com/indutny/elliptic\",\"keywords\":[\"EC\",\"Elliptic\",\"curve\",\"Cryptography\"],\"license\":\"MIT\",\"main\":\"lib/elliptic.js\",\"name\":\"elliptic\",\"repository\":{\"type\":\"git\",\"url\":\"git+ssh://git@github.com/indutny/elliptic.git\"},\"scripts\":{\"jscs\":\"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js\",\"jshint\":\"jscs benchmarks/*.js lib/*.js lib/**/*.js lib/**/**/*.js test/index.js\",\"lint\":\"npm run jscs && npm run jshint\",\"test\":\"npm run lint && npm run unit\",\"unit\":\"istanbul test _mocha --reporter=spec test/index.js\",\"version\":\"grunt dist && git add dist/\"},\"version\":\"6.5.2\"}");
 
 /***/ }),
 /* 82 */
@@ -23850,7 +23850,7 @@ var KOVAN_ADDRESSES = {
   AddressResolver: '0x25ee175d78B22A55982c09e6A03D605aE5B5c17C',
   Exchanger: '0xa470Bc799c7011B39D32f105685080033Be6413a',
   ExchangeState: '0xa3F59b8E28cABC4411198dDa2e65C380BD5d6Dfe',
-  Issuer: '0xFC37Ba057EbA689cb19479A77c5d291034E7cF46',
+  Issuer: '0x8b6002e80C987eeFb781a968aEe019F4A8193233',
   EtherCollateral: '0x1C300bb7CCd2Ad92514ad2C57317f6c95202c0ff',
   IssuanceEternalStorage: '0xe66000ee63050461Fe930E6F5A3456A735dC86A1',
   DelegateApprovalsEternalStorage: '0x3C11FE34E416eDA134D30f7550f2986BDF8B5c08',
@@ -42020,70 +42020,85 @@ var MAINNET_SYNTHS = [{
     category: 'crypto',
     sign: '',
     description: 'Compound',
-    units: 1.92,
-    weight: 7.5
+    units: 4.14,
+    weight: 20.5
   }, {
     asset: 'MKR',
     category: 'crypto',
     sign: '',
     description: 'Maker',
-    units: 0.4,
-    weight: 7.5
-  }, {
-    asset: 'AAVE',
-    units: 8.61,
+    units: 0.74,
     weight: 15
+  }, {
+    asset: 'ZRX',
+    category: 'crypto',
+    sign: '',
+    description: '0x',
+    units: 668.16,
+    weight: 9.7
+  }, {
+    asset: 'REP',
+    category: 'crypto',
+    sign: '',
+    description: 'Augur',
+    units: 9.52,
+    weight: 7.2
+  }, {
+    asset: 'LEND',
+    category: 'crypto',
+    sign: '',
+    description: 'Aave',
+    units: 581.76,
+    weight: 6.7
   }, {
     asset: 'UMA',
     category: 'crypto',
     sign: '',
     description: 'UMA',
-    units: 20.14,
-    weight: 5
+    units: 28.54,
+    weight: 4.2
   }, {
     asset: 'SNX',
     category: 'crypto',
     sign: '',
     description: 'Synthetix Network Token',
-    units: 110.8,
-    weight: 15
+    units: 82.84,
+    weight: 10.2
   }, {
     asset: 'REN',
     category: 'crypto',
     sign: '',
     description: 'Ren',
-    units: 612.52,
+    units: 822.92,
     weight: 5
   }, {
-    asset: 'UNI',
-    units: 95.87,
-    weight: 10
+    asset: 'LRC',
+    category: 'crypto',
+    sign: '',
+    description: 'Loopring',
+    units: 948.31,
+    weight: 3.8
   }, {
     asset: 'KNC',
     category: 'crypto',
     sign: '',
     description: 'Kyber Network',
-    units: 157.76,
-    weight: 5
+    units: 224.53,
+    weight: 11.8
   }, {
-    asset: 'CRV',
-    units: 259.62,
-    weight: 5
-  }, {
-    asset: 'NXM',
-    units: 4.59,
-    weight: 5
-  }, {
-    asset: 'YFI',
-    units: 0.023,
-    weight: 15
+    asset: 'BNT',
+    category: 'crypto',
+    sign: '',
+    description: 'Bancor',
+    units: 61.2,
+    weight: 3.4
   }, {
     asset: 'BAL',
     category: 'crypto',
     sign: '',
     description: 'Balancer',
-    units: 9.34,
-    weight: 5
+    units: 7.09,
+    weight: 2.5
   }],
   subclass: 'PurgeableSynth'
 }, {
@@ -42215,70 +42230,85 @@ var MAINNET_SYNTHS = [{
     category: 'crypto',
     sign: '',
     description: 'Compound',
-    units: 1.92,
-    weight: 7.5
+    units: 4.14,
+    weight: 20.5
   }, {
     asset: 'MKR',
     category: 'crypto',
     sign: '',
     description: 'Maker',
-    units: 0.4,
-    weight: 7.5
-  }, {
-    asset: 'AAVE',
-    units: 8.61,
+    units: 0.74,
     weight: 15
+  }, {
+    asset: 'ZRX',
+    category: 'crypto',
+    sign: '',
+    description: '0x',
+    units: 668.16,
+    weight: 9.7
+  }, {
+    asset: 'REP',
+    category: 'crypto',
+    sign: '',
+    description: 'Augur',
+    units: 9.52,
+    weight: 7.2
+  }, {
+    asset: 'LEND',
+    category: 'crypto',
+    sign: '',
+    description: 'Aave',
+    units: 581.76,
+    weight: 6.7
   }, {
     asset: 'UMA',
     category: 'crypto',
     sign: '',
     description: 'UMA',
-    units: 20.14,
-    weight: 5
+    units: 28.54,
+    weight: 4.2
   }, {
     asset: 'SNX',
     category: 'crypto',
     sign: '',
     description: 'Synthetix Network Token',
-    units: 110.8,
-    weight: 15
+    units: 82.84,
+    weight: 10.2
   }, {
     asset: 'REN',
     category: 'crypto',
     sign: '',
     description: 'Ren',
-    units: 612.52,
+    units: 822.92,
     weight: 5
   }, {
-    asset: 'UNI',
-    units: 95.87,
-    weight: 10
+    asset: 'LRC',
+    category: 'crypto',
+    sign: '',
+    description: 'Loopring',
+    units: 948.31,
+    weight: 3.8
   }, {
     asset: 'KNC',
     category: 'crypto',
     sign: '',
     description: 'Kyber Network',
-    units: 157.76,
-    weight: 5
+    units: 224.53,
+    weight: 11.8
   }, {
-    asset: 'CRV',
-    units: 259.62,
-    weight: 5
-  }, {
-    asset: 'NXM',
-    units: 4.59,
-    weight: 5
-  }, {
-    asset: 'YFI',
-    units: 0.023,
-    weight: 15
+    asset: 'BNT',
+    category: 'crypto',
+    sign: '',
+    description: 'Bancor',
+    units: 61.2,
+    weight: 3.4
   }, {
     asset: 'BAL',
     category: 'crypto',
     sign: '',
     description: 'Balancer',
-    units: 9.34,
-    weight: 5
+    units: 7.09,
+    weight: 2.5
   }],
   subclass: 'PurgeableSynth',
   inverted: {
@@ -43684,70 +43714,85 @@ var KOVAN_SYNTHS = [{
     category: 'crypto',
     sign: '',
     description: 'Compound',
-    units: 1.92,
-    weight: 7.5
+    units: 4.01,
+    weight: 20.5
   }, {
     asset: 'MKR',
     category: 'crypto',
     sign: '',
     description: 'Maker',
-    units: 0.4,
-    weight: 7.5
-  }, {
-    asset: 'AAVE',
-    units: 8.61,
+    units: 0.8,
     weight: 15
+  }, {
+    asset: 'ZRX',
+    category: 'crypto',
+    sign: '',
+    description: '0x',
+    units: 708.02,
+    weight: 9.7
+  }, {
+    asset: 'REP',
+    category: 'crypto',
+    sign: '',
+    description: 'Augur',
+    units: 9.45,
+    weight: 7.2
+  }, {
+    asset: 'LEND',
+    category: 'crypto',
+    sign: '',
+    description: 'Aave',
+    units: 666.51,
+    weight: 6.7
   }, {
     asset: 'UMA',
     category: 'crypto',
     sign: '',
     description: 'UMA',
-    units: 20.14,
-    weight: 5
+    units: 28.87,
+    weight: 4.2
   }, {
     asset: 'SNX',
     category: 'crypto',
     sign: '',
     description: 'Synthetix Network Token',
-    units: 110.8,
-    weight: 15
+    units: 81.63,
+    weight: 10.2
   }, {
     asset: 'REN',
     category: 'crypto',
     sign: '',
     description: 'Ren',
-    units: 612.52,
+    units: 814.38,
     weight: 5
   }, {
-    asset: 'UNI',
-    units: 95.87,
-    weight: 10
+    asset: 'LRC',
+    category: 'crypto',
+    sign: '',
+    description: 'Loopring',
+    units: 913.1,
+    weight: 3.8
   }, {
     asset: 'KNC',
     category: 'crypto',
     sign: '',
     description: 'Kyber Network',
-    units: 157.76,
-    weight: 5
+    units: 213.76,
+    weight: 11.8
   }, {
-    asset: 'CRV',
-    units: 259.62,
-    weight: 5
-  }, {
-    asset: 'NXM',
-    units: 4.59,
-    weight: 5
-  }, {
-    asset: 'YFI',
-    units: 0.023,
-    weight: 15
+    asset: 'BNT',
+    category: 'crypto',
+    sign: '',
+    description: 'Bancor',
+    units: 62.87,
+    weight: 3.4
   }, {
     asset: 'BAL',
     category: 'crypto',
     sign: '',
     description: 'Balancer',
-    units: 9.34,
-    weight: 5
+    units: 7.06,
+    weight: 2.5
   }],
   subclass: 'PurgeableSynth'
 }, {
@@ -44001,70 +44046,85 @@ var KOVAN_SYNTHS = [{
     category: 'crypto',
     sign: '',
     description: 'Compound',
-    units: 1.92,
-    weight: 7.5
+    units: 4.01,
+    weight: 20.5
   }, {
     asset: 'MKR',
     category: 'crypto',
     sign: '',
     description: 'Maker',
-    units: 0.4,
-    weight: 7.5
-  }, {
-    asset: 'AAVE',
-    units: 8.61,
+    units: 0.8,
     weight: 15
+  }, {
+    asset: 'ZRX',
+    category: 'crypto',
+    sign: '',
+    description: '0x',
+    units: 708.02,
+    weight: 9.7
+  }, {
+    asset: 'REP',
+    category: 'crypto',
+    sign: '',
+    description: 'Augur',
+    units: 9.45,
+    weight: 7.2
+  }, {
+    asset: 'LEND',
+    category: 'crypto',
+    sign: '',
+    description: 'Aave',
+    units: 666.51,
+    weight: 6.7
   }, {
     asset: 'UMA',
     category: 'crypto',
     sign: '',
     description: 'UMA',
-    units: 20.14,
-    weight: 5
+    units: 28.87,
+    weight: 4.2
   }, {
     asset: 'SNX',
     category: 'crypto',
     sign: '',
     description: 'Synthetix Network Token',
-    units: 110.8,
-    weight: 15
+    units: 81.63,
+    weight: 10.2
   }, {
     asset: 'REN',
     category: 'crypto',
     sign: '',
     description: 'Ren',
-    units: 612.52,
+    units: 814.38,
     weight: 5
   }, {
-    asset: 'UNI',
-    units: 95.87,
-    weight: 10
+    asset: 'LRC',
+    category: 'crypto',
+    sign: '',
+    description: 'Loopring',
+    units: 913.1,
+    weight: 3.8
   }, {
     asset: 'KNC',
     category: 'crypto',
     sign: '',
     description: 'Kyber Network',
-    units: 157.76,
-    weight: 5
+    units: 213.76,
+    weight: 11.8
   }, {
-    asset: 'CRV',
-    units: 259.62,
-    weight: 5
-  }, {
-    asset: 'NXM',
-    units: 4.59,
-    weight: 5
-  }, {
-    asset: 'YFI',
-    units: 0.023,
-    weight: 15
+    asset: 'BNT',
+    category: 'crypto',
+    sign: '',
+    description: 'Bancor',
+    units: 62.87,
+    weight: 3.4
   }, {
     asset: 'BAL',
     category: 'crypto',
     sign: '',
     description: 'Balancer',
-    units: 9.34,
-    weight: 5
+    units: 7.06,
+    weight: 2.5
   }],
   subclass: 'PurgeableSynth',
   inverted: {
