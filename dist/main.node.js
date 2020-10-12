@@ -41014,6 +41014,9 @@ var MAINNET_SYNTHS = [{
     weight: 7.5
   }, {
     asset: 'AAVE',
+    category: 'crypto',
+    sign: '',
+    description: 'Aave',
     units: 8.41,
     weight: 15
   }, {
@@ -41039,6 +41042,9 @@ var MAINNET_SYNTHS = [{
     weight: 5
   }, {
     asset: 'UNI',
+    category: 'crypto',
+    sign: '',
+    description: 'Uniswap',
     units: 92.09,
     weight: 10
   }, {
@@ -41050,14 +41056,23 @@ var MAINNET_SYNTHS = [{
     weight: 5
   }, {
     asset: 'CRV',
+    category: 'crypto',
+    sign: '',
+    description: 'Curve DAO Token',
     units: 253.8,
     weight: 5
   }, {
     asset: 'WNXM',
+    category: 'crypto',
+    sign: '',
+    description: 'Wrapped Nexus Mutual',
     units: 4.53,
     weight: 5
   }, {
     asset: 'YFI',
+    category: 'crypto',
+    sign: '',
+    description: 'yearn.finance',
     units: 0.023,
     weight: 15
   }, {
@@ -41117,9 +41132,9 @@ var MAINNET_SYNTHS = [{
   name: 'iTRX',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 0.0159,
-    upperLimit: 0.02385,
-    lowerLimit: 0.00795
+    entryPoint: 0.0267,
+    upperLimit: 0.04,
+    lowerLimit: 0.0133
   }
 }, {
   feed: '0x5239a625dEb44bF3EeAc2CD5366ba24b8e9DB63F',
@@ -41234,9 +41249,9 @@ var MAINNET_SYNTHS = [{
   name: 'iXMR',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 47.24,
-    upperLimit: 70.86,
-    lowerLimit: 23.62
+    entryPoint: 132.26,
+    upperLimit: 198.4,
+    lowerLimit: 66.13
   }
 }, {
   feed: '0xAE48c91dF1fE419994FFDa27da09D5aC69c30f55',
@@ -41310,9 +41325,9 @@ var MAINNET_SYNTHS = [{
   }],
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 563.2,
-    upperLimit: 844.8,
-    lowerLimit: 281.6
+    entryPoint: 988.56,
+    upperLimit: 1482.84,
+    lowerLimit: 494.28
   }
 }, {
   feed: '0xa8E875F94138B0C5b51d1e1d5dE35bbDdd28EA87',
@@ -41337,6 +41352,9 @@ var MAINNET_SYNTHS = [{
     weight: 7.5
   }, {
     asset: 'AAVE',
+    category: 'crypto',
+    sign: '',
+    description: 'Aave',
     units: 8.41,
     weight: 15
   }, {
@@ -41362,6 +41380,9 @@ var MAINNET_SYNTHS = [{
     weight: 5
   }, {
     asset: 'UNI',
+    category: 'crypto',
+    sign: '',
+    description: 'Uniswap',
     units: 92.09,
     weight: 10
   }, {
@@ -41373,14 +41394,23 @@ var MAINNET_SYNTHS = [{
     weight: 5
   }, {
     asset: 'CRV',
+    category: 'crypto',
+    sign: '',
+    description: 'Curve DAO Token',
     units: 253.8,
     weight: 5
   }, {
     asset: 'WNXM',
+    category: 'crypto',
+    sign: '',
+    description: 'Wrapped Nexus Mutual',
     units: 4.53,
     weight: 5
   }, {
     asset: 'YFI',
+    category: 'crypto',
+    sign: '',
+    description: 'yearn.finance',
     units: 0.023,
     weight: 15
   }, {
@@ -42179,9 +42209,6 @@ var RINKEBY_SYNTHS = [{
     weight: 7.2
   }, {
     asset: 'LEND',
-    category: 'crypto',
-    sign: '',
-    description: 'Aave',
     units: 581.76,
     weight: 6.7
   }, {
@@ -42511,9 +42538,6 @@ var RINKEBY_SYNTHS = [{
     weight: 7.2
   }, {
     asset: 'LEND',
-    category: 'crypto',
-    sign: '',
-    description: 'Aave',
     units: 581.76,
     weight: 6.7
   }, {
@@ -42820,9 +42844,6 @@ var KOVAN_SYNTHS = [{
     weight: 7.2
   }, {
     asset: 'LEND',
-    category: 'crypto',
-    sign: '',
-    description: 'Aave',
     units: 666.51,
     weight: 6.7
   }, {
@@ -43152,9 +43173,6 @@ var KOVAN_SYNTHS = [{
     weight: 7.2
   }, {
     asset: 'LEND',
-    category: 'crypto',
-    sign: '',
-    description: 'Aave',
     units: 666.51,
     weight: 6.7
   }, {
