@@ -23404,7 +23404,7 @@ var MAINNET_ADDRESSES = {
   EternalStorageLiquidations: '0x0F7c200C4d3b5570C777764884Ce6DE67F31D3Ba',
   StakingRewardsSNXBalancer: '0xFBaEdde70732540cE2B11A8AC58Eb2dC0D69dE10',
   StakingRewardsiETH: '0x6Dc0b8A7DACe47Bc75D2dDFDF8BF29e363d92693',
-  StakingRewardsiBTC: '0xE5Ea1DDA3299C0b133a93A47eF9F5536C6892AcE',
+  StakingRewardsiBTC: '0x32C9F03490A9F560EccC9f107e71560C1b0A2535',
   StakingRewardssBTCCurve: '0x13C1542A468319688B89E323fe9A3Be3A90EBb27',
   StakingRewardssUSDCurve: '0xDCB6A51eA3CA5d3Fd898Fd6564757c7aAeC3ca92',
   StakingRewardssXAUUniswapV2: '0x8302FE9F0C509a996573D3Cc5B0D5D51e4FDD5eC',
@@ -23601,7 +23601,7 @@ var RINKEBY_ADDRESSES = {
   SynthetixState: '0x244eD0655838f2f645fa4D80DBD0d445C7b06EB0',
   ProxySynthetix: '0x322A3346bf24363f451164d96A5b5cd5A7F4c337',
   TokenStateSynthetix: '0x8281E2edBbb6F430a80a5d0D745586bC35539995',
-  Synthetix: '0x65bAd0f094f2Cce90a2BD757372932CdaF079213',
+  Synthetix: '0x74598aF355c85f5050B5E05e5BAB5559a51C34ab',
   SynthetixEscrow: '0xAAE0b3F1D46E60ff80245a0d35d7e63AD1B13c52',
   TokenStatesUSD: '0x53A08534fe82210BBa8e07Cd0273396779116cbc',
   ProxysUSD: '0xe109da5361299eD96D91146B8Cc12F682D21964e',
@@ -23699,7 +23699,7 @@ var RINKEBY_ADDRESSES = {
   SynthiDEFI: '0x1775AC08F1C22A69f022D2EdB802496AEbc19664',
   Math: '0xB72e28336B5176D4be07A6ac946204c060438277',
   AddressResolver: '0x01BF3A96c4b0fA6e36eF23150A4c407f653BE9B9',
-  Exchanger: '0xF973f1ab453a3fbf7Fac2Be80161A62c456c4350',
+  Exchanger: '0xB99009c7bE322d98f3c8d615f1DC9310DAe03d36',
   ExchangeState: '0x2Ea57ec93e10489A262014b9E836D6AC47645321',
   Issuer: '0xba46d4cD44c9Eb5F2d5a2C72d53adD0782B3806f',
   EtherCollateral: '0x0e633c2a342A41cE84c6D746c91f290A90955F8e',
@@ -23818,7 +23818,7 @@ var KOVAN_ADDRESSES = {
   ProxysXAU: '0xbc62e250AD0e6759FC104f09C4a7F8b83129346f',
   ProxySynthetix: '0x22f1ba6dB6ca0A065e1b7EAe6FC22b7E675310EF',
   SafeDecimalMath: '0x1A60E2E2A8BE0BC2B6381dd31Fd3fD5F9A28dE4c',
-  Synthetix: '0xBaF7cB0B9640d313A095E4074d874264a3A24B34',
+  Synthetix: '0x953eAF38c30Aa8d358712Ca5606D1B6da8ca28D5',
   SynthetixEscrow: '0x548c18a49a66Ad1238e17824C18B0b9Be35fB604',
   SynthetixState: '0xAfcBC491B67c01B40f6c077EF53488876a0a0D6E',
   SynthsAUD: '0xdC44195a59f252b8d19B9adCaEf32c6DA218778f',
@@ -23907,7 +23907,7 @@ var KOVAN_ADDRESSES = {
   SynthiDEFI: '0x998987aC1807b4649cb864A09D2219c75c46aA14',
   Math: '0x2cAaB90c2D4328E32baB3e2fAdf84cEd1DD229F6',
   AddressResolver: '0x25ee175d78B22A55982c09e6A03D605aE5B5c17C',
-  Exchanger: '0x9365b8875Fc4cC72cCb56A5BA16785F14c2436b2',
+  Exchanger: '0x189B2f2F23cC264518129a61c556490E1b8FF7A0',
   ExchangeState: '0xa3F59b8E28cABC4411198dDa2e65C380BD5d6Dfe',
   Issuer: '0x6813955a3b7F3951ca60C59A5e78d2Aa7492c92c',
   EtherCollateral: '0x1C300bb7CCd2Ad92514ad2C57317f6c95202c0ff',
@@ -43538,8 +43538,1414 @@ var KOVAN_ADDRESSES = {
 
 /* harmony default export */ var rinkeby_Synth = (ropsten_Synth);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/Synthetix.js
-
-/* harmony default export */ var rinkeby_Synthetix = (mainnet_Synthetix);
+/* harmony default export */ var rinkeby_Synthetix = ([{
+  inputs: [{
+    internalType: 'address payable',
+    name: '_proxy',
+    type: 'address'
+  }, {
+    internalType: 'contract TokenState',
+    name: '_tokenState',
+    type: 'address'
+  }, {
+    internalType: 'address',
+    name: '_owner',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: '_totalSupply',
+    type: 'uint256'
+  }, {
+    internalType: 'address',
+    name: '_resolver',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'constructor',
+  signature: 'constructor'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'snxRedeemed',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'amountLiquidated',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'address',
+    name: 'liquidator',
+    type: 'address'
+  }],
+  name: 'AccountLiquidated',
+  type: 'event',
+  signature: '0xaadb11d74982254be0fa96d24a08db29d68f446bc96b3092a9c9120b5c89caf2'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'owner',
+    type: 'address'
+  }, {
+    indexed: true,
+    internalType: 'address',
+    name: 'spender',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'value',
+    type: 'uint256'
+  }],
+  name: 'Approval',
+  type: 'event',
+  signature: '0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'ExchangeRebate',
+  type: 'event',
+  signature: '0x93751433c6897553c8950f14ccc193ccffb8f539f7421ffde9af83b9b7dae1a8'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'ExchangeReclaim',
+  type: 'event',
+  signature: '0x491df6adf9cabe8ca514806effd6b6b6475572dc88fe4b8b58d0a20ecf45e105'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'bytes32',
+    name: 'trackingCode',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    internalType: 'bytes32',
+    name: 'toCurrencyKey',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'toAmount',
+    type: 'uint256'
+  }],
+  name: 'ExchangeTracking',
+  type: 'event',
+  signature: '0x9b39fce028952c685c9c73b2f5f825f8e369fbdaca2bec73c4abb52c2abc123c'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'address',
+    name: 'oldOwner',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'address',
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerChanged',
+  type: 'event',
+  signature: '0xb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'address',
+    name: 'newOwner',
+    type: 'address'
+  }],
+  name: 'OwnerNominated',
+  type: 'event',
+  signature: '0x906a1c6bd7e3091ea86693dd029a831c19049ce77f1dce2ce0bab1cacbabce22'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'address',
+    name: 'proxyAddress',
+    type: 'address'
+  }],
+  name: 'ProxyUpdated',
+  type: 'event',
+  signature: '0xfc80377ca9c49cc11ae6982f390a42db976d5530af7c43889264b13fbbd7c57e'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'bytes32',
+    name: 'fromCurrencyKey',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'fromAmount',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'bytes32',
+    name: 'toCurrencyKey',
+    type: 'bytes32'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'toAmount',
+    type: 'uint256'
+  }, {
+    indexed: false,
+    internalType: 'address',
+    name: 'toAddress',
+    type: 'address'
+  }],
+  name: 'SynthExchange',
+  type: 'event',
+  signature: '0x65b6972c94204d84cffd3a95615743e31270f04fdf251f3dccc705cfbad44776'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: false,
+    internalType: 'address',
+    name: 'newTokenState',
+    type: 'address'
+  }],
+  name: 'TokenStateUpdated',
+  type: 'event',
+  signature: '0xa538c4dcfe9fb148efee2952bafe34982d2d07d5fbb38ae5b44abf659a46bfd8'
+}, {
+  anonymous: false,
+  inputs: [{
+    indexed: true,
+    internalType: 'address',
+    name: 'from',
+    type: 'address'
+  }, {
+    indexed: true,
+    internalType: 'address',
+    name: 'to',
+    type: 'address'
+  }, {
+    indexed: false,
+    internalType: 'uint256',
+    name: 'value',
+    type: 'uint256'
+  }],
+  name: 'Transfer',
+  type: 'event',
+  signature: '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'DECIMALS',
+  outputs: [{
+    internalType: 'uint8',
+    name: '',
+    type: 'uint8'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x2e0f2625'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'MAX_ADDRESSES_FROM_RESOLVER',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xe3235c91'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'TOKEN_NAME',
+  outputs: [{
+    internalType: 'string',
+    name: '',
+    type: 'string'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x18821400'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'TOKEN_SYMBOL',
+  outputs: [{
+    internalType: 'string',
+    name: '',
+    type: 'string'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x2a905318'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'acceptOwnership',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x79ba5097'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: 'owner',
+    type: 'address'
+  }, {
+    internalType: 'address',
+    name: 'spender',
+    type: 'address'
+  }],
+  name: 'allowance',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xdd62ed3e'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'anySynthOrSNXRateIsInvalid',
+  outputs: [{
+    internalType: 'bool',
+    name: 'anyRateInvalid',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x4e99bda9'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'spender',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: 'value',
+    type: 'uint256'
+  }],
+  name: 'approve',
+  outputs: [{
+    internalType: 'bool',
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x095ea7b3'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'availableCurrencyKeys',
+  outputs: [{
+    internalType: 'bytes32[]',
+    name: '',
+    type: 'bytes32[]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x72cb051f'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'availableSynthCount',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xdbf63340'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'uint256',
+    name: 'index',
+    type: 'uint256'
+  }],
+  name: 'availableSynths',
+  outputs: [{
+    internalType: 'contract ISynth',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x835e119c'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'balanceOf',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x70a08231'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: '',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'burnSecondary',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xedef719a'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'burnSynths',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x295da87d'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'burnForAddress',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'burnSynthsOnBehalf',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xc2bf3880'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'burnSynthsToTarget',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x9741fb22'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'burnForAddress',
+    type: 'address'
+  }],
+  name: 'burnSynthsToTargetOnBehalf',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x2c955fa7'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'collateral',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa5fdc5de'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: '_issuer',
+    type: 'address'
+  }],
+  name: 'collateralisationRatio',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xa311c7c2'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'debtBalanceOf',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xd37c4d8b'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'decimals',
+  outputs: [{
+    internalType: 'uint8',
+    name: '',
+    type: 'uint8'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x313ce567'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'emitExchangeRebate',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x6f01a986'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'emitExchangeReclaim',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xace88afd'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'bytes32',
+    name: 'trackingCode',
+    type: 'bytes32'
+  }, {
+    internalType: 'bytes32',
+    name: 'toCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'uint256',
+    name: 'toAmount',
+    type: 'uint256'
+  }],
+  name: 'emitExchangeTracking',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xddd03a3f'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    internalType: 'bytes32',
+    name: 'fromCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'uint256',
+    name: 'fromAmount',
+    type: 'uint256'
+  }, {
+    internalType: 'bytes32',
+    name: 'toCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'uint256',
+    name: 'toAmount',
+    type: 'uint256'
+  }, {
+    internalType: 'address',
+    name: 'toAddress',
+    type: 'address'
+  }],
+  name: 'emitSynthExchange',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x6c00f310'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'bytes32',
+    name: 'sourceCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'uint256',
+    name: 'sourceAmount',
+    type: 'uint256'
+  }, {
+    internalType: 'bytes32',
+    name: 'destinationCurrencyKey',
+    type: 'bytes32'
+  }],
+  name: 'exchange',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'amountReceived',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xee52a2f3'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'exchangeForAddress',
+    type: 'address'
+  }, {
+    internalType: 'bytes32',
+    name: 'sourceCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'uint256',
+    name: 'sourceAmount',
+    type: 'uint256'
+  }, {
+    internalType: 'bytes32',
+    name: 'destinationCurrencyKey',
+    type: 'bytes32'
+  }],
+  name: 'exchangeOnBehalf',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'amountReceived',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xc836fa0a'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'exchangeForAddress',
+    type: 'address'
+  }, {
+    internalType: 'bytes32',
+    name: 'sourceCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'uint256',
+    name: 'sourceAmount',
+    type: 'uint256'
+  }, {
+    internalType: 'bytes32',
+    name: 'destinationCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'address',
+    name: 'originator',
+    type: 'address'
+  }, {
+    internalType: 'bytes32',
+    name: 'trackingCode',
+    type: 'bytes32'
+  }],
+  name: 'exchangeOnBehalfWithTracking',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'amountReceived',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x91e56b68'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'bytes32',
+    name: 'sourceCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'uint256',
+    name: 'sourceAmount',
+    type: 'uint256'
+  }, {
+    internalType: 'bytes32',
+    name: 'destinationCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'address',
+    name: 'originator',
+    type: 'address'
+  }, {
+    internalType: 'bytes32',
+    name: 'trackingCode',
+    type: 'bytes32'
+  }],
+  name: 'exchangeWithTracking',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'amountReceived',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x30ead760'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'bytes32',
+    name: 'sourceCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'uint256',
+    name: 'sourceAmount',
+    type: 'uint256'
+  }, {
+    internalType: 'bytes32',
+    name: 'destinationCurrencyKey',
+    type: 'bytes32'
+  }, {
+    internalType: 'bytes32',
+    name: 'trackingCode',
+    type: 'bytes32'
+  }],
+  name: 'exchangeWithVirtual',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'amountReceived',
+    type: 'uint256'
+  }, {
+    internalType: 'contract IVirtualSynth',
+    name: 'vSynth',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x0e30963c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'getResolverAddressesRequired',
+  outputs: [{
+    internalType: 'bytes32[24]',
+    name: 'addressesRequired',
+    type: 'bytes32[24]'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xab49848c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'integrationProxy',
+  outputs: [{
+    internalType: 'contract Proxy',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x9cbdaeb6'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'contract AddressResolver',
+    name: '_resolver',
+    type: 'address'
+  }],
+  name: 'isResolverCached',
+  outputs: [{
+    internalType: 'bool',
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x631e1444'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'isWaitingPeriod',
+  outputs: [{
+    internalType: 'bool',
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x1fce304d'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'issueMaxSynths',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xaf086c7e'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'issueForAddress',
+    type: 'address'
+  }],
+  name: 'issueMaxSynthsOnBehalf',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x320223db'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'issueSynths',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x8a290014'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'issueForAddress',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: 'amount',
+    type: 'uint256'
+  }],
+  name: 'issueSynthsOnBehalf',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xe8e09b8b'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: 'susdAmount',
+    type: 'uint256'
+  }],
+  name: 'liquidateDelinquentAccount',
+  outputs: [{
+    internalType: 'bool',
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xe6203ed1'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'maxIssuableSynths',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'maxIssuable',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x05b3c1c9'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'messageSender',
+  outputs: [{
+    internalType: 'address',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xd67bdd25'
+}, {
+  constant: false,
+  inputs: [],
+  name: 'mint',
+  outputs: [{
+    internalType: 'bool',
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1249c58b'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: '',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'mintSecondary',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x666ed4f1'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'mintSecondaryRewards',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xd8a1f76f'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'name',
+  outputs: [{
+    internalType: 'string',
+    name: '',
+    type: 'string'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x06fdde03'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: '_owner',
+    type: 'address'
+  }],
+  name: 'nominateNewOwner',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x1627540c'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'nominatedOwner',
+  outputs: [{
+    internalType: 'address',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x53a47bb7'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'owner',
+  outputs: [{
+    internalType: 'address',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x8da5cb5b'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'proxy',
+  outputs: [{
+    internalType: 'contract Proxy',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xec556889'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'remainingIssuableSynths',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'maxIssuable',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: 'alreadyIssued',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: 'totalSystemDebt',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x1137aedf'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'resolver',
+  outputs: [{
+    internalType: 'contract AddressResolver',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x04f3bcec'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  name: 'resolverAddressesRequired',
+  outputs: [{
+    internalType: 'bytes32',
+    name: '',
+    type: 'bytes32'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xc6c9d828'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'sUSD',
+  outputs: [{
+    internalType: 'bytes32',
+    name: '',
+    type: 'bytes32'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x9324cac7'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address payable',
+    name: '_integrationProxy',
+    type: 'address'
+  }],
+  name: 'setIntegrationProxy',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x131b0ae7'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'sender',
+    type: 'address'
+  }],
+  name: 'setMessageSender',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xbc67f832'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address payable',
+    name: '_proxy',
+    type: 'address'
+  }],
+  name: 'setProxy',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x97107d6d'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'contract AddressResolver',
+    name: '_resolver',
+    type: 'address'
+  }],
+  name: 'setResolverAndSyncCache',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x3be99e6f'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'contract TokenState',
+    name: '_tokenState',
+    type: 'address'
+  }],
+  name: 'setTokenState',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x9f769807'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'settle',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'reclaimed',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: 'refunded',
+    type: 'uint256'
+  }, {
+    internalType: 'uint256',
+    name: 'numEntriesSettled',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x987757dd'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'symbol',
+  outputs: [{
+    internalType: 'string',
+    name: '',
+    type: 'string'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x95d89b41'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'synths',
+  outputs: [{
+    internalType: 'contract ISynth',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x32608039'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: 'synthAddress',
+    type: 'address'
+  }],
+  name: 'synthsByAddress',
+  outputs: [{
+    internalType: 'bytes32',
+    name: '',
+    type: 'bytes32'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x16b2213f'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'tokenState',
+  outputs: [{
+    internalType: 'contract TokenState',
+    name: '',
+    type: 'address'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xe90dd9e2'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'totalIssuedSynths',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x83d625d4'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'bytes32',
+    name: 'currencyKey',
+    type: 'bytes32'
+  }],
+  name: 'totalIssuedSynthsExcludeEtherCollateral',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0xd60888e4'
+}, {
+  constant: true,
+  inputs: [],
+  name: 'totalSupply',
+  outputs: [{
+    internalType: 'uint256',
+    name: '',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x18160ddd'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'to',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: 'value',
+    type: 'uint256'
+  }],
+  name: 'transfer',
+  outputs: [{
+    internalType: 'bool',
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0xa9059cbb'
+}, {
+  constant: false,
+  inputs: [{
+    internalType: 'address',
+    name: 'from',
+    type: 'address'
+  }, {
+    internalType: 'address',
+    name: 'to',
+    type: 'address'
+  }, {
+    internalType: 'uint256',
+    name: 'value',
+    type: 'uint256'
+  }],
+  name: 'transferFrom',
+  outputs: [{
+    internalType: 'bool',
+    name: '',
+    type: 'bool'
+  }],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+  signature: '0x23b872dd'
+}, {
+  constant: true,
+  inputs: [{
+    internalType: 'address',
+    name: 'account',
+    type: 'address'
+  }],
+  name: 'transferableSynthetix',
+  outputs: [{
+    internalType: 'uint256',
+    name: 'transferable',
+    type: 'uint256'
+  }],
+  payable: false,
+  stateMutability: 'view',
+  type: 'function',
+  signature: '0x6ac0bf9c'
+}]);
 // CONCATENATED MODULE: ./lib/abis/rinkeby/SynthetixEscrow.js
 
 /* harmony default export */ var rinkeby_SynthetixEscrow = (ropsten_SynthetixEscrow);
@@ -52987,7 +54393,7 @@ var KOVAN_ADDRESSES = {
 /* harmony default export */ var kovan_Synth = (ropsten_Synth);
 // CONCATENATED MODULE: ./lib/abis/kovan/Synthetix.js
 
-/* harmony default export */ var kovan_Synthetix = (mainnet_Synthetix);
+/* harmony default export */ var kovan_Synthetix = (rinkeby_Synthetix);
 // CONCATENATED MODULE: ./lib/abis/kovan/SynthetixEscrow.js
 
 /* harmony default export */ var kovan_SynthetixEscrow = (ropsten_SynthetixEscrow);
@@ -53163,7 +54569,7 @@ var MAINNET_SYNTHS = [{
   asset: 'OIL',
   category: 'commodity',
   sign: '$',
-  description: 'BRENT USD',
+  description: 'Brent Crude Oil',
   name: 'sOIL'
 }, {
   feed: '0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c',
@@ -53782,7 +55188,7 @@ var MAINNET_SYNTHS = [{
   asset: 'OIL',
   category: 'commodity',
   sign: '$',
-  description: 'Inverse BRENT USD',
+  description: 'Inverse Brent Crude Oil',
   name: 'iOIL',
   subclass: 'PurgeableSynth',
   inverted: {
@@ -205349,20 +206755,21 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
    * @param sourceCurrencyKey {bytes32}
    * @param sourceAmount {BigNumber}
    * @param destinationCurrencyKey {bytes32}
+   * @param trackingCode {bytes32}
    * @param txParams {TxParams}
    * @returns Object
    **/
 
 
   this.exchangeWithVirtual = /*#__PURE__*/function () {
-    var _ref30 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee30(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams) {
+    var _ref30 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee30(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, trackingCode, txParams) {
       return regenerator_default.a.wrap(function _callee30$(_context30) {
         while (1) {
           switch (_context30.prev = _context30.next) {
             case 0:
               txParams = txParams || {};
               _context30.next = 3;
-              return _this.contract.exchangeWithVirtual(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams);
+              return _this.contract.exchangeWithVirtual(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, trackingCode, txParams);
 
             case 3:
               return _context30.abrupt("return", _context30.sent);
@@ -205375,7 +206782,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee30);
     }));
 
-    return function (_x65, _x66, _x67, _x68) {
+    return function (_x65, _x66, _x67, _x68, _x69) {
       return _ref30.apply(this, arguments);
     };
   }();
@@ -205452,7 +206859,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee33);
     }));
 
-    return function (_x69) {
+    return function (_x70) {
       return _ref33.apply(this, arguments);
     };
   }();
@@ -205483,7 +206890,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee34);
     }));
 
-    return function (_x70) {
+    return function (_x71) {
       return _ref34.apply(this, arguments);
     };
   }();
@@ -205516,7 +206923,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee35);
     }));
 
-    return function (_x71) {
+    return function (_x72) {
       return _ref35.apply(this, arguments);
     };
   }();
@@ -205549,7 +206956,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee36);
     }));
 
-    return function (_x72, _x73) {
+    return function (_x73, _x74) {
       return _ref36.apply(this, arguments);
     };
   }();
@@ -205583,7 +206990,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee37);
     }));
 
-    return function (_x74, _x75) {
+    return function (_x75, _x76) {
       return _ref37.apply(this, arguments);
     };
   }();
@@ -205617,7 +207024,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee38);
     }));
 
-    return function (_x76, _x77, _x78) {
+    return function (_x77, _x78, _x79) {
       return _ref38.apply(this, arguments);
     };
   }();
@@ -205651,7 +207058,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee39);
     }));
 
-    return function (_x79, _x80, _x81) {
+    return function (_x80, _x81, _x82) {
       return _ref39.apply(this, arguments);
     };
   }();
@@ -205683,7 +207090,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee40);
     }));
 
-    return function (_x82) {
+    return function (_x83) {
       return _ref40.apply(this, arguments);
     };
   }();
@@ -205738,7 +207145,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee42);
     }));
 
-    return function (_x83) {
+    return function (_x84) {
       return _ref42.apply(this, arguments);
     };
   }();
@@ -205772,7 +207179,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee43);
     }));
 
-    return function (_x84, _x85, _x86) {
+    return function (_x85, _x86, _x87) {
       return _ref43.apply(this, arguments);
     };
   }();
@@ -205805,7 +207212,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee44);
     }));
 
-    return function (_x87, _x88) {
+    return function (_x88, _x89) {
       return _ref44.apply(this, arguments);
     };
   }();
@@ -205861,7 +207268,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee46);
     }));
 
-    return function (_x89, _x90) {
+    return function (_x90, _x91) {
       return _ref46.apply(this, arguments);
     };
   }();
@@ -205962,7 +207369,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee50);
     }));
 
-    return function (_x91) {
+    return function (_x92) {
       return _ref50.apply(this, arguments);
     };
   }();
@@ -206016,7 +207423,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee52);
     }));
 
-    return function (_x92) {
+    return function (_x93) {
       return _ref52.apply(this, arguments);
     };
   }();
@@ -206072,7 +207479,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee54);
     }));
 
-    return function (_x93, _x94) {
+    return function (_x94, _x95) {
       return _ref54.apply(this, arguments);
     };
   }();
@@ -206105,7 +207512,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee55);
     }));
 
-    return function (_x95, _x96) {
+    return function (_x96, _x97) {
       return _ref55.apply(this, arguments);
     };
   }();
@@ -206138,7 +207545,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee56);
     }));
 
-    return function (_x97, _x98) {
+    return function (_x98, _x99) {
       return _ref56.apply(this, arguments);
     };
   }();
@@ -206171,7 +207578,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee57);
     }));
 
-    return function (_x99, _x100) {
+    return function (_x100, _x101) {
       return _ref57.apply(this, arguments);
     };
   }();
@@ -206204,7 +207611,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee58);
     }));
 
-    return function (_x101, _x102) {
+    return function (_x102, _x103) {
       return _ref58.apply(this, arguments);
     };
   }();
@@ -206237,7 +207644,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee59);
     }));
 
-    return function (_x103, _x104) {
+    return function (_x104, _x105) {
       return _ref59.apply(this, arguments);
     };
   }();
@@ -206291,7 +207698,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee61);
     }));
 
-    return function (_x105) {
+    return function (_x106) {
       return _ref61.apply(this, arguments);
     };
   }();
@@ -206322,7 +207729,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee62);
     }));
 
-    return function (_x106) {
+    return function (_x107) {
       return _ref62.apply(this, arguments);
     };
   }();
@@ -206377,7 +207784,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee64);
     }));
 
-    return function (_x107) {
+    return function (_x108) {
       return _ref64.apply(this, arguments);
     };
   }();
@@ -206408,7 +207815,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee65);
     }));
 
-    return function (_x108) {
+    return function (_x109) {
       return _ref65.apply(this, arguments);
     };
   }();
@@ -206466,7 +207873,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee67);
     }));
 
-    return function (_x109, _x110, _x111) {
+    return function (_x110, _x111, _x112) {
       return _ref67.apply(this, arguments);
     };
   }();
@@ -206502,7 +207909,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee68);
     }));
 
-    return function (_x112, _x113, _x114, _x115) {
+    return function (_x113, _x114, _x115, _x116) {
       return _ref68.apply(this, arguments);
     };
   }();
@@ -206534,7 +207941,7 @@ function rinkeby_Synthetix_Synthetix(contractSettings) {
       }, _callee69);
     }));
 
-    return function (_x116) {
+    return function (_x117) {
       return _ref69.apply(this, arguments);
     };
   }();
@@ -302296,20 +303703,21 @@ function kovan_Synthetix_Synthetix(contractSettings) {
    * @param sourceCurrencyKey {bytes32}
    * @param sourceAmount {BigNumber}
    * @param destinationCurrencyKey {bytes32}
+   * @param trackingCode {bytes32}
    * @param txParams {TxParams}
    * @returns Object
    **/
 
 
   this.exchangeWithVirtual = /*#__PURE__*/function () {
-    var _ref30 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee30(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams) {
+    var _ref30 = asyncToGenerator_default()( /*#__PURE__*/regenerator_default.a.mark(function _callee30(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, trackingCode, txParams) {
       return regenerator_default.a.wrap(function _callee30$(_context30) {
         while (1) {
           switch (_context30.prev = _context30.next) {
             case 0:
               txParams = txParams || {};
               _context30.next = 3;
-              return _this.contract.exchangeWithVirtual(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, txParams);
+              return _this.contract.exchangeWithVirtual(sourceCurrencyKey, sourceAmount, destinationCurrencyKey, trackingCode, txParams);
 
             case 3:
               return _context30.abrupt("return", _context30.sent);
@@ -302322,7 +303730,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee30);
     }));
 
-    return function (_x65, _x66, _x67, _x68) {
+    return function (_x65, _x66, _x67, _x68, _x69) {
       return _ref30.apply(this, arguments);
     };
   }();
@@ -302399,7 +303807,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee33);
     }));
 
-    return function (_x69) {
+    return function (_x70) {
       return _ref33.apply(this, arguments);
     };
   }();
@@ -302430,7 +303838,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee34);
     }));
 
-    return function (_x70) {
+    return function (_x71) {
       return _ref34.apply(this, arguments);
     };
   }();
@@ -302463,7 +303871,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee35);
     }));
 
-    return function (_x71) {
+    return function (_x72) {
       return _ref35.apply(this, arguments);
     };
   }();
@@ -302496,7 +303904,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee36);
     }));
 
-    return function (_x72, _x73) {
+    return function (_x73, _x74) {
       return _ref36.apply(this, arguments);
     };
   }();
@@ -302530,7 +303938,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee37);
     }));
 
-    return function (_x74, _x75) {
+    return function (_x75, _x76) {
       return _ref37.apply(this, arguments);
     };
   }();
@@ -302564,7 +303972,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee38);
     }));
 
-    return function (_x76, _x77, _x78) {
+    return function (_x77, _x78, _x79) {
       return _ref38.apply(this, arguments);
     };
   }();
@@ -302598,7 +304006,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee39);
     }));
 
-    return function (_x79, _x80, _x81) {
+    return function (_x80, _x81, _x82) {
       return _ref39.apply(this, arguments);
     };
   }();
@@ -302630,7 +304038,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee40);
     }));
 
-    return function (_x82) {
+    return function (_x83) {
       return _ref40.apply(this, arguments);
     };
   }();
@@ -302685,7 +304093,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee42);
     }));
 
-    return function (_x83) {
+    return function (_x84) {
       return _ref42.apply(this, arguments);
     };
   }();
@@ -302719,7 +304127,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee43);
     }));
 
-    return function (_x84, _x85, _x86) {
+    return function (_x85, _x86, _x87) {
       return _ref43.apply(this, arguments);
     };
   }();
@@ -302752,7 +304160,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee44);
     }));
 
-    return function (_x87, _x88) {
+    return function (_x88, _x89) {
       return _ref44.apply(this, arguments);
     };
   }();
@@ -302808,7 +304216,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee46);
     }));
 
-    return function (_x89, _x90) {
+    return function (_x90, _x91) {
       return _ref46.apply(this, arguments);
     };
   }();
@@ -302909,7 +304317,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee50);
     }));
 
-    return function (_x91) {
+    return function (_x92) {
       return _ref50.apply(this, arguments);
     };
   }();
@@ -302963,7 +304371,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee52);
     }));
 
-    return function (_x92) {
+    return function (_x93) {
       return _ref52.apply(this, arguments);
     };
   }();
@@ -303019,7 +304427,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee54);
     }));
 
-    return function (_x93, _x94) {
+    return function (_x94, _x95) {
       return _ref54.apply(this, arguments);
     };
   }();
@@ -303052,7 +304460,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee55);
     }));
 
-    return function (_x95, _x96) {
+    return function (_x96, _x97) {
       return _ref55.apply(this, arguments);
     };
   }();
@@ -303085,7 +304493,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee56);
     }));
 
-    return function (_x97, _x98) {
+    return function (_x98, _x99) {
       return _ref56.apply(this, arguments);
     };
   }();
@@ -303118,7 +304526,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee57);
     }));
 
-    return function (_x99, _x100) {
+    return function (_x100, _x101) {
       return _ref57.apply(this, arguments);
     };
   }();
@@ -303151,7 +304559,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee58);
     }));
 
-    return function (_x101, _x102) {
+    return function (_x102, _x103) {
       return _ref58.apply(this, arguments);
     };
   }();
@@ -303184,7 +304592,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee59);
     }));
 
-    return function (_x103, _x104) {
+    return function (_x104, _x105) {
       return _ref59.apply(this, arguments);
     };
   }();
@@ -303238,7 +304646,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee61);
     }));
 
-    return function (_x105) {
+    return function (_x106) {
       return _ref61.apply(this, arguments);
     };
   }();
@@ -303269,7 +304677,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee62);
     }));
 
-    return function (_x106) {
+    return function (_x107) {
       return _ref62.apply(this, arguments);
     };
   }();
@@ -303324,7 +304732,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee64);
     }));
 
-    return function (_x107) {
+    return function (_x108) {
       return _ref64.apply(this, arguments);
     };
   }();
@@ -303355,7 +304763,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee65);
     }));
 
-    return function (_x108) {
+    return function (_x109) {
       return _ref65.apply(this, arguments);
     };
   }();
@@ -303413,7 +304821,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee67);
     }));
 
-    return function (_x109, _x110, _x111) {
+    return function (_x110, _x111, _x112) {
       return _ref67.apply(this, arguments);
     };
   }();
@@ -303449,7 +304857,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee68);
     }));
 
-    return function (_x112, _x113, _x114, _x115) {
+    return function (_x113, _x114, _x115, _x116) {
       return _ref68.apply(this, arguments);
     };
   }();
@@ -303481,7 +304889,7 @@ function kovan_Synthetix_Synthetix(contractSettings) {
       }, _callee69);
     }));
 
-    return function (_x116) {
+    return function (_x117) {
       return _ref69.apply(this, arguments);
     };
   }();
