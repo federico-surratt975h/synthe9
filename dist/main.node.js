@@ -53237,7 +53237,6 @@ var MAINNET_SYNTHS = [{
   description: 'EOS',
   name: 'sEOS'
 }, {
-  feed: '0x9F0F69428F923D6c95B781F89E165C9b2df9789D',
   asset: 'BCH',
   category: 'crypto',
   sign: '',
@@ -53556,7 +53555,6 @@ var MAINNET_SYNTHS = [{
     lowerLimit: 1.11
   }
 }, {
-  feed: '0x9F0F69428F923D6c95B781F89E165C9b2df9789D',
   asset: 'BCH',
   category: 'crypto',
   sign: '',
