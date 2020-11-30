@@ -49593,11 +49593,11 @@ var MAINNET_SYNTHS = [{
   description: 'Silver Ounce',
   name: 'sXAG'
 }, {
-  feed: '0xb70ba475F1a6b5396e46d9b2a5f7081080Dc9d09',
+  feed: '0xf3584F4dd3b467e73C2339EfD008665a70A4185c',
   asset: 'OIL',
   category: 'commodity',
   sign: '$',
-  description: 'Brent Crude Oil',
+  description: 'Perpetual Oil Futures',
   name: 'sOIL'
 }, {
   feed: '0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c',
@@ -50210,17 +50210,17 @@ var MAINNET_SYNTHS = [{
     lowerLimit: 1357.21
   }
 }, {
-  feed: '0xb70ba475F1a6b5396e46d9b2a5f7081080Dc9d09',
+  feed: '0xf3584F4dd3b467e73C2339EfD008665a70A4185c',
   asset: 'OIL',
   category: 'commodity',
   sign: '$',
-  description: 'Inverse Brent Crude Oil',
+  description: 'Inverse Perpetual Oil Futures',
   name: 'iOIL',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 44.9459,
-    upperLimit: 67.4189,
-    lowerLimit: 22.473
+    entryPoint: 45.087,
+    upperLimit: 67.63,
+    lowerLimit: 22.543
   }
 }];
 var ROPSTEN_SYNTHS = [{
