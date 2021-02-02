@@ -58621,9 +58621,9 @@ var MAINNET_SYNTHS = [{
   name: 'iBNB',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 30.195,
-    upperLimit: 45.2925,
-    lowerLimit: 15.0975
+    entryPoint: 50.958,
+    upperLimit: 76.437,
+    lowerLimit: 25.479
   }
 }, {
   feed: '0xacD0D1A29759CC01E8D925371B72cb2b5610EA25',
@@ -58634,9 +58634,9 @@ var MAINNET_SYNTHS = [{
   name: 'iTRX',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 0.0267,
-    upperLimit: 0.04,
-    lowerLimit: 0.0133
+    entryPoint: 0.0331,
+    upperLimit: 0.0497,
+    lowerLimit: 0.0166
   }
 }, {
   feed: '0x5239a625dEb44bF3EeAc2CD5366ba24b8e9DB63F',
@@ -58660,9 +58660,9 @@ var MAINNET_SYNTHS = [{
   name: 'iXRP',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 0.6201,
-    upperLimit: 0.9302,
-    lowerLimit: 0.3101
+    entryPoint: 0.3757,
+    upperLimit: 0.5636,
+    lowerLimit: 0.1879
   }
 }, {
   feed: '0x2c1d072e956AFFC0D435Cb7AC38EF18d24d9127c',
@@ -58673,9 +58673,9 @@ var MAINNET_SYNTHS = [{
   name: 'iLINK',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 12.73,
-    upperLimit: 19.095,
-    lowerLimit: 6.365
+    entryPoint: 22.6,
+    upperLimit: 33.9,
+    lowerLimit: 11.3
   }
 }, {
   feed: '0x6AF09DF7563C363B5763b9102712EbeD3b9e859B',
@@ -58686,9 +58686,9 @@ var MAINNET_SYNTHS = [{
   name: 'iLTC',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 87.88,
-    upperLimit: 131.82,
-    lowerLimit: 43.94
+    entryPoint: 131.812,
+    upperLimit: 197.718,
+    lowerLimit: 65.906
   }
 }, {
   feed: '0x10a43289895eAff840E8d45995BBa89f9115ECEe',
@@ -58724,9 +58724,9 @@ var MAINNET_SYNTHS = [{
   name: 'iETC',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 6.16,
-    upperLimit: 9.24,
-    lowerLimit: 3.08
+    entryPoint: 7.46,
+    upperLimit: 11.19,
+    lowerLimit: 3.73
   }
 }, {
   feed: '0xFb0cADFEa136E9E343cfb55B863a6Df8348ab912',
@@ -58763,9 +58763,9 @@ var MAINNET_SYNTHS = [{
   name: 'iADA',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 0.133,
-    upperLimit: 0.1995,
-    lowerLimit: 0.0665
+    entryPoint: 0.388,
+    upperLimit: 0.582,
+    lowerLimit: 0.194
   }
 }, {
   feed: '0x283D433435cFCAbf00263beEF6A362b7cc5ed9f2',
@@ -58924,9 +58924,9 @@ var MAINNET_SYNTHS = [{
   }],
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 2714.42,
-    upperLimit: 4071.63,
-    lowerLimit: 1357.21
+    entryPoint: 10048.068,
+    upperLimit: 15072.102,
+    lowerLimit: 5024.034
   }
 }, {
   feed: '0xf3584F4dd3b467e73C2339EfD008665a70A4185c',
