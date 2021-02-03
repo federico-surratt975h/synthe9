@@ -23403,7 +23403,7 @@ var MAINNET_ADDRESSES = {
   Liquidations: '0xAD95C918af576c82Df740878C3E983CBD175daB6',
   EternalStorageLiquidations: '0x0F7c200C4d3b5570C777764884Ce6DE67F31D3Ba',
   StakingRewardsSNXBalancer: '0xFBaEdde70732540cE2B11A8AC58Eb2dC0D69dE10',
-  StakingRewardsiETH: '0x6d4F135aF7DFCd4BDF6dCb9D7911F5d243872a52',
+  StakingRewardsiETH: '0x3f27c540ADaE3a9E8c875C61e3B970b559d7F65d',
   StakingRewardsiBTC: '0x167009dcDA2e49930a71712D956f02cc980DcC1b',
   StakingRewardssBTCCurve: '0x13C1542A468319688B89E323fe9A3Be3A90EBb27',
   StakingRewardssUSDCurve: '0xDCB6A51eA3CA5d3Fd898Fd6564757c7aAeC3ca92',
@@ -58608,9 +58608,9 @@ var MAINNET_SYNTHS = [{
   name: 'iETH',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 970,
-    upperLimit: 1455,
-    lowerLimit: 485
+    entryPoint: 1548,
+    upperLimit: 2322,
+    lowerLimit: 774
   }
 }, {
   feed: '0x14e613AC84a31f709eadbdF89C6CC390fDc9540A',
