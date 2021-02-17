@@ -23470,8 +23470,7 @@ var MAINNET_ADDRESSES = {
   SynthiCOMP: '0x9A5Ea0D8786B8d17a70410A905Aed1443fae5A38',
   TokenStatesTSLA: '0x259F2584E8A672DA3773F91D66567a3229Dee93d',
   ProxysTSLA: '0x918dA91Ccbc32B7a6A0cc4eCd5987bbab6E31e6D',
-  SynthsTSLA: '0x0d1c4e5C07B071aa4E6A14A604D4F6478cAAC7B4',
-  StakingRewardssTSLABalancer: '0xF0de877F2F9E7A60767f9BA662F10751566AD01c'
+  SynthsTSLA: '0x0d1c4e5C07B071aa4E6A14A604D4F6478cAAC7B4'
 };
 var ROPSTEN_ADDRESSES = {
   Depot: '0x6E6624355D4c1DE475EB48677fce6025d69aAf22',
@@ -59398,85 +59397,93 @@ var MAINNET_SYNTHS = [{
     category: 'crypto',
     sign: '',
     description: 'Compound',
-    units: 1.88,
-    weight: 7.5
+    units: 1.55,
+    weight: 5
   }, {
     asset: 'MKR',
     category: 'crypto',
     sign: '',
     description: 'Maker',
-    units: 0.39,
-    weight: 7.5
+    units: 0.54,
+    weight: 10
   }, {
     asset: 'AAVE',
     category: 'crypto',
     sign: '',
     description: 'Aave',
-    units: 8.41,
+    units: 4.72,
     weight: 15
   }, {
     asset: 'UMA',
     category: 'crypto',
     sign: '',
     description: 'UMA',
-    units: 19.47,
+    units: 26.06,
     weight: 5
   }, {
     asset: 'SNX',
     category: 'crypto',
     sign: '',
     description: 'Synthetix Network Token',
-    units: 109.93,
+    units: 87.2,
     weight: 15
   }, {
     asset: 'REN',
     category: 'crypto',
     sign: '',
     description: 'Ren',
-    units: 598.03,
+    units: 680.59,
     weight: 5
   }, {
     asset: 'UNI',
     category: 'crypto',
     sign: '',
     description: 'Uniswap',
-    units: 92.09,
-    weight: 10
+    units: 100.71,
+    weight: 15
   }, {
     asset: 'KNC',
     category: 'crypto',
     sign: '',
     description: 'Kyber Network',
-    units: 159.13,
+    units: 334.06,
     weight: 5
   }, {
     asset: 'CRV',
     category: 'crypto',
     sign: '',
     description: 'Curve DAO Token',
-    units: 253.8,
+    units: 254.94,
     weight: 5
   }, {
-    asset: 'WNXM',
-    category: 'crypto',
-    sign: '',
-    description: 'Wrapped Nexus Mutual',
-    units: 4.53,
+    asset: 'SUSHI',
+    units: 43.111,
     weight: 5
   }, {
     asset: 'YFI',
     category: 'crypto',
     sign: '',
     description: 'yearn.finance',
-    units: 0.023,
-    weight: 15
+    units: 0.01604,
+    weight: 5
   }, {
     asset: 'BAL',
     category: 'crypto',
     sign: '',
     description: 'Balancer',
-    units: 9.05,
+    units: 14.84,
     weight: 5
+  }, {
+    asset: 'BNT',
+    category: 'crypto',
+    sign: '',
+    description: 'Bancor',
+    units: 90.661,
+    weight: 2.5
+  }, {
+    asset: '1INCH',
+    units: 71.837,
+    weight: 2.5
   }],
   subclass: 'PurgeableSynth'
 }, {
@@ -59723,85 +59730,93 @@ var MAINNET_SYNTHS = [{
     category: 'crypto',
     sign: '',
     description: 'Compound',
-    units: 1.88,
-    weight: 7.5
+    units: 1.55,
+    weight: 5
   }, {
     asset: 'MKR',
     category: 'crypto',
     sign: '',
     description: 'Maker',
-    units: 0.39,
-    weight: 7.5
+    units: 0.54,
+    weight: 10
   }, {
     asset: 'AAVE',
     category: 'crypto',
     sign: '',
     description: 'Aave',
-    units: 8.41,
+    units: 4.72,
     weight: 15
   }, {
     asset: 'UMA',
     category: 'crypto',
     sign: '',
     description: 'UMA',
-    units: 19.47,
+    units: 26.06,
     weight: 5
   }, {
     asset: 'SNX',
     category: 'crypto',
     sign: '',
     description: 'Synthetix Network Token',
-    units: 109.93,
+    units: 87.2,
     weight: 15
   }, {
     asset: 'REN',
     category: 'crypto',
     sign: '',
     description: 'Ren',
-    units: 598.03,
+    units: 680.59,
     weight: 5
   }, {
     asset: 'UNI',
     category: 'crypto',
     sign: '',
     description: 'Uniswap',
-    units: 92.09,
-    weight: 10
+    units: 100.71,
+    weight: 15
   }, {
     asset: 'KNC',
     category: 'crypto',
     sign: '',
     description: 'Kyber Network',
-    units: 159.13,
+    units: 334.06,
     weight: 5
   }, {
     asset: 'CRV',
     category: 'crypto',
     sign: '',
     description: 'Curve DAO Token',
-    units: 253.8,
+    units: 254.94,
     weight: 5
   }, {
-    asset: 'WNXM',
-    category: 'crypto',
-    sign: '',
-    description: 'Wrapped Nexus Mutual',
-    units: 4.53,
+    asset: 'SUSHI',
+    units: 43.111,
     weight: 5
   }, {
     asset: 'YFI',
     category: 'crypto',
     sign: '',
     description: 'yearn.finance',
-    units: 0.023,
-    weight: 15
+    units: 0.01604,
+    weight: 5
   }, {
     asset: 'BAL',
     category: 'crypto',
     sign: '',
     description: 'Balancer',
-    units: 9.05,
+    units: 14.84,
     weight: 5
+  }, {
+    asset: 'BNT',
+    category: 'crypto',
+    sign: '',
+    description: 'Bancor',
+    units: 90.661,
+    weight: 2.5
+  }, {
+    asset: '1INCH',
+    units: 71.837,
+    weight: 2.5
   }],
   subclass: 'PurgeableSynth',
   inverted: {
@@ -61311,81 +61326,92 @@ var KOVAN_SYNTHS = [{
     category: 'crypto',
     sign: '',
     description: 'Compound',
-    units: 4.01,
-    weight: 20.5
+    units: 1.55,
+    weight: 5
   }, {
     asset: 'MKR',
     category: 'crypto',
     sign: '',
     description: 'Maker',
-    units: 0.8,
+    units: 0.54,
+    weight: 10
+  }, {
+    asset: 'AAVE',
+    category: 'crypto',
+    sign: '',
+    description: 'Aave',
+    units: 4.72,
     weight: 15
-  }, {
-    asset: 'ZRX',
-    category: 'crypto',
-    sign: '',
-    description: '0x',
-    units: 708.02,
-    weight: 9.7
-  }, {
-    asset: 'REP',
-    category: 'crypto',
-    sign: '',
-    description: 'Augur',
-    units: 9.45,
-    weight: 7.2
-  }, {
-    asset: 'LEND',
-    units: 666.51,
-    weight: 6.7
   }, {
     asset: 'UMA',
     category: 'crypto',
     sign: '',
     description: 'UMA',
-    units: 28.87,
-    weight: 4.2
+    units: 26.06,
+    weight: 5
   }, {
     asset: 'SNX',
     category: 'crypto',
     sign: '',
     description: 'Synthetix Network Token',
-    units: 81.63,
-    weight: 10.2
+    units: 87.2,
+    weight: 15
   }, {
     asset: 'REN',
     category: 'crypto',
     sign: '',
     description: 'Ren',
-    units: 814.38,
+    units: 680.59,
     weight: 5
   }, {
-    asset: 'LRC',
+    asset: 'UNI',
     category: 'crypto',
     sign: '',
-    description: 'Loopring',
-    units: 913.1,
-    weight: 3.8
+    description: 'Uniswap',
+    units: 100.71,
+    weight: 15
   }, {
     asset: 'KNC',
     category: 'crypto',
     sign: '',
     description: 'Kyber Network',
-    units: 213.76,
-    weight: 11.8
+    units: 334.06,
+    weight: 5
   }, {
-    asset: 'BNT',
+    asset: 'CRV',
     category: 'crypto',
     sign: '',
-    description: 'Bancor',
-    units: 62.87,
-    weight: 3.4
+    description: 'Curve DAO Token',
+    units: 254.94,
+    weight: 5
+  }, {
+    asset: 'SUSHI',
+    units: 43.111,
+    weight: 5
+  }, {
+    asset: 'YFI',
+    category: 'crypto',
+    sign: '',
+    description: 'yearn.finance',
+    units: 0.01604,
+    weight: 5
   }, {
     asset: 'BAL',
     category: 'crypto',
     sign: '',
     description: 'Balancer',
-    units: 7.06,
+    units: 14.84,
+    weight: 5
+  }, {
+    asset: 'BNT',
+    category: 'crypto',
+    sign: '',
+    description: 'Bancor',
+    units: 90.661,
+    weight: 2.5
+  }, {
+    asset: '1INCH',
+    units: 71.837,
     weight: 2.5
   }],
   subclass: 'PurgeableSynth'
@@ -61628,81 +61654,92 @@ var KOVAN_SYNTHS = [{
     category: 'crypto',
     sign: '',
     description: 'Compound',
-    units: 4.01,
-    weight: 20.5
+    units: 1.55,
+    weight: 5
   }, {
     asset: 'MKR',
     category: 'crypto',
     sign: '',
     description: 'Maker',
-    units: 0.8,
+    units: 0.54,
+    weight: 10
+  }, {
+    asset: 'AAVE',
+    category: 'crypto',
+    sign: '',
+    description: 'Aave',
+    units: 4.72,
     weight: 15
-  }, {
-    asset: 'ZRX',
-    category: 'crypto',
-    sign: '',
-    description: '0x',
-    units: 708.02,
-    weight: 9.7
-  }, {
-    asset: 'REP',
-    category: 'crypto',
-    sign: '',
-    description: 'Augur',
-    units: 9.45,
-    weight: 7.2
-  }, {
-    asset: 'LEND',
-    units: 666.51,
-    weight: 6.7
   }, {
     asset: 'UMA',
     category: 'crypto',
     sign: '',
     description: 'UMA',
-    units: 28.87,
-    weight: 4.2
+    units: 26.06,
+    weight: 5
   }, {
     asset: 'SNX',
     category: 'crypto',
     sign: '',
     description: 'Synthetix Network Token',
-    units: 81.63,
-    weight: 10.2
+    units: 87.2,
+    weight: 15
   }, {
     asset: 'REN',
     category: 'crypto',
     sign: '',
     description: 'Ren',
-    units: 814.38,
+    units: 680.59,
     weight: 5
   }, {
-    asset: 'LRC',
+    asset: 'UNI',
     category: 'crypto',
     sign: '',
-    description: 'Loopring',
-    units: 913.1,
-    weight: 3.8
+    description: 'Uniswap',
+    units: 100.71,
+    weight: 15
   }, {
     asset: 'KNC',
     category: 'crypto',
     sign: '',
     description: 'Kyber Network',
-    units: 213.76,
-    weight: 11.8
+    units: 334.06,
+    weight: 5
   }, {
-    asset: 'BNT',
+    asset: 'CRV',
     category: 'crypto',
     sign: '',
-    description: 'Bancor',
-    units: 62.87,
-    weight: 3.4
+    description: 'Curve DAO Token',
+    units: 254.94,
+    weight: 5
+  }, {
+    asset: 'SUSHI',
+    units: 43.111,
+    weight: 5
+  }, {
+    asset: 'YFI',
+    category: 'crypto',
+    sign: '',
+    description: 'yearn.finance',
+    units: 0.01604,
+    weight: 5
   }, {
     asset: 'BAL',
     category: 'crypto',
     sign: '',
     description: 'Balancer',
-    units: 7.06,
+    units: 14.84,
+    weight: 5
+  }, {
+    asset: 'BNT',
+    category: 'crypto',
+    sign: '',
+    description: 'Bancor',
+    units: 90.661,
+    weight: 2.5
+  }, {
+    asset: '1INCH',
+    units: 71.837,
     weight: 2.5
   }],
   subclass: 'PurgeableSynth',
