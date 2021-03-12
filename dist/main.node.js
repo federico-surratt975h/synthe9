@@ -59458,6 +59458,9 @@ var MAINNET_SYNTHS = [{
     weight: 5
   }, {
     asset: 'SUSHI',
+    category: 'crypto',
+    sign: '',
+    description: 'SushiSwap',
     units: 43.111,
     weight: 5
   }, {
@@ -59483,6 +59486,9 @@ var MAINNET_SYNTHS = [{
     weight: 2.5
   }, {
     asset: '1INCH',
+    category: 'crypto',
+    sign: '',
+    description: '1inch',
     units: 71.837,
     weight: 2.5
   }],
@@ -59522,9 +59528,9 @@ var MAINNET_SYNTHS = [{
   name: 'iBNB',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 50.958,
-    upperLimit: 76.437,
-    lowerLimit: 25.479
+    entryPoint: 253,
+    upperLimit: 379.5,
+    lowerLimit: 126.5
   }
 }, {
   feed: '0xacD0D1A29759CC01E8D925371B72cb2b5610EA25',
@@ -59535,9 +59541,9 @@ var MAINNET_SYNTHS = [{
   name: 'iTRX',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 0.0331,
-    upperLimit: 0.0497,
-    lowerLimit: 0.0166
+    entryPoint: 0.0454,
+    upperLimit: 0.0681,
+    lowerLimit: 0.0227
   }
 }, {
   feed: '0x5239a625dEb44bF3EeAc2CD5366ba24b8e9DB63F',
@@ -59548,9 +59554,9 @@ var MAINNET_SYNTHS = [{
   name: 'iXTZ',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 2.542,
-    upperLimit: 3.813,
-    lowerLimit: 1.271
+    entryPoint: 3.73,
+    upperLimit: 5.595,
+    lowerLimit: 1.865
   }
 }, {
   feed: '0xCed2660c6Dd1Ffd856A5A82C67f3482d88C50b12',
@@ -59561,9 +59567,9 @@ var MAINNET_SYNTHS = [{
   name: 'iXRP',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 0.3757,
-    upperLimit: 0.5636,
-    lowerLimit: 0.1879
+    entryPoint: 0.4824,
+    upperLimit: 0.7236,
+    lowerLimit: 0.2412
   }
 }, {
   feed: '0x2c1d072e956AFFC0D435Cb7AC38EF18d24d9127c',
@@ -59574,9 +59580,9 @@ var MAINNET_SYNTHS = [{
   name: 'iLINK',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 22.6,
-    upperLimit: 33.9,
-    lowerLimit: 11.3
+    entryPoint: 28.15,
+    upperLimit: 42.225,
+    lowerLimit: 14.075
   }
 }, {
   feed: '0x6AF09DF7563C363B5763b9102712EbeD3b9e859B',
@@ -59587,9 +59593,9 @@ var MAINNET_SYNTHS = [{
   name: 'iLTC',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 131.812,
-    upperLimit: 197.718,
-    lowerLimit: 65.906
+    entryPoint: 179.5,
+    upperLimit: 269.25,
+    lowerLimit: 89.75
   }
 }, {
   feed: '0x10a43289895eAff840E8d45995BBa89f9115ECEe',
@@ -59600,9 +59606,9 @@ var MAINNET_SYNTHS = [{
   name: 'iEOS',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 3.0431,
-    upperLimit: 4.5647,
-    lowerLimit: 1.5216
+    entryPoint: 4.06,
+    upperLimit: 6.09,
+    lowerLimit: 2.03
   }
 }, {
   feed: '0xaEA2808407B7319A31A383B6F8B60f04BCa23cE2',
@@ -59613,9 +59619,9 @@ var MAINNET_SYNTHS = [{
   name: 'iETC',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 7.46,
-    upperLimit: 11.19,
-    lowerLimit: 3.73
+    entryPoint: 11.46,
+    upperLimit: 17.19,
+    lowerLimit: 5.73
   }
 }, {
   feed: '0xFb0cADFEa136E9E343cfb55B863a6Df8348ab912',
@@ -59626,9 +59632,9 @@ var MAINNET_SYNTHS = [{
   name: 'iDASH',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 105.58,
-    upperLimit: 158.37,
-    lowerLimit: 52.79
+    entryPoint: 241.5,
+    upperLimit: 362.25,
+    lowerLimit: 120.75
   }
 }, {
   feed: '0xFA66458Cce7Dd15D8650015c4fce4D278271618F',
@@ -59639,9 +59645,9 @@ var MAINNET_SYNTHS = [{
   name: 'iXMR',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 132.26,
-    upperLimit: 198.4,
-    lowerLimit: 66.13
+    entryPoint: 222.906,
+    upperLimit: 334.36,
+    lowerLimit: 111.453
   }
 }, {
   feed: '0xAE48c91dF1fE419994FFDa27da09D5aC69c30f55',
@@ -59652,9 +59658,9 @@ var MAINNET_SYNTHS = [{
   name: 'iADA',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 0.388,
-    upperLimit: 0.582,
-    lowerLimit: 0.194
+    entryPoint: 0.977,
+    upperLimit: 1.466,
+    lowerLimit: 0.489
   }
 }, {
   feed: '0x283D433435cFCAbf00263beEF6A362b7cc5ed9f2',
@@ -59715,9 +59721,9 @@ var MAINNET_SYNTHS = [{
   }],
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 988.56,
-    upperLimit: 1482.84,
-    lowerLimit: 494.28
+    entryPoint: 4946,
+    upperLimit: 7419,
+    lowerLimit: 2437
   }
 }, {
   feed: '0xa8E875F94138B0C5b51d1e1d5dE35bbDdd28EA87',
@@ -59791,6 +59797,9 @@ var MAINNET_SYNTHS = [{
     weight: 5
   }, {
     asset: 'SUSHI',
+    category: 'crypto',
+    sign: '',
+    description: 'SushiSwap',
     units: 43.111,
     weight: 5
   }, {
@@ -59816,14 +59825,17 @@ var MAINNET_SYNTHS = [{
     weight: 2.5
   }, {
     asset: '1INCH',
+    category: 'crypto',
+    sign: '',
+    description: '1inch',
     units: 71.837,
     weight: 2.5
   }],
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 10048.068,
-    upperLimit: 15072.102,
-    lowerLimit: 5024.034
+    entryPoint: 13382,
+    upperLimit: 20073,
+    lowerLimit: 6691
   }
 }, {
   feed: '0xf3584F4dd3b467e73C2339EfD008665a70A4185c',
@@ -59860,9 +59872,9 @@ var MAINNET_SYNTHS = [{
   name: 'iUNI',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 21,
-    upperLimit: 31.5,
-    lowerLimit: 10.5
+    entryPoint: 25.382,
+    upperLimit: 38.073,
+    lowerLimit: 12.691
   }
 }, {
   feed: '0xA027702dbb89fbd58938e4324ac03B58d812b0E1',
@@ -59873,9 +59885,9 @@ var MAINNET_SYNTHS = [{
   name: 'iYFI',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 33300,
-    upperLimit: 49950,
-    lowerLimit: 16650
+    entryPoint: 35368,
+    upperLimit: 53052,
+    lowerLimit: 17684
   }
 }, {
   feed: '0x1C07AFb8E2B827c5A4739C6d59Ae3A5035f28734',
@@ -59886,9 +59898,9 @@ var MAINNET_SYNTHS = [{
   name: 'iDOT',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 20.6,
-    upperLimit: 30.9,
-    lowerLimit: 10.3
+    entryPoint: 34.618,
+    upperLimit: 51.928,
+    lowerLimit: 17.309
   }
 }, {
   feed: '0x0f59666EDE214281e956cb3b2D0d69415AfF4A01',
@@ -59899,9 +59911,9 @@ var MAINNET_SYNTHS = [{
   name: 'iREN',
   subclass: 'PurgeableSynth',
   inverted: {
-    entryPoint: 0.7,
-    upperLimit: 1.05,
-    lowerLimit: 0.35
+    entryPoint: 1.26,
+    upperLimit: 1.89,
+    lowerLimit: 0.63
   }
 }, {
   feed: '0xdbd020CAeF83eFd542f4De03e3cF0C28A4428bd5',
@@ -61387,6 +61399,9 @@ var KOVAN_SYNTHS = [{
     weight: 5
   }, {
     asset: 'SUSHI',
+    category: 'crypto',
+    sign: '',
+    description: 'SushiSwap',
     units: 43.111,
     weight: 5
   }, {
@@ -61412,6 +61427,9 @@ var KOVAN_SYNTHS = [{
     weight: 2.5
   }, {
     asset: '1INCH',
+    category: 'crypto',
+    sign: '',
+    description: '1inch',
     units: 71.837,
     weight: 2.5
   }],
@@ -61715,6 +61733,9 @@ var KOVAN_SYNTHS = [{
     weight: 5
   }, {
     asset: 'SUSHI',
+    category: 'crypto',
+    sign: '',
+    description: 'SushiSwap',
     units: 43.111,
     weight: 5
   }, {
@@ -61740,6 +61761,9 @@ var KOVAN_SYNTHS = [{
     weight: 2.5
   }, {
     asset: '1INCH',
+    category: 'crypto',
+    sign: '',
+    description: '1inch',
     units: 71.837,
     weight: 2.5
   }],
